@@ -21,8 +21,8 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/notification"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/notification"
 )
 
 type PushMfa struct {

@@ -24,8 +24,8 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/i18n"
 	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	goldap "github.com/go-ldap/ldap/v3"

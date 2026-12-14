@@ -20,7 +20,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/casdoor/casdoor/form"
+	"github.com/casdoor/casdoor/libtly/form"
 	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"

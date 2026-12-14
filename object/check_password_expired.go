@@ -18,7 +18,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/i18n"
 	"github.com/casdoor/casdoor/util"
 )
 

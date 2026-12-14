@@ -18,7 +18,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/i18n"
 	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 

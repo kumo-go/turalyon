@@ -22,9 +22,9 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/casdoor/casdoor/form"
-	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/cred"
+	"github.com/casdoor/casdoor/libtly/form"
+	"github.com/casdoor/casdoor/libtly/i18n"
 	"github.com/casdoor/casdoor/libtly/netutil"
 	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"

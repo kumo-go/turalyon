@@ -20,9 +20,9 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/idp"
+	"github.com/casdoor/casdoor/libtly/idp"
+	"github.com/casdoor/casdoor/libtly/pp"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/pp"
 	"github.com/casdoor/casdoor/util"
 )
 

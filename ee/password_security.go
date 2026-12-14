@@ -14,8 +14,8 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/action"
-	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/action"
+	"github.com/casdoor/casdoor/libtly/i18n"
 	"github.com/casdoor/casdoor/object"
 )
 

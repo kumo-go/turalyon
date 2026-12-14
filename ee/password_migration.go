@@ -8,7 +8,7 @@ package ee
 
 import (
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/action"
+	"github.com/casdoor/casdoor/libtly/action"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )

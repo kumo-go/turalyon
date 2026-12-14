@@ -13,11 +13,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/action"
+	"github.com/casdoor/casdoor/libtly/action"
 	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/notification"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/notification"
 	"github.com/casdoor/casdoor/object"
 )
 
