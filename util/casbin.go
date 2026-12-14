@@ -14,7 +14,7 @@
 
 package util
 
-import xormadapter "github.com/casdoor/xorm-adapter/v3"
+import xormadapter "github.com/kumo-go/xorm-adapter"
 
 func CasbinToSlice(casbinRule xormadapter.CasbinRule) []string {
 	s := []string{

@@ -1,8 +1,6 @@
 module github.com/casdoor/casdoor
 
-go 1.26.0
-
-toolchain go1.26.10
+go 1.27.2
 
 require (
 	github.com/Masterminds/squirrel v1.5.3
@@ -27,12 +25,7 @@ require (
 	github.com/casbin/casbin/v2 v2.77.2
 	github.com/casbin/lego/v4 v4.5.4
 	github.com/casdoor/casdoor-go-sdk v0.50.0
-	github.com/casdoor/go-sms-sender v0.25.0
-	github.com/casdoor/gomail/v2 v2.2.0
-	github.com/casdoor/ldapserver v1.2.0
-	github.com/casdoor/notify2 v1.6.0
 	github.com/casdoor/oss v1.8.0
-	github.com/casdoor/xorm-adapter/v3 v3.1.0
 	github.com/cloudflare/circl v1.6.3
 	github.com/corazawaf/coraza/v3 v3.3.3
 	github.com/dchest/captcha v0.0.0-20200903113550-03f5f0333e1f
@@ -55,6 +48,11 @@ require (
 	github.com/hsluoyz/modsecurity-go v0.0.7
 	github.com/jcmturner/gokrb5/v8 v8.4.4
 	github.com/json-iterator/go v1.1.12
+	github.com/kumo-go/go-sms-sender v0.6.1
+	github.com/kumo-go/kmail v0.8.2
+	github.com/kumo-go/ldapserver v0.8.2
+	github.com/kumo-go/notify v0.7.2
+	github.com/kumo-go/xorm-adapter v0.6.1
 	github.com/lestrrat-go/jwx v1.2.29
 	github.com/lib/pq v1.11.2 // v1.12 keeps a connection busy forever after a non-fatal error from Pgpool (lib/pq#1320), stay on v1.11 until a release includes lib/pq#1329
 	github.com/likexian/whois v1.15.1

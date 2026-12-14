@@ -15,8 +15,8 @@
 package notification
 
 import (
-	"github.com/casdoor/notify2"
-	"github.com/casdoor/notify2/service/bark"
+	"github.com/kumo-go/notify"
+	"github.com/kumo-go/notify/service/bark"
 )
 
 func NewBarkProvider(deviceKey string) (notify.Notifier, error) {

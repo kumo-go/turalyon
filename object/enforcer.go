@@ -20,7 +20,7 @@ import (
 
 	"github.com/casbin/casbin/v2"
 	"github.com/casdoor/casdoor/util"
-	xormadapter "github.com/casdoor/xorm-adapter/v3"
+	xormadapter "github.com/kumo-go/xorm-adapter"
 	"github.com/xorm-io/core"
 )
 

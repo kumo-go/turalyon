@@ -24,7 +24,7 @@ import (
 	"github.com/casdoor/casdoor/conf"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/object"
-	ldap "github.com/casdoor/ldapserver"
+	ldap "github.com/kumo-go/ldapserver"
 	"github.com/lor00x/goldap/message"
 )
 

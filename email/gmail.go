@@ -23,7 +23,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/proxy"
-	"github.com/casdoor/gomail/v2"
+	"github.com/kumo-go/kmail"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 )
@@ -109,7 +109,7 @@ func (p *GmailEmailProvider) authorize(mailbox string) error {
 }
 
 // Dial signs in as the mailbox without sending, for testing the provider
-func (p *GmailEmailProvider) Dial(mailbox string) (gomail.SendCloser, error) {
+func (p *GmailEmailProvider) Dial(mailbox string) (kmail.SendCloser, error) {
 	if err := p.authorize(mailbox); err != nil {
 		return nil, err
 	}

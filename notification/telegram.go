@@ -18,9 +18,9 @@ import (
 	"strconv"
 
 	"github.com/casdoor/casdoor/proxy"
-	notify "github.com/casdoor/notify2"
-	"github.com/casdoor/notify2/service/telegram"
 	api "github.com/go-telegram-bot-api/telegram-bot-api"
+	notify "github.com/kumo-go/notify"
+	"github.com/kumo-go/notify/service/telegram"
 )
 
 func NewTelegramProvider(apiToken string, chatIdStr string) (notify.Notifier, error) {

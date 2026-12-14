@@ -21,7 +21,7 @@ import (
 
 	"github.com/casdoor/casdoor/action"
 	"github.com/casdoor/casdoor/conf"
-	sender "github.com/casdoor/go-sms-sender"
+	sender "github.com/kumo-go/go-sms-sender"
 )
 
 func getSmsClient(provider *Provider) (sender.SmsClient, error) {

@@ -18,27 +18,27 @@ import (
 	"crypto/tls"
 
 	"github.com/casdoor/casdoor/conf"
-	"github.com/casdoor/gomail/v2"
+	"github.com/kumo-go/kmail"
 )
 
 type SmtpEmailProvider struct {
-	Dialer *gomail.Dialer
+	Dialer *kmail.Dialer
 }
 
 func NewSmtpEmailProvider(userName string, password string, host string, port int, typ string, sslMode string, enableProxy bool) *SmtpEmailProvider {
-	dialer := gomail.NewDialer(host, port, userName, password)
+	dialer := kmail.NewDialer(host, port, userName, password)
 	if typ == "SUBMAIL" {
 		dialer.TLSConfig = &tls.Config{InsecureSkipVerify: true}
 	}
 
-	// Handle SSL mode: "Auto" (or empty) means don't override gomail's default behavior
+	// Handle SSL mode: "Auto" (or empty) means don't override kmail's default behavior
 	// "Enable" means force SSL on, "Disable" means force SSL off
 	if sslMode == "Enable" {
 		dialer.SSL = true
 	} else if sslMode == "Disable" {
 		dialer.SSL = false
 	}
-	// If sslMode is "Auto" or empty, don't set dialer.SSL - let gomail decide based on port
+	// If sslMode is "Auto" or empty, don't set dialer.SSL - let kmail decide based on port
 
 	if enableProxy {
 		socks5Proxy := conf.GetConfigString("socks5Proxy")
@@ -51,7 +51,7 @@ func NewSmtpEmailProvider(userName string, password string, host string, port in
 }
 
 func (s *SmtpEmailProvider) Send(fromAddress string, fromName string, toAddresses []string, subject string, content string) error {
-	message := gomail.NewMessage()
+	message := kmail.NewMessage()
 
 	message.SetAddressHeader("From", fromAddress, fromName)
 	var addresses []string

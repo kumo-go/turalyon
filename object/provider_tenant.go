@@ -21,7 +21,7 @@ import (
 	"github.com/casdoor/casdoor/email"
 	"github.com/casdoor/casdoor/notification"
 	"github.com/casdoor/casdoor/util"
-	notify "github.com/casdoor/notify2"
+	notify "github.com/kumo-go/notify"
 )
 
 // IsTenantOwner reports an organization whose providers an organization admin manages, as opposed to

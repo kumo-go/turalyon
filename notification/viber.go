@@ -15,8 +15,8 @@
 package notification
 
 import (
-	notify "github.com/casdoor/notify2"
-	"github.com/casdoor/notify2/service/viber"
+	notify "github.com/kumo-go/notify"
+	"github.com/kumo-go/notify/service/viber"
 )
 
 func NewViberProvider(senderName string, appKey string, webhookURL string, receiverId string) (notify.Notifier, error) {

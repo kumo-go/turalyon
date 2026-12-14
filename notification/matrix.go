@@ -16,8 +16,8 @@ package notification
 
 import (
 	"github.com/casdoor/casdoor/proxy"
-	notify "github.com/casdoor/notify2"
-	"github.com/casdoor/notify2/service/matrix"
+	notify "github.com/kumo-go/notify"
+	"github.com/kumo-go/notify/service/matrix"
 	"maunium.net/go/mautrix/id"
 )
 

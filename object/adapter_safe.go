@@ -1,7 +1,7 @@
 package object
 
 import (
-	xormadapter "github.com/casdoor/xorm-adapter/v3"
+	xormadapter "github.com/kumo-go/xorm-adapter"
 	"github.com/xorm-io/xorm"
 )
 

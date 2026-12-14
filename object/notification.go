@@ -23,7 +23,7 @@ import (
 
 	"github.com/casdoor/casdoor/notification"
 	"github.com/casdoor/casdoor/util"
-	notify "github.com/casdoor/notify2"
+	notify "github.com/kumo-go/notify"
 )
 
 func getNotificationClient(provider *Provider) (notify.Notifier, error) {
