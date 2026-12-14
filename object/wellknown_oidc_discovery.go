@@ -23,9 +23,9 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/casdoor/casdoor/conf"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee/gm"
+	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/util"
 	"github.com/go-jose/go-jose/v4"
 )

@@ -11,8 +11,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/builder"

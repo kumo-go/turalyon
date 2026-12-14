@@ -17,7 +17,7 @@ package notification
 import (
 	"strconv"
 
-	"github.com/casdoor/casdoor/proxy"
+	"github.com/casdoor/casdoor/libtly/proxy"
 	api "github.com/go-telegram-bot-api/telegram-bot-api"
 	notify "github.com/kumo-go/notify"
 	"github.com/kumo-go/notify/service/telegram"

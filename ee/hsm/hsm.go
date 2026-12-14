@@ -22,7 +22,7 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/casdoor/casdoor/conf"
+	"github.com/casdoor/casdoor/libtly/conf"
 )
 
 const TypePkcs11 = "pkcs11"

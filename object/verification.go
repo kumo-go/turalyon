@@ -27,8 +27,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/conf"
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )

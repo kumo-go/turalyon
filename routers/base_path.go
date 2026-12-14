@@ -22,7 +22,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/casdoor/casdoor/conf"
+	"github.com/casdoor/casdoor/libtly/conf"
 )
 
 var (

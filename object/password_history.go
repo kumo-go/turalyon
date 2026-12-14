@@ -17,8 +17,8 @@ package object
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/cred"
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/cred"
 	"github.com/xorm-io/core"
 )
 

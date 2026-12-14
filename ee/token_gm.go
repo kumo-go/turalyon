@@ -7,8 +7,8 @@
 package ee
 
 import (
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee/gm"
+	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/object"
 	"github.com/golang-jwt/jwt/v5"
 )

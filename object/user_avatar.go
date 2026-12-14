@@ -23,7 +23,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/proxy"
+	"github.com/casdoor/casdoor/libtly/proxy"
 	"github.com/casdoor/casdoor/util"
 )
 

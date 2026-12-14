@@ -19,7 +19,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/casdoor/casdoor/edition"
+	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/mcp"
 	"github.com/casdoor/casdoor/util"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"

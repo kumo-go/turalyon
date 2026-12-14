@@ -19,7 +19,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/i18n"
-	"github.com/casdoor/casdoor/xlsx"
+	"github.com/casdoor/casdoor/libtly/xlsx"
 )
 
 func getGroupMap(groups []*Group) (map[string]*Group, error) {

@@ -13,10 +13,10 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/casdoor/casdoor/conf"
 	"github.com/casdoor/casdoor/controllers"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/ee/tlsserver"
+	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/util"
 )
 

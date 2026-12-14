@@ -25,7 +25,7 @@ import (
 	"sync"
 
 	"github.com/beego/beego/v2/server/web"
-	"github.com/casdoor/casdoor/conf"
+	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/util"
 	_ "github.com/go-sql-driver/mysql" // db = mysql
 	xormadapter "github.com/kumo-go/xorm-adapter"

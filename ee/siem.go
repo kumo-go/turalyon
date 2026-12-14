@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/audit"
+	"github.com/casdoor/casdoor/libtly/audit"
 )
 
 const siemProductVersion = "1.0"

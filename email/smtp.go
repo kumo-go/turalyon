@@ -17,7 +17,7 @@ package email
 import (
 	"crypto/tls"
 
-	"github.com/casdoor/casdoor/conf"
+	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/kumo-go/kmail"
 )
 

@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/edition"
+	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/go-jose/go-jose/v4"

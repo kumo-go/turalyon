@@ -17,7 +17,7 @@ package object
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/edition"
+	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/util"
 )
 

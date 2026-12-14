@@ -17,7 +17,7 @@ package controllers
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/edition"
+	"github.com/casdoor/casdoor/libtly/edition"
 )
 
 const editionRequiredCode = "edition-required"

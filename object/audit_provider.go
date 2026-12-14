@@ -21,8 +21,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/audit"
-	"github.com/casdoor/casdoor/edition"
+	"github.com/casdoor/casdoor/libtly/audit"
+	"github.com/casdoor/casdoor/libtly/edition"
 )
 
 var (

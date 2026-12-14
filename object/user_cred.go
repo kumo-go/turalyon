@@ -15,7 +15,7 @@
 package object
 
 import (
-	"github.com/casdoor/casdoor/cred"
+	"github.com/casdoor/casdoor/libtly/cred"
 	"github.com/casdoor/casdoor/util"
 )
 

@@ -17,8 +17,8 @@ import (
 	"sync"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/conf"
 	"github.com/casdoor/casdoor/ee/gm"
+	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/object"
 	"github.com/emmansun/gmsm/sm3"
 	"github.com/xorm-io/core"

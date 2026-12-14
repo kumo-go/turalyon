@@ -19,7 +19,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/casdoor/casdoor/conf"
+	"github.com/casdoor/casdoor/libtly/conf"
 	"golang.org/x/net/html"
 )
 

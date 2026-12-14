@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/casdoor/casdoor/proxy"
+	"github.com/casdoor/casdoor/libtly/proxy"
 )
 
 func TestSyncPermanentAvatars(t *testing.T) {

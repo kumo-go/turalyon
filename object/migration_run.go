@@ -23,7 +23,7 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/action"
-	"github.com/casdoor/casdoor/cred"
+	"github.com/casdoor/casdoor/libtly/cred"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )

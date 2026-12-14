@@ -12,7 +12,7 @@ import (
 	"fmt"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/edition"
+	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/object"
 )
 

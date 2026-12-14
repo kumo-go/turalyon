@@ -24,7 +24,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/idp"
-	"github.com/casdoor/casdoor/proxy"
+	"github.com/casdoor/casdoor/libtly/proxy"
 	"github.com/casdoor/casdoor/util"
 	"golang.org/x/oauth2"
 )

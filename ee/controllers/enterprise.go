@@ -12,8 +12,8 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/server/web/pagination"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/util"
 )
 

@@ -18,7 +18,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/casdoor/casdoor/edition"
+	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/upgrade"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"

@@ -26,7 +26,7 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/conf"
+	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/rule"
 	"github.com/casdoor/casdoor/util"

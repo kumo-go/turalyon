@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/edition"
+	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/object"
 	"golang.org/x/image/font"
 	"golang.org/x/image/font/basicfont"

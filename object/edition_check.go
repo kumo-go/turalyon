@@ -17,8 +17,8 @@ package object
 import (
 	"encoding/json"
 
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee/gm"
+	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/util"
 )
 

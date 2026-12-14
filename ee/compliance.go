@@ -10,8 +10,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/cred"
 	"github.com/casdoor/casdoor/ee/gm"
+	"github.com/casdoor/casdoor/libtly/cred"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
