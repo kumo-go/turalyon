@@ -22,7 +22,7 @@ SHELL = /usr/bin/env bash -o pipefail
 .SHELLFLAGS = -ec
 
 .PHONY: all
-all: docker-build docker-push deploy
+all: backend
 
 ##@ General
 
@@ -59,12 +59,8 @@ ut: ## UT test
 ##@ Build
 
 .PHONY: backend
-backend: fmt vet ## Build backend binary.
-	go build -o bin/manager main.go
-
-.PHONY: backend-vendor
-backend-vendor: vendor fmt vet ## Build backend binary with vendor.
-	go build -mod=vendor -o bin/manager main.go
+backend: ## Build backend binary.
+	go build -o bin/turalyon main.go
 
 .PHONY: frontend
 frontend: ## Build backend binary.
@@ -75,15 +71,15 @@ vendor: ## Update vendor.
 	go mod vendor
 
 .PHONY: run
-run: fmt vet ## Run backend in local 
+run: ## Run backend in local
 	go run ./main.go
 
 .PHONY: docker-build
-docker-build: ## Build docker image with the manager.
+docker-build: ## Build docker image with the turalyon.
 	docker build -t ${REGISTRY}/${IMG}:${IMG_TAG} .
 
 .PHONY: docker-push
-docker-push: ## Push docker image with the manager.
+docker-push: ## Push docker image with the turalyon.
 	docker push ${REGISTRY}/${IMG}:${IMG_TAG}
 
 deps: ## Run dependencies for local development
