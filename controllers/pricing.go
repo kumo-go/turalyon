@@ -19,8 +19,8 @@ import (
 	"fmt"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetPricings
@@ -48,7 +48,7 @@ func (c *ApiController) GetPricings() {
 
 		c.ResponseOk(pricings)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetPricingCount(owner, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())

@@ -21,6 +21,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/notification"
 	"github.com/casdoor/casdoor/util"
 	notify "github.com/kumo-go/notify"
@@ -131,7 +132,7 @@ func SendSsoLogoutNotifications(user *User, sessionIds []string, tokens []*Token
 	}
 
 	// Generate nonce and timestamp for replay protection
-	nonce := util.GenerateId()
+	nonce := stringutil.GenerateId()
 	timestamp := time.Now().Unix()
 
 	// Generate signature using the application's client secret

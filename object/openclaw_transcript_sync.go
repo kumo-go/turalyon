@@ -13,6 +13,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -561,7 +562,7 @@ func newOpenClawTranscriptEntry(provider *Provider, sessionID string, entryKind 
 
 	return &Entry{
 		Owner:       CasdoorOrganization,
-		Name:        fmt.Sprintf("oc_%s", util.GetMd5Hash(nameSource)),
+		Name:        fmt.Sprintf("oc_%s", stringutil.GetMd5Hash(nameSource)),
 		CreatedTime: createdTime,
 		UpdatedTime: createdTime,
 		DisplayName: truncateText(payload.Summary, openClawTranscriptSummaryMax),

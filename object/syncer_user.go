@@ -19,7 +19,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 type OriginalUser = User
@@ -38,10 +38,10 @@ func (syncer *Syncer) getCasdoorColumns() []string {
 	res := []string{}
 	for _, tableColumn := range syncer.TableColumns {
 		if tableColumn.CasdoorName != "Id" {
-			v := util.CamelToSnakeCase(tableColumn.CasdoorName)
+			v := stringutil.CamelToSnakeCase(tableColumn.CasdoorName)
 			// CasdoorName is org-admin controlled and these values become column names in
 			// an UPDATE SET clause, so drop anything that is not a plain SQL identifier.
-			if !util.FilterSQLIdentifier(v) {
+			if !stringutil.FilterSQLIdentifier(v) {
 				continue
 			}
 			res = append(res, v)
@@ -72,7 +72,7 @@ func (syncer *Syncer) updateUserForOriginalFields(user *User, key string) (bool,
 	// key is the snake_cased CasdoorName of the syncer's key column, which an org admin
 	// controls, and it is concatenated into the WHERE clause below, so reject any value
 	// that is not a plain SQL identifier to keep it from injecting SQL into Casdoor's DB.
-	if !util.FilterSQLIdentifier(key) {
+	if !stringutil.FilterSQLIdentifier(key) {
 		return false, fmt.Errorf("object.updateUserForOriginalFields() error: invalid key field: %s", key)
 	}
 
@@ -118,7 +118,7 @@ func (syncer *Syncer) updateUserForOriginalFields(user *User, key string) (bool,
 		columns = append(columns, "lark")
 	}
 
-	if syncer.managesForbidden() && !util.InSlice(columns, "is_forbidden") {
+	if syncer.managesForbidden() && !stringutil.InSlice(columns, "is_forbidden") {
 		columns = append(columns, "is_forbidden")
 	}
 
@@ -156,7 +156,7 @@ func (syncer *Syncer) calculateHash(user *OriginalUser) string {
 	}
 
 	s := strings.Join(values, "|")
-	return util.GetMd5Hash(s)
+	return stringutil.GetMd5Hash(s)
 }
 
 func (syncer *Syncer) initAdapter() error {

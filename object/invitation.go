@@ -19,7 +19,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/i18n"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -92,7 +92,7 @@ func getInvitation(owner string, name string) (*Invitation, error) {
 }
 
 func GetInvitation(id string) (*Invitation, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -138,7 +138,7 @@ func GetMaskedInvitation(invitation *Invitation) *Invitation {
 }
 
 func UpdateInvitation(id string, invitation *Invitation, lang string) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -148,7 +148,7 @@ func UpdateInvitation(id string, invitation *Invitation, lang string) (bool, err
 		return false, nil
 	}
 
-	if isRegexp, err := util.IsRegexp(invitation.Code); err != nil {
+	if isRegexp, err := stringutil.IsRegexp(invitation.Code); err != nil {
 		return false, err
 	} else {
 		invitation.IsRegexp = isRegexp
@@ -173,7 +173,7 @@ func UpdateInvitation(id string, invitation *Invitation, lang string) (bool, err
 }
 
 func AddInvitation(invitation *Invitation, lang string) (bool, error) {
-	if isRegexp, err := util.IsRegexp(invitation.Code); err != nil {
+	if isRegexp, err := stringutil.IsRegexp(invitation.Code); err != nil {
 		return false, err
 	} else {
 		invitation.IsRegexp = isRegexp
@@ -239,7 +239,7 @@ func VerifyInvitation(id string) (payment *Payment, attachInfo map[string]interf
 }
 
 func (invitation *Invitation) SimpleCheckInvitationCode(invitationCode string, lang string) (bool, string) {
-	if matched, err := util.IsInvitationCodeMatch(invitation.Code, invitationCode); err != nil {
+	if matched, err := stringutil.IsInvitationCodeMatch(invitation.Code, invitationCode); err != nil {
 		return false, err.Error()
 	} else if !matched {
 		return false, ""

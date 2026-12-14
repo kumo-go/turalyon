@@ -21,6 +21,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/pquerna/otp"
@@ -84,7 +85,7 @@ func (application *Application) GetStepUpMfaTypes() []string {
 
 	res := []string{}
 	for _, mfaType := range application.StepUpMfaTypes {
-		if util.InSlice(StepUpMfaTypes, mfaType) {
+		if stringutil.InSlice(StepUpMfaTypes, mfaType) {
 			res = append(res, mfaType)
 		}
 	}
@@ -134,7 +135,7 @@ func GetStepUpMethods(user *User, application *Application) []*StepUpMethod {
 
 // GetStepUpMfaProps returns the enrolled factor of the user for a step-up check, never a factor taken from the request
 func GetStepUpMfaProps(user *User, application *Application, mfaType string, lang string) (*MfaProps, error) {
-	if !util.InSlice(application.GetStepUpMfaTypes(), mfaType) {
+	if !stringutil.InSlice(application.GetStepUpMfaTypes(), mfaType) {
 		return nil, fmt.Errorf(i18n.Translate(lang, "mfa:The MFA type: %s is not allowed for step-up verification by the application"), mfaType)
 	}
 
@@ -275,7 +276,7 @@ func IssueStepUpToken(host string, application *Application, user *User, mfaType
 	now := time.Now()
 	expireInSeconds := application.GetStepUpExpireInSeconds()
 	expireTime := now.Add(time.Duration(expireInSeconds) * time.Second)
-	jti := util.GenerateId()
+	jti := stringutil.GenerateId()
 	claims := StepUpClaims{
 		TokenType: StepUpTokenType,
 		Owner:     user.Owner,

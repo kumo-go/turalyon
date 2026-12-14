@@ -27,6 +27,8 @@ import (
 	"github.com/casdoor/casdoor/captcha"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/form"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -116,7 +118,7 @@ func (c *ApiController) Signup() {
 		return
 	}
 
-	organization, err := object.GetOrganization(util.GetId("admin", authForm.Organization))
+	organization, err := object.GetOrganization(stringutil.GetId("admin", authForm.Organization))
 	if err != nil {
 		c.ResponseError(c.T(err.Error()))
 		return
@@ -142,7 +144,7 @@ func (c *ApiController) Signup() {
 		c.ResponseError(err.Error())
 		return
 	} else if enableCaptcha {
-		captchaProvider, err := object.GetCaptchaProviderByApplication(util.GetId(application.Owner, application.Name), "false", c.GetAcceptLanguage())
+		captchaProvider, err := object.GetCaptchaProviderByApplication(stringutil.GetId(application.Owner, application.Name), "false", c.GetAcceptLanguage())
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
@@ -192,7 +194,7 @@ func (c *ApiController) Signup() {
 	var checkPhone string
 	userPhoneVerified := false
 	if application.IsSignupFieldVisible("Phone") && application.GetSignupFieldRule("Phone") != "No verification" && authForm.Phone != "" {
-		checkPhone, _ = util.GetE164Number(authForm.Phone, authForm.CountryCode)
+		checkPhone, _ = stringutil.GetE164Number(authForm.Phone, authForm.CountryCode)
 
 		err = object.CheckVerifyCodeWithLimitAndIp(organization.Name, nil, clientIp, checkPhone, authForm.PhoneCode, c.GetAcceptLanguage())
 		if err != nil {
@@ -311,7 +313,7 @@ func (c *ApiController) Signup() {
 	}
 
 	if !affected {
-		c.ResponseError(c.T("account:Failed to add user"), util.StructToJson(user))
+		c.ResponseError(c.T("account:Failed to add user"), stringutil.StructToJson(user))
 		return
 	}
 	object.RunSignupFlows(user, application.Name, clientIp, c.Ctx.Request, object.FlowTriggerPostSignup)
@@ -516,7 +518,7 @@ func (c *ApiController) Logout() {
 
 		// Sent before deleteUserSession(), which expires the tokens that SendBackchannelLogout() looks up.
 		// Only the applications signed in with this session are told, the user's other devices stay signed in.
-		bcOwner, bcUsername := util.GetOwnerAndNameFromIdNoCheck(user)
+		bcOwner, bcUsername := stringutil.GetOwnerAndNameFromIdNoCheck(user)
 		object.SendBackchannelLogout(bcOwner, bcUsername, beegoSessionId, c.Ctx.Request.Host)
 		object.SendSamlLogout(bcOwner, bcUsername, []string{beegoSessionId}, c.Ctx.Request.Host)
 
@@ -548,7 +550,7 @@ func (c *ApiController) Logout() {
 		c.ResponseOk(user, application.HomepageUrl)
 		return
 	} else {
-		application, err := object.GetApplication(util.GetId(token.Owner, token.Application))
+		application, err := object.GetApplication(stringutil.GetId(token.Owner, token.Application))
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
@@ -559,7 +561,7 @@ func (c *ApiController) Logout() {
 		}
 
 		if user == "" {
-			user = util.GetId(token.Organization, token.User)
+			user = stringutil.GetId(token.Organization, token.User)
 
 			// RecordMessage() captured "recordUserId" from the session before this handler ran,
 			// but RP-Initiated Logout may carry no session cookie. Overwrite it with the subject
@@ -590,7 +592,7 @@ func (c *ApiController) Logout() {
 
 		if beegoSessionId != token.SessionId {
 			// Sent before deleteUserSession(), which expires the tokens that SendBackchannelLogout() looks up
-			cookieOwner, cookieUsername := util.GetOwnerAndNameFromIdNoCheck(user)
+			cookieOwner, cookieUsername := stringutil.GetOwnerAndNameFromIdNoCheck(user)
 			object.SendBackchannelLogout(cookieOwner, cookieUsername, beegoSessionId, c.Ctx.Request.Host)
 			object.SendSamlLogout(cookieOwner, cookieUsername, []string{beegoSessionId}, c.Ctx.Request.Host)
 		}
@@ -702,7 +704,7 @@ func (c *ApiController) SsoLogout() {
 
 	c.ClearUserSession()
 	c.ClearTokenSession()
-	owner, username, err := util.GetOwnerAndNameFromIdWithError(user)
+	owner, username, err := stringutil.GetOwnerAndNameFromIdWithError(user)
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -812,13 +814,13 @@ func (c *ApiController) LogoutUser() {
 		return
 	}
 
-	user, err := object.GetUser(util.GetId(body.Owner, body.Name))
+	user, err := object.GetUser(stringutil.GetId(body.Owner, body.Name))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
 	}
 	if user == nil {
-		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(body.Owner, body.Name)))
+		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(body.Owner, body.Name)))
 		return
 	}
 
@@ -1032,7 +1034,7 @@ func (c *ApiController) GetCaptcha() {
 		// For Internet-Only rule, we can determine on the backend if CAPTCHA should be shown
 		// For other rules (Dynamic, Always), we need to return the CAPTCHA config
 		providerItem := object.GetCaptchaProviderItem(application)
-		if providerItem != nil && providerItem.Rule == "Internet-Only" && !util.IsInternetIp(util.GetClientIpFromRequest(c.Ctx.Request)) {
+		if providerItem != nil && providerItem.Rule == "Internet-Only" && !netutil.IsInternetIp(util.GetClientIpFromRequest(c.Ctx.Request)) {
 			shouldSkipCaptcha = true
 		}
 
@@ -1120,7 +1122,7 @@ func (c *ApiController) GetAltchaChallenge() {
 }
 
 func (c *ApiController) deleteUserSession(user string, beegoSessionId string) error {
-	owner, username, err := util.GetOwnerAndNameFromIdWithError(user)
+	owner, username, err := stringutil.GetOwnerAndNameFromIdWithError(user)
 	if err != nil {
 		return err
 	}

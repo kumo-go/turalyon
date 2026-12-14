@@ -20,8 +20,9 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/notification"
-	"github.com/casdoor/casdoor/util"
 )
 
 type PushMfa struct {
@@ -107,7 +108,7 @@ func (mfa *PushMfa) sendPushNotification(title string, message string) error {
 	// Generate a unique challenge ID for this notification
 	// Note: In a full implementation, this would be stored in a cache/database
 	// to validate callbacks from the mobile app
-	mfa.challengeId = util.GenerateUUID()
+	mfa.challengeId = stringutil.GenerateUUID()
 	mfa.challengeExp = time.Now().Add(5 * time.Minute) // Challenge expires in 5 minutes
 
 	// Get the notification provider
@@ -132,7 +133,7 @@ func (mfa *PushMfa) sendPushNotification(title string, message string) error {
 		return errors.New("notification provider is not supported")
 	}
 	// the receiver is the user's own MFA secret, for a Custom HTTP provider the URL requested
-	RestrictNotificationClient(notifier, util.NewInternetOnlyHttpClient(30*time.Second))
+	RestrictNotificationClient(notifier, netutil.NewInternetOnlyHttpClient(30*time.Second))
 
 	// Send the push notification
 	// Note: The challengeId is kept server-side and not exposed in the message

@@ -25,6 +25,7 @@ import (
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/storage"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/casdoor/oss"
 )
@@ -135,7 +136,7 @@ func getStorageProvider(provider *Provider, lang string) (oss.StorageInterface, 
 
 	certificate := ""
 	if provider.Category == "Storage" && provider.Type == "Casdoor" {
-		cert, err := GetCertEx(util.GetId(provider.Owner, provider.Cert))
+		cert, err := GetCertEx(stringutil.GetId(provider.Owner, provider.Cert))
 		if err != nil {
 			return nil, err
 		}

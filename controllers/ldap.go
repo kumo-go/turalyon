@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 	"fmt"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 type LdapResp struct {
@@ -61,11 +61,12 @@ func (c *ApiController) requireLdapOfOwner(owner string, ldapId string) bool {
 func (c *ApiController) GetLdapUsers() {
 	id := c.Ctx.Input.Query("id")
 
-	owner, ldapId, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, ldapId, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
 	}
+
 	ldapServer, err := object.GetLdapOfOwner(owner, ldapId)
 	if err != nil {
 		c.ResponseError(err.Error())
@@ -142,12 +143,12 @@ func (c *ApiController) GetLdaps() {
 func (c *ApiController) GetLdap() {
 	id := c.Ctx.Input.Query("id")
 
-	if util.IsStringsEmpty(id) {
+	if stringutil.IsStringsEmpty(id) {
 		c.ResponseError(c.T("general:Missing parameter"))
 		return
 	}
 
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -175,12 +176,12 @@ func (c *ApiController) AddLdap() {
 		return
 	}
 
-	if util.IsStringsEmpty(ldap.Owner, ldap.ServerName, ldap.Host, ldap.Username, ldap.Password, ldap.BaseDn) {
+	if stringutil.IsStringsEmpty(ldap.Owner, ldap.ServerName, ldap.Host, ldap.Username, ldap.Password, ldap.BaseDn) {
 		c.ResponseError(c.T("general:Missing parameter"))
 		return
 	}
 
-	organization, err := object.GetOrganization(util.GetId("admin", ldap.Owner))
+	organization, err := object.GetOrganization(stringutil.GetId("admin", ldap.Owner))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -223,7 +224,7 @@ func (c *ApiController) AddLdap() {
 func (c *ApiController) UpdateLdap() {
 	var ldap object.Ldap
 	err := json.Unmarshal(c.Ctx.Input.RequestBody, &ldap)
-	if err != nil || util.IsStringsEmpty(ldap.Id, ldap.Owner, ldap.ServerName, ldap.Host, ldap.Username, ldap.Password, ldap.BaseDn) {
+	if err != nil || stringutil.IsStringsEmpty(ldap.Id, ldap.Owner, ldap.ServerName, ldap.Host, ldap.Username, ldap.Password, ldap.BaseDn) {
 		c.ResponseError(c.T("general:Missing parameter"))
 		return
 	}
@@ -299,7 +300,7 @@ func (c *ApiController) DeleteLdap() {
 func (c *ApiController) SyncLdapUsers() {
 	id := c.Ctx.Input.Query("id")
 
-	owner, ldapId, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, ldapId, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		c.ResponseError(err.Error())
 		return

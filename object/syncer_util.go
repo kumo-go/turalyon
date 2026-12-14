@@ -25,6 +25,8 @@ import (
 	"sync"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -35,7 +37,7 @@ type Credential struct {
 
 func (syncer *Syncer) getHttpClient() *http.Client {
 	if syncer.Organization != "built-in" {
-		return util.NewInternetOnlyHttpClient(30 * time.Second)
+		return netutil.NewInternetOnlyHttpClient(30 * time.Second)
 	}
 	return &http.Client{Timeout: 30 * time.Second}
 }
@@ -175,7 +177,7 @@ func (syncer *Syncer) setUserByKeyValue(user *User, key string, value string) {
 	case "Email":
 		user.Email = value
 	case "EmailVerified":
-		user.EmailVerified = util.ParseBool(value)
+		user.EmailVerified = stringutil.ParseBool(value)
 	case "Phone":
 		user.Phone = value
 	case "Location":
@@ -207,21 +209,21 @@ func (syncer *Syncer) setUserByKeyValue(user *User, key string, value string) {
 	case "Education":
 		user.Education = value
 	case "UidNumber":
-		user.UidNumber = util.ParseInt(value)
+		user.UidNumber = stringutil.ParseInt(value)
 	case "Score":
-		user.Score = util.ParseInt(value)
+		user.Score = stringutil.ParseInt(value)
 	case "Ranking":
-		user.Ranking = util.ParseInt(value)
+		user.Ranking = stringutil.ParseInt(value)
 	case "IsDefaultAvatar":
-		user.IsDefaultAvatar = util.ParseBool(value)
+		user.IsDefaultAvatar = stringutil.ParseBool(value)
 	case "IsOnline":
-		user.IsOnline = util.ParseBool(value)
+		user.IsOnline = stringutil.ParseBool(value)
 	case "IsAdmin":
-		user.IsAdmin = util.ParseBool(value)
+		user.IsAdmin = stringutil.ParseBool(value)
 	case "IsForbidden":
-		user.IsForbidden = util.ParseBool(value)
+		user.IsForbidden = stringutil.ParseBool(value)
 	case "IsDeleted":
-		user.IsDeleted = util.ParseBool(value)
+		user.IsDeleted = stringutil.ParseBool(value)
 	case "CreatedIp":
 		user.CreatedIp = value
 	case "PreferredMfaType":
@@ -231,9 +233,9 @@ func (syncer *Syncer) setUserByKeyValue(user *User, key string, value string) {
 	case "SignupApplication":
 		user.SignupApplication = value
 	case "MfaPhoneEnabled":
-		user.MfaPhoneEnabled = util.ParseBool(value)
+		user.MfaPhoneEnabled = stringutil.ParseBool(value)
 	case "MfaEmailEnabled":
-		user.MfaEmailEnabled = util.ParseBool(value)
+		user.MfaEmailEnabled = stringutil.ParseBool(value)
 	case "RecoveryCodes":
 		user.RecoveryCodes = strings.Split(value, ",")
 	case "ExternalId":
@@ -247,15 +249,15 @@ func (syncer *Syncer) setUserByKeyValue(user *User, key string, value string) {
 	case "RealName":
 		user.RealName = value
 	case "IsVerified":
-		user.IsVerified = util.ParseBool(value)
+		user.IsVerified = stringutil.ParseBool(value)
 	case "MfaRadiusEnabled":
-		user.MfaRadiusEnabled = util.ParseBool(value)
+		user.MfaRadiusEnabled = stringutil.ParseBool(value)
 	case "MfaRadiusUsername":
 		user.MfaRadiusUsername = value
 	case "MfaRadiusProvider":
 		user.MfaRadiusProvider = value
 	case "MfaPushEnabled":
-		user.MfaPushEnabled = util.ParseBool(value)
+		user.MfaPushEnabled = stringutil.ParseBool(value)
 	case "MfaPushReceiver":
 		user.MfaPushReceiver = value
 	case "MfaPushProvider":
@@ -275,9 +277,9 @@ func (syncer *Syncer) setUserByKeyValue(user *User, key string, value string) {
 	case "LastSigninWrongTime":
 		user.LastSigninWrongTime = value
 	case "SigninWrongTimes":
-		user.SigninWrongTimes = util.ParseInt(value)
+		user.SigninWrongTimes = stringutil.ParseInt(value)
 	case "NeedUpdatePassword":
-		user.NeedUpdatePassword = util.ParseBool(value)
+		user.NeedUpdatePassword = stringutil.ParseBool(value)
 	case "IpWhitelist":
 		user.IpWhitelist = value
 	case "MfaRememberDeadline":
@@ -324,7 +326,7 @@ func getUserJsonFieldIndex(name string) (int, bool) {
 }
 
 func (syncer *Syncer) getUserValue(user *User, key string) string {
-	index, ok := getUserJsonFieldIndex(util.SnakeToCamel(key))
+	index, ok := getUserJsonFieldIndex(stringutil.SnakeToCamel(key))
 	if !ok {
 		return user.Id
 	}
@@ -393,9 +395,9 @@ func (syncer *Syncer) getOriginalUsersFromMap(results []map[string]sql.NullStrin
 			// enable
 			value, ok := result["ENABLED"]
 			if ok {
-				originalUser.IsForbidden = !util.ParseBool(value.String)
+				originalUser.IsForbidden = !stringutil.ParseBool(value.String)
 			} else {
-				originalUser.IsForbidden = !util.ParseBool(result["enabled"].String)
+				originalUser.IsForbidden = !stringutil.ParseBool(result["enabled"].String)
 			}
 		}
 
@@ -420,7 +422,7 @@ func (syncer *Syncer) GetMapFromOriginalUser(user *OriginalUser) map[string]stri
 	m["Avatar"] = syncer.getFullAvatarUrl(user.Avatar)
 	m["PermanentAvatar"] = user.PermanentAvatar
 	m["Email"] = user.Email
-	m["EmailVerified"] = util.BoolToString(user.EmailVerified)
+	m["EmailVerified"] = stringutil.BoolToString(user.EmailVerified)
 	m["Phone"] = user.Phone
 	m["Location"] = user.Location
 	m["Address"] = strings.Join(user.Address, "|")
@@ -439,28 +441,28 @@ func (syncer *Syncer) GetMapFromOriginalUser(user *OriginalUser) map[string]stri
 	m["UidNumber"] = strconv.Itoa(user.UidNumber)
 	m["Score"] = strconv.Itoa(user.Score)
 	m["Ranking"] = strconv.Itoa(user.Ranking)
-	m["IsDefaultAvatar"] = util.BoolToString(user.IsDefaultAvatar)
-	m["IsOnline"] = util.BoolToString(user.IsOnline)
-	m["IsAdmin"] = util.BoolToString(user.IsAdmin)
-	m["IsForbidden"] = util.BoolToString(user.IsForbidden)
-	m["IsDeleted"] = util.BoolToString(user.IsDeleted)
+	m["IsDefaultAvatar"] = stringutil.BoolToString(user.IsDefaultAvatar)
+	m["IsOnline"] = stringutil.BoolToString(user.IsOnline)
+	m["IsAdmin"] = stringutil.BoolToString(user.IsAdmin)
+	m["IsForbidden"] = stringutil.BoolToString(user.IsForbidden)
+	m["IsDeleted"] = stringutil.BoolToString(user.IsDeleted)
 	m["CreatedIp"] = user.CreatedIp
 	m["PreferredMfaType"] = user.PreferredMfaType
 	m["TotpSecret"] = user.TotpSecret
 	m["SignupApplication"] = user.SignupApplication
-	m["MfaPhoneEnabled"] = util.BoolToString(user.MfaPhoneEnabled)
-	m["MfaEmailEnabled"] = util.BoolToString(user.MfaEmailEnabled)
+	m["MfaPhoneEnabled"] = stringutil.BoolToString(user.MfaPhoneEnabled)
+	m["MfaEmailEnabled"] = stringutil.BoolToString(user.MfaEmailEnabled)
 	m["RecoveryCodes"] = strings.Join(user.RecoveryCodes, ",")
 	m["ExternalId"] = user.ExternalId
 	m["PasswordType"] = user.PasswordType
 	m["AvatarType"] = user.AvatarType
 	m["CountryCode"] = user.CountryCode
 	m["RealName"] = user.RealName
-	m["IsVerified"] = util.BoolToString(user.IsVerified)
-	m["MfaRadiusEnabled"] = util.BoolToString(user.MfaRadiusEnabled)
+	m["IsVerified"] = stringutil.BoolToString(user.IsVerified)
+	m["MfaRadiusEnabled"] = stringutil.BoolToString(user.MfaRadiusEnabled)
 	m["MfaRadiusUsername"] = user.MfaRadiusUsername
 	m["MfaRadiusProvider"] = user.MfaRadiusProvider
-	m["MfaPushEnabled"] = util.BoolToString(user.MfaPushEnabled)
+	m["MfaPushEnabled"] = stringutil.BoolToString(user.MfaPushEnabled)
 	m["MfaPushReceiver"] = user.MfaPushReceiver
 	m["MfaPushProvider"] = user.MfaPushProvider
 	m["Invitation"] = user.Invitation
@@ -471,7 +473,7 @@ func (syncer *Syncer) GetMapFromOriginalUser(user *OriginalUser) map[string]stri
 	m["LastChangePasswordTime"] = user.LastChangePasswordTime
 	m["LastSigninWrongTime"] = user.LastSigninWrongTime
 	m["SigninWrongTimes"] = strconv.Itoa(user.SigninWrongTimes)
-	m["NeedUpdatePassword"] = util.BoolToString(user.NeedUpdatePassword)
+	m["NeedUpdatePassword"] = stringutil.BoolToString(user.NeedUpdatePassword)
 	m["IpWhitelist"] = user.IpWhitelist
 	m["MfaRememberDeadline"] = user.MfaRememberDeadline
 	m["WebauthnCredentials"] = marshalToJSONString(user.WebauthnCredentials)

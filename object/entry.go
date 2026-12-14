@@ -17,6 +17,7 @@ package object
 import (
 	"fmt"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -61,12 +62,12 @@ func getEntry(owner string, name string) (*Entry, error) {
 }
 
 func GetEntry(id string) (*Entry, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	return getEntry(owner, name)
 }
 
 func UpdateEntry(id string, entry *Entry) (bool, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	if e, err := getEntry(owner, name); err != nil {
 		return false, err
 	} else if e == nil {

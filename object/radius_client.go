@@ -21,6 +21,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -87,7 +88,7 @@ func getRadiusClient(owner, name string) (*RadiusClient, error) {
 }
 
 func GetRadiusClient(id string) (*RadiusClient, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -95,7 +96,7 @@ func GetRadiusClient(id string) (*RadiusClient, error) {
 }
 
 func UpdateRadiusClient(id string, client *RadiusClient) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}

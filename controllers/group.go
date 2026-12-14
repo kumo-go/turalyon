@@ -18,8 +18,8 @@ import (
 	"fmt"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetGroups
@@ -64,7 +64,7 @@ func (c *ApiController) GetGroups() {
 
 		c.ResponseOk(groups)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetGroupCount(owner, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -227,7 +227,7 @@ func (c *ApiController) DeleteGroup() {
 	}
 
 	if scope := c.getDelegatedScope(); scope != nil {
-		storedGroup, err := object.GetGroup(util.GetId(group.Owner, group.Name))
+		storedGroup, err := object.GetGroup(stringutil.GetId(group.Owner, group.Name))
 		if err != nil {
 			c.ResponseError(err.Error())
 			return

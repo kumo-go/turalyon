@@ -12,6 +12,7 @@ import (
 
 	"github.com/casdoor/casdoor/ee/gm"
 	"github.com/casdoor/casdoor/libtly/cred"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -113,11 +114,12 @@ func GetComplianceReport(organizationName string, lang string) (*ComplianceRepor
 	// 8.1.4.1 a) passwords are complex and changed regularly
 	options := organization.PasswordOptions
 	complexity := ComplianceStatusFail
-	if util.InSlice(options, "AtLeast8") && util.InSlice(options, "Aa123") && util.InSlice(options, "SpecialChar") {
+	if stringutil.InSlice(options, "AtLeast8") && stringutil.InSlice(options, "Aa123") && stringutil.InSlice(options, "SpecialChar") {
 		complexity = ComplianceStatusPass
-	} else if util.InSlice(options, "AtLeast8") && util.InSlice(options, "Aa123") {
+	} else if stringutil.InSlice(options, "AtLeast8") && stringutil.InSlice(options, "Aa123") {
 		complexity = ComplianceStatusWarn
 	}
+
 	add(identification, text("口令复杂度", "Password complexity"),
 		text("8.1.4.1 a) 口令具有复杂度要求：至少 8 位，包含大小写字母、数字和特殊字符", "8.1.4.1 a) passwords of at least 8 characters with upper and lower case letters, digits and special characters"),
 		complexity, pick("当前口令规则：", "Current password rules: ")+strings.Join(options, ", "))
@@ -266,7 +268,7 @@ func GetComplianceReport(organizationName string, lang string) (*ComplianceRepor
 	storage := ComplianceStatusFail
 	if passwordType == "pbkdf2-sm3" {
 		storage = ComplianceStatusPass
-	} else if util.InSlice([]string{"bcrypt", "argon2id", "pbkdf2-salt", "pbkdf2-django"}, passwordType) {
+	} else if stringutil.InSlice([]string{"bcrypt", "argon2id", "pbkdf2-salt", "pbkdf2-django"}, passwordType) {
 		storage = ComplianceStatusWarn
 	}
 	add(cryptography, text("口令存储", "Password storage"),
@@ -316,7 +318,7 @@ func GetComplianceReport(organizationName string, lang string) (*ComplianceRepor
 	}
 
 	encryption := ComplianceStatusWarn
-	if util.InSlice(enterprise.EncryptedFields, "idCard") {
+	if stringutil.InSlice(enterprise.EncryptedFields, "idCard") {
 		encryption = ComplianceStatusPass
 	}
 	add(cryptography, text("敏感数据加密存储", "Encrypted personal data"),

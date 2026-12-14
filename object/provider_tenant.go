@@ -19,8 +19,8 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/email"
+	"github.com/casdoor/casdoor/libtly/netutil"
 	"github.com/casdoor/casdoor/notification"
-	"github.com/casdoor/casdoor/util"
 	notify "github.com/kumo-go/notify"
 )
 
@@ -39,14 +39,14 @@ func checkTenantProviderHost(provider *Provider, host string) error {
 	if !isTenantProvider(provider) {
 		return nil
 	}
-	return util.CheckInternetHost(host)
+	return netutil.CheckInternetHost(host)
 }
 
 func getTenantHttpClient(provider *Provider) *http.Client {
 	if !isTenantProvider(provider) {
 		return nil
 	}
-	return util.NewInternetOnlyHttpClient(30 * time.Second)
+	return netutil.NewInternetOnlyHttpClient(30 * time.Second)
 }
 
 func getProviderHttpClient(provider *Provider) *http.Client {

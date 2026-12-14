@@ -29,6 +29,7 @@ import (
 
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -254,7 +255,7 @@ func isAllowSendMagicLink(application *Application, email string, remoteAddr str
 }
 
 func addMagicLink(organization *Organization, application *Application, email string, remoteAddr string, signinPath string, token string, sessionHash string) error {
-	name := util.GenerateId()
+	name := stringutil.GenerateId()
 	magicLink := &MagicLink{
 		Owner:       organization.Name,
 		Name:        name,

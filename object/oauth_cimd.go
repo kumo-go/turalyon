@@ -24,7 +24,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 const (
@@ -79,7 +80,7 @@ func IsClientIdMetadataDocumentSupported(organization string) bool {
 
 // IsDynamicClientRegistrationEnabled reports whether clients can register themselves in an organization
 func IsDynamicClientRegistrationEnabled(organization string) bool {
-	org, err := GetOrganization(util.GetId("admin", organization))
+	org, err := GetOrganization(stringutil.GetId("admin", organization))
 	if err != nil || org == nil {
 		return false
 	}
@@ -103,7 +104,7 @@ func GetApplicationByClientIdMetadata(clientId string, organization string, lang
 	if err != nil {
 		return nil, err
 	}
-	if application != nil && !util.InSlice(application.Tags, cimdTag) {
+	if application != nil && !stringutil.InSlice(application.Tags, cimdTag) {
 		return application, nil
 	}
 
@@ -136,7 +137,7 @@ func GetApplicationByClientIdMetadata(clientId string, organization string, lang
 	}
 
 	if application == nil {
-		org, err := GetOrganization(util.GetId("admin", cimdOrganization))
+		org, err := GetOrganization(stringutil.GetId("admin", cimdOrganization))
 		if err != nil {
 			return nil, err
 		}
@@ -191,7 +192,7 @@ func GetApplicationByClientIdMetadata(clientId string, organization string, lang
 func getCimdApplicationOfOrganization(application *Application, organization string) (*Application, error) {
 	// an application loaded through the "-org-" suffix of a shared app already carries the organization,
 	// but not its settings, so a shared CIMD application is projected again
-	if application.Organization == organization && !util.InSlice(application.Tags, cimdTag) {
+	if application.Organization == organization && !stringutil.InSlice(application.Tags, cimdTag) {
 		return application, nil
 	}
 
@@ -205,12 +206,12 @@ func getCimdApplicationOfOrganization(application *Application, organization str
 
 	// the stored application of a URL client_id lives in built-in, its logo is the built-in default one
 	clientLogo := application.Logo
-	if builtInApp, err := GetDefaultApplication(util.GetId("admin", cimdOrganization)); err == nil && builtInApp != nil && builtInApp.Logo == clientLogo {
+	if builtInApp, err := GetDefaultApplication(stringutil.GetId("admin", cimdOrganization)); err == nil && builtInApp != nil && builtInApp.Logo == clientLogo {
 		clientLogo = ""
 	}
 
 	application.Organization = organization
-	defaultApp, err := GetDefaultApplication(util.GetId("admin", organization))
+	defaultApp, err := GetDefaultApplication(stringutil.GetId("admin", organization))
 	if err != nil && org.DefaultApplication != "" {
 		// the organization named a default application that cannot be loaded, the shared client's own
 		// settings would silently apply the built-in policy to the organization's users
@@ -273,7 +274,7 @@ func GetSigninApplicationOfOrganization(application *Application, organization s
 		// an application loaded through the "-org-" suffix of a shared app names its organization itself
 		organization = application.Organization
 	}
-	if application == nil || organization == "" || !util.InSlice(application.Tags, cimdTag) || !IsClientIdMetadataDocumentSupported(organization) {
+	if application == nil || organization == "" || !stringutil.InSlice(application.Tags, cimdTag) || !IsClientIdMetadataDocumentSupported(organization) {
 		return application, nil
 	}
 	return getCimdApplicationOfOrganization(application, organization)
@@ -283,7 +284,7 @@ func GetSigninApplicationOfOrganization(application *Application, organization s
 // that an already issued grant belongs to. Unlike GetSigninApplicationOfOrganization, it does not require the organization
 // to still accept new URL client_ids, so a grant keeps the policy it was issued under.
 func GetApplicationOfOrganization(application *Application, organization string) (*Application, error) {
-	if application == nil || organization == "" || !util.InSlice(application.Tags, cimdTag) {
+	if application == nil || organization == "" || !stringutil.InSlice(application.Tags, cimdTag) {
 		return application, nil
 	}
 	return getCimdApplicationOfOrganization(application, organization)
@@ -305,7 +306,7 @@ func getSigningApplication(application *Application, organization string) *Appli
 		return application
 	}
 
-	defaultApp, err := GetDefaultApplication(util.GetId("admin", organization))
+	defaultApp, err := GetDefaultApplication(stringutil.GetId("admin", organization))
 	if err != nil || defaultApp == nil {
 		return application
 	}
@@ -338,7 +339,7 @@ func getCertByApplicationOfToken(application *Application, tokenString string) (
 }
 
 func fetchClientIdMetadataDocument(clientId string) (*ClientIdMetadataDocument, error) {
-	client := util.NewInternetOnlyHttpClient(cimdFetchTimeout)
+	client := netutil.NewInternetOnlyHttpClient(cimdFetchTimeout)
 	client.CheckRedirect = func(req *http.Request, via []*http.Request) error {
 		return http.ErrUseLastResponse
 	}

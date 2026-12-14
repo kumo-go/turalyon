@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 	"github.com/golang-jwt/jwt/v5"
 )
 
@@ -72,7 +72,7 @@ func (caller *McpCaller) setApplication(application *object.Application, actor *
 }
 
 func NewMcpCallerByToken(userId string, token *object.Token) (*McpCaller, error) {
-	caller := &McpCaller{User: userId, AuthMethod: "Access token", TokenId: util.GetId(token.Owner, token.Name), Scopes: strings.Fields(token.Scope)}
+	caller := &McpCaller{User: userId, AuthMethod: "Access token", TokenId: stringutil.GetId(token.Owner, token.Name), Scopes: strings.Fields(token.Scope)}
 	application, err := object.LookupApplication(token.Owner, token.Application)
 	if err != nil {
 		return nil, err
@@ -158,7 +158,7 @@ func GetMcpIdentityToken(server *object.Server, caller *McpCaller, traceId strin
 	}
 
 	now := time.Now()
-	jti := util.GetId(server.Owner, util.GenerateId())
+	jti := stringutil.GetId(server.Owner, stringutil.GenerateId())
 	claims := jwt.MapClaims{
 		"iss":        issuer,
 		"sub":        caller.User,
@@ -231,7 +231,7 @@ func getUserGroupsWithAncestors(user *object.User) []string {
 	groups, err := object.GetGroups(user.Owner)
 	if err == nil {
 		for _, group := range groups {
-			parents[group.GetId()] = util.GetId(group.Owner, group.ParentId)
+			parents[group.GetId()] = stringutil.GetId(group.Owner, group.ParentId)
 		}
 	}
 
@@ -271,16 +271,16 @@ func (subject *mcpToolSubject) isUserHit(permission *object.Permission) bool {
 		return true
 	}
 	for _, group := range permission.Groups {
-		if group == "*" || group == util.GetId(permission.Owner, "*") {
+		if group == "*" || group == stringutil.GetId(permission.Owner, "*") {
 			if len(subject.groups) > 0 {
 				return true
 			}
-		} else if util.InSlice(subject.groups, group) {
+		} else if stringutil.InSlice(subject.groups, group) {
 			return true
 		}
 	}
 	for _, role := range permission.Roles {
-		if role == "*" || util.InSlice(subject.roles, role) {
+		if role == "*" || stringutil.InSlice(subject.roles, role) {
 			return true
 		}
 	}
@@ -289,7 +289,7 @@ func (subject *mcpToolSubject) isUserHit(permission *object.Permission) bool {
 
 func (subject *mcpToolSubject) isAgentHit(permission *object.Permission) bool {
 	for _, agent := range permission.Agents {
-		if agent == "*" || agent == subject.agent || agent == util.GetId(permission.Owner, "*") {
+		if agent == "*" || agent == subject.agent || agent == stringutil.GetId(permission.Owner, "*") {
 			return true
 		}
 	}
@@ -458,7 +458,7 @@ func getUserPlaceholderValues(user *object.User, field string) []string {
 	case "groupNames":
 		res := []string{}
 		for _, group := range getUserGroupsWithAncestors(user) {
-			_, name := util.GetOwnerAndNameFromIdNoCheck(group)
+			_, name := stringutil.GetOwnerAndNameFromIdNoCheck(group)
 			res = append(res, name)
 		}
 		return res
@@ -501,7 +501,7 @@ func isConditionHit(condition *object.PermissionCondition, user *object.User, ar
 	switch condition.Operator {
 	case "Not equals", "Not in":
 		for _, value := range values {
-			if util.InSlice(candidates, value) {
+			if stringutil.InSlice(candidates, value) {
 				return false
 			}
 		}
@@ -529,7 +529,7 @@ func isConditionHit(condition *object.PermissionCondition, user *object.User, ar
 			return false
 		}
 		for _, value := range values {
-			if !util.InSlice(candidates, value) {
+			if !stringutil.InSlice(candidates, value) {
 				return false
 			}
 		}

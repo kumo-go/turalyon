@@ -24,7 +24,7 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/action"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -113,9 +113,10 @@ func GetApplicationIdvProvider(application *Application, user *User) (*Provider,
 		if first == nil {
 			first = provider
 		}
-		if suggested != IdvIntegrationGlobal || !util.InSlice(mainlandOnlyIdvIntegrations, integrationId) {
+		if suggested != IdvIntegrationGlobal || !stringutil.InSlice(mainlandOnlyIdvIntegrations, integrationId) {
 			canCheck = true
 		}
+
 	}
 	if !canCheck {
 		return nil, nil
@@ -124,7 +125,7 @@ func GetApplicationIdvProvider(application *Application, user *User) (*Provider,
 }
 
 func getFreeIdvProviderName(integrationId string, owner string) (string, error) {
-	candidates := []string{integrationId, fmt.Sprintf("%s-%s", integrationId, owner), fmt.Sprintf("%s-%s", integrationId, util.GenerateId()[:8])}
+	candidates := []string{integrationId, fmt.Sprintf("%s-%s", integrationId, owner), fmt.Sprintf("%s-%s", integrationId, stringutil.GenerateId()[:8])}
 	for _, name := range candidates {
 		if !installNameRegex.MatchString(name) {
 			continue

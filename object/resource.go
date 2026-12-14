@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -95,12 +95,12 @@ func getResource(owner string, name string) (*Resource, error) {
 }
 
 func GetResource(id string) (*Resource, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	return getResource(owner, name)
 }
 
 func UpdateResource(id string, resource *Resource) (bool, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	if r, err := getResource(owner, name); err != nil {
 		return false, err
 	} else if r == nil {

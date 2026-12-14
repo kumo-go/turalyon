@@ -17,7 +17,7 @@ package object
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 // MobileOneClickGrantType lets a native app sign a user in with the token that the carrier
@@ -33,7 +33,7 @@ func getMobileOneClickProvider(application *Application) (*Provider, error) {
 		return nil, nil
 	}
 
-	return GetProvider(util.GetId(providerItem.Provider.Owner, providerItem.Provider.Name))
+	return GetProvider(stringutil.GetId(providerItem.Provider.Owner, providerItem.Provider.Name))
 }
 
 func getMobileByOneClickToken(provider *Provider, token string) (string, error) {
@@ -52,7 +52,7 @@ func getMobileOneClickUser(owner string, dest string) (*User, error) {
 		return user, err
 	}
 
-	phone, _ := util.ParseE164Phone(dest)
+	phone, _ := stringutil.ParseE164Phone(dest)
 	user = &User{}
 	existed, err := ormer.Engine.Where("owner = ? and phone = ? and country_code = ?", owner, phone, "").Get(user)
 	if err != nil {
@@ -103,7 +103,7 @@ func GetMobileOneClickToken(application *Application, code string, scope string,
 		}, nil
 	}
 
-	dest, ok := util.GetE164Number(mobile, "CN")
+	dest, ok := stringutil.GetE164Number(mobile, "CN")
 	if !ok {
 		return nil, &TokenError{
 			Error:            InvalidGrant,

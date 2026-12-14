@@ -18,7 +18,7 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/xorm"
 )
 
@@ -38,17 +38,17 @@ func GetSession(owner string, offset, limit int, field, value, sortField, sortOr
 		session = session.And("owner=?", owner)
 	}
 	if field != "" && value != "" {
-		if util.FilterField(field) {
-			session = session.And(fmt.Sprintf("%s like ?", util.CamelToSnakeCase(field)), fmt.Sprintf("%%%s%%", value))
+		if stringutil.FilterField(field) {
+			session = session.And(fmt.Sprintf("%s like ?", stringutil.CamelToSnakeCase(field)), fmt.Sprintf("%%%s%%", value))
 		}
 	}
-	if sortField == "" || sortOrder == "" || !util.FilterField(sortField) {
+	if sortField == "" || sortOrder == "" || !stringutil.FilterField(sortField) {
 		sortField = "created_time"
 	}
 	if sortOrder == "ascend" {
-		session = session.Asc(util.CamelToSnakeCase(sortField))
+		session = session.Asc(stringutil.CamelToSnakeCase(sortField))
 	} else {
-		session = session.Desc(util.CamelToSnakeCase(sortField))
+		session = session.Desc(stringutil.CamelToSnakeCase(sortField))
 	}
 	return session
 }
@@ -74,14 +74,14 @@ func GetSessionForUser(owner string, offset, limit int, field, value, sortField,
 		}
 	}
 	if field != "" && value != "" {
-		if util.FilterField(field) {
+		if stringutil.FilterField(field) {
 			if offset != -1 {
 				field = fmt.Sprintf("a.%s", field)
 			}
-			session = session.And(fmt.Sprintf("%s like ?", util.CamelToSnakeCase(field)), fmt.Sprintf("%%%s%%", value))
+			session = session.And(fmt.Sprintf("%s like ?", stringutil.CamelToSnakeCase(field)), fmt.Sprintf("%%%s%%", value))
 		}
 	}
-	if sortField == "" || sortOrder == "" || !util.FilterField(sortField) {
+	if sortField == "" || sortOrder == "" || !stringutil.FilterField(sortField) {
 		sortField = "created_time"
 	}
 
@@ -89,21 +89,21 @@ func GetSessionForUser(owner string, offset, limit int, field, value, sortField,
 	tableName := tableNamePrefix + "user"
 	if offset == -1 {
 		if sortOrder == "ascend" {
-			session = session.Asc(util.CamelToSnakeCase(sortField))
+			session = session.Asc(stringutil.CamelToSnakeCase(sortField))
 		} else {
-			session = session.Desc(util.CamelToSnakeCase(sortField))
+			session = session.Desc(stringutil.CamelToSnakeCase(sortField))
 		}
 	} else {
 		if sortOrder == "ascend" {
 			session = session.Alias("a").
 				Join("INNER", []string{tableName, "b"}, "a.owner = b.owner and a.name = b.name").
 				Select("b.*").
-				Asc("a." + util.CamelToSnakeCase(sortField))
+				Asc("a." + stringutil.CamelToSnakeCase(sortField))
 		} else {
 			session = session.Alias("a").
 				Join("INNER", []string{tableName, "b"}, "a.owner = b.owner and a.name = b.name").
 				Select("b.*").
-				Desc("a." + util.CamelToSnakeCase(sortField))
+				Desc("a." + stringutil.CamelToSnakeCase(sortField))
 		}
 	}
 

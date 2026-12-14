@@ -22,7 +22,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 type I18nData map[string]map[string]string
@@ -199,7 +199,7 @@ func parseAllWords(category string) *I18nData {
 
 	fileContents := []string{}
 	for _, path := range paths {
-		fileContents = append(fileContents, util.ReadStringFromPath(path))
+		fileContents = append(fileContents, stringutil.ReadStringFromPath(path))
 	}
 
 	var oldData *I18nData

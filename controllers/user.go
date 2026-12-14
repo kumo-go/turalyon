@@ -25,6 +25,7 @@ import (
 	"github.com/beego/beego/v2/core/utils/pagination"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/builder"
@@ -60,7 +61,7 @@ func (c *ApiController) GetGlobalUsers() {
 		c.maskPersonalInfo(users...)
 		c.ResponseOk(users)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetGlobalUserCount(field, value, status)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -111,7 +112,7 @@ func (c *ApiController) GetUsers() {
 
 	if limit == "" || page == "" {
 		if groupName != "" {
-			users, err := object.GetMaskedUsers(object.GetGroupUsers(util.GetId(owner, groupName)))
+			users, err := object.GetMaskedUsers(object.GetGroupUsers(stringutil.GetId(owner, groupName)))
 			if err != nil {
 				c.ResponseError(err.Error())
 				return
@@ -130,7 +131,7 @@ func (c *ApiController) GetUsers() {
 		c.maskPersonalInfo(users...)
 		c.ResponseOk(users)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetUserCount(owner, field, value, groupName, status)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -185,7 +186,7 @@ func (c *ApiController) GetUser() {
 			return
 		}
 
-		id = util.GetId(userFromUserId.Owner, userFromUserId.Name)
+		id = stringutil.GetId(userFromUserId.Owner, userFromUserId.Name)
 	}
 
 	var user *object.User
@@ -200,7 +201,7 @@ func (c *ApiController) GetUser() {
 		}
 	} else {
 		if owner == "" {
-			owner, _, err = util.GetOwnerAndNameFromIdWithError(id)
+			owner, _, err = stringutil.GetOwnerAndNameFromIdWithError(id)
 			if err != nil {
 				c.ResponseError(err.Error())
 				return
@@ -326,7 +327,7 @@ func (c *ApiController) UpdateUser() {
 			return
 		}
 
-		id = util.GetId(userFromUserId.Owner, userFromUserId.Name)
+		id = stringutil.GetId(userFromUserId.Owner, userFromUserId.Name)
 	}
 
 	var oldUser *object.User
@@ -419,7 +420,7 @@ func (c *ApiController) UpdateUser() {
 	columns := []string{}
 	if columnsStr != "" {
 		for _, col := range strings.Split(columnsStr, ",") {
-			columns = append(columns, util.CamelToSnakeCase(col))
+			columns = append(columns, stringutil.CamelToSnakeCase(col))
 		}
 		if !isAdmin {
 			columns = object.FilterUserSelfColumns(columns)
@@ -432,7 +433,7 @@ func (c *ApiController) UpdateUser() {
 
 	isPasswordChanged := false
 	// a password_type column means the caller writes an already hashed password as it is
-	if user.Password != "" && user.Password != "***" && user.Password != oldUser.Password && !util.InSlice(columns, "password_type") {
+	if user.Password != "" && user.Password != "***" && user.Password != oldUser.Password && !stringutil.InSlice(columns, "password_type") {
 		if (!isAdmin && oldUser.Tag != "guest-user") || oldUser.Ldap != "" {
 			c.ResponseError(c.T("user:Please use the set-password API to change the password"))
 			return
@@ -476,7 +477,7 @@ func (c *ApiController) UpdateUser() {
 
 		user.UpdateUserPassword(organization)
 		user.LastChangePasswordTime = util.GetCurrentTime()
-		user.NeedUpdatePassword = isAdmin && user.NeedUpdatePassword && (util.InSlice(columns, "need_update_password") || !oldUser.NeedUpdatePassword)
+		user.NeedUpdatePassword = isAdmin && user.NeedUpdatePassword && (stringutil.InSlice(columns, "need_update_password") || !oldUser.NeedUpdatePassword)
 		if len(columns) == 0 {
 			columns = object.GetDefaultUserUpdateColumns(isAdmin)
 		}
@@ -590,7 +591,7 @@ func (c *ApiController) DeleteUser() {
 	}
 
 	if scope := c.getDelegatedScope(); scope != nil {
-		storedUser, err := object.GetUser(util.GetId(user.Owner, user.Name))
+		storedUser, err := object.GetUser(stringutil.GetId(user.Owner, user.Name))
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
@@ -631,7 +632,7 @@ func (c *ApiController) GetEmailAndPhone() {
 	}
 
 	if user == nil {
-		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(organization, username)))
+		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(organization, username)))
 		return
 	}
 
@@ -649,7 +650,7 @@ func (c *ApiController) GetEmailAndPhone() {
 	// user but matches none of the cases below, and the response carries neither a
 	// content type nor a destination to send the verification code to.
 	username = strings.TrimSpace(username)
-	nationalPhone, _ := util.ParseE164Phone(username)
+	nationalPhone, _ := stringutil.ParseE164Phone(username)
 	switch {
 	case user.Email != "" && strings.EqualFold(username, user.Email):
 		contentType = "email"
@@ -659,8 +660,8 @@ func (c *ApiController) GetEmailAndPhone() {
 		respUser.Phone = user.Phone
 	case strings.EqualFold(username, user.Name):
 		contentType = "username"
-		respUser.Email = util.GetMaskedEmail(user.Email)
-		respUser.Phone = util.GetMaskedPhone(user.Phone)
+		respUser.Email = stringutil.GetMaskedEmail(user.Email)
+		respUser.Phone = stringutil.GetMaskedPhone(user.Phone)
 	}
 
 	c.ResponseOk(respUser, contentType)
@@ -688,7 +689,7 @@ func (c *ApiController) SetPassword() {
 	//	return
 	// }
 
-	userId := util.GetId(userOwner, userName)
+	userId := stringutil.GetId(userOwner, userName)
 
 	user, err := object.GetUser(userId)
 	if err != nil {
@@ -929,7 +930,7 @@ func (c *ApiController) GetInitAdminStatus() {
 func (c *ApiController) InitAdminPassword() {
 	password := c.Ctx.Request.Form.Get("password")
 
-	organization, err := object.GetOrganization(util.GetId("admin", "built-in"))
+	organization, err := object.GetOrganization(stringutil.GetId("admin", "built-in"))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -993,12 +994,12 @@ func (c *ApiController) CheckUserPassword() {
 func (c *ApiController) GetSortedUsers() {
 	owner := c.Ctx.Input.Query("owner")
 	sorter := c.Ctx.Input.Query("sorter")
-	limit := util.ParseInt(c.Ctx.Input.Query("limit"))
+	limit := stringutil.ParseInt(c.Ctx.Input.Query("limit"))
 
 	var users []*object.User
 	var err error
 	if scope := c.getDelegatedScope(); scope != nil {
-		if !util.FilterSQLIdentifier(sorter) {
+		if !stringutil.FilterSQLIdentifier(sorter) {
 			c.ResponseError(fmt.Sprintf("invalid sorter field: %s", sorter))
 			return
 		}
@@ -1032,13 +1033,13 @@ func (c *ApiController) GetUserCount() {
 	if scope := c.getDelegatedScope(); scope != nil {
 		var cond builder.Cond
 		if isOnline != "" {
-			cond = builder.Eq{"is_online": util.ParseInt(isOnline)}
+			cond = builder.Eq{"is_online": stringutil.ParseInt(isOnline)}
 		}
 		count, err = scope.GetScopedUserCount("", "", "", cond)
 	} else if isOnline == "" {
 		count, err = object.GetUserCount(owner, "", "", "", "")
 	} else {
-		count, err = object.GetOnlineUserCount(owner, util.ParseInt(isOnline))
+		count, err = object.GetOnlineUserCount(owner, stringutil.ParseInt(isOnline))
 	}
 	if err != nil {
 		c.ResponseError(err.Error())
@@ -1053,7 +1054,7 @@ func (c *ApiController) RemoveUserFromGroup() {
 	name := c.Ctx.Request.Form.Get("name")
 	groupName := c.Ctx.Request.Form.Get("groupName")
 
-	organization, err := object.GetOrganization(util.GetId("admin", owner))
+	organization, err := object.GetOrganization(stringutil.GetId("admin", owner))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -1064,13 +1065,13 @@ func (c *ApiController) RemoveUserFromGroup() {
 	}
 	isDelegatedAdmin := false
 	if scope := c.getDelegatedScope(); scope != nil {
-		user, err := object.GetUser(util.GetId(owner, name))
+		user, err := object.GetUser(stringutil.GetId(owner, name))
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
 		}
-		groupId := util.GetId(owner, groupName)
-		if !scope.CanManageUser(user) || !scope.HasGroup(groupId) || !scope.CheckGroupChange(user.Groups, util.DeleteVal(append([]string{}, user.Groups...), groupId)) {
+		groupId := stringutil.GetId(owner, groupName)
+		if !scope.CanManageUser(user) || !scope.HasGroup(groupId) || !scope.CheckGroupChange(user.Groups, stringutil.DeleteVal(append([]string{}, user.Groups...), groupId)) {
 			c.ResponseError(c.T("enterprise:A delegated admin can only put users in the groups they administer"))
 			return
 		}
@@ -1084,7 +1085,7 @@ func (c *ApiController) RemoveUserFromGroup() {
 		return
 	}
 
-	affected, err := object.DeleteGroupForUser(util.GetId(owner, name), util.GetId(owner, groupName))
+	affected, err := object.DeleteGroupForUser(stringutil.GetId(owner, name), stringutil.GetId(owner, groupName))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -1112,7 +1113,7 @@ func (c *ApiController) ImpersonateUser() {
 		c.ResponseError(c.T("general:Missing parameter"))
 		return
 	}
-	username := util.GetId(owner, name)
+	username := stringutil.GetId(owner, name)
 
 	if !(owner == org || org == "") {
 		c.ResponseError(c.T("auth:Unauthorized operation"))
@@ -1184,27 +1185,27 @@ func (c *ApiController) VerifyIdentification() {
 			return
 		}
 		var err error
-		owner, name, err = util.GetOwnerAndNameFromIdWithError(loggedInUser)
+		owner, name, err = stringutil.GetOwnerAndNameFromIdWithError(loggedInUser)
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
 		}
 	}
 
-	user, err := object.GetUser(util.GetId(owner, name))
+	user, err := object.GetUser(stringutil.GetId(owner, name))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
 	}
 
 	// only the user and the admins of the user's organization can verify the user
-	if c.GetSessionUsername() != util.GetId(owner, name) && (user == nil || !c.IsAdminOf(user)) {
+	if c.GetSessionUsername() != stringutil.GetId(owner, name) && (user == nil || !c.IsAdminOf(user)) {
 		c.ResponseError(c.T("auth:Unauthorized operation"))
 		return
 	}
 
 	if user == nil {
-		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(owner, name)))
+		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(owner, name)))
 		return
 	}
 

@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // ValidateCouponRequest is the request body for the validate-coupon API.
@@ -56,7 +56,7 @@ func (c *ApiController) GetCoupons() {
 
 		c.ResponseOk(coupons)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetCouponCount(owner, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -174,7 +174,7 @@ func (c *ApiController) ValidateCoupon() {
 		return
 	}
 
-	_, userName, err := util.GetOwnerAndNameFromIdWithError(userId)
+	_, userName, err := stringutil.GetOwnerAndNameFromIdWithError(userId)
 	if err != nil {
 		c.ResponseError(err.Error())
 		return

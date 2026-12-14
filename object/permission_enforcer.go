@@ -23,7 +23,7 @@ import (
 	"github.com/casbin/casbin/v2/log"
 	"github.com/casbin/casbin/v2/model"
 	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	xormadapter "github.com/kumo-go/xorm-adapter"
 )
 
@@ -118,7 +118,7 @@ func removeDisabledRolePolicies(enforcer *casbin.Enforcer, permissions []*Permis
 	disabledSubjects := map[string]bool{}
 	for _, permission := range permissions {
 		for _, roleId := range permission.Roles {
-			if roleId == "*" || strings.HasSuffix(roleId, "/*") || util.InSlice(permission.Users, roleId) {
+			if roleId == "*" || strings.HasSuffix(roleId, "/*") || stringutil.InSlice(permission.Users, roleId) {
 				continue
 			}
 
@@ -235,7 +235,7 @@ func getPolicies(permission *Permission) [][]string {
 
 func getPermissionGroupId(permissionOwner string, groupId string) string {
 	if groupId == "*" {
-		return util.GetId(permissionOwner, "*")
+		return stringutil.GetId(permissionOwner, "*")
 	}
 	return groupId
 }
@@ -284,7 +284,7 @@ func (r *permissionRoleResolver) getRoles(owner string) ([]*Role, error) {
 }
 
 func (r *permissionRoleResolver) isRoleDisabled(roleId string) (bool, error) {
-	owner, _ := util.GetOwnerAndNameFromIdNoCheck(roleId)
+	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(roleId)
 	_, err := r.getRoles(owner)
 	if err != nil {
 		return false, err
@@ -295,10 +295,10 @@ func (r *permissionRoleResolver) isRoleDisabled(roleId string) (bool, error) {
 
 func (r *permissionRoleResolver) getRolesInRole(permissionOwner string, roleId string, visited map[string]struct{}) ([]*Role, error) {
 	if roleId == "*" {
-		roleId = util.GetId(permissionOwner, "*")
+		roleId = stringutil.GetId(permissionOwner, "*")
 	}
 
-	roleOwner, roleName, err := util.GetOwnerAndNameFromIdWithError(roleId)
+	roleOwner, roleName, err := stringutil.GetOwnerAndNameFromIdWithError(roleId)
 	if err != nil {
 		return []*Role{}, err
 	}
@@ -371,7 +371,7 @@ func (r *permissionGroupResolver) getUsersInGroup(permissionOwner string, groupI
 		return users, nil
 	}
 
-	groupOwner, groupName, err := util.GetOwnerAndNameFromIdWithError(groupId)
+	groupOwner, groupName, err := stringutil.GetOwnerAndNameFromIdWithError(groupId)
 	if err != nil {
 		return nil, err
 	}
@@ -803,7 +803,7 @@ func Enforce(permission *Permission, request []interface{}, permissionIds ...str
 
 	// Convert each element: JSON-object strings and maps become anonymous structs
 	// so Casbin can evaluate ABAC rules with dot-notation (e.g. r.sub.DivisionGuid).
-	interfaceRequest := util.InterfaceToEnforceArray(request)
+	interfaceRequest := stringutil.InterfaceToEnforceArray(request)
 
 	return enforcer.Enforce(interfaceRequest...)
 }
@@ -815,7 +815,7 @@ func BatchEnforce(permission *Permission, requests [][]interface{}, permissionId
 	}
 
 	// Convert each element in every row for ABAC support.
-	interfaceRequests := util.InterfaceToEnforceArray2d(requests)
+	interfaceRequests := stringutil.InterfaceToEnforceArray2d(requests)
 
 	return enforcer.BatchEnforce(interfaceRequests)
 }

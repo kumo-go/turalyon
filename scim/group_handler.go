@@ -20,6 +20,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/elimity-com/scim"
@@ -393,7 +394,7 @@ func getGroupMember(groupId string, userId string) (*object.User, error) {
 	if err != nil || user == nil {
 		return nil, err
 	}
-	groupOwner, _ := util.GetOwnerAndNameFromIdNoCheck(groupId)
+	groupOwner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(groupId)
 	if user.Owner != groupOwner {
 		return nil, nil
 	}
@@ -407,7 +408,7 @@ func addGroupMembers(groupId string, userIds []string) error {
 		if err != nil || user == nil {
 			continue
 		}
-		if !util.InSlice(user.Groups, groupId) {
+		if !stringutil.InSlice(user.Groups, groupId) {
 			user.Groups = append(user.Groups, groupId)
 			if _, err := object.UpdateUser(user.GetId(), user, []string{"groups"}, true); err != nil {
 				return err
@@ -434,7 +435,7 @@ func setGroupMembers(groupId string, newUserIds []string, currentUserIds []strin
 			if err != nil || user == nil {
 				continue
 			}
-			if !util.InSlice(user.Groups, groupId) {
+			if !stringutil.InSlice(user.Groups, groupId) {
 				user.Groups = append(user.Groups, groupId)
 				if _, err := object.UpdateUser(user.GetId(), user, []string{"groups"}, true); err != nil {
 					return err
@@ -449,7 +450,7 @@ func setGroupMembers(groupId string, newUserIds []string, currentUserIds []strin
 			if err != nil || user == nil {
 				continue
 			}
-			user.Groups = util.DeleteVal(user.Groups, groupId)
+			user.Groups = stringutil.DeleteVal(user.Groups, groupId)
 			if _, err := object.UpdateUser(user.GetId(), user, []string{"groups"}, true); err != nil {
 				return err
 			}
@@ -465,7 +466,7 @@ func clearGroupMembers(groupId string) error {
 		return err
 	}
 	for _, user := range users {
-		user.Groups = util.DeleteVal(user.Groups, groupId)
+		user.Groups = stringutil.DeleteVal(user.Groups, groupId)
 		if _, err := object.UpdateUser(user.GetId(), user, []string{"groups"}, true); err != nil {
 			return err
 		}

@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // requireBrowserUser returns the user signed in with the browser. An application or agent holding the user's token or a
@@ -84,7 +84,7 @@ func (c *ApiController) SetMyVaultCredentialApplication() {
 	provider := c.Ctx.Input.Query("provider")
 	isAllowed := c.Ctx.Input.Query("allowed") == "true"
 	if isAllowed {
-		application, err := object.GetApplication(util.GetId("admin", applicationName))
+		application, err := object.GetApplication(stringutil.GetId("admin", applicationName))
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
@@ -93,7 +93,7 @@ func (c *ApiController) SetMyVaultCredentialApplication() {
 			c.ResponseError(fmt.Sprintf(c.T("auth:The application: %s does not exist"), c.Ctx.Input.Query("application")))
 			return
 		}
-		if !util.InSlice(application.VaultProviders, provider) {
+		if !stringutil.InSlice(application.VaultProviders, provider) {
 			c.ResponseError(c.T("general:The application may not use the accounts of this provider"))
 			return
 		}
@@ -134,7 +134,7 @@ func (c *ApiController) GetVaultConnectInfo() {
 		return
 	}
 
-	application, err := object.GetApplication(util.GetId("admin", c.Ctx.Input.Query("application")))
+	application, err := object.GetApplication(stringutil.GetId("admin", c.Ctx.Input.Query("application")))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -145,7 +145,7 @@ func (c *ApiController) GetVaultConnectInfo() {
 	}
 
 	providerName := c.Ctx.Input.Query("provider")
-	if !util.InSlice(application.VaultProviders, providerName) {
+	if !stringutil.InSlice(application.VaultProviders, providerName) {
 		c.ResponseError(c.T("general:The application may not use the accounts of this provider"))
 		return
 	}
@@ -280,7 +280,7 @@ func (c *ApiController) GetAgentConnections() {
 // @Success 200 {object} controllers.Response The Response object
 // @router /revoke-agent-connection [post]
 func (c *ApiController) RevokeAgentConnection() {
-	owner, user := util.GetOwnerAndNameFromIdNoCheck(c.Ctx.Input.Query("id"))
+	owner, user := stringutil.GetOwnerAndNameFromIdNoCheck(c.Ctx.Input.Query("id"))
 	if owner == "" || owner == "admin" {
 		c.ResponseError(c.T("general:Missing parameter") + ": id")
 		return

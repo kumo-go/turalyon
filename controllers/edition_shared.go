@@ -22,8 +22,8 @@ import (
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/form"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // checkHsmCertChange lets only a global admin point a cert at a key in the HSM, which holds the keys of every
@@ -106,7 +106,7 @@ func (c *ApiController) checkEnterprisePolicyChange(oldOrganization *object.Orga
 	if err != nil {
 		return err
 	}
-	if util.StructToJson(oldOrganization.EnterprisePolicy) == util.StructToJson(organization.EnterprisePolicy) {
+	if stringutil.StructToJson(oldOrganization.EnterprisePolicy) == stringutil.StructToJson(organization.EnterprisePolicy) {
 		return nil
 	}
 	if err = ee.ValidateDelegatedAdmins(organization.Name, organization.EnterprisePolicy, c.GetAcceptLanguage()); err != nil {
@@ -134,7 +134,7 @@ func (c *ApiController) maskPersonalInfo(users ...*object.User) {
 }
 
 func (c *ApiController) GetCertLoginApplication(name string) (*object.Application, error) {
-	application, err := object.GetApplication(util.GetId("admin", name))
+	application, err := object.GetApplication(stringutil.GetId("admin", name))
 	if err != nil {
 		return nil, err
 	}

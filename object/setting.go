@@ -23,6 +23,7 @@ import (
 
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -168,7 +169,7 @@ func (setting *Setting) check() error {
 	tags := []string{}
 	for _, tag := range setting.CustomHtmlAllowedTags {
 		tag = strings.ToLower(strings.Trim(strings.TrimSpace(tag), "<>/ "))
-		if tag == "" || util.InSlice(tags, tag) {
+		if tag == "" || stringutil.InSlice(tags, tag) {
 			continue
 		}
 		if tag == "script" {
@@ -184,7 +185,7 @@ func (setting *Setting) check() error {
 	urls := []string{}
 	for _, prefix := range setting.CustomHtmlAllowedUrls {
 		prefix = strings.TrimSpace(prefix)
-		if prefix == "" || util.InSlice(urls, prefix) {
+		if prefix == "" || stringutil.InSlice(urls, prefix) {
 			continue
 		}
 		if prefix == "*" || strings.HasPrefix(prefix, "data:") || strings.HasPrefix(prefix, "javascript:") {

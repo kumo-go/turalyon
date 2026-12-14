@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -111,7 +112,7 @@ func (assessment *SigninAssessment) ToRisk() *object.SigninRisk {
 }
 
 func (assessment *SigninAssessment) HasSignal(signal string) bool {
-	return assessment != nil && util.InSlice(assessment.Signals, signal)
+	return assessment != nil && stringutil.InSlice(assessment.Signals, signal)
 }
 
 // GetAdaptiveRiskPolicy returns the organization's security policy when its adaptive risk is on
@@ -338,7 +339,7 @@ func AssessSignin(input *RiskInput) *SigninAssessment {
 	if assessment.Score > 0 {
 		event := &SigninRiskEvent{
 			Owner:       user.Owner,
-			Name:        util.GenerateId(),
+			Name:        stringutil.GenerateId(),
 			CreatedTime: util.GetCurrentTime(),
 			User:        user.Name,
 			Application: input.Application,
@@ -365,9 +366,10 @@ func MarkSigninRiskByFlow(owner string, assessment *SigninAssessment, decision s
 	if assessment == nil {
 		return
 	}
-	if !util.InSlice(assessment.Signals, RiskSignalFlow) {
+	if !stringutil.InSlice(assessment.Signals, RiskSignalFlow) {
 		assessment.Signals = append(assessment.Signals, RiskSignalFlow)
 	}
+
 	assessment.Decision = decision
 	if assessment.EventName == "" {
 		return

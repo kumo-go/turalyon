@@ -29,6 +29,8 @@ import (
 	"github.com/casdoor/casdoor/controllers"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/mcpself"
 	"github.com/casdoor/casdoor/object"
 
@@ -94,7 +96,7 @@ func getSessionObject(ctx *context.Context, withName bool) (string, string, erro
 		return "", "", nil
 	}
 
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(userId)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(userId)
 	if err != nil {
 		return "", "", err
 	}
@@ -177,7 +179,7 @@ func getUsername(ctx *context.Context) (username string) {
 	}
 
 	sessionData := &controllers.SessionData{}
-	err := util.JsonToStruct(session.(string), sessionData)
+	err := stringutil.JsonToStruct(session.(string), sessionData)
 	if err != nil {
 		logs.Error("GetSessionData failed, error: %s", err)
 		return ""
@@ -216,7 +218,7 @@ func isCrossOriginCookieRequest(ctx *context.Context) bool {
 	}
 
 	origin := ctx.Request.Header.Get("Origin")
-	if origin == "" || util.IsCredentialedOrigin(origin, conf.GetConfigString("origin"), ctx.Request.Host) {
+	if origin == "" || netutil.IsCredentialedOrigin(origin, conf.GetConfigString("origin"), ctx.Request.Host) {
 		return false
 	}
 
@@ -231,7 +233,7 @@ func getSubject(ctx *context.Context) (string, string) {
 	}
 
 	// username == "built-in/admin"
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(username)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(username)
 	if err != nil {
 		panic(err)
 	}
@@ -239,7 +241,7 @@ func getSubject(ctx *context.Context) (string, string) {
 }
 
 func getRunSyncerObject(ctx *context.Context) (string, string, error) {
-	_, name, err := util.GetOwnerAndNameFromIdWithError(ctx.Input.Query("id"))
+	_, name, err := stringutil.GetOwnerAndNameFromIdWithError(ctx.Input.Query("id"))
 	if err != nil {
 		return "", "", err
 	}
@@ -251,7 +253,7 @@ func getObject(ctx *context.Context) (string, string, error) {
 	path := getRequestPath(ctx)
 
 	// an application row is owned by "admin", the provisioning of an application is authorized by its organization
-	if util.InSlice(provisioningObject, path) {
+	if stringutil.InSlice(provisioningObject, path) {
 		return getProvisioningObject(ctx)
 	}
 	// the controller imports the applications into the organization of the admin who uploads them
@@ -260,7 +262,7 @@ func getObject(ctx *context.Context) (string, string, error) {
 		if username == "" {
 			return "", "", nil
 		}
-		owner, _ := util.GetOwnerAndNameFromIdNoCheck(username)
+		owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(username)
 		return owner, "", nil
 	}
 
@@ -273,11 +275,11 @@ func getObject(ctx *context.Context) (string, string, error) {
 	}
 
 	if method == http.MethodGet {
-		if util.InSlice(sessionPkIdObject, path) {
+		if stringutil.InSlice(sessionPkIdObject, path) {
 			return getSessionPkIdObject(ctx)
 		}
 
-		if util.InSlice(ownerParamObject, path) {
+		if stringutil.InSlice(ownerParamObject, path) {
 			return ctx.Input.Query("owner"), "", nil
 		}
 
@@ -286,13 +288,13 @@ func getObject(ctx *context.Context) (string, string, error) {
 			// falls back to the enforcer of "id", so authorize the same way.
 			adapterId := ctx.Input.Query("adapterId")
 			if adapterId != "" {
-				return util.GetOwnerAndNameFromIdWithError(adapterId)
+				return stringutil.GetOwnerAndNameFromIdWithError(adapterId)
 			}
 
 			// query == "?id=built-in/admin"
 			id := ctx.Input.Query("id")
 			if id != "" && id != "/" {
-				return util.GetOwnerAndNameFromIdWithError(id)
+				return stringutil.GetOwnerAndNameFromIdWithError(id)
 			}
 		}
 
@@ -301,7 +303,7 @@ func getObject(ctx *context.Context) (string, string, error) {
 		// an unverified claim that would let a client get a request authorized against
 		// its own organization and executed against another organization's object.
 		organization := ""
-		if util.InSlice(organizationParamObject, path) {
+		if stringutil.InSlice(organizationParamObject, path) {
 			organization = ctx.Input.Query("organization")
 		}
 
@@ -309,7 +311,7 @@ func getObject(ctx *context.Context) (string, string, error) {
 			// query == "?id=built-in/admin"
 			id := ctx.Input.Query("id")
 			if id != "" {
-				owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+				owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 				if err != nil {
 					return owner, name, err
 				}
@@ -341,7 +343,7 @@ func getObject(ctx *context.Context) (string, string, error) {
 		if path == "/api/add-policy" || path == "/api/remove-policy" || path == "/api/update-policy" || path == "/api/send-invitation" {
 			id := ctx.Input.Query("id")
 			if id != "" {
-				return util.GetOwnerAndNameFromIdWithError(id)
+				return stringutil.GetOwnerAndNameFromIdWithError(id)
 			}
 		}
 
@@ -349,7 +351,7 @@ func getObject(ctx *context.Context) (string, string, error) {
 			// the body is the casbin request, the object is the permission, model or enforcer
 			for _, param := range []string{"permissionId", "modelId", "enforcerId"} {
 				if id := ctx.Input.Query(param); id != "" {
-					return util.GetOwnerAndNameFromIdWithError(id)
+					return stringutil.GetOwnerAndNameFromIdWithError(id)
 				}
 			}
 
@@ -374,7 +376,7 @@ func getObject(ctx *context.Context) (string, string, error) {
 		// the request body while pointing the URL at a different organization's
 		// resource.
 		if id := ctx.Input.Query("id"); id != "" && (!isOwnerObjPath || strings.HasSuffix(path, "update-organization")) {
-			owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+			owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 			if err == nil {
 				// an organization row is owned by "admin", authorize it by its own name
 				if strings.HasSuffix(path, "-organization") {
@@ -504,7 +506,7 @@ func getObjects(ctx *context.Context) ([]Object, error) {
 		// /api/get-user-count and /api/get-dashboard, so authorize it as well. The
 		// APIs scoped by "?organization=" are left out, their row owner is "admin".
 		queryOwner := ctx.Input.Query("owner")
-		if queryOwner != "" && queryOwner != owner && !util.InSlice(organizationParamObject, path) {
+		if queryOwner != "" && queryOwner != owner && !stringutil.InSlice(organizationParamObject, path) {
 			objects = append(objects, Object{Owner: queryOwner})
 		}
 		return objects, nil
@@ -616,13 +618,13 @@ func getImpersonateUser(ctx *context.Context, subOwner, subName, username string
 	impersonateUser, ok := ctx.Input.Session("impersonateUser").(string)
 	impersonateUserCookie := ctx.GetCookie("impersonateUser")
 	if ok && impersonateUser != "" && impersonateUserCookie != "" {
-		user, err := object.GetUser(util.GetId(subOwner, subName))
+		user, err := object.GetUser(stringutil.GetId(subOwner, subName))
 		if err != nil {
 			panic(err)
 		}
 
 		if user != nil {
-			impUserOwner, impUserName, err := util.GetOwnerAndNameFromIdWithError(impersonateUser)
+			impUserOwner, impUserName, err := stringutil.GetOwnerAndNameFromIdWithError(impersonateUser)
 			if err != nil {
 				panic(err)
 			}
@@ -667,7 +669,7 @@ func ApiFilter(ctx *context.Context) {
 
 	// the Session row belongs to the signed-in user, not to the impersonated one
 	if sessionUser := getSessionUser(ctx); sessionUser != "" {
-		sessionOwner, sessionName := util.GetOwnerAndNameFromIdNoCheck(sessionUser)
+		sessionOwner, sessionName := stringutil.GetOwnerAndNameFromIdNoCheck(sessionUser)
 		beegoSessionId := ctx.Input.CruSession.SessionID(stdcontext.Background())
 		util.SafeGoroutine(func() {
 			err := object.UpdateSessionLastActiveTime(sessionOwner, sessionName, beegoSessionId)
@@ -723,7 +725,7 @@ func ApiFilter(ctx *context.Context) {
 			record.User = subName
 			record.Organization = getOrganizationFromRequest(ctx)
 		} else {
-			err = record.SetUser(util.GetId(subOwner, subName))
+			err = record.SetUser(stringutil.GetId(subOwner, subName))
 			if err != nil {
 				return
 			}
@@ -789,7 +791,7 @@ func authorizeRequest(ctx *context.Context, subOwner string, subName string, met
 func authorizeInternalRequest(ctx *context.Context) error {
 	subOwner, subName := "anonymous", "anonymous"
 	if username, _ := ctx.Input.GetData("currentUserId").(string); username != "" {
-		subOwner, subName = util.GetOwnerAndNameFromIdNoCheck(username)
+		subOwner, subName = stringutil.GetOwnerAndNameFromIdNoCheck(username)
 	}
 
 	urlPath := getUrlPath(ctx)
@@ -876,10 +878,10 @@ func isRestrictedClientSession(ctx *context.Context) (bool, error) {
 
 func isClientSessionApiAllowed(application *object.Application, userId string, urlPath string) bool {
 	if isCrossOrgClient(application, userId) {
-		return util.InSlice(crossOrgClientApis, urlPath)
+		return stringutil.InSlice(crossOrgClientApis, urlPath)
 	}
 	if application.IsDynamicClient() {
-		return util.InSlice(dynamicClientApis, urlPath) || strings.HasPrefix(urlPath, "/api/server/")
+		return stringutil.InSlice(dynamicClientApis, urlPath) || strings.HasPrefix(urlPath, "/api/server/")
 	}
 	return true
 }
@@ -888,7 +890,7 @@ func isCrossOrgClient(application *object.Application, userId string) bool {
 	if application.Organization == "built-in" || userId == "" || object.IsAppUser(userId) {
 		return false
 	}
-	owner, _ := util.GetOwnerAndNameFromIdNoCheck(userId)
+	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(userId)
 	return owner != application.Organization
 }
 

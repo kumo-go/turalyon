@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -31,13 +32,13 @@ func getMaskedPersonalValue(field string, value string) string {
 	}
 	switch field {
 	case "phone":
-		masked := util.GetMaskedPhone(value)
+		masked := stringutil.GetMaskedPhone(value)
 		if masked == value && len(value) > 4 {
 			masked = strings.Repeat("*", len(value)-4) + value[len(value)-4:]
 		}
 		return masked
 	case "email":
-		return util.GetMaskedEmail(value)
+		return stringutil.GetMaskedEmail(value)
 	case "idCard":
 		return getMaskedIdCard(value)
 	}
@@ -99,7 +100,7 @@ func RestoreMaskedPersonalInfo(newUser *object.User, oldUser *object.User) {
 
 // GetPersonalInfoValue returns one unmasked field, for an administrator who clicks to show it
 func GetPersonalInfoValue(user *object.User, field string) (string, error) {
-	if !util.InSlice(PersonalInfoFields, field) {
+	if !stringutil.InSlice(PersonalInfoFields, field) {
 		return "", fmt.Errorf("unknown field: %s", field)
 	}
 	return getPersonalValue(user, field), nil

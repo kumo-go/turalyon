@@ -19,8 +19,8 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/form"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // KerberosLogin
@@ -47,7 +47,7 @@ func (c *ApiController) KerberosLogin() {
 		return
 	}
 
-	organization, err := object.GetOrganization(util.GetId("admin", application.Organization))
+	organization, err := object.GetOrganization(stringutil.GetId("admin", application.Organization))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return

@@ -19,8 +19,8 @@ import (
 	"fmt"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetSubscriptions
@@ -65,7 +65,7 @@ func (c *ApiController) GetSubscriptions() {
 
 		c.ResponseOk(subscriptions)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		if !c.IsAdminOfOrganization(owner) {
 			userName, ok := c.requireSessionUserNameOf(owner)
 			if !ok {
@@ -212,7 +212,7 @@ func (c *ApiController) AddSubscription() {
 
 	// Check if plan restricts user to one subscription
 	if subscription.Plan != "" {
-		plan, err := object.GetPlan(util.GetId(subscription.Owner, subscription.Plan))
+		plan, err := object.GetPlan(stringutil.GetId(subscription.Owner, subscription.Plan))
 		if err != nil {
 			c.ResponseError(err.Error())
 			return

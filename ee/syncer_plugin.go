@@ -10,6 +10,7 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/action"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -83,7 +84,7 @@ func (p *PluginSyncerProvider) getGroupIds(departmentIds []string) []string {
 	res := []string{}
 	for _, departmentId := range departmentIds {
 		if departmentId != "" {
-			res = append(res, util.GetId(p.Syncer.Organization, departmentId))
+			res = append(res, stringutil.GetId(p.Syncer.Organization, departmentId))
 		}
 	}
 	return res
@@ -122,7 +123,7 @@ func (p *PluginSyncerProvider) GetOriginalGroups() ([]*object.OriginalGroup, err
 			parentId = group.ParentId
 		}
 		res = append(res, &object.OriginalGroup{
-			Id:          util.GetId(p.Syncer.Organization, group.Id),
+			Id:          stringutil.GetId(p.Syncer.Organization, group.Id),
 			Name:        group.Id,
 			DisplayName: displayName,
 			Type:        "department",

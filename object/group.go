@@ -21,7 +21,7 @@ import (
 
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/builder"
 	"github.com/xorm-io/core"
 )
@@ -181,7 +181,7 @@ func getGroup(owner string, name string) (*Group, error) {
 }
 
 func GetGroup(id string) (*Group, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -189,7 +189,7 @@ func GetGroup(id string) (*Group, error) {
 }
 
 func UpdateGroup(id string, group *Group, isGlobalAdmin bool, lang string) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -388,7 +388,7 @@ func ConvertToTreeData(groups []*Group, parentId string) []*Group {
 }
 
 func GetGroupUserCount(groupId string, field, value string, status string) (int64, error) {
-	owner, _, err := util.GetOwnerAndNameFromIdWithError(groupId)
+	owner, _, err := stringutil.GetOwnerAndNameFromIdWithError(groupId)
 	if err != nil {
 		return 0, err
 	}
@@ -404,8 +404,8 @@ func GetGroupUserCount(groupId string, field, value string, status string) (int6
 		prefixedUserTable := tableNamePrefix + "user"
 		session := ormer.Engine.Table(prefixedUserTable).
 			Where("owner = ?", owner).In("name", names)
-		if field != "" && value != "" && util.FilterField(field) {
-			session = session.And(fmt.Sprintf("%s.%s like ?", prefixedUserTable, util.CamelToSnakeCase(field)), "%"+value+"%")
+		if field != "" && value != "" && stringutil.FilterField(field) {
+			session = session.And(fmt.Sprintf("%s.%s like ?", prefixedUserTable, stringutil.CamelToSnakeCase(field)), "%"+value+"%")
 		}
 		if cond := GetUserStatusCond(status, ""); cond != nil {
 			session = session.And(cond)
@@ -416,7 +416,7 @@ func GetGroupUserCount(groupId string, field, value string, status string) (int6
 
 func GetPaginationGroupUsers(groupId string, offset, limit int, field, value, sortField, sortOrder string, status string) ([]*User, error) {
 	users := []*User{}
-	owner, _, err := util.GetOwnerAndNameFromIdWithError(groupId)
+	owner, _, err := stringutil.GetOwnerAndNameFromIdWithError(groupId)
 	if err != nil {
 		return nil, err
 	}
@@ -434,11 +434,11 @@ func GetPaginationGroupUsers(groupId string, offset, limit int, field, value, so
 		session.Limit(limit, offset)
 	}
 
-	if field != "" && value != "" && util.FilterField(field) {
-		session = session.And(fmt.Sprintf("%s.%s like ?", prefixedUserTable, util.CamelToSnakeCase(field)), "%"+value+"%")
+	if field != "" && value != "" && stringutil.FilterField(field) {
+		session = session.And(fmt.Sprintf("%s.%s like ?", prefixedUserTable, stringutil.CamelToSnakeCase(field)), "%"+value+"%")
 	}
 
-	if sortField == "" || sortOrder == "" || !util.FilterField(sortField) {
+	if sortField == "" || sortOrder == "" || !stringutil.FilterField(sortField) {
 		sortField = "created_time"
 	}
 
@@ -446,7 +446,7 @@ func GetPaginationGroupUsers(groupId string, offset, limit int, field, value, so
 		session = session.And(cond)
 	}
 
-	orderQuery := fmt.Sprintf("%s.%s", prefixedUserTable, util.CamelToSnakeCase(sortField))
+	orderQuery := fmt.Sprintf("%s.%s", prefixedUserTable, stringutil.CamelToSnakeCase(sortField))
 
 	if sortOrder == "ascend" {
 		session = session.Asc(orderQuery)
@@ -464,7 +464,7 @@ func GetPaginationGroupUsers(groupId string, offset, limit int, field, value, so
 
 func GetGroupUsers(groupId string) ([]*User, error) {
 	users := []*User{}
-	owner, _, err := util.GetOwnerAndNameFromIdWithError(groupId)
+	owner, _, err := stringutil.GetOwnerAndNameFromIdWithError(groupId)
 	if err != nil {
 		return nil, err
 	}
@@ -531,8 +531,8 @@ func GroupChangeTrigger(owner string, oldName string, newName string) error {
 		return err
 	}
 
-	oldGroupId := util.GetId(owner, oldName)
-	newGroupId := util.GetId(owner, newName)
+	oldGroupId := stringutil.GetId(owner, oldName)
+	newGroupId := stringutil.GetId(owner, newName)
 
 	users := []*User{}
 	err = session.Where("owner = ?", owner).And(builder.Like{"`groups`", oldGroupId}).Find(&users)
@@ -541,7 +541,7 @@ func GroupChangeTrigger(owner string, oldName string, newName string) error {
 	}
 
 	for _, user := range users {
-		user.Groups = util.ReplaceVal(user.Groups, oldGroupId, newGroupId)
+		user.Groups = stringutil.ReplaceVal(user.Groups, oldGroupId, newGroupId)
 		_, err := updateUser(user.GetId(), user, []string{"groups"})
 		if err != nil {
 			return err

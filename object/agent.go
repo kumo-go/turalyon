@@ -19,6 +19,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -100,7 +101,7 @@ func extendAgentStatus(agents []*Agent) {
 			}
 			managerId := agent.Manager
 			if !strings.Contains(managerId, "/") {
-				managerId = util.GetId(agent.Owner, managerId)
+				managerId = stringutil.GetId(agent.Owner, managerId)
 			}
 			isActive, ok := managers[managerId]
 			if !ok {
@@ -159,12 +160,12 @@ func getAgent(owner string, name string) (*Agent, error) {
 }
 
 func GetAgent(id string) (*Agent, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	return getAgent(owner, name)
 }
 
 func UpdateAgent(id string, agent *Agent) (bool, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	oldAgent, err := getAgent(owner, name)
 	if err != nil {
 		return false, err

@@ -10,7 +10,7 @@ import (
 	"github.com/beego/beego/v2/server/web/pagination"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/edition"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 // requireLicensedAdmin checks the license of the feature and that the current user administers the organization in
@@ -29,7 +29,7 @@ func (c *ApiController) requireLicensedAdmin(editionName string, feature string)
 }
 
 func (c *ApiController) getPageParams() (int, string, string, string, string) {
-	limit := util.ParseInt(c.Ctx.Input.Query("pageSize"))
+	limit := stringutil.ParseInt(c.Ctx.Input.Query("pageSize"))
 	if limit <= 0 || limit > 500 {
 		limit = 100
 	}
@@ -76,7 +76,7 @@ func (c *ApiController) GetSigninRiskSummary() {
 	if !ok {
 		return
 	}
-	summary, err := ee.GetSigninRiskSummary(owner, util.ParseInt(c.Ctx.Input.Query("days")))
+	summary, err := ee.GetSigninRiskSummary(owner, stringutil.ParseInt(c.Ctx.Input.Query("days")))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return

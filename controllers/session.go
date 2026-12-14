@@ -20,8 +20,8 @@ import (
 	"fmt"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetSessions
@@ -50,7 +50,7 @@ func (c *ApiController) GetSessions() {
 
 		c.ResponseOk(sessions)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetSessionCount(owner, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -103,7 +103,7 @@ func (c *ApiController) UpdateSession() {
 		return
 	}
 
-	c.Data["json"] = WrapActionResponse(object.UpdateSession(util.GetSessionId(session.Owner, session.Name, session.Application), &session))
+	c.Data["json"] = WrapActionResponse(object.UpdateSession(stringutil.GetSessionId(session.Owner, session.Name, session.Application), &session))
 	c.ServeJSON()
 }
 
@@ -152,12 +152,12 @@ func (c *ApiController) DeleteSession() {
 	if sessionId != "" {
 		// Ending one session is a sign-out of it: the applications signed in with it are told,
 		// and the id is removed from every Session row of the user, not only this one
-		c.Data["json"] = WrapActionResponse(object.LogoutSessionId(util.GetSessionId(session.Owner, session.Name, session.Application), sessionId, c.Ctx.Request.Host))
+		c.Data["json"] = WrapActionResponse(object.LogoutSessionId(stringutil.GetSessionId(session.Owner, session.Name, session.Application), sessionId, c.Ctx.Request.Host))
 		c.ServeJSON()
 		return
 	}
 
-	c.Data["json"] = WrapActionResponse(object.DeleteSession(util.GetSessionId(session.Owner, session.Name, session.Application), curSessionId))
+	c.Data["json"] = WrapActionResponse(object.DeleteSession(stringutil.GetSessionId(session.Owner, session.Name, session.Application), curSessionId))
 	c.ServeJSON()
 }
 

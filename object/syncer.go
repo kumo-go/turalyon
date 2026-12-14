@@ -20,6 +20,7 @@ import (
 	"sync"
 
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 	"golang.org/x/crypto/ssh"
@@ -131,7 +132,7 @@ func getSyncer(owner string, name string) (*Syncer, error) {
 }
 
 func GetSyncer(id string) (*Syncer, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -186,7 +187,7 @@ func GetMaskedSyncers(syncers []*Syncer, errs ...error) ([]*Syncer, error) {
 }
 
 func UpdateSyncer(id string, syncer *Syncer, isGlobalAdmin bool, lang string) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -338,7 +339,7 @@ func (syncer *Syncer) GetKeyColumn() *TableColumn {
 
 func (syncer *Syncer) getLocalPrimaryKey() string {
 	column := syncer.GetKeyColumn()
-	return util.CamelToSnakeCase(column.CasdoorName)
+	return stringutil.CamelToSnakeCase(column.CasdoorName)
 }
 
 func (syncer *Syncer) GetTargetTablePrimaryKey() string {

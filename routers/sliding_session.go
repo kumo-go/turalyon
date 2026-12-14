@@ -24,7 +24,7 @@ import (
 	"github.com/beego/beego/v2/server/web"
 	"github.com/beego/beego/v2/server/web/context"
 	"github.com/casdoor/casdoor/controllers"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 // extendSlidingSession moves the end of a sliding session to SlidingHours from now once less than half
@@ -37,7 +37,7 @@ func extendSlidingSession(ctx *context.Context, sessionData *controllers.Session
 	}
 
 	sessionData.ExpireTime = now + window
-	err := ctx.Input.CruSession.Set(stdcontext.Background(), "SessionData", util.StructToJson(sessionData))
+	err := ctx.Input.CruSession.Set(stdcontext.Background(), "SessionData", stringutil.StructToJson(sessionData))
 	if err != nil {
 		logs.Error("Failed to extend the sliding session, error: %s", err)
 		return

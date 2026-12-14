@@ -21,7 +21,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 const (
@@ -160,7 +160,7 @@ func GetAgentConnections(organization string, user string, all bool) ([]*AgentCo
 		if !ok {
 			connection = &AgentConnection{
 				Organization:   organization,
-				User:           util.GetId(organization, token.User),
+				User:           stringutil.GetId(organization, token.User),
 				UserName:       token.User,
 				Application:    application.Name,
 				AppDisplayName: application.DisplayName,
@@ -243,7 +243,7 @@ func extendAgentConnectionUsage(organization string, user string, connections []
 	session := ormer.Engine.Table(&McpRecord{}).Select("user_name, application, count(*) as count, max(created_time) as last_time").
 		Where("user_name like ?", organization+"/%")
 	if user != "" {
-		session = session.And("user_name = ?", util.GetId(organization, user))
+		session = session.And("user_name = ?", stringutil.GetId(organization, user))
 	}
 	err := session.GroupBy("user_name, application").Find(&counts)
 	if err != nil {
@@ -267,7 +267,7 @@ func extendAgentConnectionUsage(organization string, user string, connections []
 	requests := []*CibaRequest{}
 	session = ormer.Engine.Cols("user_id", "application", "status").Where("owner = ? and status = ?", organization, CibaStatusClaimed)
 	if user != "" {
-		session = session.And("user_id = ?", util.GetId(organization, user))
+		session = session.And("user_id = ?", stringutil.GetId(organization, user))
 	}
 	err = session.Find(&requests)
 	if err != nil {

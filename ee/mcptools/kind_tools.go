@@ -11,6 +11,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -284,7 +285,7 @@ func (t *toolCall) requireKindId(k *kind) (string, error) {
 
 // getKindOrganization is the organization of the object with the ID, without loading it when the ID tells
 func (t *toolCall) getKindOrganization(k *kind, id string) string {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	switch k.Name {
 	case "organization":
 		return name

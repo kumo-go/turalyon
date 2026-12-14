@@ -19,8 +19,8 @@ import (
 	"fmt"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetSyncers
@@ -49,7 +49,7 @@ func (c *ApiController) GetSyncers() {
 
 		c.ResponseOk(syncers)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetSyncerCount(owner, organization, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())

@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -36,7 +37,7 @@ func (c *ApiController) MfaSetupInitiate() {
 	owner := c.Ctx.Request.Form.Get("owner")
 	name := c.Ctx.Request.Form.Get("name")
 	mfaType := c.Ctx.Request.Form.Get("mfaType")
-	userId := util.GetId(owner, name)
+	userId := stringutil.GetId(owner, name)
 
 	if len(userId) == 0 {
 		c.ResponseError(http.StatusText(http.StatusBadRequest))
@@ -84,7 +85,7 @@ func (c *ApiController) MfaSetupInitiate() {
 		return
 	}
 
-	recoveryCode := util.GenerateUUID()
+	recoveryCode := stringutil.GenerateUUID()
 	mfaProps.RecoveryCodes = []string{recoveryCode}
 	mfaProps.MfaRememberInHours = organization.MfaRememberInHours
 
@@ -172,7 +173,7 @@ func (c *ApiController) MfaSetupVerify() {
 		return
 	}
 
-	user, err := object.GetUser(util.GetId(c.Ctx.Request.Form.Get("owner"), c.Ctx.Request.Form.Get("name")))
+	user, err := object.GetUser(stringutil.GetId(c.Ctx.Request.Form.Get("owner"), c.Ctx.Request.Form.Get("name")))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -200,7 +201,7 @@ const mfaSetupVerifiedDestSession = "mfaSetupVerifiedDest"
 
 func getMfaSetupDest(mfaType string, dest string, countryCode string) string {
 	if mfaType == object.SmsType {
-		dest, _ = util.GetE164Number(dest, countryCode)
+		dest, _ = stringutil.GetE164Number(dest, countryCode)
 	}
 	return mfaType + ":" + dest
 }
@@ -241,7 +242,7 @@ func (c *ApiController) MfaSetupEnable() {
 	countryCode := c.Ctx.Request.Form.Get("countryCode")
 	recoveryCodes := c.Ctx.Request.Form.Get("recoveryCodes")
 
-	user, err := object.GetUser(util.GetId(owner, name))
+	user, err := object.GetUser(stringutil.GetId(owner, name))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -358,7 +359,7 @@ func (c *ApiController) MfaSetupEnable() {
 func (c *ApiController) DeleteMfa() {
 	owner := c.Ctx.Request.Form.Get("owner")
 	name := c.Ctx.Request.Form.Get("name")
-	userId := util.GetId(owner, name)
+	userId := stringutil.GetId(owner, name)
 
 	user, err := object.GetUser(userId)
 	if err != nil {
@@ -400,7 +401,7 @@ func (c *ApiController) SetPreferredMfa() {
 	mfaType := c.Ctx.Request.Form.Get("mfaType")
 	owner := c.Ctx.Request.Form.Get("owner")
 	name := c.Ctx.Request.Form.Get("name")
-	userId := util.GetId(owner, name)
+	userId := stringutil.GetId(owner, name)
 
 	user, err := object.GetUser(userId)
 	if err != nil {

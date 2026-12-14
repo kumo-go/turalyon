@@ -18,9 +18,9 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/server/web/context"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/mcpself"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // applicationStub is a lightweight struct for extracting owner/name from application data
@@ -157,7 +157,7 @@ func getMcpObjects(ctx *context.Context) ([]Object, error) {
 				if owner == "" {
 					owner = "admin"
 				}
-				args.Id = util.GetId(owner, args.Name)
+				args.Id = stringutil.GetId(owner, args.Name)
 			}
 			if args.Id != "" {
 				obj, err := getMcpApplicationObject(args.Id)
@@ -174,11 +174,12 @@ func getMcpObjects(ctx *context.Context) ([]Object, error) {
 		var args getUserArgs
 		if err := json.Unmarshal(params.Arguments, &args); err == nil {
 			if args.Id != "" {
-				owner, name, err := util.GetOwnerAndNameFromIdWithError(args.Id)
+				owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(args.Id)
 				return []Object{{Owner: owner, Name: name}}, err
 			}
 			return []Object{{Owner: args.Owner, Name: args.Name}}, nil
 		}
+
 	case "add_user":
 		var args addUserArgs
 		if err := json.Unmarshal(params.Arguments, &args); err == nil {
@@ -195,7 +196,7 @@ func getMcpObjects(ctx *context.Context) ([]Object, error) {
 	case "update_user":
 		var args updateUserArgs
 		if err := json.Unmarshal(params.Arguments, &args); err == nil {
-			owner, name, err := util.GetOwnerAndNameFromIdWithError(args.Id)
+			owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(args.Id)
 			if err != nil {
 				return nil, err
 			}
@@ -205,7 +206,7 @@ func getMcpObjects(ctx *context.Context) ([]Object, error) {
 		var args deleteUserArgs
 		if err := json.Unmarshal(params.Arguments, &args); err == nil {
 			if args.Id != "" {
-				owner, name, err := util.GetOwnerAndNameFromIdWithError(args.Id)
+				owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(args.Id)
 				return []Object{{Owner: owner, Name: name}}, err
 			}
 			if args.Name != "" {
@@ -226,7 +227,7 @@ func getMcpObjects(ctx *context.Context) ([]Object, error) {
 // getMcpApplicationObject resolves an application id to its organization, which is
 // the object the REST application APIs are authorized against.
 func getMcpApplicationObject(id string) (Object, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return Object{}, err
 	}

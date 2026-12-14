@@ -19,8 +19,8 @@ import (
 	"github.com/casdoor/casdoor/controllers"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 type delegatedApi struct {
@@ -72,7 +72,7 @@ func checkDelegatedAdmin(ctx *context.Context, subOwner string, subName string, 
 		return nil, nil
 	}
 
-	user, err := object.GetUser(util.GetId(subOwner, subName))
+	user, err := object.GetUser(stringutil.GetId(subOwner, subName))
 	if err != nil || user == nil {
 		return nil, err
 	}
@@ -88,6 +88,7 @@ func checkDelegatedAdmin(ctx *context.Context, subOwner string, subName string, 
 		if obj.Owner == "" || obj.Owner == scope.Organization || (api.application && obj.Owner == "admin") {
 			continue
 		}
+
 		return nil, nil
 	}
 	for _, param := range []string{"owner", "organization"} {
@@ -98,7 +99,7 @@ func checkDelegatedAdmin(ctx *context.Context, subOwner string, subName string, 
 		return nil, nil
 	}
 	if id := ctx.Input.Query("id"); id != "" {
-		owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+		owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 		if err != nil {
 			return nil, nil
 		}

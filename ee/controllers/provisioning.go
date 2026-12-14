@@ -11,8 +11,8 @@ import (
 
 	"github.com/beego/beego/v2/server/web/pagination"
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // getProvisioningApplication returns the application of the "id" query when the current user administers its
@@ -127,11 +127,11 @@ func (c *ApiController) GetProvisionedAccounts() {
 		return
 	}
 
-	limit := util.ParseInt(c.Ctx.Input.Query("pageSize"))
+	limit := stringutil.ParseInt(c.Ctx.Input.Query("pageSize"))
 	if limit <= 0 || limit > 500 {
 		limit = 50
 	}
-	page := util.ParseInt(c.Ctx.Input.Query("p"))
+	page := stringutil.ParseInt(c.Ctx.Input.Query("p"))
 	if page <= 0 {
 		page = 1
 	}

@@ -18,7 +18,7 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/i18n"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -54,11 +54,11 @@ func (pricing *Pricing) IsUserAllowed(user *User) bool {
 	if len(pricing.Users) == 0 {
 		return true
 	}
-	return util.InSlice(pricing.Users, user.Name)
+	return stringutil.InSlice(pricing.Users, user.Name)
 }
 
 func (pricing *Pricing) HasPlan(planName string, lang string) (bool, error) {
-	planId := util.GetId(pricing.Owner, planName)
+	planId := stringutil.GetId(pricing.Owner, planName)
 	plan, err := GetPlan(planId)
 	if err != nil {
 		return false, err
@@ -67,7 +67,7 @@ func (pricing *Pricing) HasPlan(planName string, lang string) (bool, error) {
 		return false, fmt.Errorf(i18n.Translate(lang, "auth:The plan: %s does not exist"), planId)
 	}
 
-	if util.InSlice(pricing.Plans, plan.Name) {
+	if stringutil.InSlice(pricing.Plans, plan.Name) {
 		return true, nil
 	}
 	return false, nil
@@ -116,7 +116,7 @@ func getPricing(owner, name string) (*Pricing, error) {
 }
 
 func GetPricing(id string) (*Pricing, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -138,7 +138,7 @@ func GetApplicationDefaultPricing(owner, appName string, user *User) (*Pricing, 
 }
 
 func UpdatePricing(id string, pricing *Pricing) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -173,7 +173,7 @@ func DeletePricing(pricing *Pricing) (bool, error) {
 }
 
 func CheckPricingAndPlan(owner, pricingName, planName string, lang string) error {
-	pricingId := util.GetId(owner, pricingName)
+	pricingId := stringutil.GetId(owner, pricingName)
 	pricing, err := GetPricing(pricingId)
 	if pricing == nil || err != nil {
 		if pricing == nil && err == nil {

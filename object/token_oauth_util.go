@@ -27,6 +27,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/xorm-io/core"
@@ -111,7 +112,7 @@ func (rt ResponseType) IsCodeOnly() bool {
 // IsNonceRequired tells whether the request has to carry a nonce: OIDC requires it whenever a token
 // comes back from the authorization endpoint, i.e. for the implicit and hybrid flows
 func (rt ResponseType) IsNonceRequired(scope string) bool {
-	if !util.InSlice(strings.Fields(scope), "openid") {
+	if !stringutil.InSlice(strings.Fields(scope), "openid") {
 		return false
 	}
 	return rt.IdToken || (rt.Code && rt.Token)
@@ -121,7 +122,7 @@ func (rt ResponseType) IsNonceRequired(scope string) bool {
 // max_age parameters of an authorization request: prompt=login and a max_age older than the time the
 // user entered credentials (authTime, 0 if unknown) require entering them again
 func IsSessionAuthFresh(prompt string, maxAge string, authTime int64) bool {
-	if util.InSlice(strings.Fields(prompt), "login") {
+	if stringutil.InSlice(strings.Fields(prompt), "login") {
 		return false
 	}
 
@@ -275,7 +276,7 @@ func IsGrantTypeValid(method string, grantTypes []string) bool {
 func isScopeSubset(scope string, grantedScope string) bool {
 	granted := strings.Fields(grantedScope)
 	for _, s := range strings.Fields(scope) {
-		if !util.InSlice(granted, s) {
+		if !stringutil.InSlice(granted, s) {
 			return false
 		}
 	}
@@ -386,7 +387,7 @@ func RevokeToken(application *Application, clientSecret string, tokenValue strin
 		return nil, nil
 	}
 
-	isClientAuthenticated := util.InSlice(clientAuthenticatedGrantTypes, token.GrantType) || token.GrantType == "client_credentials"
+	isClientAuthenticated := stringutil.InSlice(clientAuthenticatedGrantTypes, token.GrantType) || token.GrantType == "client_credentials"
 	if clientSecret == "" && isClientAuthenticated && token.CodeChallenge == "" {
 		return &TokenError{
 			Error:            InvalidClient,
@@ -529,7 +530,7 @@ func GetOAuthCode(userId string, clientId string, provider string, signinMethod 
 
 	// the code is generated first: an ID token returned together with it carries its c_hash
 	rt, _ := ParseResponseType(responseType)
-	code := util.GenerateAuthorizationCode()
+	code := stringutil.GenerateAuthorizationCode()
 	options := jwtTokenOptions{AuthTime: authTime, WithAtHash: rt.IsCodeOnly() || rt.Token, SessionId: sessionId}
 	if rt.IdToken {
 		options.Code = code
@@ -706,7 +707,7 @@ func RefreshToken(application *Application, grantType string, refreshToken strin
 	if user == nil {
 		return &TokenError{
 			Error:            InvalidGrant,
-			ErrorDescription: fmt.Sprintf("the user: %s doesn't exist", util.GetId(token.Organization, token.User)),
+			ErrorDescription: fmt.Sprintf("the user: %s doesn't exist", stringutil.GetId(token.Organization, token.User)),
 		}, nil
 	}
 
@@ -759,7 +760,7 @@ func RefreshToken(application *Application, grantType string, refreshToken strin
 		Application:  application.Name,
 		Organization: user.Owner,
 		User:         user.Name,
-		Code:         util.GenerateAuthorizationCode(),
+		Code:         stringutil.GenerateAuthorizationCode(),
 		AccessToken:  newAccessToken,
 		RefreshToken: newRefreshToken,
 		IdToken:      newIdToken,
@@ -814,7 +815,7 @@ var clientAuthenticatedGrantTypes = []string{"authorization_code", "urn:ietf:par
 
 func checkRefreshClientSecret(application *Application, token *Token, clientSecret string) *TokenError {
 	// a token of PKCE was got without the client secret, by a public client that has none (like RevokeToken)
-	if clientSecret == "" && (!util.InSlice(clientAuthenticatedGrantTypes, token.GrantType) || token.CodeChallenge != "") {
+	if clientSecret == "" && (!stringutil.InSlice(clientAuthenticatedGrantTypes, token.GrantType) || token.CodeChallenge != "") {
 		return nil
 	}
 
@@ -1021,7 +1022,7 @@ func parseAndValidateSubjectToken(subjectToken string, requestingClientId string
 
 	// Audience binding: requesting client must be the issuer itself or appear in token's aud.
 	// Prevents an attacker from exchanging App A's token to obtain an App B token (RFC 8693 §2.1).
-	if issuingApp.ClientId != requestingClientId && !util.InSlice(audience, requestingClientId) {
+	if issuingApp.ClientId != requestingClientId && !stringutil.InSlice(audience, requestingClientId) {
 		return "", "", "", &TokenError{Error: InvalidGrant, ErrorDescription: fmt.Sprintf("subject_token audience does not include the requesting client '%s'", requestingClientId)}, nil
 	}
 
@@ -1038,9 +1039,9 @@ func createGuestUserToken(application *Application, clientSecret string, verifie
 	}
 
 	guestUsername := generateGuestUsername()
-	guestPassword := util.GenerateId()
+	guestPassword := stringutil.GenerateId()
 
-	organization, err := GetOrganization(util.GetId("admin", application.Organization))
+	organization, err := GetOrganization(stringutil.GetId("admin", application.Organization))
 	if err != nil {
 		return nil, &TokenError{
 			Error:            EndpointError,
@@ -1064,7 +1065,7 @@ func createGuestUserToken(application *Application, clientSecret string, verifie
 
 	newUserId, idErr := GenerateIdForNewUser(application)
 	if idErr != nil {
-		newUserId = util.GenerateId()
+		newUserId = stringutil.GenerateId()
 	}
 
 	guestUser := &User{
@@ -1127,7 +1128,7 @@ func createGuestUserToken(application *Application, clientSecret string, verifie
 		Application:   application.Name,
 		Organization:  guestUser.Owner,
 		User:          guestUser.Name,
-		Code:          util.GenerateAuthorizationCode(),
+		Code:          stringutil.GenerateAuthorizationCode(),
 		AccessToken:   accessToken,
 		RefreshToken:  refreshToken,
 		IdToken:       idToken,
@@ -1152,5 +1153,5 @@ func createGuestUserToken(application *Application, clientSecret string, verifie
 
 // generateGuestUsername generates a unique username for guest users.
 func generateGuestUsername() string {
-	return fmt.Sprintf("guest_%s", util.GenerateUUID())
+	return fmt.Sprintf("guest_%s", stringutil.GenerateUUID())
 }

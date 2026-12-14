@@ -24,6 +24,7 @@ import (
 	"strings"
 	"unicode/utf16"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -60,7 +61,7 @@ type AgentCall struct {
 }
 
 func checkAgentA2a(agent *Agent) error {
-	if agent.ProtocolBinding != "" && !util.InSlice(a2aProtocolBindings, agent.ProtocolBinding) {
+	if agent.ProtocolBinding != "" && !stringutil.InSlice(a2aProtocolBindings, agent.ProtocolBinding) {
 		return fmt.Errorf("unknown protocol binding: %s, it must be one of: %s", agent.ProtocolBinding, strings.Join(a2aProtocolBindings, ", "))
 	}
 	ids := map[string]bool{}
@@ -456,7 +457,7 @@ func checkA2aCaller(application *Application, actor *ActClaim, target string) (*
 	}
 	for _, allowed := range agent.AllowedCallers {
 		if !strings.Contains(allowed, "/") {
-			allowed = util.GetId(agent.Owner, allowed)
+			allowed = stringutil.GetId(agent.Owner, allowed)
 		}
 		if caller != "" && allowed == caller {
 			return nil, nil
@@ -507,7 +508,7 @@ func GetAgentCalls(agent *Agent) ([]*AgentCall, error) {
 			Chain:       []string{},
 		}
 		if token.User != "" && token.User != token.Application {
-			call.User = util.GetId(token.Organization, token.User)
+			call.User = stringutil.GetId(token.Organization, token.User)
 		}
 		for actor := token.GetActor(); actor != nil; actor = actor.Act {
 			if actor.Agent != "" {

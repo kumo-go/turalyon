@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
@@ -59,7 +60,7 @@ type McpApproval struct {
 }
 
 func (approval *McpApproval) GetId() string {
-	return util.GetId(approval.Owner, approval.Name)
+	return stringutil.GetId(approval.Owner, approval.Name)
 }
 
 func (approval *McpApproval) isExpired() bool {
@@ -106,7 +107,7 @@ func GetMcpApprovals(owner string, state string) ([]*McpApproval, error) {
 }
 
 func GetMcpApproval(id string) (*McpApproval, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	approval := McpApproval{Owner: owner, Name: name}
 	existed, err := object.GetOrmer().Engine.Get(&approval)
 	if err != nil || !existed {
@@ -158,7 +159,7 @@ func CheckMcpApproval(server *object.Server, caller *McpCaller, tool string, arg
 
 	approval := &McpApproval{
 		Owner:         server.Owner,
-		Name:          util.GenerateId(),
+		Name:          stringutil.GenerateId(),
 		CreatedTime:   now,
 		Server:        server.Name,
 		Tool:          tool,
@@ -205,9 +206,10 @@ func addMcpApprovalRecord(approval *McpApproval, action string, link string, mes
 		"message":   message,
 		"link":      link,
 	}
-	_, userName := util.GetOwnerAndNameFromIdNoCheck(user)
+
+	_, userName := stringutil.GetOwnerAndNameFromIdNoCheck(user)
 	record := &object.Record{
-		Name:         util.GenerateId(),
+		Name:         stringutil.GenerateId(),
 		CreatedTime:  util.GetCurrentTime(),
 		Organization: approval.Owner,
 		User:         userName,
@@ -215,7 +217,7 @@ func addMcpApprovalRecord(approval *McpApproval, action string, link string, mes
 		Method:       "POST",
 		RequestUri:   "/api/" + action,
 		Action:       action,
-		Object:       util.StructToJson(data),
+		Object:       stringutil.StructToJson(data),
 		StatusCode:   200,
 	}
 	util.SafeGoroutine(func() {
@@ -291,7 +293,7 @@ func checkAgentSod(server *object.Server, subject *mcpToolSubject, tool string) 
 	}
 
 	for _, rule := range policy.SodRules {
-		if rule == nil || !util.InSlice(rule.Tools, server.Name+"/"+tool) {
+		if rule == nil || !stringutil.InSlice(rule.Tools, server.Name+"/"+tool) {
 			continue
 		}
 

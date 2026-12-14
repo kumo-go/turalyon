@@ -24,9 +24,9 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/radius/authenticator"
-	"github.com/casdoor/casdoor/util"
 	"layeh.com/radius"
 	"layeh.com/radius/rfc2865"
 	"layeh.com/radius/rfc2866"
@@ -46,7 +46,7 @@ type AccessStateContent struct {
 }
 
 func addAccessState(organization string, username string) string {
-	state := util.GenerateId()
+	state := stringutil.GenerateId()
 
 	stateMapLock.Lock()
 	defer stateMapLock.Unlock()
@@ -175,7 +175,7 @@ func getRadiusOrganization(organization string) string {
 }
 
 func getRadiusEnabledOrganization(organization string) *object.Organization {
-	org, err := object.GetOrganization(util.GetId("admin", organization))
+	org, err := object.GetOrganization(stringutil.GetId("admin", organization))
 	if err != nil {
 		log.Printf("getRadiusEnabledOrganization() failed to get organization: %s, err = %v", organization, err)
 		return nil
@@ -248,7 +248,7 @@ func handleOtpResponse(w radius.ResponseWriter, r *radius.Request, organization 
 		return
 	}
 
-	user, err := object.GetUser(util.GetId(organization, username))
+	user, err := object.GetUser(stringutil.GetId(organization, username))
 	if err != nil || user == nil || user.IsForbidden || user.IsDeleted {
 		w.Write(r.Response(radius.CodeAccessReject))
 		return
@@ -307,7 +307,7 @@ func handleAccountingRequest(w radius.ResponseWriter, r *radius.Request) {
 
 	if strings.Contains(username, "/") {
 		var err error
-		organization, username, err = util.GetOwnerAndNameFromIdWithError(username)
+		organization, username, err = stringutil.GetOwnerAndNameFromIdWithError(username)
 		if err != nil {
 			log.Printf("handleAccountingRequest() failed to parse username, err = %v", err)
 			return

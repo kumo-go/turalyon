@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/server/web/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetEntries
@@ -52,7 +52,7 @@ func (c *ApiController) GetEntries() {
 		return
 	}
 
-	limitInt := util.ParseInt(limit)
+	limitInt := stringutil.ParseInt(limit)
 	count, err := object.GetEntryCount(owner, field, value)
 	if err != nil {
 		c.ResponseError(err.Error())

@@ -26,7 +26,9 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/netutil"
 	"github.com/casdoor/casdoor/libtly/proxy"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/go-jose/go-jose/v4"
 	"github.com/golang-jwt/jwt/v5"
@@ -72,7 +74,7 @@ func fetchFederatedJson(url string, v interface{}, internetOnly bool) error {
 
 	client := proxy.GetHttpClient(url)
 	if internetOnly {
-		client = util.NewInternetOnlyHttpClient(30 * time.Second)
+		client = netutil.NewInternetOnlyHttpClient(30 * time.Second)
 	}
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
@@ -394,7 +396,7 @@ func getFederatedUser(application *Application, credential *FederatedCredential,
 }
 
 func isFederatedUsernameValid(username string) bool {
-	if util.ReUserName.MatchString(username) {
+	if stringutil.ReUserName.MatchString(username) {
 		return true
 	}
 	address, err := mail.ParseAddress(username)
@@ -415,7 +417,7 @@ func addFederatedUser(application *Application, username string, claims jwt.MapC
 		}, nil
 	}
 
-	organization, err := GetOrganization(util.GetId("admin", application.Organization))
+	organization, err := GetOrganization(stringutil.GetId("admin", application.Organization))
 	if err != nil {
 		return nil, nil, err
 	}
@@ -546,7 +548,7 @@ func TestFederatedToken(application *Application, tokenString string, host strin
 	if user != nil {
 		res.User = user.GetId()
 	} else if credential.AutoSignup && !application.IsShared {
-		res.User = util.GetId(application.Organization, username)
+		res.User = stringutil.GetId(application.Organization, username)
 		res.Note = fmt.Sprintf("the user: %s does not exist yet, it is created on the first exchange", username)
 	} else {
 		res.Error = fmt.Sprintf("the user: %s mapped from the token does not exist", username)

@@ -22,14 +22,14 @@ import (
 	"github.com/beego/beego/v2/server/web"
 	"github.com/casdoor/casdoor/libtly/certificate"
 	"github.com/casdoor/casdoor/libtly/proxy"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/stretchr/testify/assert"
 )
 
 func TestGenerateEccKey(t *testing.T) {
 	eccKeyStr := encodeEccKey(generateEccKey())
 	println(eccKeyStr)
-	util.WriteStringToPath(eccKeyStr, "acme_account.key")
+	stringutil.WriteStringToPath(eccKeyStr, "acme_account.key")
 }
 
 func TestGetAcmeClient(t *testing.T) {
@@ -40,7 +40,7 @@ func TestGetAcmeClient(t *testing.T) {
 
 	proxy.InitHttpClient()
 
-	eccKey := util.ReadStringFromPath("acme_account.key")
+	eccKey := stringutil.ReadStringFromPath("acme_account.key")
 	println(eccKey)
 
 	client, err := getAcmeClient("acme2@casbin.org", eccKey, false, true)

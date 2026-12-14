@@ -21,7 +21,7 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/server/web/context"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 // Apple sends the real name only in the "user" field of the first
@@ -58,7 +58,7 @@ func getAppleDisplayName(rawUser string) string {
 		return firstName + lastName
 	}
 
-	if util.IsChinese(firstName) || util.IsChinese(lastName) {
+	if stringutil.IsChinese(firstName) || stringutil.IsChinese(lastName) {
 		return fmt.Sprintf("%s%s", lastName, firstName)
 	}
 	return fmt.Sprintf("%s %s", firstName, lastName)

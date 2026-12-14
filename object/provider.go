@@ -27,6 +27,7 @@ import (
 	"github.com/casdoor/casdoor/idp"
 	"github.com/casdoor/casdoor/libtly/idv"
 	"github.com/casdoor/casdoor/libtly/log"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/pp"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
@@ -266,7 +267,7 @@ func getProvider(owner string, name string) (*Provider, error) {
 }
 
 func GetProvider(id string) (*Provider, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -284,7 +285,7 @@ func GetWechatMiniProgramProvider(application *Application) *Provider {
 }
 
 func UpdateProvider(id string, provider *Provider) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -353,8 +354,8 @@ func UpdateProvider(id string, provider *Provider) (bool, error) {
 	}
 
 	if provider.Type == "Tencent Cloud COS" {
-		provider.Endpoint = util.GetEndPoint(provider.Endpoint)
-		provider.IntranetEndpoint = util.GetEndPoint(provider.IntranetEndpoint)
+		provider.Endpoint = stringutil.GetEndPoint(provider.Endpoint)
+		provider.IntranetEndpoint = stringutil.GetEndPoint(provider.IntranetEndpoint)
 	}
 
 	affected, err := session.Update(provider)
@@ -363,8 +364,8 @@ func UpdateProvider(id string, provider *Provider) (bool, error) {
 	}
 
 	if affected != 0 {
-		refreshLogProviderRuntime(util.GetId(owner, name), provider)
-		stopAuditProvider(util.GetId(owner, name))
+		refreshLogProviderRuntime(stringutil.GetId(owner, name), provider)
+		stopAuditProvider(stringutil.GetId(owner, name))
 	}
 
 	return affected != 0, nil
@@ -372,8 +373,8 @@ func UpdateProvider(id string, provider *Provider) (bool, error) {
 
 func AddProvider(provider *Provider) (bool, error) {
 	if provider.Type == "Tencent Cloud COS" {
-		provider.Endpoint = util.GetEndPoint(provider.Endpoint)
-		provider.IntranetEndpoint = util.GetEndPoint(provider.IntranetEndpoint)
+		provider.Endpoint = stringutil.GetEndPoint(provider.Endpoint)
+		provider.IntranetEndpoint = stringutil.GetEndPoint(provider.IntranetEndpoint)
 	}
 
 	if provider.EmailRegex != "" {
@@ -455,7 +456,7 @@ func GetPaymentProvider(p *Provider) (pp.PaymentProvider, error) {
 	cert := &Cert{}
 	if p.Cert != "" {
 		var err error
-		cert, err = GetCertEx(util.GetId(p.Owner, p.Cert))
+		cert, err = GetCertEx(stringutil.GetId(p.Owner, p.Cert))
 		if err != nil {
 			return nil, err
 		}
@@ -474,7 +475,7 @@ func GetPaymentProvider(p *Provider) (pp.PaymentProvider, error) {
 	} else if typ == "Alipay" {
 		if p.Metadata != "" {
 			// alipay provider store rootCert's name in metadata
-			rootCert, err := GetCertEx(util.GetId(p.Owner, p.Metadata))
+			rootCert, err := GetCertEx(stringutil.GetId(p.Owner, p.Metadata))
 			if err != nil {
 				return nil, err
 			}
@@ -567,7 +568,7 @@ func (p *Provider) GetId() string {
 }
 
 func GetCaptchaProviderByOwnerName(applicationId, lang string) (*Provider, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(applicationId)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(applicationId)
 	if err != nil {
 		return nil, err
 	}
@@ -607,11 +608,11 @@ func GetCaptchaProviderByApplicationObject(application *Application, lang string
 	if providerItem == nil {
 		return nil, nil
 	}
-	return GetCaptchaProviderByOwnerName(util.GetId(providerItem.Provider.Owner, providerItem.Provider.Name), lang)
+	return GetCaptchaProviderByOwnerName(stringutil.GetId(providerItem.Provider.Owner, providerItem.Provider.Name), lang)
 }
 
 func GetFaceIdProviderByOwnerName(applicationId, lang string) (*Provider, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(applicationId)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(applicationId)
 	if err != nil {
 		return nil, err
 	}
@@ -645,14 +646,14 @@ func GetFaceIdProviderByApplication(applicationId, isCurrentProvider, lang strin
 			continue
 		}
 		if provider.Provider.Category == "Face ID" {
-			return GetFaceIdProviderByOwnerName(util.GetId(provider.Provider.Owner, provider.Provider.Name), lang)
+			return GetFaceIdProviderByOwnerName(stringutil.GetId(provider.Provider.Owner, provider.Provider.Name), lang)
 		}
 	}
 	return nil, nil
 }
 
 func GetIdvProviderByOwnerName(applicationId, lang string) (*Provider, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(applicationId)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(applicationId)
 	if err != nil {
 		return nil, err
 	}
@@ -686,7 +687,7 @@ func GetIdvProviderByApplication(applicationId, isCurrentProvider, lang string) 
 			continue
 		}
 		if provider.Provider.Category == "ID Verification" {
-			return GetIdvProviderByOwnerName(util.GetId(provider.Provider.Owner, provider.Provider.Name), lang)
+			return GetIdvProviderByOwnerName(stringutil.GetId(provider.Provider.Owner, provider.Provider.Name), lang)
 		}
 	}
 	return nil, nil
@@ -773,7 +774,7 @@ func FromProviderToIdpInfo(ctx *context.Context, provider *Provider) (*idp.Provi
 	} else if provider.Type == "ADFS" || provider.Type == "AzureAD" || provider.Type == "AzureADB2C" || provider.Type == "Casdoor" || provider.Type == "Okta" || provider.Type == "OIDC" {
 		providerInfo.HostUrl = provider.Domain
 	} else if provider.Type == "Alipay" && provider.Cert != "" {
-		cert, err := GetCertEx(util.GetId(provider.Owner, provider.Cert))
+		cert, err := GetCertEx(stringutil.GetId(provider.Owner, provider.Cert))
 		if err != nil {
 			return nil, fmt.Errorf("failed to load certificate for Alipay provider %s: %w", provider.Name, err)
 		}
@@ -783,7 +784,7 @@ func FromProviderToIdpInfo(ctx *context.Context, provider *Provider) (*idp.Provi
 		providerInfo.ClientSecret = cert.PrivateKey
 		providerInfo.AppCertificate = cert.Certificate
 		if provider.Metadata != "" {
-			rootCert, err := GetCertEx(util.GetId(provider.Owner, provider.Metadata))
+			rootCert, err := GetCertEx(stringutil.GetId(provider.Owner, provider.Metadata))
 			if err != nil {
 				return nil, fmt.Errorf("failed to load root certificate for Alipay provider %s: %w", provider.Name, err)
 			}

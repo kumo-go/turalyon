@@ -14,6 +14,7 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
@@ -113,7 +114,7 @@ func getPrivilegedRequest(owner string, name string) (*PrivilegedRequest, error)
 }
 
 func GetPrivilegedRequest(id string) (*PrivilegedRequest, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -131,14 +132,14 @@ func updateRequestState(request *PrivilegedRequest, fromState string, columns ..
 
 func addPamRecord(owner string, userName string, action string, obj interface{}, failure string) {
 	record := &object.Record{
-		Name:         util.GenerateId(),
+		Name:         stringutil.GenerateId(),
 		CreatedTime:  util.GetCurrentTime(),
 		Organization: owner,
 		User:         userName,
 		Method:       "POST",
 		RequestUri:   "/api/" + action,
 		Action:       action,
-		Object:       util.StructToJson(obj),
+		Object:       stringutil.StructToJson(obj),
 		StatusCode:   200,
 	}
 	if failure != "" {
@@ -240,7 +241,7 @@ func CreatePrivilegedRequest(user *object.User, accountName string, reason strin
 	now := time.Now()
 	request := &PrivilegedRequest{
 		Owner:              user.Owner,
-		Name:               util.GenerateId(),
+		Name:               stringutil.GenerateId(),
 		CreatedTime:        util.GetCurrentTime(),
 		UpdatedTime:        util.GetCurrentTime(),
 		Requester:          user.Name,
@@ -298,8 +299,8 @@ func addUserToPamRole(request *PrivilegedRequest, lang string) error {
 	if role == nil {
 		return fmt.Errorf(i18n.Translate(lang, "pam:The role: %s does not exist in the organization"), request.Role)
 	}
-	userId := util.GetId(request.Owner, request.Requester)
-	if util.InSlice(role.Users, userId) {
+	userId := stringutil.GetId(request.Owner, request.Requester)
+	if stringutil.InSlice(role.Users, userId) {
 		request.RoleAdded = false
 		return nil
 	}
@@ -323,7 +324,7 @@ func removeUserFromPamRole(request *PrivilegedRequest) {
 	if err != nil {
 		failure = err.Error()
 	} else if role != nil {
-		userId := util.GetId(request.Owner, request.Requester)
+		userId := stringutil.GetId(request.Owner, request.Requester)
 		users := []string{}
 		for _, user := range role.Users {
 			if user != userId {
@@ -339,7 +340,7 @@ func removeUserFromPamRole(request *PrivilegedRequest) {
 	if failure != "" {
 		logs.Error("failed to take the user: %s out of the role: %s of the privileged request: %s: %s", request.Requester, request.Role, request.GetId(), failure)
 	}
-	addPamRecord(request.Owner, request.Requester, "remove-privileged-role", map[string]string{"request": request.GetId(), "role": util.GetId(request.Owner, request.Role), "user": util.GetId(request.Owner, request.Requester)}, failure)
+	addPamRecord(request.Owner, request.Requester, "remove-privileged-role", map[string]string{"request": request.GetId(), "role": stringutil.GetId(request.Owner, request.Role), "user": stringutil.GetId(request.Owner, request.Requester)}, failure)
 }
 
 // DecidePrivilegedRequest approves or rejects a pending request, by one of its approvers other than the requester

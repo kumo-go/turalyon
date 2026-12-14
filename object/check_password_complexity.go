@@ -19,7 +19,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/i18n"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 type ValidatorFunc func(password string, lang string) string
@@ -95,7 +95,7 @@ func checkPasswordComplexity(password string, options []string, lang string) str
 		checkerFunc, ok := checkers[option]
 		if ok {
 			errorMsg := checkerFunc(password, lang)
-			if errorMsg != "" && !util.InSlice(errorMsgs, errorMsg) {
+			if errorMsg != "" && !stringutil.InSlice(errorMsgs, errorMsg) {
 				errorMsgs = append(errorMsgs, errorMsg)
 			}
 		}

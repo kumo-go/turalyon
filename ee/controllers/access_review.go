@@ -14,8 +14,8 @@ import (
 	"github.com/casdoor/casdoor/controllers"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // isAdminOfOwner tells whether the current user administers the organization: a global admin or an admin of it
@@ -32,7 +32,7 @@ func (c *ApiController) requireAccessReview() (*ee.AccessReview, bool) {
 		return nil, false
 	}
 	id := c.Ctx.Input.Query("id")
-	owner, _, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, _, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		c.ResponseError(err.Error())
 		return nil, false
@@ -73,7 +73,7 @@ func (c *ApiController) GetAccessReviews() {
 	if !ok {
 		return
 	}
-	limit := util.ParseInt(c.Ctx.Input.Query("pageSize"))
+	limit := stringutil.ParseInt(c.Ctx.Input.Query("pageSize"))
 	if limit <= 0 || limit > 500 {
 		limit = 100
 	}
@@ -282,7 +282,7 @@ func (c *ApiController) GetAccessReviewItems() {
 	if !ok {
 		return
 	}
-	review, err := ee.GetAccessReview(util.GetId(owner, c.Ctx.Input.Query("review")))
+	review, err := ee.GetAccessReview(stringutil.GetId(owner, c.Ctx.Input.Query("review")))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -291,7 +291,7 @@ func (c *ApiController) GetAccessReviewItems() {
 		c.ResponseOk([]*ee.AccessReviewItem{})
 		return
 	}
-	round := util.ParseInt(c.Ctx.Input.Query("round"))
+	round := stringutil.ParseInt(c.Ctx.Input.Query("round"))
 	if round <= 0 {
 		round = review.Round
 	}
@@ -316,7 +316,7 @@ func (c *ApiController) ExportAccessReview() {
 	if !ok {
 		return
 	}
-	round := util.ParseInt(c.Ctx.Input.Query("round"))
+	round := stringutil.ParseInt(c.Ctx.Input.Query("round"))
 	if round <= 0 || round > review.Round {
 		round = review.Round
 	}
@@ -325,6 +325,7 @@ func (c *ApiController) ExportAccessReview() {
 		c.ResponseError(err.Error())
 		return
 	}
+
 	c.Ctx.Output.Header("Content-Type", "text/csv; charset=utf-8")
 	c.Ctx.Output.Header("Content-Disposition", fmt.Sprintf("attachment; filename=\"access-review-%s-%s-round-%d.csv\"", review.Owner, review.Name, round))
 	err = c.Ctx.Output.Body(data)

@@ -22,8 +22,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/netutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 const (
@@ -162,7 +162,7 @@ func getCasPgtCallbackClient(applicationId string) *http.Client {
 	if err == nil && application != nil && application.Organization == "built-in" {
 		return &http.Client{Timeout: 10 * time.Second}
 	}
-	return util.NewInternetOnlyHttpClient(10 * time.Second)
+	return netutil.NewInternetOnlyHttpClient(10 * time.Second)
 }
 
 func sendCasPgtCallback(request *http.Request, applicationId string) error {

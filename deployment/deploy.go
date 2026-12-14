@@ -21,6 +21,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/storage"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/casdoor/oss"
@@ -29,7 +30,7 @@ import (
 func deployStaticFiles(provider *object.Provider) {
 	certificate := ""
 	if provider.Category == "Storage" && provider.Type == "Casdoor" {
-		cert, err := object.GetCertEx(util.GetId(provider.Owner, provider.Cert))
+		cert, err := object.GetCertEx(stringutil.GetId(provider.Owner, provider.Cert))
 		if err != nil {
 			panic(err)
 		}
@@ -76,9 +77,9 @@ func uploadFolder(storageProvider oss.StorageInterface) {
 
 func updateHtml(domainPath string) {
 	htmlPath := "../web/build/index.html"
-	html := util.ReadStringFromPath(htmlPath)
+	html := stringutil.ReadStringFromPath(htmlPath)
 	html = strings.Replace(html, fmt.Sprintf("\"/%s/", buildAssetsDir), fmt.Sprintf("\"%s%s/", domainPath, buildAssetsDir), -1)
-	util.WriteStringToPath(html, htmlPath)
+	stringutil.WriteStringToPath(html, htmlPath)
 
 	fmt.Printf("Updated HTML to [%s]\n", html)
 }

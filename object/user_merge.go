@@ -20,7 +20,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/i18n"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/core"
 	"github.com/xorm-io/xorm/names"
 )
@@ -147,10 +147,11 @@ func MergeUser(from *User, into *User) error {
 	}
 	merged := GetMergedUsers(into)
 	for _, name := range append(GetMergedUsers(from), from.Name) {
-		if name != into.Name && !util.InSlice(merged, name) {
+		if name != into.Name && !stringutil.InSlice(merged, name) {
 			merged = append(merged, name)
 		}
 	}
+
 	setUserProperty(into, UserPropertiesMergedUsers, strings.Join(merged, ","))
 	columns = append(columns, "properties")
 

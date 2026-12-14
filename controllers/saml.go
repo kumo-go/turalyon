@@ -21,8 +21,8 @@ import (
 	"net/http"
 	"net/url"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 func (c *ApiController) GetSamlMeta() {
@@ -84,12 +84,13 @@ func (c *ApiController) HandleSamlRedirect() {
 // @Success 200 {object} controllers.Response The Response object
 // @router /saml/logout/:owner/:application [get,post]
 func (c *ApiController) HandleSamlLogout() {
-	applicationId := util.GetId(c.Ctx.Input.Param(":owner"), c.Ctx.Input.Param(":application"))
+	applicationId := stringutil.GetId(c.Ctx.Input.Param(":owner"), c.Ctx.Input.Param(":application"))
 	application, err := object.GetApplication(applicationId)
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
 	}
+
 	if application == nil {
 		c.ResponseError(fmt.Sprintf(c.T("saml:Application %s not found"), applicationId))
 		return

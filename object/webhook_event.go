@@ -17,6 +17,7 @@ package object
 import (
 	"fmt"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 	"github.com/xorm-io/xorm"
@@ -62,7 +63,7 @@ type WebhookEvent struct {
 }
 
 func GetWebhookEvent(id string) (*WebhookEvent, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -108,13 +109,13 @@ func getWebhookEventSession(owner, organization, webhook string, state WebhookEv
 		session = session.Limit(limit)
 	}
 
-	if sortField == "" || sortOrder == "" || !util.FilterField(sortField) {
+	if sortField == "" || sortOrder == "" || !stringutil.FilterField(sortField) {
 		sortField = "created_time"
 	}
 	if sortOrder == "ascend" {
-		session = session.Asc(util.CamelToSnakeCase(sortField))
+		session = session.Asc(stringutil.CamelToSnakeCase(sortField))
 	} else {
-		session = session.Desc(util.CamelToSnakeCase(sortField))
+		session = session.Desc(stringutil.CamelToSnakeCase(sortField))
 	}
 
 	return session
@@ -175,7 +176,7 @@ func GetPendingWebhookEvents(limit int, excludedWebhooks []string) ([]*WebhookEv
 
 func AddWebhookEvent(event *WebhookEvent) (bool, error) {
 	if event.Name == "" {
-		event.Name = util.GenerateId()
+		event.Name = stringutil.GenerateId()
 	}
 	if event.CreatedTime == "" {
 		event.CreatedTime = util.GetCurrentTime()
@@ -196,7 +197,7 @@ func AddWebhookEvent(event *WebhookEvent) (bool, error) {
 }
 
 func UpdateWebhookEvent(id string, event *WebhookEvent) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -260,20 +261,20 @@ func CreateWebhookEventFromRecord(webhook *Webhook, record *Record, extendedUser
 
 	event := &WebhookEvent{
 		Owner:        webhook.Owner,
-		Name:         util.GenerateId(),
+		Name:         stringutil.GenerateId(),
 		CreatedTime:  util.GetCurrentTime(),
 		UpdatedTime:  util.GetCurrentTime(),
 		Webhook:      webhook.GetId(),
 		Organization: record.Organization,
 		EventType:    record.Action,
 		State:        WebhookEventStatusPending,
-		Payload:      util.StructToJson(record),
+		Payload:      stringutil.StructToJson(record),
 		AttemptCount: 0,
 		MaxRetries:   maxRetries,
 	}
 
 	if extendedUser != nil {
-		event.ExtendedUser = util.StructToJson(extendedUser)
+		event.ExtendedUser = stringutil.StructToJson(extendedUser)
 	}
 
 	_, err := AddWebhookEvent(event)

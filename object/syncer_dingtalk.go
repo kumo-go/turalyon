@@ -24,6 +24,7 @@ import (
 	"net/url"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -427,7 +428,7 @@ func (p *DingtalkSyncerProvider) getDingtalkUserFieldValue(dingtalkUser *Dingtal
 		return dingtalkUser.JobNumber
 	case "active":
 		// Invert the boolean because active=true means NOT forbidden
-		return util.BoolToString(!dingtalkUser.Active)
+		return stringutil.BoolToString(!dingtalkUser.Active)
 	default:
 		return ""
 	}
@@ -525,7 +526,7 @@ func getDingtalkGroupName(deptId int64) string {
 // department. User.Groups holds full group IDs, so a bare department ID would not match
 // any group and the membership would be silently dropped by the group and permission APIs.
 func (p *DingtalkSyncerProvider) getDingtalkGroupId(deptId int64) string {
-	return util.GetId(p.Syncer.Organization, getDingtalkGroupName(deptId))
+	return stringutil.GetId(p.Syncer.Organization, getDingtalkGroupName(deptId))
 }
 
 // dingtalkDepartmentToOriginalGroup converts DingTalk department to Casdoor OriginalGroup

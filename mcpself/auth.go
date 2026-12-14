@@ -21,8 +21,8 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // SessionData represents session metadata
@@ -64,7 +64,7 @@ func (c *McpController) GetSessionData() *SessionData {
 	}
 
 	sessionData := &SessionData{}
-	err := util.JsonToStruct(session.(string), sessionData)
+	err := stringutil.JsonToStruct(session.(string), sessionData)
 	if err != nil {
 		return nil
 	}
@@ -168,7 +168,7 @@ func (c *McpController) GetClaimsFromToken() *object.Claims {
 		return nil
 	}
 
-	application, err := object.GetApplication(util.GetId(token.Owner, token.Application))
+	application, err := object.GetApplication(stringutil.GetId(token.Owner, token.Application))
 	if err != nil || application == nil {
 		return nil
 	}

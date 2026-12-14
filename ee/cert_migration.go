@@ -13,6 +13,7 @@ import (
 
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
@@ -41,7 +42,7 @@ type CertMigration struct {
 var migrationTargets = []string{"RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512"}
 
 func isMigrationTarget(alg string) bool {
-	return object.IsPqcAlgorithm(alg) || util.InSlice(migrationTargets, alg)
+	return object.IsPqcAlgorithm(alg) || stringutil.InSlice(migrationTargets, alg)
 }
 
 // getApplicationsSignedByCert lists the applications whose tokens a cert signs: those naming it, and for

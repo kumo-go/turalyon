@@ -24,7 +24,7 @@ import (
 
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 func getProviderMap(owner string) (m map[string]*Provider, err error) {
@@ -444,7 +444,7 @@ func GetAllowedApplications(applications []*Application, userId string, lang str
 		}
 
 		// same tag rule as the login check in controllers/auth.go
-		if len(application.Tags) > 0 && !util.HasTagInSlice(application.Tags, user.Tag) {
+		if len(application.Tags) > 0 && !stringutil.HasTagInSlice(application.Tags, user.Tag) {
 			continue
 		}
 
@@ -806,11 +806,11 @@ func (application *Application) IsExternalUser(user *User) bool {
 	if user.Owner == application.Organization {
 		return false
 	}
-	if util.InSlice(application.ExternalUsers, user.GetId()) {
+	if stringutil.InSlice(application.ExternalUsers, user.GetId()) {
 		return true
 	}
 	for _, group := range user.Groups {
-		if util.InSlice(application.ExternalGroups, group) {
+		if stringutil.InSlice(application.ExternalGroups, group) {
 			return true
 		}
 	}

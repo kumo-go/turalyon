@@ -22,6 +22,7 @@ import (
 	"github.com/beego/beego/v2/core/utils/pagination"
 	"github.com/casdoor/casdoor/captcha"
 	"github.com/casdoor/casdoor/form"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -82,7 +83,7 @@ func (c *ApiController) GetVerifications() {
 
 		c.ResponseOk(payments)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetVerificationCount(organization, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -236,7 +237,7 @@ func (c *ApiController) SendVerificationCode() {
 		}
 	}
 
-	organization, err := object.GetOrganization(util.GetId(application.Owner, application.Organization))
+	organization, err := object.GetOrganization(stringutil.GetId(application.Owner, application.Organization))
 	if err != nil {
 		c.ResponseError(c.T(err.Error()))
 		return
@@ -252,7 +253,7 @@ func (c *ApiController) SendVerificationCode() {
 	// checkUser != "", means method is ForgetVerification
 	if vform.CheckUser != "" {
 		owner := application.Organization
-		user, err = object.GetUser(util.GetId(owner, vform.CheckUser))
+		user, err = object.GetUser(stringutil.GetId(owner, vform.CheckUser))
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
@@ -278,7 +279,7 @@ func (c *ApiController) SendVerificationCode() {
 	} else if vform.Method == LoginVerification || vform.Method == MagicLinkVerification {
 		// For login verification, try to find user by email/phone for CAPTCHA check
 		// This is a preliminary lookup; the actual validation happens later in the switch statement
-		if vform.Type == object.VerifyTypeEmail && util.IsEmailValid(vform.Dest) {
+		if vform.Type == object.VerifyTypeEmail && stringutil.IsEmailValid(vform.Dest) {
 			user, err = getUserByEmail(organization.Name, vform.Dest)
 			if err != nil {
 				c.ResponseError(err.Error())
@@ -352,7 +353,7 @@ func (c *ApiController) SendVerificationCode() {
 
 	switch vform.Type {
 	case object.VerifyTypeEmail:
-		if !util.IsEmailValid(vform.Dest) {
+		if !stringutil.IsEmailValid(vform.Dest) {
 			c.ResponseError(c.T("check:Email is invalid"))
 			return
 		}
@@ -375,7 +376,7 @@ func (c *ApiController) SendVerificationCode() {
 		}
 
 		if vform.Method == LoginVerification || vform.Method == ForgetVerification {
-			if user != nil && util.GetMaskedEmail(user.Email) == vform.Dest {
+			if user != nil && stringutil.GetMaskedEmail(user.Email) == vform.Dest {
 				vform.Dest = user.Email
 			}
 
@@ -454,7 +455,7 @@ func (c *ApiController) SendVerificationCode() {
 				return
 			}
 			mfaProps := c.getMfaAuthProps(user, object.EmailType)
-			if util.GetMaskedEmail(mfaProps.Secret) == vform.Dest {
+			if stringutil.GetMaskedEmail(mfaProps.Secret) == vform.Dest {
 				vform.Dest = mfaProps.Secret
 			}
 		}
@@ -484,7 +485,7 @@ func (c *ApiController) SendVerificationCode() {
 		}
 	case object.VerifyTypePhone:
 		if vform.Method == SignupVerification {
-			phone, countryCode, _ := util.GetNormalizedPhone(vform.Dest, vform.CountryCode)
+			phone, countryCode, _ := stringutil.GetNormalizedPhone(vform.Dest, vform.CountryCode)
 			if object.HasUserByPhoneAndCountryCode(organization.Name, phone, countryCode) {
 				c.ResponseError(c.T("check:Phone already exists"))
 				return
@@ -492,7 +493,7 @@ func (c *ApiController) SendVerificationCode() {
 		}
 
 		if vform.Method == LoginVerification || vform.Method == ForgetVerification {
-			if user != nil && util.GetMaskedPhone(user.Phone) == vform.Dest {
+			if user != nil && stringutil.GetMaskedPhone(user.Phone) == vform.Dest {
 				vform.Dest = user.Phone
 			}
 
@@ -539,7 +540,7 @@ func (c *ApiController) SendVerificationCode() {
 				return
 			}
 			mfaProps := c.getMfaAuthProps(user, object.SmsType)
-			if util.GetMaskedPhone(mfaProps.Secret) == vform.Dest {
+			if stringutil.GetMaskedPhone(mfaProps.Secret) == vform.Dest {
 				vform.Dest = mfaProps.Secret
 			}
 
@@ -557,7 +558,7 @@ func (c *ApiController) SendVerificationCode() {
 			return
 		}
 
-		if phone, ok := util.GetE164Number(vform.Dest, vform.CountryCode); !ok {
+		if phone, ok := stringutil.GetE164Number(vform.Dest, vform.CountryCode); !ok {
 			c.ResponseError(fmt.Sprintf(c.T("verification:Phone number is invalid in your region %s"), vform.CountryCode))
 			return
 		} else {
@@ -641,7 +642,7 @@ func (c *ApiController) ResetEmailOrPhone() {
 	dest := c.Ctx.Request.Form.Get("dest")
 	code := c.Ctx.Request.Form.Get("code")
 
-	if util.IsStringsEmpty(destType, dest, code) {
+	if stringutil.IsStringsEmpty(destType, dest, code) {
 		c.ResponseError(c.T("general:Missing parameter"))
 		return
 	}
@@ -655,7 +656,7 @@ func (c *ApiController) ResetEmailOrPhone() {
 
 	countryCode := user.GetCountryCode(c.Ctx.Request.Form.Get("countryCode"))
 	if destType == object.VerifyTypePhone {
-		normalizedPhone, normalizedCountryCode, isValid := util.GetNormalizedPhone(dest, countryCode)
+		normalizedPhone, normalizedCountryCode, isValid := stringutil.GetNormalizedPhone(dest, countryCode)
 		if !isValid {
 			c.ResponseError(fmt.Sprintf(c.T("verification:Phone number is invalid in your region %s"), countryCode))
 			return
@@ -682,7 +683,7 @@ func (c *ApiController) ResetEmailOrPhone() {
 				return
 			}
 		}
-		if checkDest, ok = util.GetE164Number(dest, countryCode); !ok {
+		if checkDest, ok = stringutil.GetE164Number(dest, countryCode); !ok {
 			c.ResponseError(fmt.Sprintf(c.T("verification:Phone number is invalid in your region %s"), countryCode))
 			return
 		}
@@ -773,12 +774,12 @@ func (c *ApiController) VerifyCode() {
 
 	var checkDest string
 	if strings.Contains(authForm.Username, "@") {
-		if user != nil && util.GetMaskedEmail(user.Email) == authForm.Username {
+		if user != nil && stringutil.GetMaskedEmail(user.Email) == authForm.Username {
 			authForm.Username = user.Email
 		}
 		checkDest = authForm.Username
 	} else {
-		if user != nil && util.GetMaskedPhone(user.Phone) == authForm.Username {
+		if user != nil && stringutil.GetMaskedPhone(user.Phone) == authForm.Username {
 			authForm.Username = user.Phone
 		}
 	}
@@ -787,7 +788,7 @@ func (c *ApiController) VerifyCode() {
 	// in different countries sharing the same local number are distinguished correctly.
 	lookupUsername := authForm.Username
 	if !strings.Contains(authForm.Username, "@") && authForm.CountryCode != "" {
-		if e164, ok := util.GetE164Number(authForm.Username, authForm.CountryCode); ok {
+		if e164, ok := stringutil.GetE164Number(authForm.Username, authForm.CountryCode); ok {
 			lookupUsername = e164
 		}
 	}
@@ -796,7 +797,7 @@ func (c *ApiController) VerifyCode() {
 		c.ResponseError(err.Error())
 		return
 	} else if user == nil {
-		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(authForm.Organization, authForm.Username)))
+		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(authForm.Organization, authForm.Username)))
 		return
 	}
 
@@ -804,14 +805,14 @@ func (c *ApiController) VerifyCode() {
 	if verificationCodeType == object.VerifyTypePhone {
 		authForm.CountryCode = user.GetCountryCode(authForm.CountryCode)
 		var ok bool
-		if checkDest, ok = util.GetE164Number(authForm.Username, authForm.CountryCode); !ok {
+		if checkDest, ok = stringutil.GetE164Number(authForm.Username, authForm.CountryCode); !ok {
 			c.ResponseError(fmt.Sprintf(c.T("verification:Phone number is invalid in your region %s"), authForm.CountryCode))
 			return
 		}
 	}
 
 	if !object.IsUserVerifyDest(user, checkDest, authForm.CountryCode) {
-		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(authForm.Organization, authForm.Username)))
+		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(authForm.Organization, authForm.Username)))
 		return
 	}
 

@@ -20,8 +20,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // how long a tool waits for a migration run before it tells the agent to look again with get_migration
@@ -68,8 +68,9 @@ func (args *MigrationArgs) UnmarshalJSON(data []byte) error {
 	args.Organization = get("organization", "owner")
 	args.Name = get("name", "migration")
 	if id := get("id"); args.Name == "" && id != "" {
-		_, args.Name = util.GetOwnerAndNameFromIdNoCheck(id)
+		_, args.Name = stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	}
+
 	args.DisplayName = get("displayName", "display_name")
 	args.Action = get("action", "plugin", "importAction", "import_action")
 	args.Host = get("host", "domain")
@@ -233,14 +234,14 @@ func getMigrationsText(organization string) (string, error) {
 	if len(actions) == 0 {
 		result.Note = fmt.Sprintf("No import action is installed in the organization: %s. An admin installs one in the Casdoor admin console under Identity > Marketplace, such as Auth0 Migration (auth0-migration) or Keycloak Migration (keycloak-migration).", organization)
 	}
-	return util.StructToJsonFormatted(result), nil
+	return stringutil.StructToJsonFormatted(result), nil
 }
 
 func getOrganizationMigration(organization string, name string) (*object.Migration, error) {
 	if name == "" {
 		return nil, fmt.Errorf("the name of the migration is required, see get_migrations")
 	}
-	migration, err := object.GetMigrationByOrganization(util.GetId("admin", name), organization)
+	migration, err := object.GetMigrationByOrganization(stringutil.GetId("admin", name), organization)
 	if err != nil {
 		return nil, err
 	}
@@ -296,7 +297,7 @@ func (c *McpController) planMigration(args MigrationArgs) (string, error) {
 		name = fmt.Sprintf("%s-%s", args.Organization, actionName)
 	}
 
-	migration, err := object.GetMigration(util.GetId("admin", name))
+	migration, err := object.GetMigration(stringutil.GetId("admin", name))
 	if err != nil {
 		return "", err
 	}

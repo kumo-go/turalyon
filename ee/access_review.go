@@ -18,6 +18,7 @@ import (
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/robfig/cron/v3"
@@ -156,7 +157,7 @@ func getAccessReview(owner string, name string) (*AccessReview, error) {
 
 // GetAccessReview returns the campaign with the progress of its current round
 func GetAccessReview(id string) (*AccessReview, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -204,7 +205,7 @@ func ValidateAccessReview(review *AccessReview, lang string) error {
 		return errors.New(i18n.Translate(lang, "enterprise:Choose what the access review covers"))
 	}
 	for _, entitlementType := range review.EntitlementTypes {
-		if !util.InSlice(entitlementTypes, entitlementType) {
+		if !stringutil.InSlice(entitlementTypes, entitlementType) {
 			return fmt.Errorf("unknown entitlement type: %s", entitlementType)
 		}
 	}
@@ -220,7 +221,7 @@ func ValidateAccessReview(review *AccessReview, lang string) error {
 			return err
 		}
 		if user == nil {
-			return fmt.Errorf(i18n.Translate(lang, "general:The user: %s doesn't exist"), util.GetId(review.Owner, reviewer))
+			return fmt.Errorf(i18n.Translate(lang, "general:The user: %s doesn't exist"), stringutil.GetId(review.Owner, reviewer))
 		}
 	}
 	if review.DurationDays <= 0 || review.DurationDays > 365 {
@@ -250,7 +251,7 @@ func AddAccessReview(review *AccessReview, lang string) (bool, error) {
 
 // UpdateAccessReview changes the settings of a campaign that isn't running, its state and rounds stay as they are
 func UpdateAccessReview(id string, review *AccessReview, lang string) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -313,7 +314,7 @@ type reviewerResolver struct {
 
 func normalizeUserName(owner string, name string) string {
 	if strings.Contains(name, "/") {
-		userOwner, userName := util.GetOwnerAndNameFromIdNoCheck(name)
+		userOwner, userName := stringutil.GetOwnerAndNameFromIdNoCheck(name)
 		if userOwner != owner {
 			return ""
 		}
@@ -361,7 +362,7 @@ func (r *reviewerResolver) resolve(user *object.User, userName string, entitleme
 			}
 		} else if user != nil {
 			for _, group := range user.Groups {
-				groupOwner, name := util.GetOwnerAndNameFromIdNoCheck(group)
+				groupOwner, name := stringutil.GetOwnerAndNameFromIdNoCheck(group)
 				if groupOwner != r.review.Owner {
 					continue
 				}
@@ -412,9 +413,10 @@ func buildAccessReviewItems(review *AccessReview, round int) ([]*AccessReviewIte
 		if user != nil {
 			userDisplayName = user.DisplayName
 		}
+
 		items = append(items, &AccessReviewItem{
 			Owner:                  review.Owner,
-			Name:                   util.GenerateId(),
+			Name:                   stringutil.GenerateId(),
 			CreatedTime:            now,
 			Review:                 review.Name,
 			Round:                  round,
@@ -429,7 +431,7 @@ func buildAccessReviewItems(review *AccessReview, round int) ([]*AccessReviewIte
 	}
 	addUserIds := func(userIds []string, entitlementType string, entitlement string, displayName string) {
 		for _, userId := range userIds {
-			owner, name := util.GetOwnerAndNameFromIdNoCheck(userId)
+			owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(userId)
 			if owner != review.Owner || name == "" || isWildcardEntry(userId) {
 				continue
 			}
@@ -437,26 +439,26 @@ func buildAccessReviewItems(review *AccessReview, round int) ([]*AccessReviewIte
 		}
 	}
 
-	if util.InSlice(review.EntitlementTypes, EntitlementTypeRole) {
+	if stringutil.InSlice(review.EntitlementTypes, EntitlementTypeRole) {
 		roles, err := object.GetRoles(review.Owner)
 		if err != nil {
 			return nil, err
 		}
 		for _, role := range roles {
-			if len(review.Roles) == 0 || util.InSlice(review.Roles, role.Name) {
+			if len(review.Roles) == 0 || stringutil.InSlice(review.Roles, role.Name) {
 				addUserIds(role.Users, EntitlementTypeRole, role.GetId(), role.DisplayName)
 			}
 		}
 	}
 
-	if util.InSlice(review.EntitlementTypes, EntitlementTypeGroup) {
+	if stringutil.InSlice(review.EntitlementTypes, EntitlementTypeGroup) {
 		for _, user := range users {
 			for _, groupId := range user.Groups {
-				groupOwner, groupName := util.GetOwnerAndNameFromIdNoCheck(groupId)
+				groupOwner, groupName := stringutil.GetOwnerAndNameFromIdNoCheck(groupId)
 				if !strings.Contains(groupId, "/") {
 					groupOwner, groupName = review.Owner, groupId
 				}
-				if groupOwner != review.Owner || (len(review.Groups) > 0 && !util.InSlice(review.Groups, groupName)) {
+				if groupOwner != review.Owner || (len(review.Groups) > 0 && !stringutil.InSlice(review.Groups, groupName)) {
 					continue
 				}
 				displayName := ""
@@ -468,7 +470,7 @@ func buildAccessReviewItems(review *AccessReview, round int) ([]*AccessReviewIte
 		}
 	}
 
-	if util.InSlice(review.EntitlementTypes, EntitlementTypePermission) || util.InSlice(review.EntitlementTypes, EntitlementTypeApplication) {
+	if stringutil.InSlice(review.EntitlementTypes, EntitlementTypePermission) || stringutil.InSlice(review.EntitlementTypes, EntitlementTypeApplication) {
 		permissions, err := object.GetPermissions(review.Owner)
 		if err != nil {
 			return nil, err
@@ -478,7 +480,7 @@ func buildAccessReviewItems(review *AccessReview, round int) ([]*AccessReviewIte
 			if permission.ResourceType == "Application" {
 				entitlementType = EntitlementTypeApplication
 			}
-			if !util.InSlice(review.EntitlementTypes, entitlementType) || (len(review.Permissions) > 0 && !util.InSlice(review.Permissions, permission.Name)) {
+			if !stringutil.InSlice(review.EntitlementTypes, entitlementType) || (len(review.Permissions) > 0 && !stringutil.InSlice(review.Permissions, permission.Name)) {
 				continue
 			}
 			addUserIds(permission.Users, entitlementType, permission.GetId(), permission.DisplayName)
@@ -613,17 +615,17 @@ func ApplyAccessReview(review *AccessReview, actor string) (*AccessReviewApplyRe
 }
 
 func revokeAccessReviewItem(item *AccessReviewItem) (string, error) {
-	userId := util.GetId(item.Owner, item.User)
+	userId := stringutil.GetId(item.Owner, item.User)
 	switch item.EntitlementType {
 	case EntitlementTypeRole:
 		role, err := object.GetRole(item.Entitlement)
 		if err != nil {
 			return "", err
 		}
-		if role == nil || !util.InSlice(role.Users, userId) {
+		if role == nil || !stringutil.InSlice(role.Users, userId) {
 			return "not held any more", nil
 		}
-		role.Users = util.DeleteVal(append([]string{}, role.Users...), userId)
+		role.Users = stringutil.DeleteVal(append([]string{}, role.Users...), userId)
 		_, err = object.UpdateRole(item.Entitlement, role, true, "en")
 		if err != nil {
 			return "", err
@@ -633,7 +635,7 @@ func revokeAccessReviewItem(item *AccessReviewItem) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		if user == nil || !util.InSlice(user.Groups, item.Entitlement) {
+		if user == nil || !stringutil.InSlice(user.Groups, item.Entitlement) {
 			return "not held any more", nil
 		}
 		_, err = object.DeleteGroupForUser(userId, item.Entitlement)
@@ -645,10 +647,10 @@ func revokeAccessReviewItem(item *AccessReviewItem) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		if permission == nil || !util.InSlice(permission.Users, userId) {
+		if permission == nil || !stringutil.InSlice(permission.Users, userId) {
 			return "not held any more", nil
 		}
-		permission.Users = util.DeleteVal(append([]string{}, permission.Users...), userId)
+		permission.Users = stringutil.DeleteVal(append([]string{}, permission.Users...), userId)
 		_, err = object.UpdatePermission(item.Entitlement, permission)
 		if err != nil {
 			return "", err
@@ -665,17 +667,17 @@ func writeAccessReviewRecord(review *AccessReview, item *AccessReviewItem, actor
 		user = AccessReviewDeadlineDecider
 	}
 	record := &object.Record{
-		Name:         util.GenerateId(),
+		Name:         stringutil.GenerateId(),
 		CreatedTime:  util.GetCurrentTime(),
 		Organization: review.Owner,
 		User:         user,
 		Method:       "POST",
 		RequestUri:   "/api/apply-access-review?id=" + review.GetId(),
 		Action:       "apply-access-review",
-		Object: util.StructToJson(map[string]interface{}{
+		Object: stringutil.StructToJson(map[string]interface{}{
 			"review":          review.GetId(),
 			"round":           item.Round,
-			"user":            util.GetId(item.Owner, item.User),
+			"user":            stringutil.GetId(item.Owner, item.User),
 			"entitlementType": item.EntitlementType,
 			"entitlement":     item.Entitlement,
 			"decision":        item.Decision,

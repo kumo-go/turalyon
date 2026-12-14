@@ -17,7 +17,7 @@ package object
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -93,7 +93,7 @@ func getProduct(owner string, name string) (*Product, error) {
 }
 
 func GetProduct(id string) (*Product, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -132,7 +132,7 @@ func UpdateProductStock(productInfos []ProductInfo) error {
 }
 
 func UpdateProduct(id string, product *Product) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -260,7 +260,7 @@ func (product *Product) getProvider(providerName string) (*Provider, error) {
 }
 
 func BuyProduct(id string, user *User, providerName, pricingName, planName, host, paymentEnv string, customPrice float64, lang string, couponCode string) (payment *Payment, attachInfo map[string]interface{}, err error) {
-	owner, productName, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, productName, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -303,7 +303,7 @@ func ExtendProductWithProviders(product *Product) error {
 func CreateProductForPlan(plan *Plan) *Product {
 	product := &Product{
 		Owner:       plan.Owner,
-		Name:        fmt.Sprintf("product_%v", util.GetRandomName()),
+		Name:        fmt.Sprintf("product_%v", stringutil.GetRandomName()),
 		DisplayName: fmt.Sprintf("Product for Plan %v/%v/%v", plan.Name, plan.DisplayName, plan.Period),
 		CreatedTime: plan.CreatedTime,
 

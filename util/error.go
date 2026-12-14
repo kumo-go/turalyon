@@ -18,6 +18,8 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 var (
@@ -47,10 +49,10 @@ func GetReadableError(error string) string {
 			column := dataTooLongErrorRegex.FindStringSubmatch(text)[1]
 			if GetColumnMaxLength != nil {
 				if maxLength := GetColumnMaxLength(column); maxLength > 0 {
-					return fmt.Sprintf("the value of the field \"%s\" is too long, it can have at most %d characters", SnakeToCamel(column), maxLength)
+					return fmt.Sprintf("the value of the field \"%s\" is too long, it can have at most %d characters", stringutil.SnakeToCamel(column), maxLength)
 				}
 			}
-			return fmt.Sprintf("the value of the field \"%s\" is too long", SnakeToCamel(column))
+			return fmt.Sprintf("the value of the field \"%s\" is too long", stringutil.SnakeToCamel(column))
 		})
 	}
 

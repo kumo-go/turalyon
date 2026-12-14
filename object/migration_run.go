@@ -24,6 +24,7 @@ import (
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/action"
 	"github.com/casdoor/casdoor/libtly/cred"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -72,7 +73,7 @@ func isMigrationRunning(migration *Migration) bool {
 
 // StartMigration checks the migration and runs it in the background, the report shows its progress and result
 func StartMigration(migration *Migration, req *MigrationRunRequest, lang string) error {
-	if !util.InSlice([]string{"test", "plan", "apply", "undo"}, req.Mode) {
+	if !stringutil.InSlice([]string{"test", "plan", "apply", "undo"}, req.Mode) {
 		return fmt.Errorf("unknown mode: %s", req.Mode)
 	}
 	if migration.Organization == "" || migration.Organization == "built-in" {
@@ -256,7 +257,7 @@ func (run *migrationRun) importAll() error {
 func (run *migrationRun) addGroupMembers() error {
 	owner := run.organization.Name
 	for groupName, userNames := range run.groupMembers {
-		groupId := util.GetId(owner, groupName)
+		groupId := stringutil.GetId(owner, groupName)
 		for _, userName := range userNames {
 			if strings.HasPrefix(userName, owner+"/") {
 				userName = strings.TrimPrefix(userName, owner+"/")
@@ -269,7 +270,7 @@ func (run *migrationRun) addGroupMembers() error {
 				run.addIssue("groups", groupName, fmt.Sprintf("the member: %s is not found", userName))
 				continue
 			}
-			if util.InSlice(user.Groups, groupId) {
+			if stringutil.InSlice(user.Groups, groupId) {
 				continue
 			}
 			user.Groups = append(user.Groups, groupId)
@@ -373,7 +374,7 @@ func (run *migrationRun) getOrganizationIds(ids []string) []string {
 			continue
 		}
 		if !strings.Contains(id, "/") {
-			id = util.GetId(run.organization.Name, id)
+			id = stringutil.GetId(run.organization.Name, id)
 		}
 		res = append(res, id)
 	}
@@ -582,7 +583,7 @@ func (run *migrationRun) importUsers(kindReport *MigrationKindReport, items []js
 
 		user.Owner = owner
 		if user.Id == "" {
-			user.Id = util.GenerateId()
+			user.Id = stringutil.GenerateId()
 		}
 		if user.Type == "" {
 			user.Type = "normal-user"
@@ -761,7 +762,7 @@ func (run *migrationRun) undo() error {
 }
 
 func deleteMigrationObject(kind string, id string) error {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return err
 	}

@@ -20,6 +20,7 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -110,7 +111,7 @@ func getMigration(owner string, name string) (*Migration, error) {
 }
 
 func GetMigration(id string) (*Migration, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -156,7 +157,7 @@ func GetMaskedMigrations(migrations []*Migration, errs ...error) ([]*Migration, 
 var migrationSettingCols = []string{"name", "updated_time", "display_name", "organization", "plugin", "host", "client_id", "client_secret", "metadata"}
 
 func UpdateMigration(id string, migration *Migration, isGlobalAdmin bool, lang string) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}

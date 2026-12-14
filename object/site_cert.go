@@ -21,6 +21,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -67,7 +68,7 @@ func checkUrlToken(url string, keyAuth string) (bool, error) {
 }
 
 func (site *Site) preCheckCertForDomain(domain string) (bool, error) {
-	token, keyAuth, err := util.GenerateTwoUniqueRandomStrings()
+	token, keyAuth, err := stringutil.GenerateTwoUniqueRandomStrings()
 	if err != nil {
 		return false, err
 	}

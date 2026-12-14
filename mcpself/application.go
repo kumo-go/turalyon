@@ -18,8 +18,8 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // handleGetApplicationsTool handles the get_applications MCP tool
@@ -33,7 +33,7 @@ func (c *McpController) handleGetApplicationsTool(id interface{}, args GetApplic
 	}
 
 	maskedApps := object.GetMaskedApplications(applications, userId)
-	c.SendToolResult(id, util.StructToJsonFormatted(maskedApps))
+	c.SendToolResult(id, stringutil.StructToJsonFormatted(maskedApps))
 }
 
 // handleGetApplicationTool handles the get_application MCP tool
@@ -47,7 +47,7 @@ func (c *McpController) handleGetApplicationTool(id interface{}, args GetApplica
 	}
 
 	maskedApp := object.GetMaskedApplication(application, userId)
-	c.SendToolResult(id, util.StructToJsonFormatted(maskedApp))
+	c.SendToolResult(id, stringutil.StructToJsonFormatted(maskedApp))
 }
 
 // handleAddApplicationTool handles the add_application MCP tool
@@ -109,7 +109,7 @@ func (c *McpController) handleUpdateApplicationTool(id interface{}, args UpdateA
 func (c *McpController) handleDeleteApplicationTool(id interface{}, args DeleteApplicationArgs) {
 	// the application is deleted by its ID, the organization given with it or not
 	applicationId := args.GetId()
-	if _, name, err := util.GetOwnerAndNameFromIdWithError(applicationId); err != nil || name == "" {
+	if _, name, err := stringutil.GetOwnerAndNameFromIdWithError(applicationId); err != nil || name == "" {
 		c.SendToolErrorResult(id, "give the ID of the application (e.g., admin/app-example) or the application object with its name")
 		return
 	}

@@ -36,7 +36,9 @@ import (
 	"github.com/casdoor/casdoor/idp"
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/netutil"
 	"github.com/casdoor/casdoor/libtly/proxy"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"go.opentelemetry.io/otel/attribute"
@@ -588,7 +590,7 @@ func (c *ApiController) GetApplicationLogin() {
 
 func setHttpClient(idProvider idp.IdProvider, provider *object.Provider) {
 	if isTenantUrlProvider(provider) {
-		idProvider.SetHttpClient(util.NewInternetOnlyHttpClient(30 * time.Second))
+		idProvider.SetHttpClient(netutil.NewInternetOnlyHttpClient(30 * time.Second))
 	} else if provider.EnableProxy || isProxyProviderType(provider.Type) {
 		idProvider.SetHttpClient(proxy.ProxyHttpClient)
 	} else {
@@ -604,7 +606,7 @@ func getSigninLookupUsername(username string, countryCode string) string {
 		return username
 	}
 
-	if e164, ok := util.GetE164Number(username, countryCode); ok {
+	if e164, ok := stringutil.GetE164Number(username, countryCode); ok {
 		return e164
 	}
 	return username
@@ -894,7 +896,7 @@ func signinToUserOrganization(authForm *form.AuthForm) error {
 	if authForm.Type != ResponseTypeLogin || authForm.Organization != object.CasdoorOrganization || !strings.Contains(authForm.Username, "/") {
 		return nil
 	}
-	organization, username := util.GetOwnerAndNameFromIdNoCheck(authForm.Username)
+	organization, username := stringutil.GetOwnerAndNameFromIdNoCheck(authForm.Username)
 	if organization == "" || username == "" {
 		return nil
 	}
@@ -903,12 +905,12 @@ func signinToUserOrganization(authForm *form.AuthForm) error {
 		return nil
 	}
 
-	application, err := object.GetApplication(util.GetId("admin", authForm.Application))
+	application, err := object.GetApplication(stringutil.GetId("admin", authForm.Application))
 	if err != nil || application == nil || application.Organization != object.CasdoorOrganization || application.IsShared || len(application.ExternalUsers) > 0 || len(application.ExternalGroups) > 0 {
 		return err
 	}
 	// an unknown organization signs in as usual and gets the error of an unknown user
-	defaultApplication, err := object.GetDefaultApplication(util.GetId("admin", organization))
+	defaultApplication, err := object.GetDefaultApplication(stringutil.GetId("admin", organization))
 	if err != nil || defaultApplication == nil {
 		return nil
 	}
@@ -927,7 +929,7 @@ func (c *ApiController) withOtherOrganizationHint(err error, authForm *form.Auth
 	if authForm.Type != ResponseTypeLogin || authForm.Organization != object.CasdoorOrganization || conf.GetConfigBool("enableErrorMask") || !errors.As(err, &signinErr) || signinErr.Reason != object.SigninReasonUserNotFound {
 		return err
 	}
-	return object.NewSigninError(signinErr.Reason, fmt.Sprintf(c.T("auth:The user: %s doesn't exist. If your account belongs to another organization, sign in on the page /login/<organization> or enter <organization>/<username> as the username"), util.GetId(authForm.Organization, authForm.Username)))
+	return object.NewSigninError(signinErr.Reason, fmt.Sprintf(c.T("auth:The user: %s doesn't exist. If your account belongs to another organization, sign in on the page /login/<organization> or enter <organization>/<username> as the username"), stringutil.GetId(authForm.Organization, authForm.Username)))
 }
 
 // Login ...
@@ -1009,7 +1011,7 @@ func (c *ApiController) Login() {
 				c.ResponseError(err.Error(), nil)
 				return
 			} else if user == nil {
-				c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(authForm.Organization, authForm.Username)))
+				c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(authForm.Organization, authForm.Username)))
 				return
 			}
 
@@ -1018,7 +1020,7 @@ func (c *ApiController) Login() {
 				return
 			}
 
-			faceIdProvider, err := object.GetFaceIdProviderByApplication(util.GetId(application.Owner, application.Name), "false", c.GetAcceptLanguage())
+			faceIdProvider, err := object.GetFaceIdProviderByApplication(stringutil.GetId(application.Owner, application.Name), "false", c.GetAcceptLanguage())
 			if err != nil {
 				c.ResponseError(err.Error())
 				return
@@ -1070,7 +1072,7 @@ func (c *ApiController) Login() {
 			if verificationCodeType == object.VerifyTypePhone {
 				authForm.CountryCode = user.GetCountryCode(authForm.CountryCode)
 				var ok bool
-				if checkDest, ok = util.GetE164Number(authForm.Username, authForm.CountryCode); !ok {
+				if checkDest, ok = stringutil.GetE164Number(authForm.Username, authForm.CountryCode); !ok {
 					c.ResponseError(fmt.Sprintf(c.T("verification:Phone number is invalid in your region %s"), authForm.CountryCode))
 					return
 				}
@@ -1079,7 +1081,7 @@ func (c *ApiController) Login() {
 			}
 
 			if !object.IsUserVerifyDest(user, checkDest, authForm.CountryCode) {
-				c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(authForm.Organization, authForm.Username)))
+				c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(authForm.Organization, authForm.Username)))
 				return
 			}
 
@@ -1298,14 +1300,14 @@ func (c *ApiController) Login() {
 		}
 
 		var organization *object.Organization
-		organization, err = object.GetOrganization(util.GetId("admin", application.Organization))
+		organization, err = object.GetOrganization(stringutil.GetId("admin", application.Organization))
 		if err != nil {
 			c.ResponseError(c.T(err.Error()))
 			return
 		}
 
 		var provider *object.Provider
-		provider, err = object.GetProvider(util.GetId("admin", authForm.Provider))
+		provider, err = object.GetProvider(stringutil.GetId("admin", authForm.Provider))
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
@@ -1318,7 +1320,7 @@ func (c *ApiController) Login() {
 		providerItem := application.GetProviderItem(provider.Name)
 		// a user connects an account for an agent with the provider that the agent's application may use, which is not
 		// necessarily one of its sign-in providers
-		isVaultConnect := authForm.Method == "link" && provider.EnableVault && util.InSlice(application.VaultProviders, provider.Name)
+		isVaultConnect := authForm.Method == "link" && provider.EnableVault && stringutil.InSlice(application.VaultProviders, provider.Name)
 		if !isVaultConnect && !providerItem.IsProviderVisible() {
 			c.ResponseError(fmt.Sprintf(c.T("auth:The provider: %s is not enabled for the application"), provider.Name))
 			return
@@ -1549,14 +1551,14 @@ func (c *ApiController) Login() {
 
 					// Handle username conflicts
 					var tmpUser *object.User
-					tmpUser, err = object.GetUser(util.GetId(application.Organization, userInfo.Username))
+					tmpUser, err = object.GetUser(stringutil.GetId(application.Organization, userInfo.Username))
 					if err != nil {
 						c.ResponseError(err.Error())
 						return
 					}
 
 					if tmpUser != nil {
-						uidStr := strings.Split(util.GenerateUUID(), "-")
+						uidStr := strings.Split(stringutil.GenerateUUID(), "-")
 						userInfo.Username = fmt.Sprintf("%s_%s", userInfo.Username, uidStr[1])
 					}
 
@@ -1578,7 +1580,7 @@ func (c *ApiController) Login() {
 
 					userId := userInfo.Id
 					if userId == "" {
-						userId = util.GenerateId()
+						userId = stringutil.GenerateId()
 					}
 
 					user = &object.User{
@@ -1640,7 +1642,7 @@ func (c *ApiController) Login() {
 					}
 
 					if !affected {
-						c.ResponseError(fmt.Sprintf(c.T("auth:Failed to create user, user information is invalid: %s"), util.StructToJson(user)))
+						c.ResponseError(fmt.Sprintf(c.T("auth:Failed to create user, user information is invalid: %s"), stringutil.StructToJson(user)))
 						return
 					}
 
@@ -1685,7 +1687,7 @@ func (c *ApiController) Login() {
 				c.Ctx.Input.SetParam("recordSignup", "true")
 			} else if provider.Category == "SAML" {
 				// TODO: since we get the user info from SAML response, we can try to create the user
-				resp = &Response{Status: "error", Msg: fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(application.Organization, userInfo.Id))}
+				resp = &Response{Status: "error", Msg: fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(application.Organization, userInfo.Id))}
 			}
 			// resp = &Response{Status: "ok", Msg: "", Data: res}
 		} else { // authForm.Method == "link"
@@ -1695,7 +1697,7 @@ func (c *ApiController) Login() {
 
 			userId := c.GetSessionUsername()
 			if userId == "" {
-				c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(application.Organization, userInfo.Id)), userInfo)
+				c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(application.Organization, userInfo.Id)), userInfo)
 				return
 			}
 
@@ -1791,7 +1793,7 @@ func (c *ApiController) Login() {
 		}
 
 		var organization *object.Organization
-		organization, err = object.GetOrganization(util.GetId("admin", application.Organization))
+		organization, err = object.GetOrganization(stringutil.GetId("admin", application.Organization))
 		if err != nil {
 			c.ResponseError(c.T(err.Error()))
 			return
@@ -1960,7 +1962,7 @@ func (c *ApiController) recordLoginMetric(authForm *form.AuthForm) {
 
 	var application *object.Application
 	if authForm.Application != "" {
-		application, _ = object.GetApplication(util.GetId("admin", authForm.Application))
+		application, _ = object.GetApplication(stringutil.GetId("admin", authForm.Application))
 	}
 	if application == nil && authForm.ClientId != "" {
 		application, _ = object.GetApplicationByClientId(authForm.ClientId)
@@ -1974,9 +1976,9 @@ func (c *ApiController) recordLoginMetric(authForm *form.AuthForm) {
 	}
 
 	if userId != "" {
-		organizationName, _ = util.GetOwnerAndNameFromIdNoCheck(userId)
+		organizationName, _ = stringutil.GetOwnerAndNameFromIdNoCheck(userId)
 	} else if authForm.Organization != "" && authForm.Organization != organizationName {
-		organization, err := object.GetOrganization(util.GetId("admin", authForm.Organization))
+		organization, err := object.GetOrganization(stringutil.GetId("admin", authForm.Organization))
 		if err == nil && organization != nil {
 			organizationName = organization.Name
 		}
@@ -2251,10 +2253,10 @@ func (c *ApiController) DeviceAuth() {
 		return
 	}
 
-	deviceCode := util.GenerateId()
+	deviceCode := stringutil.GenerateId()
 	userCode := ""
 	for i := 0; i < 5; i++ {
-		code := util.GetRandomName()
+		code := stringutil.GetRandomName()
 		if _, ok := object.DeviceAuthMap.Load(code); !ok {
 			userCode = code
 			break
@@ -2265,7 +2267,7 @@ func (c *ApiController) DeviceAuth() {
 		return
 	}
 
-	cancelToken := util.GenerateId()
+	cancelToken := stringutil.GenerateId()
 
 	expiresIn := application.CodeResendTimeout
 	if expiresIn <= 0 {

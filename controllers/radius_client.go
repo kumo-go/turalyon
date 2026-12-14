@@ -19,6 +19,7 @@ import (
 	"errors"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -51,7 +52,7 @@ func (c *ApiController) GetRadiusClients() {
 
 		c.ResponseOk(clients)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetRadiusClientCount("admin", field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -188,7 +189,7 @@ func checkRadiusClient(client *object.RadiusClient) error {
 		return errors.New("secret should not be empty")
 	}
 	if client.Organization != "" {
-		organization, err := object.GetOrganization(util.GetId("admin", client.Organization))
+		organization, err := object.GetOrganization(stringutil.GetId("admin", client.Organization))
 		if err != nil {
 			return err
 		}

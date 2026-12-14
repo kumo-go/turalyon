@@ -23,6 +23,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -106,7 +107,7 @@ func (c *ApiController) SendEmail() {
 	var provider *object.Provider
 	if emailForm.Provider != "" {
 		// called by frontend's TestEmailWidget, provider name is set by frontend
-		provider, err = object.GetProvider(util.GetId("admin", emailForm.Provider))
+		provider, err = object.GetProvider(stringutil.GetId("admin", emailForm.Provider))
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
@@ -158,14 +159,14 @@ func (c *ApiController) SendEmail() {
 		return
 	}
 
-	if util.IsStringsEmpty(emailForm.Title, emailForm.Content, emailForm.Sender) {
+	if stringutil.IsStringsEmpty(emailForm.Title, emailForm.Content, emailForm.Sender) {
 		c.ResponseError(fmt.Sprintf(c.T("service:Empty parameters for emailForm: %v"), emailForm))
 		return
 	}
 
 	invalidReceivers := []string{}
 	for _, receiver := range emailForm.Receivers {
-		if !util.IsEmailValid(receiver) {
+		if !stringutil.IsEmailValid(receiver) {
 			invalidReceivers = append(invalidReceivers, receiver)
 		}
 	}

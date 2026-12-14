@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 	"fmt"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // Enforce
@@ -77,7 +77,7 @@ func (c *ApiController) Enforce() {
 		keyRes := []string{}
 
 		// Convert elements: JSON-object strings and maps become anonymous structs for ABAC.
-		interfaceRequest := util.InterfaceToEnforceArray(request)
+		interfaceRequest := stringutil.InterfaceToEnforceArray(request)
 
 		enforceResult, err := enforcer.Enforce(interfaceRequest...)
 		if err != nil {
@@ -121,7 +121,7 @@ func (c *ApiController) Enforce() {
 
 	permissions := []*object.Permission{}
 	if modelId != "" {
-		owner, _, err := util.GetOwnerAndNameFromIdWithError(modelId)
+		owner, _, err := stringutil.GetOwnerAndNameFromIdWithError(modelId)
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
@@ -228,7 +228,7 @@ func (c *ApiController) BatchEnforce() {
 		keyRes := []string{}
 
 		// Convert elements: JSON-object strings and maps become anonymous structs for ABAC.
-		interfaceRequests := util.InterfaceToEnforceArray2d(requests)
+		interfaceRequests := stringutil.InterfaceToEnforceArray2d(requests)
 
 		enforceResult, err := enforcer.BatchEnforce(interfaceRequests)
 		if err != nil {
@@ -272,7 +272,7 @@ func (c *ApiController) BatchEnforce() {
 
 	permissions := []*object.Permission{}
 	if modelId != "" {
-		owner, _, err := util.GetOwnerAndNameFromIdWithError(modelId)
+		owner, _, err := stringutil.GetOwnerAndNameFromIdWithError(modelId)
 		if err != nil {
 			c.ResponseError(err.Error())
 			return

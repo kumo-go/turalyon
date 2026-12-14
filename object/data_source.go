@@ -22,7 +22,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/go-sql-driver/mysql"
 )
 
@@ -85,12 +85,12 @@ func getOwnDbAddress() (host string, port int, ok bool) {
 		}
 		return splitDbHostPort(cfg.Addr, 3306)
 	case "postgres":
-		host = strings.Trim(util.GetValueFromDataSourceName("host", dataSourceName), `'"`)
+		host = strings.Trim(stringutil.GetValueFromDataSourceName("host", dataSourceName), `'"`)
 		if host == "" || strings.HasPrefix(host, "/") {
 			host = "localhost"
 		}
 		port = 5432
-		if value := strings.Trim(util.GetValueFromDataSourceName("port", dataSourceName), `'"`); value != "" {
+		if value := strings.Trim(stringutil.GetValueFromDataSourceName("port", dataSourceName), `'"`); value != "" {
 			port, _ = strconv.Atoi(value)
 		}
 		return host, port, true

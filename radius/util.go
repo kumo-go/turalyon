@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 	"layeh.com/radius"
 	"layeh.com/radius/rfc2865"
 	"layeh.com/radius/rfc2866"
@@ -38,7 +38,7 @@ func GetAccountingFromRequest(r *radius.Request) *object.RadiusAccounting {
 	}
 	ra := &object.RadiusAccounting{
 		Owner:       organization,
-		Name:        "ra_" + util.GenerateId()[:6],
+		Name:        "ra_" + stringutil.GenerateId()[:6],
 		CreatedTime: time.Now(),
 
 		Username:    rfc2865.UserName_GetString(r.Packet),

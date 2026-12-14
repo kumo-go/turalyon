@@ -16,7 +16,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/controllers"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 type loginRecord struct {
@@ -135,7 +135,7 @@ func (t *toolCall) checkApplication(application map[string]interface{}) []string
 	}
 
 	grantTypes := toStrings(application["grantTypes"])
-	if !util.InSlice(grantTypes, "authorization_code") {
+	if !stringutil.InSlice(grantTypes, "authorization_code") {
 		add("The grant types (%s) leave out authorization_code, which apps signing users in through the Casdoor page use.", strings.Join(grantTypes, ", "))
 	}
 
@@ -159,15 +159,16 @@ func (t *toolCall) checkApplication(application map[string]interface{}) []string
 		name := getString(providerItem, "name")
 		provider, _ := providerItem["provider"].(map[string]interface{})
 		if provider == nil {
-			provider, _ = t.client.get(kinds["provider"], util.GetId(organization, name))
+			provider, _ = t.client.get(kinds["provider"], stringutil.GetId(organization, name))
 		}
 		if provider == nil {
-			provider, _ = t.client.get(kinds["provider"], util.GetId("admin", name))
+			provider, _ = t.client.get(kinds["provider"], stringutil.GetId("admin", name))
 		}
 		if provider == nil {
 			add("The provider %s on the application doesn't exist: remove it from the application or add it again.", name)
 			continue
 		}
+
 		category := getString(provider, "category")
 		if category == "Email" {
 			hasEmailProvider = true

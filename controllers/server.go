@@ -20,8 +20,8 @@ import (
 	"fmt"
 
 	"github.com/beego/beego/v2/server/web/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetServers
@@ -54,7 +54,7 @@ func (c *ApiController) GetServers() {
 		return
 	}
 
-	limitInt := util.ParseInt(limit)
+	limitInt := stringutil.ParseInt(limit)
 	count, err := object.GetServerCount(owner, field, value)
 	if err != nil {
 		c.ResponseError(err.Error())

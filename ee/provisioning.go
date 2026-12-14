@@ -17,6 +17,7 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
@@ -163,7 +164,7 @@ func isProvisionedUserUpdate(columns []string) bool {
 		return true
 	}
 	for _, column := range columns {
-		if !util.InSlice(signinBookkeepingColumns, column) {
+		if !stringutil.InSlice(signinBookkeepingColumns, column) {
 			return true
 		}
 	}
@@ -264,7 +265,7 @@ func isUserInProvisioningScope(user *object.User, application *object.Applicatio
 		return true
 	}
 	for _, group := range getUserGroupsWithAncestors(user) {
-		if util.InSlice(groups, group) {
+		if stringutil.InSlice(groups, group) {
 			return true
 		}
 	}

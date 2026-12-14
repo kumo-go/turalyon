@@ -22,7 +22,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/go-pay/gopay"
 	"github.com/go-pay/gopay/wechat/v3"
 )
@@ -220,5 +220,5 @@ func (pp *WechatPaymentProvider) GetResponseError(err error) string {
 		response.Message = err.Error()
 	}
 
-	return util.StructToJson(response)
+	return stringutil.StructToJson(response)
 }

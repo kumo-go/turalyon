@@ -21,6 +21,7 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/server/web/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -55,7 +56,7 @@ func (c *ApiController) GetSsfStreams() {
 		return
 	}
 
-	limitInt := util.ParseInt(limit)
+	limitInt := stringutil.ParseInt(limit)
 	count, err := object.GetSsfStreamCount(owner, field, value)
 	if err != nil {
 		c.ResponseError(err.Error())
@@ -167,7 +168,7 @@ func (c *ApiController) VerifySsfStream() {
 		return
 	}
 
-	err = object.SendSsfVerification(stream, util.GenerateId())
+	err = object.SendSsfVerification(stream, stringutil.GenerateId())
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -180,7 +181,7 @@ func (c *ApiController) setSsfStreamIssuer(stream *object.SsfStream) {
 	if stream.Issuer != "" || stream.Application == "" {
 		return
 	}
-	application, err := object.GetApplication(util.GetId("admin", stream.Application))
+	application, err := object.GetApplication(stringutil.GetId("admin", stream.Application))
 	if err != nil || application == nil {
 		return
 	}
@@ -247,7 +248,7 @@ func (c *ApiController) getSsfReceiver() *object.Application {
 		return nil
 	}
 
-	application, err := object.GetApplication(util.GetId("admin", token.Application))
+	application, err := object.GetApplication(stringutil.GetId("admin", token.Application))
 	if err != nil {
 		c.ssfError(http.StatusInternalServerError, err.Error())
 		return nil
@@ -264,7 +265,7 @@ func (c *ApiController) getSsfReceiverStream(application *object.Application, st
 		c.ssfError(http.StatusBadRequest, "stream_id is required")
 		return nil
 	}
-	stream, err := object.GetSsfStream(util.GetId(application.Organization, streamId))
+	stream, err := object.GetSsfStream(stringutil.GetId(application.Organization, streamId))
 	if err != nil {
 		c.ssfError(http.StatusInternalServerError, err.Error())
 		return nil
@@ -354,7 +355,7 @@ func (c *ApiController) SsfStreamConfiguration() {
 	case http.MethodPost:
 		stream := &object.SsfStream{
 			Owner:       application.Organization,
-			Name:        util.GenerateId(),
+			Name:        stringutil.GenerateId(),
 			DisplayName: application.DisplayName,
 			Application: application.Name,
 		}

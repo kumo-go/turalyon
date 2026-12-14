@@ -21,7 +21,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/golang-jwt/jwt/v5"
 )
 
@@ -45,7 +45,7 @@ func IsIdJag(assertion string) bool {
 func GetIdJagGrantToken(application *Application, clientSecret string, assertion string, scope string, host string, clientIp string, lang string) (*Token, *TokenError, error) {
 	// a public client of a client ID metadata document (Claude) has nothing to authenticate with, its ID-JAG is
 	// bound to its client_id and redeemed only once
-	isPublicClient := util.InSlice(application.Tags, cimdTag) && getPrivateKeyJwtCredential(application) == nil
+	isPublicClient := stringutil.InSlice(application.Tags, cimdTag) && getPrivateKeyJwtCredential(application) == nil
 	if !isPublicClient && !application.IsClientSecretValid(clientSecret) {
 		return nil, &TokenError{
 			Error:            InvalidClient,
@@ -150,7 +150,7 @@ func GetIdJagGrantToken(application *Application, clientSecret string, assertion
 		scope = grantedScope
 	} else {
 		for _, item := range strings.Fields(scope) {
-			if !util.InSlice(strings.Fields(grantedScope), item) {
+			if !stringutil.InSlice(strings.Fields(grantedScope), item) {
 				return nil, &TokenError{
 					Error:            InvalidScope,
 					ErrorDescription: fmt.Sprintf("the scope: %s is not granted by the ID-JAG", item),

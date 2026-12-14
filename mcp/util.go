@@ -24,7 +24,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 	"golang.org/x/oauth2"
 )
@@ -39,7 +40,7 @@ type InnerMcpServer struct {
 func getServerHttpClient(ctx context.Context, owner string, token string) *http.Client {
 	var httpClient *http.Client
 	if owner != "built-in" {
-		httpClient = util.NewInternetOnlyHttpClient(30 * time.Second)
+		httpClient = netutil.NewInternetOnlyHttpClient(30 * time.Second)
 		ctx = context.WithValue(ctx, oauth2.HTTPClient, httpClient)
 	}
 
@@ -52,7 +53,7 @@ func getServerHttpClient(ctx context.Context, owner string, token string) *http.
 func GetServerTools(owner, name, url, token string) ([]*mcpsdk.Tool, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute*10)
 	defer cancel()
-	client := mcpsdk.NewClient(&mcpsdk.Implementation{Name: util.GetId(owner, name), Version: "1.0.0"}, nil)
+	client := mcpsdk.NewClient(&mcpsdk.Implementation{Name: stringutil.GetId(owner, name), Version: "1.0.0"}, nil)
 
 	session, err := client.Connect(ctx, &mcpsdk.StreamableClientTransport{Endpoint: url, HTTPClient: getServerHttpClient(ctx, owner, token)}, nil)
 	if err != nil {
@@ -223,7 +224,7 @@ func ParseScanTargets(targets []string, maxHosts int) ([]net.IP, error) {
 			if ipv4 == nil {
 				return nil, fmt.Errorf("only IPv4 is supported: %s", target)
 			}
-			if !util.IsIntranetIp(ipv4.String()) {
+			if !netutil.IsIntranetIp(ipv4.String()) {
 				return nil, fmt.Errorf("target must be intranet: %s", target)
 			}
 			if err := addHost(ipv4); err != nil {
@@ -237,7 +238,7 @@ func ParseScanTargets(targets []string, maxHosts int) ([]net.IP, error) {
 			return nil, err
 		}
 		for _, host := range cidrHosts {
-			if !util.IsIntranetIp(host.String()) {
+			if !netutil.IsIntranetIp(host.String()) {
 				return nil, fmt.Errorf("target must be intranet: %s", target)
 			}
 			if err = addHost(host.To4()); err != nil {
@@ -263,7 +264,7 @@ func ParseCIDRHosts(cidr string, maxHosts int) ([]net.IP, error) {
 	if ipv4 == nil {
 		return nil, fmt.Errorf("only IPv4 CIDR is supported")
 	}
-	if !util.IsIntranetIp(ipv4.String()) {
+	if !netutil.IsIntranetIp(ipv4.String()) {
 		return nil, fmt.Errorf("cidr must be intranet: %s", cidr)
 	}
 
@@ -305,7 +306,7 @@ func ParseCIDRHosts(cidr string, maxHosts int) ([]net.IP, error) {
 }
 
 func ProbeHost(ctx context.Context, client *http.Client, scheme, host string, ports []int, paths []string, timeout time.Duration) (bool, []*InnerMcpServer) {
-	if !util.IsIntranetIp(host) {
+	if !netutil.IsIntranetIp(host) {
 		return false, nil
 	}
 

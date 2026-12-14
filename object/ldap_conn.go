@@ -26,6 +26,7 @@ import (
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	goldap "github.com/go-ldap/ldap/v3"
 	"github.com/nyaruka/phonenumbers"
@@ -440,10 +441,10 @@ func AutoAdjustLdapUser(users []LdapUser) []LdapUser {
 			GroupId:     user.GidNumber,
 			Uuid:        user.GetLdapUuid(),
 			DisplayName: user.DisplayName,
-			Email:       util.ReturnAnyNotEmpty(user.Email, user.EmailAddress, user.Mail),
-			Mobile:      util.ReturnAnyNotEmpty(user.Mobile, user.MobileTelephoneNumber, user.TelephoneNumber),
-			Address:     util.ReturnAnyNotEmpty(user.Address, user.PostalAddress, user.RegisteredAddress),
-			Country:     util.ReturnAnyNotEmpty(user.Country, user.CountryName),
+			Email:       stringutil.ReturnAnyNotEmpty(user.Email, user.EmailAddress, user.Mail),
+			Mobile:      stringutil.ReturnAnyNotEmpty(user.Mobile, user.MobileTelephoneNumber, user.TelephoneNumber),
+			Address:     stringutil.ReturnAnyNotEmpty(user.Address, user.PostalAddress, user.RegisteredAddress),
+			Country:     stringutil.ReturnAnyNotEmpty(user.Country, user.CountryName),
 			CountryName: user.CountryName,
 			MemberOf:    user.MemberOf,
 			Attributes:  user.Attributes,
@@ -561,7 +562,7 @@ func SyncLdapUsers(owner string, syncUsers []LdapUser, ldapId string, lang strin
 				Phone:             syncUser.Mobile,
 				CountryCode:       syncUser.Country,
 				Address:           []string{syncUser.Address},
-				Region:            util.ReturnAnyNotEmpty(syncUser.Country, syncUser.CountryName),
+				Region:            stringutil.ReturnAnyNotEmpty(syncUser.Country, syncUser.CountryName),
 				Affiliation:       affiliation,
 				Tag:               tag,
 				Score:             score,

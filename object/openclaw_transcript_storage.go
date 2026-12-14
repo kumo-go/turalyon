@@ -23,6 +23,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -64,7 +65,7 @@ func uploadOpenClawRawTranscript(logProvider *Provider, sessionID string, transc
 		objectKey = strings.TrimSpace(resource.Name)
 	}
 	if objectKey == "" {
-		fullFilePath := getOpenClawTranscriptStoragePath(logProvider.Owner, logProvider.Name, sessionID, util.GenerateUUID())
+		fullFilePath := getOpenClawTranscriptStoragePath(logProvider.Owner, logProvider.Name, sessionID, stringutil.GenerateUUID())
 		objectKey = getOpenClawTranscriptObjectKey(storageProvider, fullFilePath)
 	}
 	if strings.Contains(objectKey, "..") {
@@ -212,7 +213,7 @@ func getOpenClawTranscriptResourceParent(owner string, providerName string, sess
 		return ""
 	}
 
-	return path.Join("openclaw", util.GetMd5Hash(fmt.Sprintf("%s|%s|%s", owner, providerName, sessionID)))
+	return path.Join("openclaw", stringutil.GetMd5Hash(fmt.Sprintf("%s|%s|%s", owner, providerName, sessionID)))
 }
 
 func getOpenClawRawTranscriptResource(owner string, providerName string, sessionID string) (*Resource, error) {
@@ -397,7 +398,7 @@ func loadOpenClawSessionEntry(id string) (*Entry, *Provider, openClawBehaviorPay
 		return nil, nil, openClawBehaviorPayload{}, fmt.Errorf("entry %s is not an OpenClaw session entry", id)
 	}
 
-	provider, err := GetProvider(util.GetId(entry.Owner, entry.Provider))
+	provider, err := GetProvider(stringutil.GetId(entry.Owner, entry.Provider))
 	if err != nil {
 		return nil, nil, openClawBehaviorPayload{}, err
 	}

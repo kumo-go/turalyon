@@ -32,6 +32,7 @@ import (
 	"github.com/casdoor/casdoor/action"
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -912,7 +913,7 @@ var installingActionEditions sync.Map
 
 // GetActionEdition returns the edition a paid action downloaded with the license was published for, "" for any other
 func GetActionEdition(owner string, name string) (string, error) {
-	if value, ok := installingActionEditions.Load(util.GetId(owner, name)); ok {
+	if value, ok := installingActionEditions.Load(stringutil.GetId(owner, name)); ok {
 		return value.(string), nil
 	}
 	integration, err := getIntegration(owner, name)

@@ -20,6 +20,7 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -353,7 +354,7 @@ func getApplication(owner string, name string) (*Application, error) {
 		return nil, nil
 	}
 
-	realApplicationName, sharedOrg := util.GetSharedOrgFromApp(name)
+	realApplicationName, sharedOrg := stringutil.GetSharedOrgFromApp(name)
 
 	application := Application{Owner: owner, Name: realApplicationName}
 	existed, err := ormer.Engine.Get(&application)
@@ -396,7 +397,7 @@ func GetApplicationByOrganizationAndName(organization string, name string) (*App
 		return nil, nil
 	}
 
-	realApplicationName, sharedOrg := util.GetSharedOrgFromApp(name)
+	realApplicationName, sharedOrg := stringutil.GetSharedOrgFromApp(name)
 
 	application := Application{}
 	existed, err := ormer.Engine.Where("organization = ?", organization).And("name = ?", realApplicationName).Get(&application)
@@ -474,7 +475,7 @@ func GetApplicationByUser(user *User) (*Application, error) {
 	}
 
 	// users without a signup application should get the organization's default one
-	application, err := GetDefaultApplication(util.GetId("admin", user.Owner))
+	application, err := GetDefaultApplication(stringutil.GetId("admin", user.Owner))
 	if err != nil {
 		return GetApplicationByOrganizationName(user.Owner)
 	}
@@ -483,7 +484,7 @@ func GetApplicationByUser(user *User) (*Application, error) {
 }
 
 func GetApplicationByUserId(userId string) (application *Application, err error) {
-	_, name, err := util.GetOwnerAndNameFromIdWithError(userId)
+	_, name, err := stringutil.GetOwnerAndNameFromIdWithError(userId)
 	if err != nil {
 		return nil, err
 	}
@@ -506,7 +507,7 @@ func GetApplicationByClientId(clientId string) (*Application, error) {
 	realClientId, sharedOrg := clientId, ""
 	// a URL client_id may contain "-org-" in its path
 	if !IsClientIdMetadataUrl(clientId) {
-		realClientId, sharedOrg = util.GetSharedOrgFromApp(clientId)
+		realClientId, sharedOrg = stringutil.GetSharedOrgFromApp(clientId)
 	}
 
 	existed, err := ormer.Engine.Where("client_id=?", realClientId).Get(&application)
@@ -546,7 +547,7 @@ func GetApplicationByClientId(clientId string) (*Application, error) {
 }
 
 func GetApplication(id string) (*Application, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -554,7 +555,7 @@ func GetApplication(id string) (*Application, error) {
 }
 
 func UpdateApplication(id string, application *Application, isGlobalAdmin bool, lang string, columns []string) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -644,10 +645,10 @@ func AddApplication(application *Application, lang string) (bool, error) {
 		application.Organization = "built-in"
 	}
 	if application.ClientId == "" {
-		application.ClientId = util.GenerateClientId()
+		application.ClientId = stringutil.GenerateClientId()
 	}
 	if application.ClientSecret == "" {
-		application.ClientSecret = util.GenerateClientSecret()
+		application.ClientSecret = stringutil.GenerateClientSecret()
 	}
 	if application.TokenFormat == "" {
 		tokenFormat, err := GetDefaultTokenFormat(application.Organization)

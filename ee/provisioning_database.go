@@ -10,8 +10,8 @@ import (
 	"fmt"
 	"sync"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // databaseProvisioningTarget writes the accounts into the user table of a legacy system that has no provisioning API,
@@ -102,10 +102,10 @@ func (t *databaseProvisioningTarget) connect() (*object.Syncer, string, error) {
 		return nil, "", err
 	}
 	key := syncer.GetTargetTablePrimaryKey()
-	if !util.FilterSQLIdentifier(key) {
+	if !stringutil.FilterSQLIdentifier(key) {
 		return nil, "", fmt.Errorf("invalid key column name: %s", key)
 	}
-	if !util.FilterSQLIdentifier(syncer.Table) {
+	if !stringutil.FilterSQLIdentifier(syncer.Table) {
 		return nil, "", fmt.Errorf("invalid table name: %s", syncer.Table)
 	}
 	return syncer, key, nil
@@ -164,7 +164,7 @@ func (t *databaseProvisioningTarget) disable(user *object.User, account *Provisi
 	if column == nil {
 		return fmt.Errorf("no column of the syncer: %s is mapped to IsForbidden", syncer.GetId())
 	}
-	if !util.FilterSQLIdentifier(column.Name) {
+	if !stringutil.FilterSQLIdentifier(column.Name) {
 		return fmt.Errorf("invalid column name: %s", column.Name)
 	}
 

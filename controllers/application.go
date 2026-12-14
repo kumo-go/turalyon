@@ -21,6 +21,7 @@ import (
 
 	"github.com/beego/beego/v2/core/utils/pagination"
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -61,7 +62,7 @@ func (c *ApiController) GetApplications() {
 		}
 		c.ResponseOk(object.GetMaskedApplications(applications, userId))
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		var count int64
 		if organization == "" {
 			count, err = object.GetApplicationCount(owner, field, value)
@@ -108,14 +109,14 @@ func (c *ApiController) GetApplication() {
 	}
 
 	if c.Ctx.Input.Query("withKey") != "" && application != nil && application.Cert != "" {
-		cert, err := object.GetCertEx(util.GetId(application.Owner, application.Cert))
+		cert, err := object.GetCertEx(stringutil.GetId(application.Owner, application.Cert))
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
 		}
 
 		if cert == nil {
-			cert, err = object.GetCertEx(util.GetId(application.Organization, application.Cert))
+			cert, err = object.GetCertEx(stringutil.GetId(application.Organization, application.Cert))
 			if err != nil {
 				c.ResponseError(err.Error())
 				return
@@ -221,7 +222,7 @@ func (c *ApiController) GetOrganizationApplications() {
 
 		c.ResponseOk(object.GetMaskedApplications(applications, userId))
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 
 		count, err := object.GetOrganizationApplicationCount(owner, organization, field, value)
 		if err != nil {
@@ -296,7 +297,7 @@ func (c *ApiController) UpdateApplication() {
 	columns := []string{}
 	if columnsStr != "" {
 		for _, col := range strings.Split(columnsStr, ",") {
-			columns = append(columns, util.CamelToSnakeCase(col))
+			columns = append(columns, stringutil.CamelToSnakeCase(col))
 		}
 	}
 

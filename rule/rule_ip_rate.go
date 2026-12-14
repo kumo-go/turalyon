@@ -19,6 +19,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"golang.org/x/time/rate"
@@ -106,8 +107,8 @@ func allowIpRate(ruleName string, ip string, limit int, blockTime time.Duration)
 func (r *IpRateRule) checkRule(expressions []*object.Expression, req *http.Request) (*RuleResult, error) {
 	expression := expressions[0] // IpRate rule should have only one expression
 	clientIp := util.GetClientIp(req)
-	limit := util.ParseInt(expression.Operator)
-	blockTime := time.Duration(util.ParseInt(expression.Value)) * time.Second
+	limit := stringutil.ParseInt(expression.Operator)
+	blockTime := time.Duration(stringutil.ParseInt(expression.Value)) * time.Second
 
 	if !allowIpRate(r.ruleName, clientIp, limit, blockTime) {
 		return &RuleResult{

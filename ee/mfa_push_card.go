@@ -15,9 +15,10 @@ import (
 
 	"github.com/casdoor/casdoor/action"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/notification"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 const (
@@ -126,7 +127,7 @@ func SendPushChallenge(userId string, providerId string, receiver string, applic
 	}
 
 	challenge := &PushChallenge{
-		Id:          util.GenerateId() + util.GenerateId(),
+		Id:          stringutil.GenerateId() + stringutil.GenerateId(),
 		UserId:      userId,
 		Provider:    providerId,
 		Receiver:    receiver,
@@ -220,6 +221,6 @@ func sendNotificationCard(provider *object.Provider, receiver string, title stri
 	if notifier == nil {
 		return errors.New("notification provider is not supported")
 	}
-	object.RestrictNotificationClient(notifier, util.NewInternetOnlyHttpClient(30*time.Second))
+	object.RestrictNotificationClient(notifier, netutil.NewInternetOnlyHttpClient(30*time.Second))
 	return notifier.Send(context.Background(), title, content)
 }

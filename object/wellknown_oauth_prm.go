@@ -19,7 +19,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 // OauthProtectedResourceMetadata represents RFC 9728 OAuth 2.0 Protected Resource Metadata
@@ -107,7 +107,7 @@ func GetOauthProtectedResourceMetadataByApplication(host string, applicationName
 // of Casdoor. Its authorization server is the issuer of the server's organization, so that MCP clients register and sign
 // in there. It returns nil when the server doesn't exist.
 func GetOauthProtectedResourceMetadataByServer(host string, owner string, name string) (*OauthProtectedResourceMetadata, error) {
-	server, err := GetServer(util.GetId(owner, name))
+	server, err := GetServer(stringutil.GetId(owner, name))
 	if err != nil || server == nil {
 		return nil, err
 	}
@@ -124,7 +124,7 @@ func GetOauthProtectedResourceMetadataByServer(host string, owner string, name s
 
 	scopes := []string{"openid", "profile", "email", "offline_access"}
 	for _, scope := range server.GetToolScopes() {
-		if !util.InSlice(scopes, scope) {
+		if !stringutil.InSlice(scopes, scope) {
 			scopes = append(scopes, scope)
 		}
 	}

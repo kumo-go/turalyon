@@ -24,8 +24,8 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
+	"github.com/casdoor/casdoor/libtly/netutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 const dataSourceUrl = "https://casdoor.ai/casdoor-data/data.json"
@@ -109,7 +109,7 @@ func (v SecurityScanProvider) isTenant() bool {
 func (v SecurityScanProvider) getScanHttpClient() *http.Client {
 	transport := &http.Transport{}
 	if v.isTenant() {
-		transport = util.NewInternetOnlyHttpClient(5 * time.Second).Transport.(*http.Transport)
+		transport = netutil.NewInternetOnlyHttpClient(5 * time.Second).Transport.(*http.Transport)
 	}
 	transport.TLSClientConfig = &tls.Config{InsecureSkipVerify: true} //nolint:gosec
 
@@ -124,7 +124,7 @@ func (v SecurityScanProvider) getScanHttpClient() *http.Client {
 
 func (v SecurityScanProvider) getOnlineListHttpClient() *http.Client {
 	if v.isTenant() {
-		return util.NewInternetOnlyHttpClient(10 * time.Second)
+		return netutil.NewInternetOnlyHttpClient(10 * time.Second)
 	}
 	return &http.Client{Timeout: 10 * time.Second}
 }

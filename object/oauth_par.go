@@ -23,7 +23,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 const (
@@ -97,7 +97,7 @@ func PushAuthorizationRequest(application *Application, params url.Values, isPub
 
 	query := url.Values{}
 	for key, values := range params {
-		if !util.InSlice(parClientParams, key) {
+		if !stringutil.InSlice(parClientParams, key) {
 			query[key] = values
 		}
 	}
@@ -124,7 +124,7 @@ func PushAuthorizationRequest(application *Application, params url.Values, isPub
 		return nil, &TokenError{Error: InvalidRequest, ErrorDescription: msg}, nil
 	}
 
-	requestUri := ParRequestUriPrefix + util.GenerateClientSecret()
+	requestUri := ParRequestUriPrefix + stringutil.GenerateClientSecret()
 
 	parMutex.Lock()
 	defer parMutex.Unlock()

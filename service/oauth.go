@@ -23,8 +23,8 @@ import (
 
 	"github.com/casdoor/casdoor-go-sdk/casdoorsdk"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 func getSigninUrl(casdoorClient *casdoorsdk.Client, callbackUrl string, originalPath string) string {
@@ -93,7 +93,7 @@ func handleSiteCallback(w http.ResponseWriter, r *http.Request, site *object.Sit
 		return
 	}
 	if application == nil {
-		application, err = object.GetApplication(util.GetId("admin", site.CasdoorApplication))
+		application, err = object.GetApplication(stringutil.GetId("admin", site.CasdoorApplication))
 		if err != nil {
 			responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
 			return

@@ -23,6 +23,7 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/xorm-io/core"
@@ -87,7 +88,7 @@ func GetMcpToolWarnings(tool *mcpsdk.Tool) []string {
 
 	res := []string{}
 	for _, item := range mcpToolInjectionPatterns {
-		if item.pattern.MatchString(text) && !util.InSlice(res, item.warning) {
+		if item.pattern.MatchString(text) && !stringutil.InSlice(res, item.warning) {
 			res = append(res, item.warning)
 		}
 	}
@@ -209,14 +210,14 @@ func RecordMcpToolChanges(server *Server, tools []*mcpsdk.Tool, clientIp string)
 	server.Tools = current.Tools
 
 	record := &Record{
-		Name:         util.GenerateId(),
+		Name:         stringutil.GenerateId(),
 		CreatedTime:  now,
 		Organization: server.Owner,
 		ClientIp:     clientIp,
 		Method:       "POST",
 		RequestUri:   "/api/server/" + server.Owner + "/" + server.Name,
 		Action:       "mcp-tool-change",
-		Object:       util.StructToJson(map[string]interface{}{"server": server.GetId(), "tools": names, "message": fmt.Sprintf("The MCP server %s changed the definition of the tools: %s, they are held until an administrator accepts the change", server.GetId(), strings.Join(names, ", "))}),
+		Object:       stringutil.StructToJson(map[string]interface{}{"server": server.GetId(), "tools": names, "message": fmt.Sprintf("The MCP server %s changed the definition of the tools: %s, they are held until an administrator accepts the change", server.GetId(), strings.Join(names, ", "))}),
 		StatusCode:   200,
 	}
 	util.SafeGoroutine(func() {

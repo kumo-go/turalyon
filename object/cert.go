@@ -21,6 +21,7 @@ import (
 	"github.com/casdoor/casdoor/ee/gm"
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/certificate"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 	"golang.org/x/net/publicsuffix"
@@ -148,7 +149,7 @@ func getCert(owner string, name string) (*Cert, error) {
 }
 
 func GetCert(id string) (*Cert, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -156,7 +157,7 @@ func GetCert(id string) (*Cert, error) {
 }
 
 func GetCertEx(id string) (*Cert, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -169,7 +170,7 @@ func GetCertEx(id string) (*Cert, error) {
 }
 
 func UpdateCert(id string, cert *Cert) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -208,7 +209,7 @@ func CheckCertName(cert *Cert, oldId string, lang string) error {
 
 	session := ormer.Engine.Where("name = ? and owner <> ?", cert.Name, cert.Owner)
 	if oldId != "" {
-		oldOwner, oldName := util.GetOwnerAndNameFromIdNoCheck(oldId)
+		oldOwner, oldName := stringutil.GetOwnerAndNameFromIdNoCheck(oldId)
 		session = session.And("not (owner = ? and name = ?)", oldOwner, oldName)
 	}
 
@@ -311,7 +312,7 @@ func (p *Cert) PopulateContent() error {
 	}
 
 	sigAlgorithm := p.CryptoAlgorithm[:2]
-	shaSize, err := util.ParseIntWithError(p.CryptoAlgorithm[2:])
+	shaSize, err := stringutil.ParseIntWithError(p.CryptoAlgorithm[2:])
 	if err != nil {
 		return err
 	}
@@ -373,7 +374,7 @@ func RenewCert(cert *Cert) (bool, error) {
 
 func GetCertByApplication(application *Application) (*Cert, error) {
 	if application.Cert != "" {
-		return GetCertEx(util.GetId(application.Organization, application.Cert))
+		return GetCertEx(stringutil.GetId(application.Organization, application.Cert))
 	} else {
 		return GetDefaultCert()
 	}

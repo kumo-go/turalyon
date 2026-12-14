@@ -19,7 +19,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/i18n"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 // ConsentRecord represents the data for OAuth consent API requests/responses
@@ -159,7 +159,7 @@ func UpdateConsentRecord(userObj *User, application *Application, scopeStr strin
 	deniedScopes := []string{}
 	customScopeSet := getCustomScopeSet(application)
 	for _, scope := range parseScopes(scopeStr) {
-		if customScopeSet[scope] && !grantedSet[scope] && !util.InSlice(deniedScopes, scope) {
+		if customScopeSet[scope] && !grantedSet[scope] && !stringutil.InSlice(deniedScopes, scope) {
 			deniedScopes = append(deniedScopes, scope)
 		}
 	}
@@ -177,7 +177,7 @@ func UpdateConsentRecord(userObj *User, application *Application, scopeStr strin
 		}
 	}
 	for _, scope := range grantedScopes {
-		if !util.InSlice(newGranted, scope) {
+		if !stringutil.InSlice(newGranted, scope) {
 			newGranted = append(newGranted, scope)
 		}
 	}

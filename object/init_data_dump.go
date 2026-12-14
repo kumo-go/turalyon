@@ -14,7 +14,9 @@
 
 package object
 
-import "github.com/casdoor/casdoor/util"
+import (
+	"github.com/casdoor/casdoor/libtly/stringutil"
+)
 
 func DumpToFile(filePath string) error {
 	return writeInitDataToFile(filePath)
@@ -186,8 +188,8 @@ func writeInitDataToFile(filePath string) error {
 		EnforcerPolicies: enforcerPolicies,
 	}
 
-	text := util.StructToJsonFormatted(data)
-	util.WriteStringToPath(text, filePath)
+	text := stringutil.StructToJsonFormatted(data)
+	stringutil.WriteStringToPath(text, filePath)
 
 	return nil
 }

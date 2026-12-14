@@ -14,7 +14,7 @@ import (
 
 	"github.com/beego/beego/v2/server/web/context"
 	"github.com/casdoor/casdoor/controllers"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 // kind is a kind of object that the tools manage through its REST APIs: get-<plural>, get-<name>, add-<name>,
@@ -154,7 +154,7 @@ func getString(obj map[string]interface{}, key string) string {
 }
 
 func getObjectId(obj map[string]interface{}) string {
-	return util.GetId(getString(obj, "owner"), getString(obj, "name"))
+	return stringutil.GetId(getString(obj, "owner"), getString(obj, "name"))
 }
 
 // mask hides the secrets of an object before a tool hands it to an agent
@@ -281,7 +281,7 @@ func diffObjects(before map[string]interface{}, after map[string]interface{}, se
 		if oldText == newText || isIgnoredField(key) {
 			continue
 		}
-		if util.InSlice(secrets, key) {
+		if stringutil.InSlice(secrets, key) {
 			oldText, newText = maskedText(oldText), maskedText(newText)
 		}
 		// a new object lists its fields that have a value
@@ -291,6 +291,7 @@ func diffObjects(before map[string]interface{}, after map[string]interface{}, se
 			}
 			continue
 		}
+
 		lines = append(lines, fmt.Sprintf("%s: %s -> %s", key, truncate(oldText, 200), truncate(newText, 200)))
 	}
 	return lines

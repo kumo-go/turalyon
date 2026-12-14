@@ -24,6 +24,7 @@ import (
 
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/go-webauthn/webauthn/webauthn"
 	"github.com/xorm-io/core"
@@ -186,7 +187,7 @@ func initBuiltInUser() {
 		Owner:             "built-in",
 		Name:              "admin",
 		CreatedTime:       util.GetCurrentTime(),
-		Id:                util.GenerateId(),
+		Id:                stringutil.GenerateId(),
 		Type:              "normal-user",
 		Password:          getInitAdminPassword(),
 		DisplayName:       "Admin",
@@ -300,7 +301,7 @@ func isBuiltInApplicationExisted() bool {
 }
 
 func isBuiltInEnforcerExisted(name string) bool {
-	enforcer, err := GetEnforcer(util.GetId("built-in", name))
+	enforcer, err := GetEnforcer(stringutil.GetId("built-in", name))
 	if err != nil {
 		panic(err)
 	}
@@ -470,7 +471,7 @@ func initBuiltInProvider() {
 	}
 
 	for _, provider := range providers {
-		existingProvider, err := GetProvider(util.GetId("admin", provider.Name))
+		existingProvider, err := GetProvider(stringutil.GetId("admin", provider.Name))
 		if err != nil {
 			panic(err)
 		}

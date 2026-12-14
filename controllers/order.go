@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetOrders
@@ -61,10 +61,9 @@ func (c *ApiController) GetOrders() {
 			c.ResponseError(err.Error())
 			return
 		}
-
 		c.ResponseOk(orders)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		user := ""
 		if !c.IsAdminOfOrganization(owner) {
 			userName, ok := c.requireSessionUserNameOf(owner)
@@ -104,7 +103,7 @@ func (c *ApiController) GetUserOrders() {
 
 	if !c.IsAdminOfOrganization(owner) {
 		sessionUser := c.GetSessionUsername()
-		sessionUserOwner, sessionUserName, err := util.GetOwnerAndNameFromIdWithError(sessionUser)
+		sessionUserOwner, sessionUserName, err := stringutil.GetOwnerAndNameFromIdWithError(sessionUser)
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
@@ -142,7 +141,7 @@ func (c *ApiController) GetOrder() {
 
 	if order != nil && !c.IsAdminOfOrganization(order.Owner) {
 		sessionUser := c.GetSessionUsername()
-		sessionUserOwner, sessionUserName, err := util.GetOwnerAndNameFromIdWithError(sessionUser)
+		sessionUserOwner, sessionUserName, err := stringutil.GetOwnerAndNameFromIdWithError(sessionUser)
 		if err != nil {
 			c.ResponseError(err.Error())
 			return

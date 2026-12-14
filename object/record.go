@@ -27,6 +27,7 @@ import (
 
 	"github.com/beego/beego/v2/server/web/context"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -215,7 +216,7 @@ func NewRecord(ctx *context.Context) (*Record, error) {
 	languageCode := conf.GetAcceptLanguage(ctx.Request.Header.Get("Accept-Language"))
 
 	record := Record{
-		Name:        util.GenerateId(),
+		Name:        stringutil.GenerateId(),
 		CreatedTime: util.GetCurrentTime(),
 		ClientIp:    clientIp,
 		User:        "",
@@ -236,7 +237,7 @@ func NewRecord(ctx *context.Context) (*Record, error) {
 // because the pseudo organizations "app" and "app-dcr" are shown by no organization's audit log.
 func (record *Record) SetUser(userId string) error {
 	if IsAppUser(userId) {
-		_, name := util.GetOwnerAndNameFromIdNoCheck(userId)
+		_, name := stringutil.GetOwnerAndNameFromIdNoCheck(userId)
 		application, err := getAppUserApplication(name)
 		if err != nil {
 			return err
@@ -248,7 +249,7 @@ func (record *Record) SetUser(userId string) error {
 		}
 	}
 
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(userId)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(userId)
 	if err != nil {
 		return err
 	}
@@ -404,7 +405,7 @@ func addWebhookRecord(webhook *Webhook, record *Record, statusCode int, respBody
 
 	webhookRecord := &Record{
 		Owner:        record.Owner,
-		Name:         util.GenerateId(),
+		Name:         stringutil.GenerateId(),
 		CreatedTime:  util.GetCurrentTime(),
 		Organization: record.Organization,
 		User:         record.User,
@@ -445,7 +446,7 @@ func filterRecordObject(object string, objectFields []string) string {
 		filteredObject[field] = fieldValue
 	}
 
-	return util.StructToJson(filteredObject)
+	return stringutil.StructToJson(filteredObject)
 }
 
 func SendWebhooks(record *Record) error {

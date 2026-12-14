@@ -17,7 +17,7 @@ package ip
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/netutil"
 )
 
 func InitIpDb() {
@@ -29,7 +29,7 @@ func InitIpDb() {
 
 func IsAbroadIp(ip string) bool {
 	// If it's an intranet IP, it's not abroad
-	if util.IsIntranetIp(ip) {
+	if netutil.IsIntranetIp(ip) {
 		return false
 	}
 

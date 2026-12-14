@@ -25,6 +25,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -139,7 +140,7 @@ func StartCibaRequest(application *Application, scope string, loginHint string, 
 		return nil, &TokenError{Error: UnauthorizedClient, ErrorDescription: fmt.Sprintf("grant_type: %s is not enabled for this application", CibaGrantType)}, nil
 	}
 
-	if !util.InSlice(strings.Fields(scope), "openid") {
+	if !stringutil.InSlice(strings.Fields(scope), "openid") {
 		return nil, &TokenError{Error: InvalidScope, ErrorDescription: "the scope must contain openid"}, nil
 	}
 	if !IsScopeValid(scope, application) {
@@ -201,9 +202,9 @@ func StartCibaRequest(application *Application, scope string, loginHint string, 
 	now := time.Now()
 	request := &CibaRequest{
 		Owner:                user.Owner,
-		Name:                 util.GenerateClientSecret(),
+		Name:                 stringutil.GenerateClientSecret(),
 		CreatedTime:          now.UTC().Format(time.RFC3339),
-		AuthReqId:            util.GenerateAuthorizationCode(),
+		AuthReqId:            stringutil.GenerateAuthorizationCode(),
 		ClientId:             application.ClientId,
 		Application:          application.Name,
 		AppDisplayName:       application.DisplayName,
@@ -260,7 +261,7 @@ func triggerCibaWebhook(request *CibaRequest, user *User, link string) {
 		"link":                 link,
 	}
 	record := &Record{
-		Name:         util.GenerateId(),
+		Name:         stringutil.GenerateId(),
 		CreatedTime:  util.GetCurrentTime(),
 		Organization: user.Owner,
 		User:         user.Name,
@@ -268,7 +269,7 @@ func triggerCibaWebhook(request *CibaRequest, user *User, link string) {
 		Method:       "POST",
 		RequestUri:   "/api/ciba-request",
 		Action:       "ciba-request",
-		Object:       util.StructToJson(object),
+		Object:       stringutil.StructToJson(object),
 		StatusCode:   200,
 	}
 	util.SafeGoroutine(func() {
@@ -311,7 +312,7 @@ func getCibaUser(application *Application, loginHint string, idTokenHint string)
 			return nil, &TokenError{Error: cibaErrorUnknownUserId, ErrorDescription: "id_token_hint is invalid"}, nil
 		}
 
-		user, err := GetUser(util.GetId(claims.User.Owner, claims.User.Name))
+		user, err := GetUser(stringutil.GetId(claims.User.Owner, claims.User.Name))
 		if err != nil {
 			return nil, nil, err
 		}
@@ -393,7 +394,7 @@ func sendCibaNotification(application *Application, user *User, request *CibaReq
 	content += fmt.Sprintf("<p>If you asked for it, open the link and approve it within %s. Otherwise ignore this email.</p><p><a href=\"%s\">%s</a></p>", expiry, link, link)
 
 	organizationName := user.Owner
-	organization, err := GetOrganization(util.GetId("admin", user.Owner))
+	organization, err := GetOrganization(stringutil.GetId("admin", user.Owner))
 	if err == nil && organization != nil && organization.DisplayName != "" {
 		organizationName = organization.DisplayName
 	}
@@ -416,7 +417,7 @@ func getCibaRequestById(owner string, id string) (*CibaRequest, error) {
 
 // GetCibaRequest returns a backchannel authentication request for the approval page of its user
 func GetCibaRequest(id string, userId string) (*CibaRequest, error) {
-	owner, _ := util.GetOwnerAndNameFromIdNoCheck(userId)
+	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(userId)
 	request, err := getCibaRequestById(owner, id)
 	if err != nil {
 		return nil, err
@@ -449,7 +450,7 @@ func AnswerCibaRequest(id string, userId string, approve bool) (string, error) {
 }
 
 func answerCibaRequest(id string, userId string, approve bool, method string, evidence string) (string, error) {
-	owner, _ := util.GetOwnerAndNameFromIdNoCheck(userId)
+	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(userId)
 	request, err := getCibaRequestById(owner, id)
 	if err != nil {
 		return "", err
@@ -608,7 +609,7 @@ func mintCibaToken(application *Application, user *User, request *CibaRequest, h
 		Application:          application.Name,
 		Organization:         user.Owner,
 		User:                 user.Name,
-		Code:                 util.GenerateAuthorizationCode(),
+		Code:                 stringutil.GenerateAuthorizationCode(),
 		AccessToken:          accessToken,
 		RefreshToken:         refreshToken,
 		IdToken:              idToken,

@@ -24,6 +24,7 @@ import (
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/beego/beego/v2/server/web"
 	"github.com/casdoor/casdoor/ee/tracing"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/mcpself"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
@@ -412,7 +413,7 @@ func (c *ApiController) GetSessionData() *SessionData {
 	}
 
 	sessionData := &SessionData{}
-	err := util.JsonToStruct(session.(string), sessionData)
+	err := stringutil.JsonToStruct(session.(string), sessionData)
 	if err != nil {
 		logs.Error("GetSessionData failed, error: %s", err)
 		return nil
@@ -428,7 +429,7 @@ func (c *ApiController) SetSessionData(s *SessionData) {
 		return
 	}
 
-	c.SetSession("SessionData", util.StructToJson(s))
+	c.SetSession("SessionData", stringutil.StructToJson(s))
 }
 
 func (c *ApiController) setMfaUserSession(userId string) {

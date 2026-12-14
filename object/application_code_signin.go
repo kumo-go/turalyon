@@ -14,7 +14,9 @@
 
 package object
 
-import "github.com/casdoor/casdoor/util"
+import (
+	"github.com/casdoor/casdoor/libtly/stringutil"
+)
 
 // IsCodeSigninAllowedForUser checks the groups that an application limits the sign-in with a verification
 // code or a magic link to, no group means everyone
@@ -24,7 +26,8 @@ func (application *Application) IsCodeSigninAllowedForUser(user *User) bool {
 	}
 
 	for _, group := range user.Groups {
-		if util.InSlice(application.CodeSigninGroups, group) || util.InSlice(application.CodeSigninGroups, util.GetId(user.Owner, group)) {
+		if stringutil.InSlice(application.CodeSigninGroups, group) ||
+			stringutil.InSlice(application.CodeSigninGroups, stringutil.GetId(user.Owner, group)) {
 			return true
 		}
 	}

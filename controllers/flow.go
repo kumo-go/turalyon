@@ -19,6 +19,7 @@ import (
 	"fmt"
 
 	"github.com/beego/beego/v2/server/web/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -35,7 +36,7 @@ func (c *ApiController) requireOrganizationAdmin() (string, bool) {
 }
 
 func (c *ApiController) getListPageParams() (int, string, string, string, string) {
-	limit := util.ParseInt(c.Ctx.Input.Query("pageSize"))
+	limit := stringutil.ParseInt(c.Ctx.Input.Query("pageSize"))
 	if limit <= 0 || limit > 500 {
 		limit = 100
 	}
@@ -46,7 +47,7 @@ func (c *ApiController) getListPageParams() (int, string, string, string, string
 // parameter "id", then returns the flow
 func (c *ApiController) requireFlow() (*object.Flow, bool) {
 	id := c.Ctx.Input.Query("id")
-	owner, _, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, _, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		c.ResponseError(err.Error())
 		return nil, false
@@ -247,13 +248,13 @@ func (c *ApiController) TestFlow() {
 		c.ResponseError(message)
 		return
 	}
-	user, err := object.GetUser(util.GetId(form.Flow.Owner, form.User))
+	user, err := object.GetUser(stringutil.GetId(form.Flow.Owner, form.User))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
 	}
 	if user == nil {
-		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(form.Flow.Owner, form.User)))
+		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(form.Flow.Owner, form.User)))
 		return
 	}
 	ip := form.Ip

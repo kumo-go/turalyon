@@ -20,6 +20,7 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/server/web/context"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -163,7 +164,7 @@ func AutoSigninFilter(ctx *context.Context) {
 		if token.GrantType == "client_credentials" {
 			userId = object.GetAppUserId(application)
 		} else {
-			userId = util.GetId(token.Organization, token.User)
+			userId = stringutil.GetId(token.Organization, token.User)
 		}
 		setSessionSigninToken(ctx, userId, token)
 		setSessionUser(ctx, userId)
@@ -216,7 +217,7 @@ func AutoSigninFilter(ctx *context.Context) {
 }
 
 func checkUserPasswordWithoutMfa(userId string, password string, clientIp string, lang string) error {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(userId)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(userId)
 	if err != nil {
 		return err
 	}

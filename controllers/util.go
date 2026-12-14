@@ -22,6 +22,8 @@ import (
 
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -96,12 +98,12 @@ func mergeColumns(obj interface{}, body []byte, columnsStr string) error {
 
 	keyMap := map[string]string{}
 	for key := range fields {
-		keyMap[util.CamelToSnakeCase(key)] = key
+		keyMap[stringutil.CamelToSnakeCase(key)] = key
 	}
 
 	selected := map[string]json.RawMessage{}
 	for _, column := range strings.Split(columnsStr, ",") {
-		if key, ok := keyMap[util.CamelToSnakeCase(strings.TrimSpace(column))]; ok {
+		if key, ok := keyMap[stringutil.CamelToSnakeCase(strings.TrimSpace(column))]; ok {
 			selected[key] = fields[key]
 		}
 	}
@@ -165,7 +167,8 @@ func (c *ApiController) RequireSignedInUser() (*object.User, bool) {
 				c.ResponseError(err.Error())
 				return nil, false
 			}
-			tmpUserOwner, _, err := util.GetOwnerAndNameFromIdWithError(tmpUserId)
+
+			tmpUserOwner, _, err := stringutil.GetOwnerAndNameFromIdWithError(tmpUserId)
 			if err != nil {
 				c.ResponseError(err.Error())
 				return nil, false
@@ -197,7 +200,7 @@ func (c *ApiController) RequireSignedInUser() (*object.User, bool) {
 // signed-in user, e.g. a cross-site form posting the attacker's own provider code to be linked.
 func (c *ApiController) checkCredentialedOrigin() bool {
 	origin := c.Ctx.Request.Header.Get("Origin")
-	if origin == "" || util.IsCredentialedOrigin(origin, conf.GetConfigString("origin"), c.Ctx.Request.Host) {
+	if origin == "" || netutil.IsCredentialedOrigin(origin, conf.GetConfigString("origin"), c.Ctx.Request.Host) {
 		return true
 	}
 
@@ -208,7 +211,7 @@ func (c *ApiController) checkCredentialedOrigin() bool {
 // requireSessionUserNameOf returns the name of the signed-in user, who must belong to
 // the organization, for a non-admin listing their own objects of it.
 func (c *ApiController) requireSessionUserNameOf(organization string) (string, bool) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(c.GetSessionUsername())
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(c.GetSessionUsername())
 	if err != nil {
 		c.ResponseError(err.Error())
 		return "", false
@@ -369,7 +372,7 @@ func (c *ApiController) GetProviderFromContext(category string) (*object.Provide
 	}
 
 	if providerName != "" {
-		provider, err := object.GetProvider(util.GetId("admin", providerName))
+		provider, err := object.GetProvider(stringutil.GetId("admin", providerName))
 		if err != nil {
 			return nil, err
 		}
@@ -467,7 +470,7 @@ func getInvalidSmsReceivers(smsForm SmsForm) []string {
 	var invalidReceivers []string
 	for _, receiver := range smsForm.Receivers {
 		// The receiver phone format: E164 like +8613854673829 +441932567890
-		if !util.IsPhoneValid(receiver, "") {
+		if !stringutil.IsPhoneValid(receiver, "") {
 			invalidReceivers = append(invalidReceivers, receiver)
 		}
 	}

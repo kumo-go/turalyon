@@ -21,14 +21,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 var (
 	webhookClient = &http.Client{Timeout: 30 * time.Second}
 	// only global admins manage the webhooks of "built-in", the ones of other organizations
 	// must not reach the intranet, as their responses are readable by the org admins
-	webhookInternetOnlyClient = util.NewInternetOnlyHttpClient(30 * time.Second)
+	webhookInternetOnlyClient = netutil.NewInternetOnlyHttpClient(30 * time.Second)
 )
 
 func sendWebhook(webhook *Webhook, record *Record, extendedUser *User) (int, string, error) {
@@ -45,7 +46,7 @@ func sendWebhook(webhook *Webhook, record *Record, extendedUser *User) (int, str
 		for _, field := range webhook.TokenFields {
 			userField := userValue.FieldByName(field)
 			if userField.IsValid() {
-				newfield := util.SnakeToCamel(util.CamelToSnakeCase(field))
+				newfield := stringutil.SnakeToCamel(stringutil.CamelToSnakeCase(field))
 				userMap[newfield] = userField.Interface()
 			}
 		}
@@ -60,7 +61,7 @@ func sendWebhook(webhook *Webhook, record *Record, extendedUser *User) (int, str
 			ExtendedUser: userMap,
 		}
 
-		body = strings.NewReader(util.StructToJson(recordEx))
+		body = strings.NewReader(stringutil.StructToJson(recordEx))
 	} else {
 		type RecordEx struct {
 			Record
@@ -71,7 +72,7 @@ func sendWebhook(webhook *Webhook, record *Record, extendedUser *User) (int, str
 			ExtendedUser: extendedUser,
 		}
 
-		body = strings.NewReader(util.StructToJson(recordEx))
+		body = strings.NewReader(stringutil.StructToJson(recordEx))
 	}
 
 	req, err := http.NewRequest(webhook.Method, webhook.Url, body)

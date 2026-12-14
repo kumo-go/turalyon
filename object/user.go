@@ -32,6 +32,8 @@ import (
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/faceId"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/go-webauthn/webauthn/webauthn"
 	"github.com/xorm-io/builder"
@@ -421,7 +423,7 @@ func GetPaginationGlobalUsers(offset, limit int, field, value, sortField, sortOr
 
 func GetUserCount(owner, field, value string, groupName string, status string) (int64, error) {
 	if groupName != "" {
-		return GetGroupUserCount(util.GetId(owner, groupName), field, value, status)
+		return GetGroupUserCount(stringutil.GetId(owner, groupName), field, value, status)
 	}
 
 	session := GetSession(owner, -1, -1, field, value, "", "")
@@ -480,7 +482,7 @@ func GetUsersByTagWithFilter(owner string, tag string, cond builder.Cond) ([]*Us
 
 func GetSortedUsers(owner string, sorter string, limit int) ([]*User, error) {
 	users := []*User{}
-	if !util.FilterSQLIdentifier(sorter) {
+	if !stringutil.FilterSQLIdentifier(sorter) {
 		return nil, fmt.Errorf("object.GetSortedUsers() error: invalid sorter field: %s", sorter)
 	}
 	err := ormer.Engine.Desc(sorter).Limit(limit, 0).Find(&users, &User{Owner: owner})
@@ -495,7 +497,7 @@ func GetPaginationUsers(owner string, offset, limit int, field, value, sortField
 	users := []*User{}
 
 	if groupName != "" {
-		return GetPaginationGroupUsers(util.GetId(owner, groupName), offset, limit, field, value, sortField, sortOrder, status)
+		return GetPaginationGroupUsers(stringutil.GetId(owner, groupName), offset, limit, field, value, sortField, sortOrder, status)
 	}
 
 	session := GetSessionForUser(owner, offset, limit, field, value, sortField, sortOrder)
@@ -638,7 +640,7 @@ func GetUserByPhone(owner string, phone string) (*User, error) {
 		return nil, nil
 	}
 
-	nationalPhone, regionCode := util.ParseE164Phone(phone)
+	nationalPhone, regionCode := stringutil.ParseE164Phone(phone)
 
 	user := User{Owner: owner, Phone: nationalPhone, CountryCode: regionCode}
 	existed, err := ormer.Engine.Get(&user)
@@ -660,7 +662,7 @@ func GetUserByPhone(owner string, phone string) (*User, error) {
 // a national number like "0796488996" is normalized the same way as the one stored at signup
 func GetUserByPhoneWithCountryCode(owner string, phone string, countryCode string) (*User, error) {
 	if countryCode != "" && !strings.HasPrefix(phone, "+") {
-		if e164, ok := util.GetE164Number(phone, countryCode); ok {
+		if e164, ok := stringutil.GetE164Number(phone, countryCode); ok {
 			user, err := GetUserByPhone(owner, e164)
 			if user != nil || err != nil {
 				return user, err
@@ -676,7 +678,7 @@ func GetUserByPhoneOnly(phone string) (*User, error) {
 		return nil, nil
 	}
 
-	nationalPhone, regionCode := util.ParseE164Phone(phone)
+	nationalPhone, regionCode := stringutil.ParseE164Phone(phone)
 
 	user := User{Phone: nationalPhone, CountryCode: regionCode}
 	existed, err := ormer.Engine.Get(&user)
@@ -746,7 +748,7 @@ func GetUserByInvitationCode(owner string, invitationCode string) (*User, error)
 }
 
 func GetUser(id string) (*User, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -764,7 +766,7 @@ func GetUser(id string) (*User, error) {
 }
 
 func GetUserNoCheck(id string) (*User, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	return getUser(owner, name)
 }
 
@@ -968,7 +970,7 @@ func GetDefaultUserUpdateColumns(isAdmin bool) []string {
 func FilterUserSelfColumns(columns []string) []string {
 	res := []string{}
 	for _, column := range columns {
-		if util.InSlice(userSelfColumns, column) {
+		if stringutil.InSlice(userSelfColumns, column) {
 			res = append(res, column)
 		}
 	}
@@ -977,7 +979,7 @@ func FilterUserSelfColumns(columns []string) []string {
 
 func UpdateUser(id string, user *User, columns []string, isAdmin bool) (bool, error) {
 	var err error
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	oldUser, err := getUser(owner, name)
 	if err != nil {
 		return false, err
@@ -997,7 +999,7 @@ func UpdateUser(id string, user *User, columns []string, isAdmin bool) (bool, er
 			// Upgrade to normal user
 			user.Tag = "normal-user"
 			// Ensure tag is included in the update columns
-			if !util.InSlice(columns, "tag") && len(columns) > 0 {
+			if !stringutil.InSlice(columns, "tag") && len(columns) > 0 {
 				columns = append(columns, "tag")
 			}
 		}
@@ -1041,7 +1043,7 @@ func UpdateUser(id string, user *User, columns []string, isAdmin bool) (bool, er
 	}
 
 	// turning off "Is forbidden" approves a user who signed up through an application that needs approval
-	if oldUser.PendingApproval && util.InSlice(columns, "is_forbidden") {
+	if oldUser.PendingApproval && stringutil.InSlice(columns, "is_forbidden") {
 		user.PendingApproval = user.IsForbidden
 		columns = append(columns, "pending_approval")
 	} else {
@@ -1055,7 +1057,7 @@ func UpdateUser(id string, user *User, columns []string, isAdmin bool) (bool, er
 		columns = append(columns, "deleted_time")
 	}
 
-	if util.InSlice(columns, "groups") {
+	if stringutil.InSlice(columns, "groups") {
 		_, err := userEnforcer.UpdateGroupsForUser(user.GetId(), user.Groups)
 		if err != nil {
 			return false, err
@@ -1073,10 +1075,10 @@ func UpdateUser(id string, user *User, columns []string, isAdmin bool) (bool, er
 		if isProvisionedUserUpdate(columns) {
 			provisionUser(oldUser)
 		}
-		if len(columns) == 0 || util.InSlice(columns, "is_forbidden") || util.InSlice(columns, "is_deleted") {
+		if len(columns) == 0 || stringutil.InSlice(columns, "is_forbidden") || stringutil.InSlice(columns, "is_deleted") {
 			onUserAccessChanged(oldUser, user)
 		}
-		if util.InSlice(columns, "last_change_password_time") {
+		if stringutil.InSlice(columns, "last_change_password_time") {
 			onUserPasswordChanged(user)
 		}
 	}
@@ -1093,14 +1095,14 @@ func UpdateUser(id string, user *User, columns []string, isAdmin bool) (bool, er
 }
 
 func updateUser(id string, user *User, columns []string) (int64, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	err := user.UpdateUserHash()
 	if err != nil {
 		return 0, err
 	}
 
 	// Ensure hash column is included in updates when columns are specified
-	if len(columns) > 0 && !util.InSlice(columns, "hash") {
+	if len(columns) > 0 && !stringutil.InSlice(columns, "hash") {
 		columns = append(columns, "hash")
 	}
 
@@ -1113,7 +1115,7 @@ func updateUser(id string, user *User, columns []string) (int64, error) {
 
 func UpdateUserForAllFields(id string, user *User) (bool, error) {
 	var err error
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -1197,7 +1199,7 @@ func AddUser(user *User, lang string) (bool, error) {
 	user.Groups = getOrganizationGroups(user.Owner, user.Groups)
 
 	if CheckUsernameWithEmail(user.Name, lang) != "" {
-		user.Name = util.GetRandomName()
+		user.Name = stringutil.GetRandomName()
 	}
 
 	organization, err := GetOrganizationByUser(user)
@@ -1427,10 +1429,10 @@ func isUserAccessRevoked(oldUser *User, user *User, columns []string) bool {
 		return false
 	}
 
-	if user.IsForbidden && (columns == nil || util.InSlice(columns, "is_forbidden")) {
+	if user.IsForbidden && (columns == nil || stringutil.InSlice(columns, "is_forbidden")) {
 		return true
 	}
-	if user.IsDeleted && (columns == nil || util.InSlice(columns, "is_deleted")) {
+	if user.IsDeleted && (columns == nil || stringutil.InSlice(columns, "is_deleted")) {
 		return true
 	}
 
@@ -1440,7 +1442,7 @@ func isUserAccessRevoked(oldUser *User, user *User, columns []string) bool {
 // triggerUserForbiddenWebhook sends a dedicated "forbid-user" or "unforbid-user" event once the
 // update is saved, it covers every caller (API, syncers, LDAP) and not only the "update-user" API
 func triggerUserForbiddenWebhook(oldUser *User, user *User, columns []string) {
-	if columns != nil && !util.InSlice(columns, "is_forbidden") {
+	if columns != nil && !stringutil.InSlice(columns, "is_forbidden") {
 		return
 	}
 	if oldUser.IsForbidden == user.IsForbidden {
@@ -1457,7 +1459,7 @@ func triggerUserForbiddenWebhook(oldUser *User, user *User, columns []string) {
 // triggerUserDeletedWebhook sends "soft-delete-user" or "restore-user" once a soft deletion or its
 // undoing is saved, "purge-user" is sent by DeleteUser() when the user is removed for good
 func triggerUserDeletedWebhook(oldUser *User, user *User, columns []string) {
-	if columns != nil && !util.InSlice(columns, "is_deleted") {
+	if columns != nil && !stringutil.InSlice(columns, "is_deleted") {
 		return
 	}
 	if oldUser.IsDeleted == user.IsDeleted {
@@ -1668,7 +1670,7 @@ func GetUserInfo(user *User, scope string, aud string, host string) (*Userinfo, 
 
 	if strings.Contains(scope, "phone") && allowed("Phone") {
 		resp.Phone = user.Phone
-		if phoneNumber, ok := util.GetE164Number(user.Phone, user.CountryCode); ok {
+		if phoneNumber, ok := stringutil.GetE164Number(user.Phone, user.CountryCode); ok {
 			resp.PhoneNumber = phoneNumber
 		}
 	}
@@ -1793,7 +1795,7 @@ func DeleteGroupForUser(user string, group string) (bool, error) {
 		return false, fmt.Errorf(i18n.Translate("en", "general:The user: %s doesn't exist"), user)
 	}
 
-	userObj.Groups = util.DeleteVal(userObj.Groups, group)
+	userObj.Groups = stringutil.DeleteVal(userObj.Groups, group)
 	_, err = updateUser(user, userObj, []string{"groups"})
 	if err != nil {
 		return false, err
@@ -1821,12 +1823,12 @@ func userChangeTrigger(owner string, oldName string, newName string) error {
 		changed := false
 		for j, u := range role.Users {
 			// u = organization/username
-			roleOwner, roleName, err := util.GetOwnerAndNameFromIdWithError(u)
+			roleOwner, roleName, err := stringutil.GetOwnerAndNameFromIdWithError(u)
 			if err != nil {
 				return err
 			}
 			if roleOwner == owner && roleName == oldName {
-				role.Users[j] = util.GetId(roleOwner, newName)
+				role.Users[j] = stringutil.GetId(roleOwner, newName)
 				changed = true
 			}
 		}
@@ -1852,12 +1854,12 @@ func userChangeTrigger(owner string, oldName string, newName string) error {
 			}
 
 			// u = organization/username
-			permOwner, permName, err := util.GetOwnerAndNameFromIdWithError(u)
+			permOwner, permName, err := stringutil.GetOwnerAndNameFromIdWithError(u)
 			if err != nil {
 				return err
 			}
 			if permOwner == owner && permName == oldName {
-				permission.Users[j] = util.GetId(permOwner, newName)
+				permission.Users[j] = stringutil.GetId(permOwner, newName)
 				changed = true
 			}
 		}
@@ -1890,7 +1892,7 @@ func userChangeTrigger(owner string, oldName string, newName string) error {
 		return err
 	}
 
-	err = userEnforcer.RenameUser(util.GetId(owner, oldName), util.GetId(owner, newName))
+	err = userEnforcer.RenameUser(stringutil.GetId(owner, oldName), stringutil.GetId(owner, newName))
 	if err != nil {
 		return err
 	}
@@ -1938,7 +1940,7 @@ func getFaceIdImage(imageUrl string) ([]byte, error) {
 		return data, nil
 	}
 
-	resp, err := util.NewInternetOnlyHttpClient(30 * time.Second).Get(imageUrl)
+	resp, err := netutil.NewInternetOnlyHttpClient(30 * time.Second).Get(imageUrl)
 	if err != nil {
 		return nil, err
 	}
@@ -2010,7 +2012,7 @@ func (user *User) GetUserFullGroupPath() ([]string, error) {
 	var groupFullPath []string
 
 	for _, groupId := range user.Groups {
-		_, groupName := util.GetOwnerAndNameFromIdNoCheck(groupId)
+		_, groupName := stringutil.GetOwnerAndNameFromIdNoCheck(groupId)
 		group, ok := groupMap[groupName]
 		if !ok {
 			continue
@@ -2024,11 +2026,11 @@ func (user *User) GetUserFullGroupPath() ([]string, error) {
 				return []string{}, fmt.Errorf(i18n.Translate("en", "auth:The group: %s does not exist"), curGroup.ParentId)
 			}
 
-			groupPath = util.GetId(parentGroup.Name, groupPath)
+			groupPath = stringutil.GetId(parentGroup.Name, groupPath)
 			curGroup = parentGroup
 		}
 
-		groupPath = util.GetId(curGroup.Owner, groupPath)
+		groupPath = stringutil.GetId(curGroup.Owner, groupPath)
 		groupFullPath = append(groupFullPath, groupPath)
 	}
 
@@ -2038,7 +2040,7 @@ func (user *User) GetUserFullGroupPath() ([]string, error) {
 func (user *User) GetUserGroupNames() []string {
 	groupNames := []string{}
 	for _, groupId := range user.Groups {
-		_, groupName := util.GetOwnerAndNameFromIdNoCheck(groupId)
+		_, groupName := stringutil.GetOwnerAndNameFromIdNoCheck(groupId)
 		groupNames = append(groupNames, groupName)
 	}
 	return groupNames
@@ -2062,7 +2064,7 @@ func (user *User) GetGroupsForToken(application *Application) ([]string, error) 
 
 func GenerateIdForNewUser(application *Application) (string, error) {
 	if application == nil || application.GetSignupItemRule("ID") != "Incremental" {
-		return util.GenerateId(), nil
+		return stringutil.GenerateId(), nil
 	}
 
 	lastUser, err := getLastUser(application.Organization)
@@ -2072,9 +2074,9 @@ func GenerateIdForNewUser(application *Application) (string, error) {
 
 	lastUserId := -1
 	if lastUser != nil {
-		lastUserId, err = util.ParseIntWithError(lastUser.Id)
+		lastUserId, err = stringutil.ParseIntWithError(lastUser.Id)
 		if err != nil {
-			return util.GenerateId(), nil
+			return stringutil.GenerateId(), nil
 		}
 	}
 

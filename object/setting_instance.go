@@ -19,6 +19,7 @@ import (
 	"sync"
 
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/upgrade"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
@@ -45,7 +46,7 @@ func getInstanceId() string {
 		return ""
 	}
 	if setting.InstanceId == "" {
-		_, err = ormer.Engine.ID(core.PK{settingOwner, settingName}).Where("instance_id = '' or instance_id is null").Cols("instance_id").Update(&Setting{InstanceId: util.GenerateId()})
+		_, err = ormer.Engine.ID(core.PK{settingOwner, settingName}).Where("instance_id = '' or instance_id is null").Cols("instance_id").Update(&Setting{InstanceId: stringutil.GenerateId()})
 		if err != nil {
 			return ""
 		}

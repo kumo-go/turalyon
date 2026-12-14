@@ -21,6 +21,7 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/server/web/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/hsluoyz/modsecurity-go/seclang/parser"
@@ -54,7 +55,7 @@ func (c *ApiController) GetRules() {
 
 		c.ResponseOk(rules)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetRuleCount(owner, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -209,11 +210,11 @@ func checkIpRateRule(expressions []*object.Expression) error {
 		return errors.New("IP Rate Limiting rule must have exactly one expression")
 	}
 	expression := expressions[0]
-	_, err := util.ParseIntWithError(expression.Operator)
+	_, err := stringutil.ParseIntWithError(expression.Operator)
 	if err != nil {
 		return err
 	}
-	_, err = util.ParseIntWithError(expression.Value)
+	_, err = stringutil.ParseIntWithError(expression.Value)
 	if err != nil {
 		return err
 	}

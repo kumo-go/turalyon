@@ -20,6 +20,7 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -101,7 +102,7 @@ func (c *ApiController) RevokeConsent() {
 
 	// the tokens the application already holds carry the revoked scopes, so they stop working and
 	// the application has to ask again
-	_, applicationName, err := util.GetOwnerAndNameFromIdWithError(consent.Application)
+	_, applicationName, err := stringutil.GetOwnerAndNameFromIdWithError(consent.Application)
 	if err != nil {
 		applicationName = consent.Application
 	}
@@ -110,7 +111,8 @@ func (c *ApiController) RevokeConsent() {
 		c.ResponseError(err.Error())
 		return
 	}
-	application, err := object.GetApplication(util.GetId("admin", applicationName))
+
+	application, err := object.GetApplication(stringutil.GetId("admin", applicationName))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return

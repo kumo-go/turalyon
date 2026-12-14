@@ -19,8 +19,9 @@ import (
 
 	"github.com/beego/beego/v2/server/web/context"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 const (
@@ -64,7 +65,7 @@ func CorsFilter(ctx *context.Context) {
 		origin = ""
 	}
 
-	isValid, err := util.IsValidOrigin(origin)
+	isValid, err := stringutil.IsValidOrigin(origin)
 	if err != nil {
 		ctx.ResponseWriter.WriteHeader(http.StatusForbidden)
 		responseError(ctx, err.Error())
@@ -82,7 +83,7 @@ func CorsFilter(ctx *context.Context) {
 	}
 
 	if origin != "" {
-		if util.IsCredentialedOrigin(origin, originConf, host) {
+		if netutil.IsCredentialedOrigin(origin, originConf, host) {
 			setCorsHeaders(ctx, origin)
 			return
 		}

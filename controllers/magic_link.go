@@ -20,6 +20,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/form"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -31,7 +32,7 @@ const magicLinkSessionKey = "magicLinkSecret"
 func (c *ApiController) newMagicLinkSessionHash() string {
 	secret, ok := c.GetSession(magicLinkSessionKey).(string)
 	if !ok || secret == "" {
-		secret = util.GenerateId()
+		secret = stringutil.GenerateId()
 		c.SetSession(magicLinkSessionKey, secret)
 	}
 
@@ -115,7 +116,7 @@ func (c *ApiController) addMagicLinkUser(application *object.Application, magicL
 		return nil, err
 	}
 
-	organization, err := object.GetOrganization(util.GetId("admin", application.Organization))
+	organization, err := object.GetOrganization(stringutil.GetId("admin", application.Organization))
 	if err != nil {
 		return nil, err
 	}
@@ -154,7 +155,7 @@ func (c *ApiController) addMagicLinkUser(application *object.Application, magicL
 	email := strings.ToLower(magicLink.Email)
 	username := id
 	if organization.UseEmailAsUsername {
-		existedUser, err := object.GetUser(util.GetId(application.Organization, email))
+		existedUser, err := object.GetUser(stringutil.GetId(application.Organization, email))
 		if err != nil {
 			return nil, err
 		}

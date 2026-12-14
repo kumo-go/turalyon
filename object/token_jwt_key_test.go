@@ -19,7 +19,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 func TestGenerateRsaKeys(t *testing.T) {
@@ -30,10 +30,10 @@ func TestGenerateRsaKeys(t *testing.T) {
 	}
 
 	// Write certificate (aka certificate) to file.
-	util.WriteStringToPath(certificate, fmt.Sprintf("%s.pem", fileId))
+	stringutil.WriteStringToPath(certificate, fmt.Sprintf("%s.pem", fileId))
 
 	// Write private key to file.
-	util.WriteStringToPath(privateKey, fmt.Sprintf("%s.key", fileId))
+	stringutil.WriteStringToPath(privateKey, fmt.Sprintf("%s.key", fileId))
 }
 
 func TestGenerateEsKeys(t *testing.T) {
@@ -44,10 +44,10 @@ func TestGenerateEsKeys(t *testing.T) {
 	}
 
 	// Write certificate (aka certificate) to file.
-	util.WriteStringToPath(certificate, fmt.Sprintf("%s.pem", fileId))
+	stringutil.WriteStringToPath(certificate, fmt.Sprintf("%s.pem", fileId))
 
 	// Write private key to file.
-	util.WriteStringToPath(privateKey, fmt.Sprintf("%s.key", fileId))
+	stringutil.WriteStringToPath(privateKey, fmt.Sprintf("%s.key", fileId))
 }
 
 func TestGenerateRsaPssKeys(t *testing.T) {
@@ -58,8 +58,8 @@ func TestGenerateRsaPssKeys(t *testing.T) {
 	}
 
 	// Write certificate (aka certificate) to file.
-	util.WriteStringToPath(certificate, fmt.Sprintf("%s.pem", fileId))
+	stringutil.WriteStringToPath(certificate, fmt.Sprintf("%s.pem", fileId))
 
 	// Write private key to file.
-	util.WriteStringToPath(privateKey, fmt.Sprintf("%s.key", fileId))
+	stringutil.WriteStringToPath(privateKey, fmt.Sprintf("%s.key", fileId))
 }

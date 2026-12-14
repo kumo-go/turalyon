@@ -19,6 +19,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/form"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -30,7 +31,7 @@ import (
 func (c *ApiController) answerCodeSigninSignup(application *object.Application, authForm *form.AuthForm) {
 	verifyType := object.GetVerifyType(authForm.Username)
 	if !application.IsCodeSigninSignupEnabled(verifyType) || !application.IsSignupAllowedFor(authForm.Organization) {
-		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(authForm.Organization, authForm.Username)))
+		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(authForm.Organization, authForm.Username)))
 		return
 	}
 
@@ -41,7 +42,7 @@ func (c *ApiController) answerCodeSigninSignup(application *object.Application, 
 		// a national number is the one of the organization's first region, as
 		// /api/send-verification-code resolves it for an address with no account
 		if countryCode == "" && !strings.HasPrefix(dest, "+") {
-			organization, err := object.GetOrganization(util.GetId("admin", application.Organization))
+			organization, err := object.GetOrganization(stringutil.GetId("admin", application.Organization))
 			if err != nil {
 				c.ResponseError(err.Error())
 				return
@@ -52,11 +53,11 @@ func (c *ApiController) answerCodeSigninSignup(application *object.Application, 
 		}
 
 		var ok bool
-		if checkDest, ok = util.GetE164Number(dest, countryCode); !ok {
+		if checkDest, ok = stringutil.GetE164Number(dest, countryCode); !ok {
 			c.ResponseError(fmt.Sprintf(c.T("verification:Phone number is invalid in your region %s"), countryCode))
 			return
 		}
-		dest, countryCode = util.ParseE164Phone(checkDest)
+		dest, countryCode = stringutil.ParseE164Phone(checkDest)
 	}
 
 	clientIp := util.GetClientIpFromRequest(c.Ctx.Request)

@@ -17,8 +17,9 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 const (
@@ -35,7 +36,7 @@ type scimProvisioningTarget struct {
 }
 
 func newScimProvisioningTarget(application *object.Application) *scimProvisioningTarget {
-	client := util.NewInternetOnlyHttpClient(30 * time.Second)
+	client := netutil.NewInternetOnlyHttpClient(30 * time.Second)
 	// the systems behind the applications of a private deployment are usually on its intranet
 	if application.Organization == "built-in" || conf.GetConfigBool("provisioningAllowIntranet") {
 		client = &http.Client{Timeout: 30 * time.Second}
@@ -147,7 +148,7 @@ func (t *scimProvisioningTarget) payload(user *object.User) (interface{}, error)
 	}
 	if user.Phone != "" {
 		phone := user.Phone
-		if e164, ok := util.GetE164Number(user.Phone, user.CountryCode); ok {
+		if e164, ok := stringutil.GetE164Number(user.Phone, user.CountryCode); ok {
 			phone = e164
 		}
 		res["phoneNumbers"] = []map[string]interface{}{{"value": phone, "type": "work", "primary": true}}
@@ -161,7 +162,7 @@ func (t *scimProvisioningTarget) payload(user *object.User) (interface{}, error)
 
 	enterprise := map[string]interface{}{"organization": user.Owner}
 	if len(user.Groups) > 0 {
-		_, department := util.GetOwnerAndNameFromIdNoCheck(user.Groups[0])
+		_, department := stringutil.GetOwnerAndNameFromIdNoCheck(user.Groups[0])
 		enterprise["department"] = department
 	}
 	if user.Affiliation != "" {

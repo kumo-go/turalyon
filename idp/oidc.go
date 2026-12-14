@@ -22,7 +22,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/netutil"
 	"golang.org/x/oauth2"
 )
 
@@ -44,7 +44,7 @@ func GetOidcDiscoveryByAdmin(issuer string, isGlobalAdmin bool) (*OidcDiscovery,
 	if isGlobalAdmin {
 		return GetOidcDiscovery(issuer)
 	}
-	return getOidcDiscovery(issuer, util.NewInternetOnlyHttpClient(10*time.Second))
+	return getOidcDiscovery(issuer, netutil.NewInternetOnlyHttpClient(10*time.Second))
 }
 
 func getOidcDiscovery(issuer string, client *http.Client) (*OidcDiscovery, error) {

@@ -21,6 +21,7 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/idp"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/pp"
 	"github.com/casdoor/casdoor/util"
 )
@@ -30,7 +31,7 @@ func checkPricingIsAllowed(owner string, pricingName string, user *User) error {
 		return nil
 	}
 
-	pricing, err := GetPricing(util.GetId(owner, pricingName))
+	pricing, err := GetPricing(stringutil.GetId(owner, pricingName))
 	if err != nil {
 		return err
 	}
@@ -48,15 +49,15 @@ func checkOrderPlan(owner string, productInfo ProductInfo, product Product) erro
 		return nil
 	}
 
-	pricing, err := GetPricing(util.GetId(owner, productInfo.PricingName))
+	pricing, err := GetPricing(stringutil.GetId(owner, productInfo.PricingName))
 	if err != nil {
 		return err
 	}
-	if pricing == nil || !util.InSlice(pricing.Plans, productInfo.PlanName) {
+	if pricing == nil || !stringutil.InSlice(pricing.Plans, productInfo.PlanName) {
 		return fmt.Errorf("the plan: %s does not belong to the pricing: %s", productInfo.PlanName, productInfo.PricingName)
 	}
 
-	plan, err := GetPlan(util.GetId(owner, productInfo.PlanName))
+	plan, err := GetPlan(stringutil.GetId(owner, productInfo.PlanName))
 	if err != nil {
 		return err
 	}
@@ -170,7 +171,7 @@ func PlaceOrder(owner string, reqProductInfos []ProductInfo, user *User, couponC
 		}
 	}
 
-	orderName := fmt.Sprintf("order_%v", util.GenerateTimeId())
+	orderName := fmt.Sprintf("order_%v", stringutil.GenerateTimeId())
 	order := &Order{
 		Owner:          owner,
 		Name:           orderName,
@@ -194,7 +195,7 @@ func PlaceOrder(owner string, reqProductInfos []ProductInfo, user *User, couponC
 		return nil, err
 	}
 	if !affected {
-		return nil, fmt.Errorf("failed to add order: %s", util.StructToJson(order))
+		return nil, fmt.Errorf("failed to add order: %s", stringutil.StructToJson(order))
 	}
 
 	return order, nil
@@ -237,7 +238,7 @@ func PayOrder(providerName, host, paymentEnv string, order *Order, autoRenew *bo
 		return nil, nil, err
 	}
 
-	user, err := GetUser(util.GetId(order.Owner, order.User))
+	user, err := GetUser(stringutil.GetId(order.Owner, order.User))
 	if err != nil {
 		return nil, nil, err
 	}
@@ -264,7 +265,7 @@ func PayOrder(providerName, host, paymentEnv string, order *Order, autoRenew *bo
 
 	owner := baseProduct.Owner
 	payerName := fmt.Sprintf("%s | %s", user.Name, user.DisplayName)
-	paymentName := fmt.Sprintf("payment_%v", util.GenerateTimeId())
+	paymentName := fmt.Sprintf("payment_%v", stringutil.GenerateTimeId())
 
 	originFrontend, originBackend := GetOriginFromHost(host)
 	returnUrl := fmt.Sprintf("%s/payments/%s/%s/result", originFrontend, owner, paymentName)
@@ -279,7 +280,7 @@ func PayOrder(providerName, host, paymentEnv string, order *Order, autoRenew *bo
 			continue
 		}
 
-		plan, err := GetPlan(util.GetId(owner, productInfo.PlanName))
+		plan, err := GetPlan(stringutil.GetId(owner, productInfo.PlanName))
 		if err != nil {
 			return nil, nil, err
 		}
@@ -420,7 +421,7 @@ func PayOrder(providerName, host, paymentEnv string, order *Order, autoRenew *bo
 			return nil, nil, err
 		}
 		if !affected {
-			return nil, nil, fmt.Errorf("failed to add transaction: %s", util.StructToJson(transaction))
+			return nil, nil, fmt.Errorf("failed to add transaction: %s", stringutil.StructToJson(transaction))
 		}
 
 		hasRecharge := false
@@ -454,7 +455,7 @@ func PayOrder(providerName, host, paymentEnv string, order *Order, autoRenew *bo
 				return nil, nil, err
 			}
 			if !affected {
-				return nil, nil, fmt.Errorf("failed to add recharge transaction: %s", util.StructToJson(rechargeTransaction))
+				return nil, nil, fmt.Errorf("failed to add recharge transaction: %s", stringutil.StructToJson(rechargeTransaction))
 			}
 		}
 	}
@@ -466,7 +467,7 @@ func PayOrder(providerName, host, paymentEnv string, order *Order, autoRenew *bo
 	}
 
 	if !affected {
-		return nil, nil, fmt.Errorf("failed to add payment: %s", util.StructToJson(payment))
+		return nil, nil, fmt.Errorf("failed to add payment: %s", stringutil.StructToJson(payment))
 	}
 
 	order.Payment = payment.Name

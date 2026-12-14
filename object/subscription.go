@@ -19,8 +19,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/pp"
-
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -73,7 +73,7 @@ func (sub *Subscription) UpdateState() error {
 		if sub.Payment == "" {
 			return nil
 		}
-		payment, err := GetPayment(util.GetId(sub.Owner, sub.Payment))
+		payment, err := GetPayment(stringutil.GetId(sub.Owner, sub.Payment))
 		if err != nil {
 			return err
 		}
@@ -136,7 +136,7 @@ func newSubscriptionFrom(owner, userName, planName, paymentName, period string, 
 		return nil, err
 	}
 
-	id := util.GenerateId()[:6]
+	id := stringutil.GenerateId()[:6]
 
 	res := &Subscription{
 		Owner:       owner,
@@ -205,7 +205,7 @@ func getUserSubscriptionGroups(owner string, userName string) ([]string, error) 
 	groupNames := []string{}
 	visited := map[string]bool{}
 	for _, groupId := range user.Groups {
-		groupOwner, groupName := util.GetOwnerAndNameFromIdNoCheck(groupId)
+		groupOwner, groupName := stringutil.GetOwnerAndNameFromIdNoCheck(groupId)
 		if groupOwner != owner {
 			continue
 		}
@@ -345,7 +345,7 @@ func getSubscription(owner string, name string) (*Subscription, error) {
 }
 
 func GetSubscription(id string) (*Subscription, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -398,7 +398,7 @@ func HasActiveSubscriptionForPlanByGroup(owner, groupName, planName string) (boo
 }
 
 func UpdateSubscription(id string, subscription *Subscription) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}

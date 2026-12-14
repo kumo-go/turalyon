@@ -21,8 +21,8 @@ import (
 
 	"github.com/beego/beego/v2/core/utils/pagination"
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // DelegatedScopeKey is where the authorization filter leaves the scope of a delegated admin's request
@@ -34,7 +34,7 @@ func (c *ApiController) getDelegatedScope() *ee.DelegatedScope {
 	if !ok || scope == nil || scope.User == "" || c.IsAdmin() {
 		return nil
 	}
-	if c.GetSessionUsername() != util.GetId(scope.Organization, scope.User) {
+	if c.GetSessionUsername() != stringutil.GetId(scope.Organization, scope.User) {
 		return nil
 	}
 	return scope
@@ -69,7 +69,7 @@ func (c *ApiController) getDelegatedUsers(scope *ee.DelegatedScope) {
 		return
 	}
 
-	pageSize := util.ParseInt(limit)
+	pageSize := stringutil.ParseInt(limit)
 	count, err := scope.GetScopedUserCount(field, value, groupName, statusCond)
 	if err != nil {
 		c.ResponseError(err.Error())
@@ -115,7 +115,7 @@ func (c *ApiController) checkDelegatedUserAdd(scope *ee.DelegatedScope, user *ob
 		if len(scope.RootGroups) == 0 {
 			return errors.New(c.T("enterprise:A delegated admin can only put users in the groups they administer"))
 		}
-		user.Groups = []string{util.GetId(scope.Organization, scope.RootGroups[0])}
+		user.Groups = []string{stringutil.GetId(scope.Organization, scope.RootGroups[0])}
 	}
 	for _, group := range user.Groups {
 		if !scope.HasGroup(group) {
@@ -153,7 +153,7 @@ func (c *ApiController) getDelegatedGroups(scope *ee.DelegatedScope) {
 		return
 	}
 
-	pageSize := util.ParseInt(limit)
+	pageSize := stringutil.ParseInt(limit)
 	count, err := scope.GetScopedGroupCount(field, value)
 	if err != nil {
 		c.ResponseError(err.Error())
@@ -209,7 +209,7 @@ func (c *ApiController) getDelegatedApplications(scope *ee.DelegatedScope) {
 		c.ResponseOk(applications)
 		return
 	}
-	pageSize := util.ParseInt(limit)
+	pageSize := stringutil.ParseInt(limit)
 	paginator := pagination.NewPaginator(c.Ctx.Request, pageSize, int64(len(applications)))
 	start := paginator.Offset()
 	if start > len(applications) {

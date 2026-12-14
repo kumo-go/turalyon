@@ -25,7 +25,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/nyaruka/phonenumbers"
 	"golang.org/x/oauth2"
 	"google.golang.org/api/idtoken"
@@ -95,7 +95,7 @@ func (idp *GoogleIdProvider) GetToken(code string) (*oauth2.Token, error) {
 		if err != nil {
 			return nil, err
 		}
-		expiry := int64(util.ParseInt(googleIdToken.Exp))
+		expiry := int64(stringutil.ParseInt(googleIdToken.Exp))
 		token := &oauth2.Token{
 			AccessToken: fmt.Sprintf("%v-%v", GoogleIdTokenKey, googleIdToken.Sub),
 			TokenType:   "Bearer",

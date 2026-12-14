@@ -17,7 +17,7 @@ import (
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/ee/tlsserver"
 	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 func getHostname(host string) string {
@@ -44,7 +44,7 @@ func (c *ApiController) getCertLoginReturnUrl(value string) (*url.URL, bool) {
 			hostnames = append(hostnames, getHostname(origin.Host))
 		}
 	}
-	if !util.InSlice(hostnames, getHostname(returnUrl.Host)) {
+	if !stringutil.InSlice(hostnames, getHostname(returnUrl.Host)) {
 		return nil, false
 	}
 

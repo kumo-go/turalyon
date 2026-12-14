@@ -21,6 +21,7 @@ import (
 	"io"
 
 	"github.com/casdoor/casdoor/form"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/go-webauthn/webauthn/protocol"
@@ -144,7 +145,7 @@ func (c *ApiController) WebAuthnSigninBegin() {
 		}
 
 		if user == nil {
-			c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(userOwner, userName)))
+			c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(userOwner, userName)))
 			return
 		}
 		if len(user.WebauthnCredentials) == 0 {
@@ -262,7 +263,7 @@ func getWebAuthnSigninApplication(clientId string, responseType string, applicat
 		return object.GetSigninApplicationOfOrganization(application, object.GetCimdOrganization(clientId, user))
 	}
 	if applicationName != "" {
-		return object.GetApplication(util.GetId("admin", applicationName))
+		return object.GetApplication(stringutil.GetId("admin", applicationName))
 	}
 	return object.GetApplicationByUser(user)
 }

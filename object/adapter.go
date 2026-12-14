@@ -20,7 +20,8 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	xormadapter "github.com/kumo-go/xorm-adapter"
 	"github.com/xorm-io/core"
 	"github.com/xorm-io/xorm"
@@ -90,7 +91,7 @@ func getAdapter(owner, name string) (*Adapter, error) {
 }
 
 func GetAdapter(id string) (*Adapter, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -98,7 +99,7 @@ func GetAdapter(id string) (*Adapter, error) {
 }
 
 func UpdateAdapter(id string, adapter *Adapter) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -161,7 +162,7 @@ func dropSameDbAdapterTable(adapter *Adapter) error {
 	}
 
 	table := adapter.Table
-	if !util.FilterSQLIdentifier(table) {
+	if !stringutil.FilterSQLIdentifier(table) {
 		return nil
 	}
 	switch strings.ToLower(table) {
@@ -273,7 +274,7 @@ func (adapter *Adapter) InitAdapter() error {
 	}
 
 	if (adapter.UseSameDb || adapter.isBuiltIn()) && driverName == "postgres" {
-		schema := util.GetValueFromDataSourceName("search_path", dataSourceName)
+		schema := stringutil.GetValueFromDataSourceName("search_path", dataSourceName)
 		if schema != "" {
 			engine.SetSchema(schema)
 		}
@@ -304,8 +305,8 @@ func adapterChangeTrigger(owner string, oldName string, newName string) error {
 
 	// enforcer.Adapter stores the full "owner/name" id
 	enforcer := new(Enforcer)
-	enforcer.Adapter = util.GetId(owner, newName)
-	_, err = session.Where("adapter=?", util.GetId(owner, oldName)).Update(enforcer)
+	enforcer.Adapter = stringutil.GetId(owner, newName)
+	_, err = session.Where("adapter=?", stringutil.GetId(owner, oldName)).Update(enforcer)
 	if err != nil {
 		session.Rollback()
 		return err
@@ -327,7 +328,7 @@ func CheckSameDbAdapterTable(adapter *Adapter) error {
 	}
 
 	table := getSameDbAdapterTable(adapter)
-	if !util.FilterSQLIdentifier(table) {
+	if !stringutil.FilterSQLIdentifier(table) {
 		return fmt.Errorf("the table: %s is not a valid table name", table)
 	}
 
@@ -359,7 +360,7 @@ func CheckAdapterHost(adapter *Adapter) error {
 	if isTrustedDbHost(adapter.Owner, adapter.Host, adapter.Port) {
 		return nil
 	}
-	return util.CheckInternetHost(adapter.Host)
+	return netutil.CheckInternetHost(adapter.Host)
 }
 
 func checkTenantAdapterHost(adapter *Adapter) error {

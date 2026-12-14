@@ -18,6 +18,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -56,9 +57,10 @@ func (c *ApiController) getStepUpContext() (*stepUpContext, bool) {
 
 		userId := c.GetString("userId")
 		if userId == "" {
-			userId = util.GetId(c.GetString("owner"), c.GetString("name"))
+			userId = stringutil.GetId(c.GetString("owner"), c.GetString("name"))
 		}
-		owner, name, err := util.GetOwnerAndNameFromIdWithError(userId)
+
+		owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(userId)
 		if err != nil || owner == "" || name == "" {
 			c.ResponseError(c.T("general:Missing parameter") + ": owner, name")
 			return nil, false
@@ -200,7 +202,7 @@ func (c *ApiController) SendStepUpCode() {
 			c.ResponseError(err.Error())
 			return
 		}
-		c.ResponseOk(util.GetMaskedEmail(mfaProps.Secret))
+		c.ResponseOk(stringutil.GetMaskedEmail(mfaProps.Secret))
 		return
 	}
 
@@ -214,7 +216,7 @@ func (c *ApiController) SendStepUpCode() {
 		c.ResponseError(fmt.Sprintf(c.T("verification:please add a SMS provider to the \"Providers\" list for the application: %s"), ctx.application.Name))
 		return
 	}
-	phone, ok := util.GetE164Number(mfaProps.Secret, countryCode)
+	phone, ok := stringutil.GetE164Number(mfaProps.Secret, countryCode)
 	if !ok {
 		c.ResponseError(fmt.Sprintf(c.T("verification:Phone number is invalid in your region %s"), countryCode))
 		return
@@ -224,7 +226,7 @@ func (c *ApiController) SendStepUpCode() {
 		c.ResponseError(err.Error())
 		return
 	}
-	c.ResponseOk(util.GetMaskedPhone(mfaProps.Secret))
+	c.ResponseOk(stringutil.GetMaskedPhone(mfaProps.Secret))
 }
 
 // VerifyStepUp
@@ -346,7 +348,7 @@ func (c *ApiController) RedeemStepUpToken() {
 		return
 	}
 
-	c.Ctx.Input.SetParam("recordUserId", util.GetId(claims.Owner, claims.Name))
+	c.Ctx.Input.SetParam("recordUserId", stringutil.GetId(claims.Owner, claims.Name))
 	c.ResponseOk(claims)
 }
 

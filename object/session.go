@@ -24,6 +24,7 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/server/web"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -106,7 +107,7 @@ func GetSessionCount(owner, field, value string) (int64, error) {
 }
 
 func GetSingleSession(id string) (*Session, error) {
-	owner, name, application := util.GetOwnerAndNameAndOtherFromId(id)
+	owner, name, application := stringutil.GetOwnerAndNameAndOtherFromId(id)
 	session := Session{Owner: owner, Name: name, Application: application}
 	get, err := ormer.Engine.Get(&session)
 	if err != nil {
@@ -121,7 +122,7 @@ func GetSingleSession(id string) (*Session, error) {
 }
 
 func UpdateSession(id string, session *Session) (bool, error) {
-	owner, name, application := util.GetOwnerAndNameAndOtherFromId(id)
+	owner, name, application := stringutil.GetOwnerAndNameAndOtherFromId(id)
 
 	if ss, err := GetSingleSession(id); err != nil {
 		return false, err
@@ -212,7 +213,7 @@ func AddSession(session *Session) (bool, error) {
 }
 
 func DeleteSession(id, curSessionId string) (bool, error) {
-	owner, name, application := util.GetOwnerAndNameAndOtherFromId(id)
+	owner, name, application := stringutil.GetOwnerAndNameAndOtherFromId(id)
 
 	// The session ids are Beego session ids no matter which application the row belongs to,
 	// because login stores c.Ctx.Input.CruSession.SessionID() under application.Name.
@@ -327,7 +328,7 @@ func DeleteSessionId(id string, sessionId string) (bool, error) {
 
 	DeleteBeegoSession([]string{sessionId})
 
-	session.SessionId = util.DeleteVal(session.SessionId, sessionId)
+	session.SessionId = stringutil.DeleteVal(session.SessionId, sessionId)
 	if len(session.SessionId) == 0 {
 		return DeleteSession(id, "")
 	} else {
@@ -413,7 +414,7 @@ func DeleteUserSessionId(owner string, name string, beegoSessionId string) error
 // and SAML applications signed in with it and the notification providers, while the user's other
 // sessions are left alone
 func LogoutSession(owner string, name string, sessionId string, host string) error {
-	user, err := GetUser(util.GetId(owner, name))
+	user, err := GetUser(stringutil.GetId(owner, name))
 	if err != nil {
 		return err
 	}

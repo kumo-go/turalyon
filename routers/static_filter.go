@@ -33,6 +33,7 @@ import (
 	"github.com/beego/beego/v2/server/web/context"
 	"github.com/casdoor/casdoor/controllers"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -264,7 +265,7 @@ func isSessionExpired(ctx *context.Context) bool {
 	}
 
 	sessionData := &controllers.SessionData{}
-	if err := util.JsonToStruct(session, sessionData); err != nil {
+	if err := stringutil.JsonToStruct(session, sessionData); err != nil {
 		return true
 	}
 	return sessionData.ExpireTime != 0 && sessionData.ExpireTime < time.Now().Unix()
@@ -455,7 +456,7 @@ func serveFileWithReplace(w http.ResponseWriter, r *http.Request, name string, o
 	}
 
 	modTime := d.ModTime()
-	oldContent := util.ReadStringFromPath(name)
+	oldContent := stringutil.ReadStringFromPath(name)
 	newContent := oldContent
 	if organizationThemeCookie != nil {
 		newContent = addBrandingToHtml(newContent, organizationThemeCookie)

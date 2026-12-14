@@ -19,7 +19,7 @@ import (
 
 	"github.com/casbin/casbin/v2/config"
 	"github.com/casbin/casbin/v2/model"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -80,7 +80,7 @@ func getModel(owner string, name string) (*Model, error) {
 }
 
 func GetModel(id string) (*Model, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -88,7 +88,7 @@ func GetModel(id string) (*Model, error) {
 }
 
 func getModelEx(id string) (*Model, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -119,7 +119,7 @@ func UpdateModelWithCheck(id string, modelObj *Model) error {
 }
 
 func UpdateModel(id string, modelObj *Model) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -186,8 +186,8 @@ func modelChangeTrigger(owner string, oldName string, newName string) error {
 	}
 
 	// permission.Model and enforcer.Model store the full "owner/name" id
-	oldId := util.GetId(owner, oldName)
-	newId := util.GetId(owner, newName)
+	oldId := stringutil.GetId(owner, oldName)
+	newId := stringutil.GetId(owner, newName)
 
 	permission := new(Permission)
 	permission.Model = newId

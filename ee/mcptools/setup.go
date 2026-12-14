@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -173,7 +174,7 @@ func (t *toolCall) getAdministeredApplication(id string) (map[string]interface{}
 	if err != nil {
 		return nil, err
 	}
-	if _, err = t.client.mustGet(kinds["organization"], util.GetId("admin", getString(application, "organization"))); err != nil {
+	if _, err = t.client.mustGet(kinds["organization"], stringutil.GetId("admin", getString(application, "organization"))); err != nil {
 		return nil, err
 	}
 	return application, nil
@@ -192,7 +193,7 @@ func runSetupApplication(t *toolCall) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if _, err = t.client.mustGet(kinds["organization"], util.GetId("admin", organization)); err != nil {
+	if _, err = t.client.mustGet(kinds["organization"], stringutil.GetId("admin", organization)); err != nil {
 		return "", err
 	}
 
@@ -473,7 +474,7 @@ func runAddLoginProvider(t *toolCall) (string, error) {
 		}
 		provider = map[string]interface{}{
 			"owner":        organization,
-			"name":         fmt.Sprintf("provider_%s_%s", strings.ToLower(providerType), util.GetRandomName()),
+			"name":         fmt.Sprintf("provider_%s_%s", strings.ToLower(providerType), stringutil.GetRandomName()),
 			"createdTime":  util.GetCurrentTime(),
 			"displayName":  providerType,
 			"category":     "OAuth",

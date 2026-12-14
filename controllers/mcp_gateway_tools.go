@@ -25,9 +25,9 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/mcpself"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
@@ -210,7 +210,7 @@ func getMissingMcpToolScopes(tool *object.Tool, caller *ee.McpCaller) []string {
 	}
 	res := []string{}
 	for _, scope := range tool.Scopes {
-		if scope != "" && !util.InSlice(caller.Scopes, scope) {
+		if scope != "" && !stringutil.InSlice(caller.Scopes, scope) {
 			res = append(res, scope)
 		}
 	}

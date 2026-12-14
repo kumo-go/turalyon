@@ -16,6 +16,7 @@ import (
 
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/mcpself"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
@@ -275,7 +276,7 @@ func (t *toolCall) getOrganization() (string, error) {
 		return "", err
 	}
 	if organization == "" {
-		organization, _ = util.GetOwnerAndNameFromIdNoCheck(t.caller.User)
+		organization, _ = stringutil.GetOwnerAndNameFromIdNoCheck(t.caller.User)
 		if organization == "app" {
 			organization = "built-in"
 		}
@@ -398,9 +399,10 @@ func (t *toolCall) addChange(k *kind, action string, objectId string, before map
 	if action == actionDelete {
 		after = nil
 	}
+
 	change := &McpChange{
 		Owner:       k.organizationOf(before, after, t.organization),
-		Name:        util.GenerateId(),
+		Name:        stringutil.GenerateId(),
 		CreatedTime: util.GetCurrentTime(),
 		User:        t.caller.User,
 		Application: t.caller.Application,
@@ -563,7 +565,7 @@ func getBuiltinWrites() map[string]*builtinWrite {
 				if owner == "" && key == "application" {
 					owner = "admin"
 				}
-				return util.GetId(owner, name), obj
+				return stringutil.GetId(owner, name), obj
 			}
 			if key == "application" && getString(obj, "owner") == "" {
 				obj["owner"] = "admin"

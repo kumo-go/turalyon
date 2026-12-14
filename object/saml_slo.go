@@ -30,7 +30,7 @@ import (
 	"time"
 
 	"github.com/beevik/etree"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/russellhaering/gosaml2/types"
 	dsig "github.com/russellhaering/goxmldsig"
 )
@@ -139,7 +139,7 @@ func LogoutBySamlRequest(application *Application, request *SamlLogoutRequest, c
 		if currentUser == "" || currentSessionId == "" {
 			return false, nil
 		}
-		owner, name := util.GetOwnerAndNameFromIdNoCheck(currentUser)
+		owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(currentUser)
 		query := ormer.Engine.Where("application = ? and name_id = ? and owner = ? and name = ? and session_id = ?", application.GetId(), request.NameId, owner, name, currentSessionId)
 		if len(request.SessionIndexes) > 0 {
 			query = query.In("session_index", request.SessionIndexes)
@@ -174,7 +174,7 @@ func LogoutBySamlRequest(application *Application, request *SamlLogoutRequest, c
 			return false, err
 		}
 
-		user, err := GetUser(util.GetId(target.Owner, target.Name))
+		user, err := GetUser(stringutil.GetId(target.Owner, target.Name))
 		if err != nil {
 			return false, err
 		}
@@ -187,7 +187,7 @@ func LogoutBySamlRequest(application *Application, request *SamlLogoutRequest, c
 			return false, err
 		}
 
-		if util.GetId(target.Owner, target.Name) == currentUser && target.SessionId == currentSessionId {
+		if stringutil.GetId(target.Owner, target.Name) == currentUser && target.SessionId == currentSessionId {
 			isCurrentSession = true
 		}
 	}
@@ -268,7 +268,7 @@ func newSamlLogoutRequest(application *Application, samlSession *SamlSession, ho
 	request := &etree.Element{Space: "samlp", Tag: "LogoutRequest"}
 	request.CreateAttr("xmlns:samlp", "urn:oasis:names:tc:SAML:2.0:protocol")
 	request.CreateAttr("xmlns:saml", "urn:oasis:names:tc:SAML:2.0:assertion")
-	requestId := fmt.Sprintf("_%s", util.GenerateUUID())
+	requestId := fmt.Sprintf("_%s", stringutil.GenerateUUID())
 	request.CreateAttr("ID", requestId)
 	request.CreateAttr("Version", "2.0")
 	request.CreateAttr("IssueInstant", time.Now().UTC().Format(time.RFC3339))
@@ -310,7 +310,7 @@ func GetSamlLogoutResponse(application *Application, request *SamlLogoutRequest,
 	response := &etree.Element{Space: "samlp", Tag: "LogoutResponse"}
 	response.CreateAttr("xmlns:samlp", "urn:oasis:names:tc:SAML:2.0:protocol")
 	response.CreateAttr("xmlns:saml", "urn:oasis:names:tc:SAML:2.0:assertion")
-	response.CreateAttr("ID", fmt.Sprintf("_%s", util.GenerateUUID()))
+	response.CreateAttr("ID", fmt.Sprintf("_%s", stringutil.GenerateUUID()))
 	response.CreateAttr("Version", "2.0")
 	response.CreateAttr("IssueInstant", time.Now().UTC().Format(time.RFC3339))
 	response.CreateAttr("Destination", application.SamlSingleLogoutUrl)

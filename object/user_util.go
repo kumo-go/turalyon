@@ -26,6 +26,7 @@ import (
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/idp"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/go-webauthn/webauthn/webauthn"
 	jsoniter "github.com/json-iterator/go"
@@ -38,7 +39,7 @@ func GetUserByField(organizationName string, field string, value string) (*User,
 		return nil, nil
 	}
 
-	if !util.FilterSQLIdentifier(field) {
+	if !stringutil.FilterSQLIdentifier(field) {
 		return nil, nil
 	}
 
@@ -60,7 +61,7 @@ func GetUserByFieldIgnoreCase(organizationName string, field string, value strin
 		return nil, nil
 	}
 
-	if !util.FilterSQLIdentifier(field) {
+	if !stringutil.FilterSQLIdentifier(field) {
 		return nil, nil
 	}
 
@@ -142,7 +143,7 @@ func GetUserByFields(organization string, field string) (*User, error) {
 	}
 
 	// check phone
-	nationalPhone, regionCode := util.ParseE164Phone(field)
+	nationalPhone, regionCode := stringutil.ParseE164Phone(field)
 	if regionCode != "" {
 		// E.164 number with a recognisable region: query by both phone and country_code
 		// so that two users in different countries sharing the same local number are distinguished.
@@ -198,7 +199,7 @@ func getUserByNationalPhone(organization string, phone string) (*User, error) {
 			continue
 		}
 
-		normalizedPhone, normalizedCountryCode, ok := util.GetNormalizedPhone(phone, countryCode)
+		normalizedPhone, normalizedCountryCode, ok := stringutil.GetNormalizedPhone(phone, countryCode)
 		if !ok || normalizedPhone == phone {
 			continue
 		}
@@ -255,12 +256,12 @@ func getExternalUserByFields(application *Application, field string) (*User, err
 	organizations := []string{}
 	if strings.Contains(field, "/") {
 		var organization string
-		organization, field = util.GetOwnerAndNameFromIdNoCheck(field)
+		organization, field = stringutil.GetOwnerAndNameFromIdNoCheck(field)
 		organizations = append(organizations, organization)
 	} else {
 		for _, id := range append(application.ExternalUsers, application.ExternalGroups...) {
-			organization, _ := util.GetOwnerAndNameFromIdNoCheck(id)
-			if !util.InSlice(organizations, organization) {
+			organization, _ := stringutil.GetOwnerAndNameFromIdNoCheck(id)
+			if !stringutil.InSlice(organizations, organization) {
 				organizations = append(organizations, organization)
 			}
 		}
@@ -288,7 +289,7 @@ func getExternalUserByFields(application *Application, field string) (*User, err
 }
 
 func SetUserField(user *User, field string, value string) (bool, error) {
-	if !util.FilterSQLIdentifier(field) {
+	if !stringutil.FilterSQLIdentifier(field) {
 		return false, fmt.Errorf("invalid user field: %s", field)
 	}
 
@@ -683,7 +684,7 @@ var adminOnlyAccountItems = []string{"User type", "Tag", "Properties", "Groups",
 
 func GetAccountItemForUpdate(name string, organization *Organization) *AccountItem {
 	item := GetAccountItemByName(name, organization)
-	if item == nil && util.InSlice(adminOnlyAccountItems, name) {
+	if item == nil && stringutil.InSlice(adminOnlyAccountItems, name) {
 		return &AccountItem{Name: name, ViewRule: "Admin", ModifyRule: "Admin"}
 	}
 	return item
@@ -1159,7 +1160,7 @@ func CheckPermissionForUpdateUser(oldUser, newUser *User, isAdmin bool, allowDis
 			return pass, err
 		}
 
-		exist, userValue, err := GetUserFieldStringValue(newUser, util.SpaceToCamel(accountItem.Name))
+		exist, userValue, err := GetUserFieldStringValue(newUser, stringutil.SpaceToCamel(accountItem.Name))
 		if err != nil {
 			return false, err.Error()
 		}
@@ -1224,7 +1225,7 @@ func GetAppUser(userId string) (*User, error) {
 		return nil, nil
 	}
 
-	_, name := util.GetOwnerAndNameFromIdNoCheck(userId)
+	_, name := stringutil.GetOwnerAndNameFromIdNoCheck(userId)
 	application, err := getAppUserApplication(name)
 	if err != nil || application == nil || application.IsDynamicClient() {
 		return nil, err
@@ -1234,14 +1235,14 @@ func GetAppUser(userId string) (*User, error) {
 }
 
 func getAppUserApplication(name string) (*Application, error) {
-	if realName, _ := util.GetSharedOrgFromApp(name); realName != name {
+	if realName, _ := stringutil.GetSharedOrgFromApp(name); realName != name {
 		return nil, nil
 	}
 	return getApplication("admin", name)
 }
 
 func (application *Application) IsDynamicClient() bool {
-	return util.InSlice(application.Tags, "dcr") || util.InSlice(application.Tags, cimdTag)
+	return stringutil.InSlice(application.Tags, "dcr") || stringutil.InSlice(application.Tags, cimdTag)
 }
 
 func GetAppUserId(application *Application) string {
@@ -1433,14 +1434,14 @@ func TriggerWebhookForUser(action string, user *User) {
 	}
 
 	record := &Record{
-		Name:         util.GenerateId(),
+		Name:         stringutil.GenerateId(),
 		CreatedTime:  util.GetCurrentTime(),
 		Organization: user.Owner,
 		User:         user.Name,
 		Method:       "POST",
 		RequestUri:   "/api/" + action,
 		Action:       action,
-		Object:       util.StructToJson(user),
+		Object:       stringutil.StructToJson(user),
 		StatusCode:   200,
 		IsTriggered:  false,
 	}

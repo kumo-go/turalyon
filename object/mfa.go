@@ -17,7 +17,7 @@ package object
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 type MfaProps struct {
@@ -104,7 +104,7 @@ func MfaRecover(user *User, recoveryCode string) error {
 	for _, code := range user.RecoveryCodes {
 		if code == recoveryCode {
 			hit = true
-			user.RecoveryCodes = util.DeleteVal(user.RecoveryCodes, code)
+			user.RecoveryCodes = stringutil.DeleteVal(user.RecoveryCodes, code)
 			break
 		}
 	}
@@ -146,7 +146,7 @@ func (user *User) GetMfaProps(mfaType string, masked bool) *MfaProps {
 			CountryCode: user.CountryCode,
 		}
 		if masked {
-			mfaProps.Secret = util.GetMaskedPhone(user.Phone)
+			mfaProps.Secret = stringutil.GetMaskedPhone(user.Phone)
 		} else {
 			mfaProps.Secret = user.Phone
 		}
@@ -163,7 +163,7 @@ func (user *User) GetMfaProps(mfaType string, masked bool) *MfaProps {
 			MfaType: mfaType,
 		}
 		if masked {
-			mfaProps.Secret = util.GetMaskedEmail(user.Email)
+			mfaProps.Secret = stringutil.GetMaskedEmail(user.Email)
 		} else {
 			mfaProps.Secret = user.Email
 		}
@@ -197,7 +197,7 @@ func (user *User) GetMfaProps(mfaType string, masked bool) *MfaProps {
 			MfaType: mfaType,
 		}
 		if masked {
-			mfaProps.Secret = util.GetMaskedEmail(user.MfaRadiusUsername)
+			mfaProps.Secret = stringutil.GetMaskedEmail(user.MfaRadiusUsername)
 		} else {
 			mfaProps.Secret = user.MfaRadiusUsername
 		}
@@ -215,7 +215,7 @@ func (user *User) GetMfaProps(mfaType string, masked bool) *MfaProps {
 			MfaType: mfaType,
 		}
 		if masked {
-			mfaProps.Secret = util.GetMaskedEmail(user.MfaPushReceiver)
+			mfaProps.Secret = stringutil.GetMaskedEmail(user.MfaPushReceiver)
 		} else {
 			mfaProps.Secret = user.MfaPushReceiver
 		}

@@ -20,6 +20,7 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -216,12 +217,13 @@ func (c *ApiController) getRequestingApplication() (*object.Application, int, st
 		if isExpired, _ := util.IsTokenExpired(token.CreatedTime, token.ExpiresIn); isExpired || token.ExpiresIn <= 0 {
 			return nil, http.StatusUnauthorized, "the access token has expired"
 		}
-		application, err := object.GetApplication(util.GetId("admin", token.Application))
+		application, err := object.GetApplication(stringutil.GetId("admin", token.Application))
 		if err != nil {
 			return nil, http.StatusInternalServerError, err.Error()
 		}
 		return application, 0, ""
 	}
+
 	if clientId, clientSecret, ok := c.getClientBasicAuth(); ok {
 		application, err := object.GetApplicationByClientId(clientId)
 		if err != nil {

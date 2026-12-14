@@ -22,6 +22,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -156,7 +157,7 @@ func (evaluator *AuthzenEvaluator) getMcpToolResource(resource *AuthzenEntity) (
 		return nil, "", fmt.Errorf("the resource of type mcp_tool is <organization>/<server>/<tool>, or has the server in properties.server")
 	}
 	if !strings.Contains(serverId, "/") {
-		serverId = util.GetId(evaluator.owner, serverId)
+		serverId = stringutil.GetId(evaluator.owner, serverId)
 	}
 
 	server, err := GetServer(serverId)

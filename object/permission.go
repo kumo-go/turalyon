@@ -19,7 +19,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -109,7 +109,7 @@ func getPermission(owner string, name string) (*Permission, error) {
 }
 
 func GetPermission(id string) (*Permission, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	return getPermission(owner, name)
 }
 
@@ -168,7 +168,7 @@ func UpdatePermission(id string, permission *Permission) (bool, error) {
 		return false, err
 	}
 
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	oldPermission, err := getPermission(owner, name)
 	if oldPermission == nil {
 		return false, nil
@@ -221,7 +221,7 @@ func UpdatePermissions(permissions []*Permission) (bool, error) {
 			return false, err
 		}
 
-		owner, name := util.GetOwnerAndNameFromIdNoCheck(permission.GetId())
+		owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(permission.GetId())
 		oldPermission, err := getPermission(owner, name)
 		if err != nil {
 			return false, err
@@ -390,7 +390,7 @@ func getPermissionsByUser(userId string) ([]*Permission, error) {
 
 	res := []*Permission{}
 	for _, permission := range permissions {
-		if util.InSlice(permission.Users, userId) {
+		if stringutil.InSlice(permission.Users, userId) {
 			res = append(res, permission)
 		}
 	}
@@ -407,7 +407,7 @@ func getPermissionsByGroup(groupId string) ([]*Permission, error) {
 
 	res := []*Permission{}
 	for _, permission := range permissions {
-		if util.InSlice(permission.Groups, groupId) {
+		if stringutil.InSlice(permission.Groups, groupId) {
 			res = append(res, permission)
 		}
 	}
@@ -424,7 +424,7 @@ func GetPermissionsByRole(roleId string) ([]*Permission, error) {
 
 	res := []*Permission{}
 	for _, permission := range permissions {
-		if util.InSlice(permission.Roles, roleId) {
+		if stringutil.InSlice(permission.Roles, roleId) {
 			res = append(res, permission)
 		}
 	}
@@ -446,7 +446,7 @@ func GetPermissionsByResource(owner string, resourceId string) ([]*Permission, e
 
 	res := []*Permission{}
 	for _, permission := range permissions {
-		if util.InSlice(permission.Resources, resourceId) {
+		if stringutil.InSlice(permission.Resources, resourceId) {
 			res = append(res, permission)
 		}
 	}
@@ -491,7 +491,7 @@ func getPermissionsAndRolesByUser(userId string) ([]*Permission, []*Role, error)
 	if user != nil {
 		groupIds := append([]string{}, user.Groups...)
 		if len(user.Groups) > 0 {
-			groupIds = append(groupIds, "*", util.GetId(user.Owner, "*"))
+			groupIds = append(groupIds, "*", stringutil.GetId(user.Owner, "*"))
 		}
 
 		for _, groupId := range groupIds {
@@ -501,7 +501,7 @@ func getPermissionsAndRolesByUser(userId string) ([]*Permission, []*Role, error)
 			}
 			for _, perm := range perms {
 				existedPerm := addPermission(perm)
-				if !util.InSlice(existedPerm.SourceGroups, groupId) {
+				if !stringutil.InSlice(existedPerm.SourceGroups, groupId) {
 					existedPerm.SourceGroups = append(existedPerm.SourceGroups, groupId)
 				}
 			}
@@ -521,7 +521,7 @@ func getPermissionsAndRolesByUser(userId string) ([]*Permission, []*Role, error)
 		}
 		for _, perm := range perms {
 			existedPerm := addPermission(perm)
-			if !util.InSlice(existedPerm.SourceRoles, roleId) {
+			if !stringutil.InSlice(existedPerm.SourceRoles, roleId) {
 				existedPerm.SourceRoles = append(existedPerm.SourceRoles, roleId)
 			}
 		}
@@ -587,15 +587,15 @@ func GroupPermissionsByModelAdapter(permissions []*Permission) map[string][]stri
 }
 
 func (p *Permission) GetId() string {
-	return util.GetId(p.Owner, p.Name)
+	return stringutil.GetId(p.Owner, p.Name)
 }
 
 func (p *Permission) GetModelAndAdapter() string {
-	return util.GetId(p.Model, p.Adapter)
+	return stringutil.GetId(p.Model, p.Adapter)
 }
 
 func (p *Permission) IsUserHit(name string) bool {
-	targetOrg, targetName, err := util.GetOwnerAndNameFromIdWithError(name)
+	targetOrg, targetName, err := stringutil.GetOwnerAndNameFromIdWithError(name)
 	if err != nil {
 		return false
 	}
@@ -604,7 +604,7 @@ func (p *Permission) IsUserHit(name string) bool {
 			return true
 		}
 
-		userOrg, userName, err := util.GetOwnerAndNameFromIdWithError(user)
+		userOrg, userName, err := stringutil.GetOwnerAndNameFromIdWithError(user)
 		if err != nil {
 			continue
 		}
@@ -622,11 +622,11 @@ func (p *Permission) isGroupHit(userId string) bool {
 	}
 
 	for _, group := range p.Groups {
-		if group == "*" || group == util.GetId(p.Owner, "*") {
+		if group == "*" || group == stringutil.GetId(p.Owner, "*") {
 			return len(user.Groups) > 0
 		}
 
-		if util.InSlice(user.Groups, group) {
+		if stringutil.InSlice(user.Groups, group) {
 			return true
 		}
 	}

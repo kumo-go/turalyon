@@ -19,6 +19,7 @@ import (
 	"slices"
 
 	"github.com/casbin/casbin/v2"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	xormadapter "github.com/kumo-go/xorm-adapter"
 	"github.com/xorm-io/core"
@@ -84,7 +85,7 @@ func getEnforcer(owner string, name string) (*Enforcer, error) {
 }
 
 func GetEnforcer(id string) (*Enforcer, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -92,7 +93,7 @@ func GetEnforcer(id string) (*Enforcer, error) {
 }
 
 func UpdateEnforcer(id string, enforcer *Enforcer) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -133,7 +134,7 @@ func (enforcer *Enforcer) GetId() string {
 }
 
 func (enforcer *Enforcer) GetModelAndAdapter() string {
-	return util.GetId(enforcer.Model, enforcer.Adapter)
+	return stringutil.GetId(enforcer.Model, enforcer.Adapter)
 }
 
 func (enforcer *Enforcer) InitEnforcer() error {

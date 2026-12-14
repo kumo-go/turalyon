@@ -20,7 +20,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 var enableErrorMask = false
@@ -48,7 +48,7 @@ func loadLangMap() {
 		}
 
 		data := I18nData{}
-		err = util.JsonToStruct(string(file), &data)
+		err = stringutil.JsonToStruct(string(file), &data)
 		if err != nil {
 			panic(err)
 		}
@@ -65,10 +65,10 @@ func getI18nFilePath(category string, language string) string {
 }
 
 func readI18nFile(category string, language string) *I18nData {
-	s := util.ReadStringFromPath(getI18nFilePath(category, language))
+	s := stringutil.ReadStringFromPath(getI18nFilePath(category, language))
 
 	data := &I18nData{}
-	err := util.JsonToStruct(s, data)
+	err := stringutil.JsonToStruct(s, data)
 	if err != nil {
 		panic(err)
 	}
@@ -76,7 +76,7 @@ func readI18nFile(category string, language string) *I18nData {
 }
 
 func writeI18nFile(category string, language string, data *I18nData) {
-	s := util.StructToJsonFormatted(data)
+	s := stringutil.StructToJsonFormatted(data)
 	s = strings.ReplaceAll(s, "\\u0026", "&")
 	// json.Marshal escapes < > for HTML safety; keep readable arrows like "->" in locale files.
 	s = strings.ReplaceAll(s, "\\u003c", "<")
@@ -84,7 +84,7 @@ func writeI18nFile(category string, language string, data *I18nData) {
 	s += "\n"
 	println(s)
 
-	util.WriteStringToPath(s, getI18nFilePath(category, language))
+	stringutil.WriteStringToPath(s, getI18nFilePath(category, language))
 }
 
 func applyData(data1 *I18nData, data2 *I18nData) {

@@ -26,6 +26,7 @@ import (
 
 	"github.com/beego/beego/v2/server/web"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	_ "github.com/go-sql-driver/mysql" // db = mysql
 	xormadapter "github.com/kumo-go/xorm-adapter"
@@ -216,7 +217,7 @@ func createDatabaseForPostgres(driverName string, dataSourceName string, dbName 
 				return err
 			}
 		}
-		schema := util.GetValueFromDataSourceName("search_path", dataSourceName)
+		schema := stringutil.GetValueFromDataSourceName("search_path", dataSourceName)
 		if schema != "" {
 			db, err = sql.Open(driverName, dataSourceName)
 			if err != nil {
@@ -254,7 +255,7 @@ func (a *Ormer) CreateDatabase() error {
 }
 
 func setPostgresSchema(engine *xorm.Engine, dataSourceName string) error {
-	schema := util.GetValueFromDataSourceName("search_path", dataSourceName)
+	schema := stringutil.GetValueFromDataSourceName("search_path", dataSourceName)
 	if schema != "" {
 		engine.SetSchema(schema)
 		return nil

@@ -18,6 +18,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -107,7 +108,7 @@ func getSite(owner string, name string) (*Site, error) {
 }
 
 func GetSite(id string) (*Site, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	site, err := getSite(owner, name)
 	if err != nil {
 		return nil, err
@@ -148,7 +149,7 @@ func GetMaskedSites(sites []*Site, node string) []*Site {
 }
 
 func UpdateSite(id string, site *Site) (bool, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	if s, err := getSite(owner, name); err != nil {
 		return false, err
 	} else if s == nil {
@@ -171,7 +172,7 @@ func UpdateSite(id string, site *Site) (bool, error) {
 }
 
 func UpdateSiteNoRefresh(id string, site *Site) (bool, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	if s, err := getSite(owner, name); err != nil {
 		return false, err
 	} else if s == nil {
@@ -233,7 +234,7 @@ func (site *Site) GetChallengeMap() map[string]string {
 
 func (site *Site) GetHost() string {
 	if len(site.Hosts) != 0 {
-		return site.Hosts[util.RandomIntn(len(site.Hosts))]
+		return site.Hosts[stringutil.RandomIntn(len(site.Hosts))]
 	}
 
 	if site.Host != "" {

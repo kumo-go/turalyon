@@ -23,7 +23,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/markbates/goth"
 	"github.com/markbates/goth/providers/amazon"
 	"github.com/markbates/goth/providers/apple"
@@ -558,7 +558,7 @@ func getUser(gothUser goth.User, provider string) *UserInfo {
 		user.Username = user.Id
 		user.Email = ""
 	} else if provider == "apple" {
-		user.Username = util.GetUsernameFromEmail(user.Email)
+		user.Username = stringutil.GetUsernameFromEmail(user.Email)
 	}
 	return &user
 }
@@ -605,7 +605,7 @@ func isMicrosoftEmailVerified(gothUser goth.User) bool {
 }
 
 func getName(firstName, lastName string) string {
-	if util.IsChinese(firstName) || util.IsChinese(lastName) {
+	if stringutil.IsChinese(firstName) || stringutil.IsChinese(lastName) {
 		return fmt.Sprintf("%s%s", lastName, firstName)
 	} else {
 		return fmt.Sprintf("%s %s", firstName, lastName)

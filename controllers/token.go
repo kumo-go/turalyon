@@ -21,6 +21,7 @@ import (
 	"net/url"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -52,7 +53,7 @@ func (c *ApiController) GetTokens() {
 
 		c.ResponseOk(token)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetTokenCount(owner, organization, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -187,11 +188,12 @@ func (c *ApiController) requireTokenPermission(token *object.Token, checkApplica
 		return true
 	}
 
-	application, err := object.GetApplication(util.GetId("admin", token.Application))
+	application, err := object.GetApplication(stringutil.GetId("admin", token.Application))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return false
 	}
+
 	if application == nil || application.Organization != token.Organization {
 		c.ResponseError(c.T("auth:Unauthorized operation"))
 		return false

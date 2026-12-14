@@ -26,7 +26,7 @@ import (
 	"github.com/casdoor/casdoor/ee/gm"
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/edition"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/go-jose/go-jose/v4"
 )
 
@@ -204,7 +204,7 @@ func GetOidcDiscovery(host string, applicationName string) OidcDiscovery {
 
 	// Merge application-specific custom scopes if application is provided
 	if applicationName != "" {
-		applicationId := util.GetId("admin", applicationName)
+		applicationId := stringutil.GetId("admin", applicationName)
 		application, err := GetApplication(applicationId)
 		if err == nil && application != nil {
 			for _, scope := range application.Scopes {
@@ -278,7 +278,7 @@ func GetOidcDiscovery(host string, applicationName string) OidcDiscovery {
 	}
 
 	if !edition.Has(edition.Commercial) {
-		oidcDiscovery.GrantTypesSupported = util.DeleteVal(oidcDiscovery.GrantTypesSupported, MobileOneClickGrantType)
+		oidcDiscovery.GrantTypesSupported = stringutil.DeleteVal(oidcDiscovery.GrantTypesSupported, MobileOneClickGrantType)
 		oidcDiscovery.AuthorizationGrantProfilesSupported = nil
 	}
 	if edition.Has(edition.Enterprise) {
@@ -313,11 +313,10 @@ func GetOidcDiscoveryByOrganization(host string, organizationName string) (*Oidc
 		return nil, err
 	}
 	for _, scope := range scopes {
-		if !util.InSlice(oidcDiscovery.ScopesSupported, scope) {
+		if !stringutil.InSlice(oidcDiscovery.ScopesSupported, scope) {
 			oidcDiscovery.ScopesSupported = append(oidcDiscovery.ScopesSupported, scope)
 		}
 	}
-
 	return &oidcDiscovery, nil
 }
 
@@ -333,7 +332,7 @@ func getOrganizationApplicationScopes(organizationName string) ([]string, error)
 	res := []string{}
 	for _, application := range applications {
 		for _, scope := range application.Scopes {
-			if scope != nil && scope.Name != "" && !util.InSlice(res, scope.Name) {
+			if scope != nil && scope.Name != "" && !stringutil.InSlice(res, scope.Name) {
 				res = append(res, scope.Name)
 			}
 		}
@@ -347,7 +346,7 @@ func getJsonWebKeySetCerts(applicationName string) ([]*Cert, error) {
 	var err error
 	if applicationName != "" {
 		// Try to get application-specific cert (owner is always "admin")
-		applicationId := util.GetId("admin", applicationName)
+		applicationId := stringutil.GetId("admin", applicationName)
 		application, err := GetApplication(applicationId)
 		if err == nil && application != nil {
 			cert, err := GetCertByApplication(application)

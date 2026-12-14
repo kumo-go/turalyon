@@ -19,8 +19,8 @@ import (
 
 	"github.com/beego/beego/v2/core/utils/pagination"
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetOrganizations ...
@@ -74,7 +74,7 @@ func (c *ApiController) GetOrganizations() {
 			}
 			c.ResponseOk(organizations)
 		} else {
-			limit := util.ParseInt(limit)
+			limit := stringutil.ParseInt(limit)
 			count, err := object.GetOrganizationCount(owner, organizationName, field, value)
 			if err != nil {
 				c.ResponseError(err.Error())

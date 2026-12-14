@@ -21,6 +21,7 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/server/web"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -122,7 +123,7 @@ func (args DeleteApplicationArgs) GetId() string {
 	if owner == "" {
 		owner = "admin"
 	}
-	return util.GetId(owner, name)
+	return stringutil.GetId(owner, name)
 }
 
 type GetUsersArgs struct {
@@ -173,7 +174,7 @@ func (args DeleteUserArgs) GetId() string {
 	if args.Id != "" {
 		return args.Id
 	}
-	return util.GetId(args.Owner, args.Name)
+	return stringutil.GetId(args.Owner, args.Name)
 }
 
 type McpCallToolResult struct {
@@ -526,9 +527,10 @@ func (c *McpController) sendInsufficientScopeError(id interface{}, toolName stri
 	requiredScope := GetRequiredScopeForTool(toolName, getScopeRegistry())
 
 	challengeScopes := append([]string{}, grantedScopes...)
-	if requiredScope != "" && !util.InSlice(challengeScopes, requiredScope) {
+	if requiredScope != "" && !stringutil.InSlice(challengeScopes, requiredScope) {
 		challengeScopes = append(challengeScopes, requiredScope)
 	}
+
 	c.Ctx.Output.Header("WWW-Authenticate", fmt.Sprintf("Bearer error=\"insufficient_scope\", scope=\"%s\", resource_metadata=\"%s\", error_description=\"The tool %s requires the scope %s\"",
 		strings.Join(challengeScopes, " "), GetResourceMetadataUrl(c.Ctx.Request), toolName, requiredScope))
 	c.Ctx.Output.SetStatus(http.StatusForbidden)

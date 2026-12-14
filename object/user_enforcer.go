@@ -5,9 +5,9 @@ import (
 	"fmt"
 
 	"github.com/casbin/casbin/v2/errors"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 
 	"github.com/casbin/casbin/v2"
-	"github.com/casdoor/casdoor/util"
 )
 
 type UserGroupEnforcer struct {
@@ -140,7 +140,7 @@ func (e *UserGroupEnforcer) GetUserNamesByGroupName(groupName string) ([]string,
 
 	names := []string{}
 	for _, userId := range userIds {
-		_, name := util.GetOwnerAndNameFromIdNoCheck(userId)
+		_, name := stringutil.GetOwnerAndNameFromIdNoCheck(userId)
 		names = append(names, name)
 	}
 

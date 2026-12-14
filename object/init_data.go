@@ -22,6 +22,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"gopkg.in/yaml.v3"
 )
@@ -256,7 +257,7 @@ func readInitDataFile(filePath string) (string, error) {
 		return "", nil
 	}
 
-	s := util.ReadStringFromPath(filePath)
+	s := stringutil.ReadStringFromPath(filePath)
 
 	ext := strings.ToLower(filepath.Ext(filePath))
 	if ext == ".yaml" || ext == ".yml" {
@@ -355,7 +356,7 @@ func parseInitData(s string) (*InitData, error) {
 
 		EnforcerPolicies: map[string][][]string{},
 	}
-	err := util.JsonToStruct(s, data)
+	err := stringutil.JsonToStruct(s, data)
 	if err != nil {
 		return nil, err
 	}
@@ -459,7 +460,7 @@ func initDefinedOrganization(organization *Organization, raw json.RawMessage) {
 			// the masked secrets are kept as they are, as when an admin saves the organization in the UI
 			existed, _ = GetMaskedOrganization(true, existed)
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdateOrganization(util.GetId(organization.Owner, organization.Name), existed, true, "en")
+				return UpdateOrganization(stringutil.GetId(organization.Owner, organization.Name), existed, true, "en")
 			})
 			return
 		}
@@ -494,7 +495,7 @@ func initDefinedApplication(application *Application, raw json.RawMessage) {
 		}
 		if initDataMerge {
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdateApplication(util.GetId(application.Owner, application.Name), existed, true, "en", nil)
+				return UpdateApplication(stringutil.GetId(application.Owner, application.Name), existed, true, "en", nil)
 			})
 			return
 		}
@@ -537,7 +538,7 @@ func initDefinedUser(user *User, raw json.RawMessage) {
 			password := existed.Password
 			mergeInitObject(existed, raw, func() (bool, error) {
 				existed.Password = password
-				return UpdateUser(util.GetId(user.Owner, user.Name), existed, nil, true)
+				return UpdateUser(stringutil.GetId(user.Owner, user.Name), existed, nil, true)
 			})
 			return
 		}
@@ -550,7 +551,7 @@ func initDefinedUser(user *User, raw json.RawMessage) {
 		}
 	}
 	user.CreatedTime = util.GetCurrentTime()
-	user.Id = util.GenerateId()
+	user.Id = stringutil.GenerateId()
 	if user.Properties == nil {
 		user.Properties = make(map[string]string)
 	}
@@ -572,7 +573,7 @@ func initDefinedCert(cert *Cert, raw json.RawMessage) {
 		}
 		if initDataMerge {
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdateCert(util.GetId(cert.Owner, cert.Name), existed)
+				return UpdateCert(stringutil.GetId(cert.Owner, cert.Name), existed)
 			})
 			return
 		}
@@ -622,7 +623,7 @@ func initDefinedLdap(ldap *Ldap, raw json.RawMessage) {
 }
 
 func initDefinedProvider(provider *Provider, raw json.RawMessage) {
-	existed, err := GetProvider(util.GetId("admin", provider.Name))
+	existed, err := GetProvider(stringutil.GetId("admin", provider.Name))
 	if err != nil {
 		panic(err)
 	}
@@ -633,7 +634,7 @@ func initDefinedProvider(provider *Provider, raw json.RawMessage) {
 		}
 		if initDataMerge {
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdateProvider(util.GetId("admin", provider.Name), existed)
+				return UpdateProvider(stringutil.GetId("admin", provider.Name), existed)
 			})
 			return
 		}
@@ -941,7 +942,7 @@ func initDefinedGroup(group *Group, raw json.RawMessage) {
 		}
 		if initDataMerge {
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdateGroup(util.GetId(group.Owner, group.Name), existed, true, "en")
+				return UpdateGroup(stringutil.GetId(group.Owner, group.Name), existed, true, "en")
 			})
 			return
 		}
@@ -971,7 +972,7 @@ func initDefinedAdapter(adapter *Adapter, raw json.RawMessage) {
 		}
 		if initDataMerge {
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdateAdapter(util.GetId(adapter.Owner, adapter.Name), existed)
+				return UpdateAdapter(stringutil.GetId(adapter.Owner, adapter.Name), existed)
 			})
 			return
 		}
@@ -1001,7 +1002,7 @@ func initDefinedEnforcer(enforcer *Enforcer, policies [][]string, raw json.RawMe
 		}
 		if initDataMerge {
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdateEnforcer(util.GetId(enforcer.Owner, enforcer.Name), existed)
+				return UpdateEnforcer(stringutil.GetId(enforcer.Owner, enforcer.Name), existed)
 			})
 			initEnforcerPolicies(existed, policies)
 			return
@@ -1057,7 +1058,7 @@ func initDefinedPlan(plan *Plan, raw json.RawMessage) {
 		}
 		if initDataMerge {
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdatePlan(util.GetId(plan.Owner, plan.Name), existed)
+				return UpdatePlan(stringutil.GetId(plan.Owner, plan.Name), existed)
 			})
 			return
 		}
@@ -1087,7 +1088,7 @@ func initDefinedPricing(pricing *Pricing, raw json.RawMessage) {
 		}
 		if initDataMerge {
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdatePricing(util.GetId(pricing.Owner, pricing.Name), existed)
+				return UpdatePricing(stringutil.GetId(pricing.Owner, pricing.Name), existed)
 			})
 			return
 		}
@@ -1117,7 +1118,7 @@ func initDefinedInvitation(invitation *Invitation, raw json.RawMessage) {
 		}
 		if initDataMerge {
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdateInvitation(util.GetId(invitation.Owner, invitation.Name), existed, "en")
+				return UpdateInvitation(stringutil.GetId(invitation.Owner, invitation.Name), existed, "en")
 			})
 			return
 		}
@@ -1169,7 +1170,7 @@ func initDefinedSubscription(subscription *Subscription, raw json.RawMessage) {
 		}
 		if initDataMerge {
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdateSubscription(util.GetId(subscription.Owner, subscription.Name), existed)
+				return UpdateSubscription(stringutil.GetId(subscription.Owner, subscription.Name), existed)
 			})
 			return
 		}
@@ -1199,7 +1200,7 @@ func initDefinedTransaction(transaction *Transaction, raw json.RawMessage) {
 		}
 		if initDataMerge {
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdateTransaction(util.GetId(transaction.Owner, transaction.Name), existed, "en")
+				return UpdateTransaction(stringutil.GetId(transaction.Owner, transaction.Name), existed, "en")
 			})
 			return
 		}
@@ -1229,7 +1230,7 @@ func initDefinedSite(site *Site, raw json.RawMessage) {
 		}
 		if initDataMerge {
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdateSite(util.GetId(site.Owner, site.Name), existed)
+				return UpdateSite(stringutil.GetId(site.Owner, site.Name), existed)
 			})
 			return
 		}
@@ -1259,7 +1260,7 @@ func initDefinedRule(rule *Rule, raw json.RawMessage) {
 		}
 		if initDataMerge {
 			mergeInitObject(existed, raw, func() (bool, error) {
-				return UpdateRule(util.GetId(rule.Owner, rule.Name), existed)
+				return UpdateRule(stringutil.GetId(rule.Owner, rule.Name), existed)
 			})
 			return
 		}

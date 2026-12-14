@@ -19,7 +19,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -56,7 +56,7 @@ func (plan *Plan) GetRoleId() string {
 	if plan.Role == "" || strings.Contains(plan.Role, "/") {
 		return plan.Role
 	}
-	return util.GetId(plan.Owner, plan.Role)
+	return stringutil.GetId(plan.Owner, plan.Role)
 }
 
 func getDurationFrom(period string, startTime time.Time) (string, string, error) {
@@ -117,7 +117,7 @@ func getPlan(owner, name string) (*Plan, error) {
 }
 
 func GetPlan(id string) (*Plan, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -125,7 +125,7 @@ func GetPlan(id string) (*Plan, error) {
 }
 
 func UpdatePlan(id string, plan *Plan) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}

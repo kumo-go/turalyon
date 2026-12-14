@@ -18,6 +18,7 @@ import (
 	"fmt"
 	"slices"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -120,7 +121,7 @@ func getOrder(owner string, name string) (*Order, error) {
 }
 
 func GetOrder(id string) (*Order, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -128,7 +129,7 @@ func GetOrder(id string) (*Order, error) {
 }
 
 func UpdateOrder(id string, order *Order) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}

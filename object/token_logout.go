@@ -21,7 +21,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/golang-jwt/jwt/v5"
 )
 
@@ -58,7 +59,7 @@ func generateLogoutToken(application *Application, user *User, signinToken *Toke
 			Audience:  []string{application.ClientId},
 			IssuedAt:  jwt.NewNumericDate(nowTime),
 			ExpiresAt: jwt.NewNumericDate(nowTime.Add(2 * time.Minute)),
-			ID:        util.GetId(application.Owner, util.GenerateId()),
+			ID:        stringutil.GetId(application.Owner, stringutil.GenerateId()),
 		},
 	}
 
@@ -104,7 +105,7 @@ func SendBackchannelLogout(organization, username, sessionId, host string) {
 		return
 	}
 
-	user, err := GetUser(util.GetId(organization, username))
+	user, err := GetUser(stringutil.GetId(organization, username))
 	if err != nil || user == nil {
 		return
 	}
@@ -118,7 +119,7 @@ func sendBackchannelLogoutForTokens(user *User, tokens []*Token, sessionId strin
 	// Deduplicate applications
 	seen := map[string]bool{}
 	for _, token := range tokens {
-		appId := util.GetId(token.Owner, token.Application)
+		appId := stringutil.GetId(token.Owner, token.Application)
 		if seen[appId] {
 			continue
 		}
@@ -163,7 +164,7 @@ func postLogoutForm(application *Application, logoutUrl string, form url.Values)
 		},
 	}
 	if application.Organization != "built-in" {
-		client.Transport = util.NewNonLocalHttpTransport(30 * time.Second)
+		client.Transport = netutil.NewNonLocalHttpTransport(30 * time.Second)
 	}
 
 	resp, err := client.PostForm(logoutUrl, form)

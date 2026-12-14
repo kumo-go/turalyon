@@ -29,6 +29,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -201,7 +202,7 @@ func GetPaginationDevices(owner string, user string, offset int, limit int, fiel
 }
 
 func GetDevice(id string) (*Device, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -216,11 +217,11 @@ func GetDevice(id string) (*Device, error) {
 
 // UpdateDevice saves what an admin changes of a device: its name, status and whether it is managed
 func UpdateDevice(id string, device *Device) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
-	if !util.InSlice([]string{DeviceStatusPending, DeviceStatusTrusted, DeviceStatusBlocked}, device.Status) {
+	if !stringutil.InSlice([]string{DeviceStatusPending, DeviceStatusTrusted, DeviceStatusBlocked}, device.Status) {
 		return false, fmt.Errorf("unknown device status: %s", device.Status)
 	}
 	device.UpdatedTime = util.GetCurrentTime()
@@ -279,7 +280,7 @@ func StartDeviceEnrollment(request *DeviceEnrollRequest, clientIp string) (*Devi
 	}
 	device := &Device{
 		Owner:            request.Organization,
-		Name:             util.GenerateId(),
+		Name:             stringutil.GenerateId(),
 		CreatedTime:      util.GetCurrentTime(),
 		UpdatedTime:      util.GetCurrentTime(),
 		DisplayName:      TruncateString(request.DisplayName, 100),
@@ -561,7 +562,7 @@ func CheckSigninDevice(user *User, application string, request *http.Request) *D
 	check.Trusted = isDeviceTrustedFor(device, user)
 	check.SatisfiesMfa = check.Trusted && policy.SatisfiesMfa
 
-	applies := len(policy.Applications) == 0 || application == "" || util.InSlice(policy.Applications, application)
+	applies := len(policy.Applications) == 0 || application == "" || stringutil.InSlice(policy.Applications, application)
 	if !applies || check.Trusted {
 		return check
 	}
@@ -591,7 +592,7 @@ func CheckDeviceSignin(request *http.Request, organization string) (*User, error
 	if !device.IsCompliant {
 		return nil, fmt.Errorf("this device doesn't meet the security requirements: %s", strings.Join(device.Problems, ", "))
 	}
-	user, err := GetUser(util.GetId(device.Owner, device.User))
+	user, err := GetUser(stringutil.GetId(device.Owner, device.User))
 	if err != nil {
 		return nil, err
 	}

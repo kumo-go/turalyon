@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 // RadiusReplyAttribute is a RADIUS attribute the built-in RADIUS server puts into the Access-Accept
@@ -106,7 +106,7 @@ func GetUserRadiusReplyAttributes(user *User) ([]*RadiusReplyAttribute, error) {
 	res := []*RadiusReplyAttribute{}
 	seen := map[RadiusReplyAttribute]bool{}
 	for _, groupId := range user.Groups {
-		owner, name, err := util.GetOwnerAndNameFromIdWithError(groupId)
+		owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(groupId)
 		if err != nil || owner != user.Owner {
 			continue
 		}

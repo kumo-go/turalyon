@@ -17,7 +17,7 @@ package pp
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 type BalancePaymentProvider struct{}
@@ -28,7 +28,7 @@ func NewBalancePaymentProvider() (*BalancePaymentProvider, error) {
 }
 
 func (pp *BalancePaymentProvider) Pay(r *PayReq) (*PayResp, error) {
-	owner, _, err := util.GetOwnerAndNameFromIdWithError(r.PayerId)
+	owner, _, err := stringutil.GetOwnerAndNameFromIdWithError(r.PayerId)
 	if err != nil {
 		return nil, err
 	}

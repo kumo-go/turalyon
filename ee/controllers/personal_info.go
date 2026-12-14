@@ -10,8 +10,8 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetUserPersonalInfo
@@ -116,6 +116,6 @@ func (c *ApiController) DeleteOwnAccount() {
 	}
 
 	c.ClearUserSession()
-	c.Ctx.Input.SetParam("recordUserId", util.GetId(user.Owner, user.Name))
+	c.Ctx.Input.SetParam("recordUserId", stringutil.GetId(user.Owner, user.Name))
 	c.ResponseOk(affected)
 }

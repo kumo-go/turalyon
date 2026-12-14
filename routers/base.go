@@ -27,6 +27,7 @@ import (
 	"github.com/beego/beego/v2/server/web/context"
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/mcpself"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
@@ -218,7 +219,7 @@ func getUsernameByKeyPair(accessKey string, accessSecret string) (string, error)
 		if !isUserActive {
 			return "", fmt.Errorf("The user of access key: %s is forbidden or deleted", key.Name)
 		}
-		return util.GetId(key.Organization, key.User), nil
+		return stringutil.GetId(key.Organization, key.User), nil
 	}
 
 	if key.Application != "" {
@@ -295,7 +296,7 @@ func clearSessionOfToken(ctx *context.Context) error {
 
 func setSessionExpire(ctx *context.Context, ExpireTime int64) {
 	SessionData := struct{ ExpireTime int64 }{ExpireTime: ExpireTime}
-	err := ctx.Input.CruSession.Set(stdcontext.Background(), "SessionData", util.StructToJson(SessionData))
+	err := ctx.Input.CruSession.Set(stdcontext.Background(), "SessionData", stringutil.StructToJson(SessionData))
 	if err != nil {
 		panic(err)
 	}

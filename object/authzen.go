@@ -21,7 +21,7 @@ import (
 	"strings"
 
 	"github.com/casbin/casbin/v2"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 // The OpenID AuthZEN Authorization API 1.0: a policy enforcement point (an API, an MCP server, a RAG retriever) asks
@@ -165,7 +165,7 @@ func (evaluator *AuthzenEvaluator) getAuthzenSubjectId(subject *AuthzenEntity) s
 		return ""
 	}
 	if (subject.Type == "" || subject.Type == "user" || subject.Type == "group") && !strings.Contains(id, "/") {
-		return util.GetId(evaluator.owner, id)
+		return stringutil.GetId(evaluator.owner, id)
 	}
 	return id
 }
@@ -236,7 +236,7 @@ func (m *authzenModel) getRequest(subjectId string, evaluation *AuthzenEvaluatio
 			request = append(request, value)
 		}
 	}
-	return util.InterfaceToEnforceArray(request), nil
+	return stringutil.InterfaceToEnforceArray(request), nil
 }
 
 // Evaluate decides one evaluation: it is permitted when the permissions of any model allow it
@@ -366,7 +366,7 @@ func (evaluator *AuthzenEvaluator) getSubjectCandidates() ([]string, error) {
 	allUsers := []string{}
 	isUser := map[string]bool{}
 	for _, user := range users {
-		id := util.GetId(user.Owner, user.Name)
+		id := stringutil.GetId(user.Owner, user.Name)
 		allUsers = append(allUsers, id)
 		isUser[id] = true
 	}

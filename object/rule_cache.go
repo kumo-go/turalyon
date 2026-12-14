@@ -17,7 +17,7 @@ package object
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 var ruleMap = map[string]*Rule{}
@@ -37,7 +37,7 @@ func refreshRuleMap() error {
 	}
 
 	for _, rule := range rules {
-		newRuleMap[util.GetId(rule.Owner, rule.Name)] = rule
+		newRuleMap[stringutil.GetId(rule.Owner, rule.Name)] = rule
 	}
 
 	ruleMap = newRuleMap

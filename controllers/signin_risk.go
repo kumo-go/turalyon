@@ -21,6 +21,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -148,10 +149,10 @@ func (c *ApiController) checkSigninRiskOnLoggedIn(application *object.Applicatio
 func getRiskMfaProps(user *object.User, verificationType string) []*object.MfaProps {
 	props := []*object.MfaProps{}
 	if user.Email != "" && verificationType != object.EmailType {
-		props = append(props, &object.MfaProps{Enabled: true, MfaType: object.EmailType, Secret: util.GetMaskedEmail(user.Email)})
+		props = append(props, &object.MfaProps{Enabled: true, MfaType: object.EmailType, Secret: stringutil.GetMaskedEmail(user.Email)})
 	}
 	if user.Phone != "" && verificationType != object.SmsType {
-		props = append(props, &object.MfaProps{Enabled: true, MfaType: object.SmsType, Secret: util.GetMaskedPhone(user.Phone), CountryCode: user.CountryCode})
+		props = append(props, &object.MfaProps{Enabled: true, MfaType: object.SmsType, Secret: stringutil.GetMaskedPhone(user.Phone), CountryCode: user.CountryCode})
 	}
 	return props
 }

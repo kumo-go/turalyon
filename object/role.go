@@ -22,7 +22,7 @@ import (
 
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -88,12 +88,12 @@ func getRole(owner string, name string) (*Role, error) {
 }
 
 func GetRole(id string) (*Role, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	return getRole(owner, name)
 }
 
 func UpdateRole(id string, role *Role, isGlobalAdmin bool, lang string) (bool, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	oldRole, err := getRole(owner, name)
 	if err != nil {
 		return false, err
@@ -216,7 +216,7 @@ func DeleteRole(role *Role) (bool, error) {
 	}
 
 	for _, permission := range permissions {
-		permission.Roles = util.DeleteVal(permission.Roles, roleId)
+		permission.Roles = stringutil.DeleteVal(permission.Roles, roleId)
 		_, err := UpdatePermission(permission.GetId(), permission)
 		if err != nil {
 			return false, err
@@ -259,11 +259,11 @@ func getRolesByUserInternal(userId string) ([]*Role, map[string][]string, error)
 		}
 
 		roleSources := []string{}
-		if util.InSlice(role.Users, userId) {
+		if stringutil.InSlice(role.Users, userId) {
 			roleSources = append(roleSources, "")
 		}
 		for _, group := range role.Groups {
-			if util.InSlice(user.Groups, group) {
+			if stringutil.InSlice(user.Groups, group) {
 				roleSources = append(roleSources, group)
 			}
 		}
@@ -364,12 +364,12 @@ func roleChangeTrigger(owner string, oldName string, newName string) error {
 				continue
 			}
 
-			subOwner, subName, err := util.GetOwnerAndNameFromIdWithError(u)
+			subOwner, subName, err := stringutil.GetOwnerAndNameFromIdWithError(u)
 			if err != nil {
 				return err
 			}
 			if subOwner == owner && subName == oldName {
-				role.Roles[j] = util.GetId(subOwner, newName)
+				role.Roles[j] = stringutil.GetId(subOwner, newName)
 				changed = true
 			}
 		}
@@ -396,12 +396,12 @@ func roleChangeTrigger(owner string, oldName string, newName string) error {
 				continue
 			}
 
-			roleOwner, roleName, err := util.GetOwnerAndNameFromIdWithError(u)
+			roleOwner, roleName, err := stringutil.GetOwnerAndNameFromIdWithError(u)
 			if err != nil {
 				return err
 			}
 			if roleOwner == owner && roleName == oldName {
-				permission.Roles[j] = util.GetId(roleOwner, newName)
+				permission.Roles[j] = stringutil.GetId(roleOwner, newName)
 				changed = true
 			}
 		}
@@ -431,7 +431,7 @@ func GetAncestorRoles(roleIds ...string) ([]*Role, error) {
 		return []*Role{}, nil
 	}
 
-	owner, _ := util.GetOwnerAndNameFromIdNoCheck(roleIds[0])
+	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(roleIds[0])
 
 	roles, err := GetRoles(owner)
 	if err != nil {
@@ -484,7 +484,7 @@ func containsRole(role *Role, roleMap map[string]*Role, visited map[string]bool,
 	visited[role.GetId()] = false
 
 	for _, subRole := range role.Roles {
-		if util.HasString(roleIds, subRole) {
+		if stringutil.HasString(roleIds, subRole) {
 			return true
 		}
 

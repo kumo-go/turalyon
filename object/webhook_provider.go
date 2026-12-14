@@ -20,7 +20,7 @@ import (
 	"html"
 	"strings"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 const webhookReceiverUser = "$user"
@@ -83,11 +83,11 @@ func getWebhookReceivers(webhook *Webhook, user *User) []string {
 			if user != nil && webhook.Type == "Email" {
 				receiver = user.Email
 			} else if user != nil && webhook.Type == "SMS" && user.Phone != "" {
-				receiver, _ = util.GetE164Number(user.Phone, user.GetCountryCode(""))
+				receiver, _ = stringutil.GetE164Number(user.Phone, user.GetCountryCode(""))
 			}
 		}
 
-		if receiver != "" && !util.InSlice(res, receiver) {
+		if receiver != "" && !stringutil.InSlice(res, receiver) {
 			res = append(res, receiver)
 		}
 	}

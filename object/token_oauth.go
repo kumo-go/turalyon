@@ -24,6 +24,7 @@ import (
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/idp"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/golang-jwt/jwt/v5"
 )
@@ -403,7 +404,7 @@ func getUserGrantToken(application *Application, user *User, scope string, host 
 		Application:  application.Name,
 		Organization: user.Owner,
 		User:         user.Name,
-		Code:         util.GenerateAuthorizationCode(),
+		Code:         stringutil.GenerateAuthorizationCode(),
 		AccessToken:  accessToken,
 		RefreshToken: refreshToken,
 		IdToken:      idToken,
@@ -471,7 +472,7 @@ func getApplicationToken(application *Application, scope string, resource string
 		Application:  application.Name,
 		Organization: application.Organization,
 		User:         nullUser.Name,
-		Code:         util.GenerateAuthorizationCode(),
+		Code:         stringutil.GenerateAuthorizationCode(),
 		AccessToken:  accessToken,
 		ExpiresIn:    int(application.ExpireInHours * float64(hourSeconds)),
 		Scope:        scope,
@@ -657,7 +658,7 @@ func GetTokenByUserWithAuth(application *Application, user *User, scope string, 
 		Application:  application.Name,
 		Organization: user.Owner,
 		User:         user.Name,
-		Code:         util.GenerateAuthorizationCode(),
+		Code:         stringutil.GenerateAuthorizationCode(),
 		AccessToken:  accessToken,
 		RefreshToken: refreshToken,
 		IdToken:      idToken,
@@ -700,7 +701,7 @@ func GetWechatMiniProgramToken(application *Application, code string, phoneCode 
 			ErrorDescription: "the application does not support wechat mini program",
 		}, nil
 	}
-	provider, err := GetProvider(util.GetId("admin", mpProvider.Name))
+	provider, err := GetProvider(stringutil.GetId("admin", mpProvider.Name))
 	if err != nil {
 		return nil, nil, err
 	}
@@ -742,7 +743,7 @@ func GetWechatMiniProgramToken(application *Application, code string, phoneCode 
 				ErrorDescription: fmt.Sprintf("get wechat mini program phone number error: %s", err.Error()),
 			}, nil
 		}
-		phone, countryCode = util.ParseE164Phone(e164Phone)
+		phone, countryCode = stringutil.ParseE164Phone(e164Phone)
 
 		user, err = getUserByWechatMiniProgramPhone(application.Organization, e164Phone, phone)
 		if err != nil {
@@ -800,7 +801,7 @@ func GetWechatMiniProgramToken(application *Application, code string, phoneCode 
 		newUserId, idErr := GenerateIdForNewUser(application)
 		if idErr != nil {
 			// If we fail to generate a unique user ID, we can fallback to a random ID
-			newUserId = util.GenerateId()
+			newUserId = stringutil.GenerateId()
 		}
 
 		user = &User{
@@ -1067,7 +1068,7 @@ func GetTokenExchangeToken(application *Application, clientSecret string, subjec
 		Application:  application.Name,
 		Organization: user.Owner,
 		User:         user.Name,
-		Code:         util.GenerateAuthorizationCode(),
+		Code:         stringutil.GenerateAuthorizationCode(),
 		AccessToken:  accessToken,
 		RefreshToken: refreshToken,
 		IdToken:      idToken,
@@ -1137,7 +1138,7 @@ func getSubjectTokenUser(application *Application, subjectToken string, subjectT
 	if user == nil {
 		return nil, "", &TokenError{
 			Error:            InvalidGrant,
-			ErrorDescription: fmt.Sprintf("user from subject_token does not exist: %s", util.GetId(subjectOwner, subjectName)),
+			ErrorDescription: fmt.Sprintf("user from subject_token does not exist: %s", stringutil.GetId(subjectOwner, subjectName)),
 		}, nil
 	}
 
@@ -1278,7 +1279,7 @@ func getFederatedTokenExchangeToken(application *Application, credential *Federa
 		Application:  application.Name,
 		Organization: organization,
 		User:         user.Name,
-		Code:         util.GenerateAuthorizationCode(),
+		Code:         stringutil.GenerateAuthorizationCode(),
 		AccessToken:  accessToken,
 		RefreshToken: refreshToken,
 		IdToken:      idToken,

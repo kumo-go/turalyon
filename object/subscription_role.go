@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/robfig/cron/v3"
 	"github.com/xorm-io/core"
 )
@@ -107,20 +107,20 @@ func syncSubscriptionRoleMember(owner string, roleId string, column string, memb
 		return err
 	}
 
-	memberId := util.GetId(owner, memberName)
+	memberId := stringutil.GetId(owner, memberName)
 	members, roleColumn := role.Users, "users"
 	if column == "group" {
 		members, roleColumn = role.Groups, "groups"
 	}
 
-	if util.InSlice(members, memberId) == isActive {
+	if stringutil.InSlice(members, memberId) == isActive {
 		return nil
 	}
 
 	if isActive {
 		members = append(members, memberId)
 	} else {
-		members = util.DeleteVal(members, memberId)
+		members = stringutil.DeleteVal(members, memberId)
 	}
 
 	if column == "group" {

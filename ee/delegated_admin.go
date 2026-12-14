@@ -13,8 +13,8 @@ import (
 
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/builder"
 )
 
@@ -88,7 +88,7 @@ func GetDelegatedScope(user *object.User) (*DelegatedScope, error) {
 		protected:    policy.GetProtectedUsers(),
 	}
 	for _, action := range delegatedAdmin.Actions {
-		if util.InSlice(DelegatedAdminActions, action) && !util.InSlice(scope.Actions, action) {
+		if stringutil.InSlice(DelegatedAdminActions, action) && !stringutil.InSlice(scope.Actions, action) {
 			scope.Actions = append(scope.Actions, action)
 		}
 	}
@@ -148,7 +148,7 @@ func GetDelegatedAdminInfo(user *object.User) (*DelegatedAdminInfo, error) {
 }
 
 func (scope *DelegatedScope) Can(action string) bool {
-	return scope != nil && util.InSlice(scope.Actions, action)
+	return scope != nil && stringutil.InSlice(scope.Actions, action)
 }
 
 // HasGroup tells whether the group, a name or an "owner/name" ID, is administered
@@ -157,7 +157,7 @@ func (scope *DelegatedScope) HasGroup(group string) bool {
 		return false
 	}
 	if strings.Contains(group, "/") {
-		owner, name := util.GetOwnerAndNameFromIdNoCheck(group)
+		owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(group)
 		if owner != scope.Organization {
 			return false
 		}
@@ -171,7 +171,7 @@ func (scope *DelegatedScope) IsRootGroup(group string) bool {
 }
 
 func (scope *DelegatedScope) HasApplication(application *object.Application) bool {
-	return scope != nil && application != nil && application.Organization == scope.Organization && util.InSlice(scope.Applications, application.Name)
+	return scope != nil && application != nil && application.Organization == scope.Organization && stringutil.InSlice(scope.Applications, application.Name)
 }
 
 // CanManageUser tells whether the delegated admin administers the user: a user of the organization in at least one
@@ -207,12 +207,12 @@ func (scope *DelegatedScope) CheckGroupChange(oldGroups []string, newGroups []st
 		return false
 	}
 	for _, group := range newGroups {
-		if !scope.HasGroup(group) && !util.InSlice(oldGroups, group) {
+		if !scope.HasGroup(group) && !stringutil.InSlice(oldGroups, group) {
 			return false
 		}
 	}
 	for _, group := range oldGroups {
-		if !scope.HasGroup(group) && !util.InSlice(newGroups, group) {
+		if !scope.HasGroup(group) && !stringutil.InSlice(newGroups, group) {
 			return false
 		}
 	}
@@ -231,7 +231,7 @@ func (scope *DelegatedScope) GetScopedUserNames(groupName string) ([]string, err
 
 	candidates := map[string]bool{}
 	for _, group := range groups {
-		names, err := object.GetUserEnforcer().GetUserNamesByGroupName(util.GetId(scope.Organization, group))
+		names, err := object.GetUserEnforcer().GetUserNamesByGroupName(stringutil.GetId(scope.Organization, group))
 		if err != nil {
 			return nil, err
 		}
@@ -266,7 +266,7 @@ func (scope *DelegatedScope) GetScopedUserNames(groupName string) ([]string, err
 		if !scope.CanManageUser(user) {
 			continue
 		}
-		if groupName != "" && !util.InSlice(user.Groups, util.GetId(scope.Organization, groupName)) {
+		if groupName != "" && !stringutil.InSlice(user.Groups, stringutil.GetId(scope.Organization, groupName)) {
 			continue
 		}
 		res = append(res, user.Name)
@@ -281,8 +281,8 @@ func (scope *DelegatedScope) GetScopedUserCount(field string, value string, grou
 		return 0, err
 	}
 	session := object.GetOrmer().Engine.Where("owner = ?", scope.Organization).In("name", names)
-	if field != "" && value != "" && util.FilterField(field) {
-		session = session.And(fmt.Sprintf("%s like ?", util.CamelToSnakeCase(field)), "%"+value+"%")
+	if field != "" && value != "" && stringutil.FilterField(field) {
+		session = session.And(fmt.Sprintf("%s like ?", stringutil.CamelToSnakeCase(field)), "%"+value+"%")
 	}
 	if cond != nil {
 		session = session.And(cond)
@@ -301,19 +301,19 @@ func (scope *DelegatedScope) GetScopedUsers(offset int, limit int, field string,
 	if offset != -1 && limit != -1 {
 		session = session.Limit(limit, offset)
 	}
-	if field != "" && value != "" && util.FilterField(field) {
-		session = session.And(fmt.Sprintf("%s like ?", util.CamelToSnakeCase(field)), "%"+value+"%")
+	if field != "" && value != "" && stringutil.FilterField(field) {
+		session = session.And(fmt.Sprintf("%s like ?", stringutil.CamelToSnakeCase(field)), "%"+value+"%")
 	}
 	if cond != nil {
 		session = session.And(cond)
 	}
-	if sortField == "" || sortOrder == "" || !util.FilterField(sortField) {
+	if sortField == "" || sortOrder == "" || !stringutil.FilterField(sortField) {
 		sortField = "created_time"
 	}
 	if sortOrder == "ascend" {
-		session = session.Asc(util.CamelToSnakeCase(sortField))
+		session = session.Asc(stringutil.CamelToSnakeCase(sortField))
 	} else {
-		session = session.Desc(util.CamelToSnakeCase(sortField))
+		session = session.Desc(stringutil.CamelToSnakeCase(sortField))
 	}
 	err = session.Find(&users)
 	return users, err
@@ -452,7 +452,7 @@ func ValidateDelegatedAdmins(organization string, policy *object.EnterprisePolic
 			return err
 		}
 		if user == nil {
-			return fmt.Errorf(i18n.Translate(lang, "general:The user: %s doesn't exist"), util.GetId(organization, delegatedAdmin.User))
+			return fmt.Errorf(i18n.Translate(lang, "general:The user: %s doesn't exist"), stringutil.GetId(organization, delegatedAdmin.User))
 		}
 		if user.IsAdmin {
 			return fmt.Errorf(i18n.Translate(lang, "enterprise:The user: %s is already an admin of the organization"), delegatedAdmin.User)
@@ -461,7 +461,7 @@ func ValidateDelegatedAdmins(organization string, policy *object.EnterprisePolic
 			return fmt.Errorf(i18n.Translate(lang, "enterprise:The delegated admin: %s needs at least one group or application"), delegatedAdmin.User)
 		}
 		for _, action := range delegatedAdmin.Actions {
-			if !util.InSlice(DelegatedAdminActions, action) {
+			if !stringutil.InSlice(DelegatedAdminActions, action) {
 				return fmt.Errorf("unknown delegated admin action: %s", action)
 			}
 		}

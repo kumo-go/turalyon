@@ -17,7 +17,7 @@ package object
 import (
 	"errors"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 type SmsMfa struct {
@@ -32,8 +32,8 @@ func (mfa *SmsMfa) Initiate(userId string, issuer string) (*MfaProps, error) {
 }
 
 func (mfa *SmsMfa) SetupVerify(passCode string, lang string) error {
-	if !util.IsEmailValid(mfa.Secret) {
-		mfa.Secret, _ = util.GetE164Number(mfa.Secret, mfa.CountryCode)
+	if !stringutil.IsEmailValid(mfa.Secret) {
+		mfa.Secret, _ = stringutil.GetE164Number(mfa.Secret, mfa.CountryCode)
 	}
 
 	if mfa.User == nil {
@@ -78,8 +78,8 @@ func (mfa *SmsMfa) Enable(user *User) error {
 }
 
 func (mfa *SmsMfa) Verify(passCode string, lang string) error {
-	if !util.IsEmailValid(mfa.Secret) {
-		mfa.Secret, _ = util.GetE164Number(mfa.Secret, mfa.CountryCode)
+	if !stringutil.IsEmailValid(mfa.Secret) {
+		mfa.Secret, _ = stringutil.GetE164Number(mfa.Secret, mfa.CountryCode)
 	}
 
 	if mfa.User == nil {

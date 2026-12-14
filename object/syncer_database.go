@@ -22,7 +22,8 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/go-sql-driver/mysql"
 	"golang.org/x/crypto/ssh"
 )
@@ -52,12 +53,12 @@ func CheckSyncerDatabaseHost(syncer *Syncer) error {
 		if isTrustedDbHost(syncer.Organization, syncer.SshHost, syncer.SshPort) {
 			return nil
 		}
-		return util.CheckInternetHost(syncer.SshHost)
+		return netutil.CheckInternetHost(syncer.SshHost)
 	}
 	if isTrustedDbHost(syncer.Organization, syncer.Host, syncer.Port) {
 		return nil
 	}
-	return util.CheckInternetHost(syncer.Host)
+	return netutil.CheckInternetHost(syncer.Host)
 }
 
 func CheckSyncerDatabaseTarget(syncer *Syncer) error {
@@ -106,7 +107,7 @@ func isValidSyncerTable(table string) bool {
 		return false
 	}
 	for _, part := range parts {
-		if !util.FilterSQLIdentifier(part) {
+		if !stringutil.FilterSQLIdentifier(part) {
 			return false
 		}
 	}
@@ -179,7 +180,7 @@ func (p *DatabaseSyncerProvider) InitAdapter() error {
 			if certOwner == "" {
 				certOwner = p.Syncer.Owner
 			}
-			dial, sshHostKey, err = DialWithCert(p.Syncer.SshUser, util.GetId(certOwner, p.Syncer.Cert), p.Syncer.SshHost, p.Syncer.SshPort, p.Syncer.SshHostKey)
+			dial, sshHostKey, err = DialWithCert(p.Syncer.SshUser, stringutil.GetId(certOwner, p.Syncer.Cert), p.Syncer.SshHost, p.Syncer.SshPort, p.Syncer.SshHostKey)
 		}
 		if err != nil {
 			return err
@@ -253,7 +254,7 @@ func (p *DatabaseSyncerProvider) AddUser(user *OriginalUser) (bool, error) {
 // UpdateUser updates an existing user in the database
 func (p *DatabaseSyncerProvider) UpdateUser(user *OriginalUser) (bool, error) {
 	key := p.Syncer.GetTargetTablePrimaryKey()
-	if !util.FilterSQLIdentifier(key) {
+	if !stringutil.FilterSQLIdentifier(key) {
 		return false, fmt.Errorf("object.UpdateUser: invalid primary key column name: %s", key)
 	}
 

@@ -20,6 +20,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/mcp"
 	"github.com/casdoor/casdoor/util"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
@@ -198,12 +199,12 @@ func getServer(owner string, name string) (*Server, error) {
 }
 
 func GetServer(id string) (*Server, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	return getServer(owner, name)
 }
 
 func UpdateServer(id string, server *Server) (bool, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	oldServer, err := getServer(owner, name)
 	if err != nil {
 		return false, err
@@ -233,7 +234,7 @@ func UpdateServer(id string, server *Server) (bool, error) {
 }
 
 func SyncMcpTool(id string, server *Server, isCleared bool) (bool, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 
 	if isCleared {
 		server.Tools = nil
@@ -352,7 +353,7 @@ func GetPaginationServers(owner string, offset, limit int, field, value, sortFie
 // IsServerAllowed reports whether a user of the server's organization may use an MCP server through the proxy:
 // the users who may sign in to the application of the server
 func IsServerAllowed(user *User, owner string, name string) (bool, error) {
-	server, err := GetServer(util.GetId(owner, name))
+	server, err := GetServer(stringutil.GetId(owner, name))
 	if err != nil || server == nil || server.Application == "" || user.Owner != owner {
 		return false, err
 	}

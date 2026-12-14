@@ -20,8 +20,8 @@ import (
 	"strconv"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetProducts
@@ -49,7 +49,7 @@ func (c *ApiController) GetProducts() {
 
 		c.ResponseOk(products)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetProductCount(owner, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -185,7 +185,7 @@ func (c *ApiController) BuyProduct() {
 	planName := c.Ctx.Input.Query("planName")
 	paidUserName := c.Ctx.Input.Query("userName")
 
-	owner, _, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, _, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -193,7 +193,7 @@ func (c *ApiController) BuyProduct() {
 
 	var userId string
 	if paidUserName != "" {
-		userId = util.GetId(owner, paidUserName)
+		userId = stringutil.GetId(owner, paidUserName)
 		if userId != c.GetSessionUsername() && !c.IsAdminOfOrganization(owner) && userId != c.GetPaidUsername() {
 			c.ResponseError(c.T("general:Only admin user can specify user"))
 			return

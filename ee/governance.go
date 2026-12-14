@@ -13,8 +13,8 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // SodConflict is a user holding two or more roles that a separation-of-duty rule keeps apart
@@ -78,12 +78,13 @@ func getUserRoleIds(owner string, changedRole *object.Role, changedUser *object.
 		if len(role.Groups) > 0 {
 			for _, user := range userMap {
 				for _, group := range user.Groups {
-					if util.InSlice(role.Groups, group) {
+					if stringutil.InSlice(role.Groups, group) {
 						holders[user.Id] = true
 					}
 				}
 			}
 		}
+
 		for userId := range holders {
 			res[userId] = append(res[userId], role.GetId())
 		}
@@ -100,7 +101,7 @@ func findSodConflicts(policy *object.EnterprisePolicy, userRoleIds map[string][]
 		for _, rule := range policy.SodRules {
 			held := []string{}
 			for _, roleId := range rule.Roles {
-				if util.InSlice(roleIds, roleId) {
+				if stringutil.InSlice(roleIds, roleId) {
 					held = append(held, roleId)
 				}
 			}
@@ -162,13 +163,13 @@ func CheckRoleSod(role *object.Role, lang string) error {
 
 	touched := map[string]bool{}
 	for _, userId := range role.Users {
-		if oldRole == nil || !util.InSlice(oldRole.Users, userId) || !oldRole.IsEnabled {
+		if oldRole == nil || !stringutil.InSlice(oldRole.Users, userId) || !oldRole.IsEnabled {
 			touched[userId] = true
 		}
 	}
 	for _, user := range userMap {
 		for _, group := range user.Groups {
-			if util.InSlice(role.Groups, group) && (oldRole == nil || !util.InSlice(oldRole.Groups, group) || !oldRole.IsEnabled) {
+			if stringutil.InSlice(role.Groups, group) && (oldRole == nil || !stringutil.InSlice(oldRole.Groups, group) || !oldRole.IsEnabled) {
 				touched[user.Id] = true
 			}
 		}
@@ -186,7 +187,7 @@ func CheckRoleSod(role *object.Role, lang string) error {
 
 // CheckUserSod refuses moving a user into groups whose roles conflict
 func CheckUserSod(oldUser *object.User, user *object.User, lang string) error {
-	if oldUser == nil || user == nil || util.StructToJson(oldUser.Groups) == util.StructToJson(user.Groups) {
+	if oldUser == nil || user == nil || stringutil.StructToJson(oldUser.Groups) == stringutil.StructToJson(user.Groups) {
 		return nil
 	}
 	policy := GetCachedEnterprisePolicy(user.Owner)

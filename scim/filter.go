@@ -18,8 +18,8 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 	"github.com/elimity-com/scim/errors"
 	"github.com/scim2/filter-parser/v2"
 	"github.com/xorm-io/builder"
@@ -182,7 +182,7 @@ func memberCond(userId string) (builder.Cond, error) {
 
 	cond := builder.Cond(condFalse)
 	for _, groupId := range user.Groups {
-		owner, name, err := util.GetOwnerAndNameFromIdWithError(groupId)
+		owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(groupId)
 		if err == nil {
 			cond = cond.Or(builder.Eq{"owner": owner, "name": name})
 		}

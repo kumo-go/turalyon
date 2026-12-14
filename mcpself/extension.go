@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/server/web/context"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // ExtraTool is a tool that an extension adds to the MCP server, with the scope that grants it
@@ -87,7 +87,7 @@ func getScopeRegistry() []*object.ScopeItem {
 		scopeItem := *item
 		scopeItem.Tools = append([]string{}, item.Tools...)
 		for _, tool := range extraTools {
-			if tool.Scope == item.Name && !util.InSlice(scopeItem.Tools, tool.Tool.Name) {
+			if tool.Scope == item.Name && !stringutil.InSlice(scopeItem.Tools, tool.Tool.Name) {
 				scopeItem.Tools = append(scopeItem.Tools, tool.Tool.Name)
 			}
 		}

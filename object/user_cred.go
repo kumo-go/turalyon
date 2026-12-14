@@ -16,7 +16,7 @@ package object
 
 import (
 	"github.com/casdoor/casdoor/libtly/cred"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 func calculateHash(user *User) (string, error) {
@@ -60,7 +60,7 @@ func (user *User) UpdateUserPassword(organization *Organization) {
 		// Use organization salt if available, otherwise generate a random salt for the user
 		salt := organization.PasswordSalt
 		if salt == "" {
-			salt = util.GeneratePasswordSalt()
+			salt = stringutil.GeneratePasswordSalt()
 		}
 		hashedPassword := credManager.GetHashedPassword(user.Password, salt)
 		user.Password = hashedPassword

@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetRecords
@@ -53,7 +53,8 @@ func (c *ApiController) GetRecords() {
 
 		c.ResponseOk(records)
 	} else {
-		limit := util.ParseInt(limit)
+
+		limit := stringutil.ParseInt(limit)
 		if c.IsGlobalAdmin() && organizationName != "" {
 			organization = organizationName
 		}
@@ -91,7 +92,7 @@ func (c *ApiController) GetRecordsByFilter() {
 	body := string(c.Ctx.Input.RequestBody)
 
 	record := &object.Record{}
-	err := util.JsonToStruct(body, record)
+	err := stringutil.JsonToStruct(body, record)
 	if err != nil {
 		c.ResponseError(err.Error())
 		return

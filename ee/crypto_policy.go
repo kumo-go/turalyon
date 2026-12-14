@@ -11,8 +11,8 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 const (
@@ -33,9 +33,9 @@ func isAllowedByCryptoPolicy(policy string, alg string, keySize int) bool {
 	case "":
 		return true
 	case CryptoPolicyCnsa2:
-		return util.InSlice([]string{"ML-DSA-87", "ML-DSA-87-ES384", "HS384", "HS512"}, alg)
+		return stringutil.InSlice([]string{"ML-DSA-87", "ML-DSA-87-ES384", "HS384", "HS512"}, alg)
 	case CryptoPolicyCnsa2Transition:
-		if util.InSlice([]string{"ML-DSA-87", "ML-DSA-87-ES384", "HS384", "HS512", "ES384"}, alg) {
+		if stringutil.InSlice([]string{"ML-DSA-87", "ML-DSA-87-ES384", "HS384", "HS512", "ES384"}, alg) {
 			return true
 		}
 		isRsa := strings.HasPrefix(alg, "RS") || strings.HasPrefix(alg, "PS")

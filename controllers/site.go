@@ -18,8 +18,9 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/server/web/pagination"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetGlobalSites
@@ -39,7 +40,7 @@ func (c *ApiController) GetGlobalSites() {
 		return
 	}
 
-	c.ResponseOk(object.GetMaskedSites(sites, util.GetHostname()))
+	c.ResponseOk(object.GetMaskedSites(sites, netutil.GetHostname()))
 }
 
 // GetSites
@@ -68,11 +69,11 @@ func (c *ApiController) GetSites() {
 			c.ResponseError(err.Error())
 			return
 		}
-		c.ResponseOk(object.GetMaskedSites(sites, util.GetHostname()))
+		c.ResponseOk(object.GetMaskedSites(sites, netutil.GetHostname()))
 		return
 	}
 
-	limitInt := util.ParseInt(limit)
+	limitInt := stringutil.ParseInt(limit)
 	count, err := object.GetSiteCount(owner, field, value)
 	if err != nil {
 		c.ResponseError(err.Error())
@@ -86,7 +87,7 @@ func (c *ApiController) GetSites() {
 		return
 	}
 
-	c.ResponseOk(object.GetMaskedSites(sites, util.GetHostname()), paginator.Nums())
+	c.ResponseOk(object.GetMaskedSites(sites, netutil.GetHostname()), paginator.Nums())
 }
 
 // GetSite
@@ -105,7 +106,7 @@ func (c *ApiController) GetSite() {
 		return
 	}
 
-	c.ResponseOk(object.GetMaskedSite(site, util.GetHostname()))
+	c.ResponseOk(object.GetMaskedSite(site, netutil.GetHostname()))
 }
 
 // UpdateSite

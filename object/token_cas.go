@@ -29,6 +29,7 @@ import (
 
 	"github.com/beevik/etree"
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -163,7 +164,7 @@ func CheckCasLogin(application *Application, lang string, service string) error 
 }
 
 func StoreCasTokenForPgt(token *CasAuthenticationSuccess, service, userId string, application string) string {
-	pgt := fmt.Sprintf("PGT-%s", util.GenerateId())
+	pgt := fmt.Sprintf("PGT-%s", stringutil.GenerateId())
 	pgtToServiceResponse.Store(pgt, &CasAuthenticationSuccessWrapper{
 		AuthenticationSuccess: token,
 		Service:               service,
@@ -205,7 +206,7 @@ func IsCasServiceMatched(service string, issuedService string) bool {
 }
 
 func StoreCasTokenForProxyTicket(token *CasAuthenticationSuccess, targetService, userId string, application string) string {
-	proxyTicket := fmt.Sprintf("PT-%s", util.GenerateId())
+	proxyTicket := fmt.Sprintf("PT-%s", stringutil.GenerateId())
 	stToServiceResponse.Store(proxyTicket, &CasAuthenticationSuccessWrapper{
 		AuthenticationSuccess: token,
 		Service:               targetService,
@@ -245,7 +246,7 @@ func GenerateCasToken(userId string, service string, application string) (string
 			AuthenticationDate: time.Now(),
 			UserAttributes:     &CasUserAttributes{},
 		},
-		ProxyGrantingTicket: fmt.Sprintf("PGTIOU-%s", util.GenerateId()),
+		ProxyGrantingTicket: fmt.Sprintf("PGTIOU-%s", stringutil.GenerateId()),
 	}
 
 	data, err := json.Marshal(user)
@@ -296,7 +297,7 @@ func GenerateCasToken(userId string, service string, application string) (string
 		}
 	}
 
-	st := fmt.Sprintf("ST-%d", util.RandomIntn(math.MaxInt))
+	st := fmt.Sprintf("ST-%d", stringutil.RandomIntn(math.MaxInt))
 	stToServiceResponse.Store(st, &CasAuthenticationSuccessWrapper{
 		AuthenticationSuccess: &authenticationSuccess,
 		Service:               service,

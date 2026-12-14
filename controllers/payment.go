@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetPayments
@@ -64,7 +64,7 @@ func (c *ApiController) GetPayments() {
 
 		c.ResponseOk(payments)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		user := ""
 		if !c.IsAdminOfOrganization(owner) {
 			userName, ok := c.requireSessionUserNameOf(owner)
@@ -105,7 +105,7 @@ func (c *ApiController) GetUserPayments() {
 
 	if !c.IsAdminOfOrganization(owner) {
 		sessionUser := c.GetSessionUsername()
-		sessionUserOwner, sessionUserName, err := util.GetOwnerAndNameFromIdWithError(sessionUser)
+		sessionUserOwner, sessionUserName, err := stringutil.GetOwnerAndNameFromIdWithError(sessionUser)
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
@@ -143,7 +143,7 @@ func (c *ApiController) GetPayment() {
 
 	if payment != nil && !c.IsAdminOfOrganization(payment.Owner) {
 		sessionUser := c.GetSessionUsername()
-		sessionUserOwner, sessionUserName, err := util.GetOwnerAndNameFromIdWithError(sessionUser)
+		sessionUserOwner, sessionUserName, err := stringutil.GetOwnerAndNameFromIdWithError(sessionUser)
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
@@ -230,7 +230,7 @@ func (c *ApiController) NotifyPayment() {
 
 	body := c.Ctx.Input.RequestBody
 
-	existingPayment, err := object.GetPayment(util.GetId(owner, paymentName))
+	existingPayment, err := object.GetPayment(stringutil.GetId(owner, paymentName))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -238,7 +238,7 @@ func (c *ApiController) NotifyPayment() {
 
 	// a Dummy payment is marked as paid without any external check, so only its own user or an admin can do it
 	if existingPayment != nil && existingPayment.Type == "Dummy" && !c.IsAdminOfOrganization(existingPayment.Owner) {
-		sessionUserOwner, sessionUserName, err := util.GetOwnerAndNameFromIdWithError(c.GetSessionUsername())
+		sessionUserOwner, sessionUserName, err := stringutil.GetOwnerAndNameFromIdWithError(c.GetSessionUsername())
 		if err != nil || existingPayment.Owner != sessionUserOwner || existingPayment.User != sessionUserName {
 			c.ResponseError("Forbidden")
 			return
@@ -273,7 +273,7 @@ func (c *ApiController) InvoicePayment() {
 	// the same check as GetPayment()
 	if payment != nil && !c.IsAdminOfOrganization(payment.Owner) {
 		sessionUser := c.GetSessionUsername()
-		sessionUserOwner, sessionUserName, err := util.GetOwnerAndNameFromIdWithError(sessionUser)
+		sessionUserOwner, sessionUserName, err := stringutil.GetOwnerAndNameFromIdWithError(sessionUser)
 		if err != nil {
 			c.ResponseError(err.Error())
 			return

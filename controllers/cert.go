@@ -19,8 +19,8 @@ import (
 
 	"github.com/beego/beego/v2/core/utils/pagination"
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // getMaskedCerts hides the private keys of the certs the current user doesn't
@@ -65,7 +65,7 @@ func (c *ApiController) GetCerts() {
 
 		c.ResponseOk(c.getMaskedCerts(certs))
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetCertCount(owner, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -110,13 +110,12 @@ func (c *ApiController) GetGlobalCerts() {
 
 		c.ResponseOk(c.getMaskedCerts(certs))
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetGlobalCertsCount(field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
 		}
-
 		paginator := pagination.NewPaginator(c.Ctx.Request, limit, count)
 		certs, err := object.GetPaginationGlobalCerts(paginator.Offset(), limit, field, value, sortField, sortOrder)
 		if err != nil {

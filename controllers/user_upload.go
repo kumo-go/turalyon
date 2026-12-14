@@ -21,6 +21,7 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -68,7 +69,7 @@ func (c *ApiController) UploadUsers() {
 	}
 
 	userId := c.GetSessionUsername()
-	owner, user, err := util.GetOwnerAndNameFromIdWithError(userId)
+	owner, user, err := stringutil.GetOwnerAndNameFromIdWithError(userId)
 	if err != nil {
 		c.ResponseError(err.Error())
 		return

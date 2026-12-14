@@ -29,6 +29,7 @@ import (
 
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -128,7 +129,7 @@ func SendVerificationCodeToEmail(organization *Organization, user *User, provide
 		query := url.Values{}
 		query.Add("code", code)
 		query.Add("username", user.Name)
-		query.Add("dest", util.GetMaskedEmail(dest))
+		query.Add("dest", stringutil.GetMaskedEmail(dest))
 		forgetURL := originFrontend + "/forget/" + applicationName + "?" + query.Encode()
 
 		content = strings.Replace(content, "%link", forgetURL, -1)
@@ -205,7 +206,7 @@ func AddToVerificationRecord(user *User, provider *Provider, organization *Organ
 		record.User = user.GetId()
 	}
 	record.Owner = organization.Name
-	record.Name = util.GenerateId()
+	record.Name = stringutil.GenerateId()
 	record.CreatedTime = util.GetCurrentTime()
 
 	record.Provider = provider.Name
@@ -520,7 +521,7 @@ func IsUserVerifyDest(user *User, dest string, countryCode string) bool {
 	if user.CountryCode != "" {
 		countryCode = user.CountryCode
 	}
-	phone, _ := util.GetE164Number(user.Phone, countryCode)
+	phone, _ := stringutil.GetE164Number(user.Phone, countryCode)
 	return user.Phone != "" && phone == dest
 }
 
@@ -602,7 +603,7 @@ func getVerification(owner string, name string) (*VerificationRecord, error) {
 }
 
 func GetVerification(id string) (*VerificationRecord, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}

@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 const defaultWebhookEventListLimit = 100
@@ -79,7 +79,7 @@ func (c *ApiController) GetWebhookEvents() {
 	sortOrder := c.Ctx.Input.Query("sortOrder")
 
 	if limit != "" && page != "" {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetWebhookEventCount(owner, organization, webhook, object.WebhookEventStatus(state))
 		if err != nil {
 			c.ResponseError(err.Error())

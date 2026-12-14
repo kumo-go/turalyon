@@ -20,8 +20,8 @@ import (
 	"github.com/beego/beego/v2/core/utils/pagination"
 	"github.com/casdoor/casdoor/idp"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetProviders
@@ -54,7 +54,7 @@ func (c *ApiController) GetProviders() {
 
 		c.ResponseOk(c.getMaskedProviders(providers, isMaskEnabled))
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetProviderCount(owner, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -105,7 +105,7 @@ func (c *ApiController) GetGlobalProviders() {
 
 		c.ResponseOk(c.getMaskedProviders(globalProviders, isMaskEnabled))
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetGlobalProviderCount(field, value)
 		if err != nil {
 			c.ResponseError(err.Error())

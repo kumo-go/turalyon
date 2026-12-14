@@ -25,6 +25,7 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -103,7 +104,7 @@ func (c *ApiController) checkUploadPath(tag string, owner string, username strin
 	case tag == "avatar" || strings.HasPrefix(tag, "idCard"):
 		// e.g., "avatar/built-in/admin.png"
 		dir, file := path.Split(filePath)
-		isAllowed = dir == fmt.Sprintf("%s/%s/", tag, owner) && strings.TrimSuffix(file, path.Ext(file)) == username && util.InSlice(imageUploadExts, strings.ToLower(path.Ext(file)))
+		isAllowed = dir == fmt.Sprintf("%s/%s/", tag, owner) && strings.TrimSuffix(file, path.Ext(file)) == username && stringutil.InSlice(imageUploadExts, strings.ToLower(path.Ext(file)))
 	case tag == "termsOfUse" || tag == "privacyPolicy":
 		// e.g., "termsOfUse/admin/app-built-in.html", only for an application of the organization
 		applicationId := strings.TrimSuffix(strings.TrimPrefix(filePath, tag+"/"), ".html")
@@ -117,7 +118,7 @@ func (c *ApiController) checkUploadPath(tag string, owner string, username strin
 		}
 	default:
 		// e.g., "resource/built-in/admin/file.txt"
-		isAllowed = strings.HasPrefix(filePath, fmt.Sprintf("resource/%s/%s/", owner, username)) && !util.InSlice(activeContentExts, strings.ToLower(path.Ext(filePath)))
+		isAllowed = strings.HasPrefix(filePath, fmt.Sprintf("resource/%s/%s/", owner, username)) && !stringutil.InSlice(activeContentExts, strings.ToLower(path.Ext(filePath)))
 	}
 
 	if !isAllowed {
@@ -197,7 +198,7 @@ func (c *ApiController) GetResources() {
 
 		c.ResponseOk(resources)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetResourceCount(owner, user, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -231,7 +232,7 @@ func (c *ApiController) GetResource() {
 		return
 	}
 
-	owner, _ := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	username := ""
 	if resource != nil {
 		owner, username = resource.Owner, resource.User
@@ -262,7 +263,7 @@ func (c *ApiController) UpdateResource() {
 	}
 
 	// check the old and the new resource, so that it cannot be moved to another organization
-	owner, _ := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	if !c.checkResourcePermission(owner, "") {
 		return
 	}
@@ -450,12 +451,12 @@ func (c *ApiController) UploadResource() {
 
 	fileType := "unknown"
 	contentType := header.Header.Get("Content-Type")
-	fileType, _ = util.GetOwnerAndNameFromIdNoCheck(contentType + "/")
+	fileType, _ = stringutil.GetOwnerAndNameFromIdNoCheck(contentType + "/")
 
 	if fileType != "image" && fileType != "video" {
 		ext := filepath.Ext(filename)
 		mimeType := mime.TypeByExtension(ext)
-		fileType, _ = util.GetOwnerAndNameFromIdNoCheck(mimeType + "/")
+		fileType, _ = stringutil.GetOwnerAndNameFromIdNoCheck(mimeType + "/")
 	}
 
 	fullFilePath = object.GetTruncatedPath(provider, fullFilePath, 450)
@@ -516,7 +517,7 @@ func (c *ApiController) UploadResource() {
 
 	switch tag {
 	case "avatar":
-		user, err := object.GetUserNoCheck(util.GetId(owner, username))
+		user, err := object.GetUserNoCheck(stringutil.GetId(owner, username))
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
@@ -535,14 +536,14 @@ func (c *ApiController) UploadResource() {
 		}
 
 	case "termsOfUse", "privacyPolicy":
-		user, err := object.GetUserNoCheck(util.GetId(owner, username))
+		user, err := object.GetUserNoCheck(stringutil.GetId(owner, username))
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
 		}
 
 		if user == nil {
-			c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(owner, username)))
+			c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(owner, username)))
 			return
 		}
 
@@ -551,7 +552,7 @@ func (c *ApiController) UploadResource() {
 			return
 		}
 
-		_, applicationId := util.GetOwnerAndNameFromIdNoCheck(strings.TrimSuffix(fullFilePath, ".html"))
+		_, applicationId := stringutil.GetOwnerAndNameFromIdNoCheck(strings.TrimSuffix(fullFilePath, ".html"))
 		applicationObj, err := object.GetApplication(applicationId)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -573,7 +574,7 @@ func (c *ApiController) UploadResource() {
 			return
 		}
 	case "idCardFront", "idCardBack", "idCardWithPerson":
-		user, err := object.GetUserNoCheck(util.GetId(owner, username))
+		user, err := object.GetUserNoCheck(stringutil.GetId(owner, username))
 		if err != nil {
 			c.ResponseError(err.Error())
 			return

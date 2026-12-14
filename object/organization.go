@@ -22,6 +22,7 @@ import (
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/cred"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/builder"
 	"github.com/xorm-io/core"
@@ -197,7 +198,7 @@ func getOrganization(owner string, name string) (*Organization, error) {
 }
 
 func GetOrganization(id string) (*Organization, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -268,7 +269,7 @@ func (organization *Organization) hashMasterPassword() {
 }
 
 func UpdateOrganization(id string, organization *Organization, isGlobalAdmin bool, lang string) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -376,7 +377,7 @@ func checkDefaultApplication(organizationName string, applicationName string, la
 var reservedOrganizationNames = []string{"admin", "app"}
 
 func checkReservedOrganizationName(name string) error {
-	if util.InSlice(reservedOrganizationNames, name) {
+	if stringutil.InSlice(reservedOrganizationNames, name) {
 		return fmt.Errorf("the organization name: %s is reserved", name)
 	}
 	return nil
@@ -613,7 +614,7 @@ func organizationChangeTrigger(oldName string, newName string) error {
 		if err != nil {
 			return err
 		}
-		_, err = userEnforcer.UpdateGroupsForUser(util.GetId(newName, user.Name), user.Groups)
+		_, err = userEnforcer.UpdateGroupsForUser(stringutil.GetId(newName, user.Name), user.Groups)
 		if err != nil {
 			return err
 		}

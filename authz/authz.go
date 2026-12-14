@@ -19,15 +19,15 @@ import (
 
 	"github.com/casbin/casbin/v2"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 	stringadapter "github.com/qiangmzsx/string-adapter/v2"
 )
 
 var Enforcer *casbin.Enforcer
 
 func InitApi() {
-	e, err := object.GetInitializedEnforcer(util.GetId("built-in", "api-enforcer-built-in"))
+	e, err := object.GetInitializedEnforcer(stringutil.GetId("built-in", "api-enforcer-built-in"))
 	if err != nil {
 		panic(err)
 	}
@@ -257,7 +257,7 @@ func IsAllowed(subOwner string, subName string, method string, urlPath string, o
 	if subOwner == "app" {
 		// An application credential is an admin of its own organization only, and a
 		// global admin only when the application belongs to the built-in organization.
-		appUser, err := object.GetAppUser(util.GetId(subOwner, subName))
+		appUser, err := object.GetAppUser(stringutil.GetId(subOwner, subName))
 		if err != nil {
 			return false, err
 		}
@@ -270,7 +270,7 @@ func IsAllowed(subOwner string, subName string, method string, urlPath string, o
 		}
 	}
 
-	user, err := object.GetUser(util.GetId(subOwner, subName))
+	user, err := object.GetUser(stringutil.GetId(subOwner, subName))
 	if err != nil {
 		return false, err
 	}
@@ -305,7 +305,7 @@ func IsAllowed(subOwner string, subName string, method string, urlPath string, o
 	}
 
 	if !res {
-		res, err = object.CheckApiPermission(util.GetId(subOwner, subName), objOwner, urlPath, method)
+		res, err = object.CheckApiPermission(stringutil.GetId(subOwner, subName), objOwner, urlPath, method)
 		if err != nil {
 			return false, err
 		}
@@ -347,7 +347,7 @@ var userObjectApis = []string{
 }
 
 func dropNonUserSelfObject(subOwner string, subName string, urlPath string, objOwner string, objName string) string {
-	if subOwner == objOwner && subName == objName && !util.InSlice(userObjectApis, urlPath) {
+	if subOwner == objOwner && subName == objName && !stringutil.InSlice(userObjectApis, urlPath) {
 		return ""
 	}
 	return objName

@@ -18,6 +18,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -33,7 +34,7 @@ func (application *Application) IsVerificationCodeSignupEnabled(verifyType strin
 }
 
 func (application *Application) isAddressGrantSignupEnabled(grantType string, verifyType string) bool {
-	if !util.InSlice(application.GrantTypes, grantType) {
+	if !stringutil.InSlice(application.GrantTypes, grantType) {
 		return false
 	}
 
@@ -104,7 +105,7 @@ func GetVerificationCodeToken(application *Application, username string, country
 	var err error
 	verifyType := GetVerifyType(username)
 	if verifyType == VerifyTypeEmail {
-		if !util.IsEmailValid(username) {
+		if !stringutil.IsEmailValid(username) {
 			return nil, &TokenError{
 				Error:            InvalidRequest,
 				ErrorDescription: "the email is invalid",
@@ -132,7 +133,7 @@ func GetVerificationCodeToken(application *Application, username string, country
 		}
 
 		var ok bool
-		dest, ok = util.GetE164Number(username, countryCode)
+		dest, ok = stringutil.GetE164Number(username, countryCode)
 		if !ok {
 			return nil, &TokenError{
 				Error:            InvalidRequest,
@@ -213,7 +214,7 @@ func GetVerificationCodeToken(application *Application, username string, country
 }
 
 func addVerificationCodeUser(application *Application, verifyType string, dest string, clientIp string, lang string) (*User, error) {
-	organization, err := GetOrganization(util.GetId("admin", application.Organization))
+	organization, err := GetOrganization(stringutil.GetId("admin", application.Organization))
 	if err != nil {
 		return nil, err
 	}
@@ -257,7 +258,7 @@ func addVerificationCodeUser(application *Application, verifyType string, dest s
 		user.EmailVerified = true
 		user.DisplayName = email
 		if organization.UseEmailAsUsername {
-			existedUser, err := GetUser(util.GetId(application.Organization, email))
+			existedUser, err := GetUser(stringutil.GetId(application.Organization, email))
 			if err != nil {
 				return nil, err
 			}
@@ -266,9 +267,9 @@ func addVerificationCodeUser(application *Application, verifyType string, dest s
 			}
 		}
 	} else {
-		user.Phone, user.CountryCode = util.ParseE164Phone(dest)
+		user.Phone, user.CountryCode = stringutil.ParseE164Phone(dest)
 		user.PhoneVerified = true
-		if !util.IsPhoneAllowInRegin(user.CountryCode, organization.CountryCodes) {
+		if !stringutil.IsPhoneAllowInRegin(user.CountryCode, organization.CountryCodes) {
 			return nil, fmt.Errorf("the phone number: %s is not in the allowed regions of the organization", dest)
 		}
 	}

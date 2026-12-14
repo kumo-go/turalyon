@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -39,7 +39,7 @@ type RadiusAccounting struct {
 }
 
 func (ra *RadiusAccounting) GetId() string {
-	return util.GetId(ra.Owner, ra.Name)
+	return stringutil.GetId(ra.Owner, ra.Name)
 }
 
 func getRadiusAccounting(owner, name string) (*RadiusAccounting, error) {
@@ -69,7 +69,7 @@ func getPaginationRadiusAccounting(owner, field, value, sortField, sortOrder str
 }
 
 func GetRadiusAccounting(id string) (*RadiusAccounting, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -102,7 +102,7 @@ func DeleteRadiusAccounting(ra *RadiusAccounting) error {
 }
 
 func UpdateRadiusAccounting(id string, ra *RadiusAccounting) error {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return err
 	}

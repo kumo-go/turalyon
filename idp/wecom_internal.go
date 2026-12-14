@@ -23,7 +23,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"golang.org/x/oauth2"
 )
 
@@ -197,7 +197,7 @@ func (idp *WeComInternalIdProvider) GetUserInfo(token *oauth2.Token) (*UserInfo,
 		userInfo.DisplayName = userResp.UserName
 		userInfo.Email = strings.TrimSpace(detailResp.Email)
 		userInfo.AvatarUrl = strings.TrimSpace(detailResp.Avatar)
-		if phone, countryCode, ok := util.GetNormalizedPhone(strings.TrimSpace(detailResp.Mobile), "CN"); ok {
+		if phone, countryCode, ok := stringutil.GetNormalizedPhone(strings.TrimSpace(detailResp.Mobile), "CN"); ok {
 			userInfo.Phone = phone
 			userInfo.CountryCode = countryCode
 		}

@@ -19,8 +19,8 @@ import (
 	"net/http"
 
 	"github.com/beego/beego/v2/server/web/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetSsfReceivers
@@ -36,7 +36,7 @@ func (c *ApiController) GetSsfReceivers() {
 		owner = ""
 	}
 
-	limit := util.ParseInt(c.Ctx.Input.Query("pageSize"))
+	limit := stringutil.ParseInt(c.Ctx.Input.Query("pageSize"))
 	if limit <= 0 {
 		limit = 1000
 	}
@@ -148,7 +148,7 @@ func (c *ApiController) DeleteSsfReceiver() {
 // @Success 200 {array} object.SsfReceivedEvent The Response object
 // @router /get-ssf-received-events [get]
 func (c *ApiController) GetSsfReceivedEvents() {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(c.Ctx.Input.Query("id"))
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(c.Ctx.Input.Query("id"))
 	user := c.GetCurrentUser()
 	if user == nil || !(c.IsGlobalAdmin() || (user.IsAdmin && user.Owner == owner)) {
 		c.ResponseError(c.T("auth:Unauthorized operation"))

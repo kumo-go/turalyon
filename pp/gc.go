@@ -25,7 +25,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 type GcPaymentProvider struct {
@@ -156,7 +156,7 @@ func (pp *GcPaymentProvider) doPost(postBytes []byte) ([]byte, error) {
 
 func (pp *GcPaymentProvider) Pay(r *PayReq) (*PayResp, error) {
 	payReqInfo := GcPayReqInfo{
-		OrderDate: util.GenerateSimpleTimeId(),
+		OrderDate: stringutil.GenerateSimpleTimeId(),
 		OrderNo:   r.PaymentName,
 		Amount:    getPriceString(r.Price),
 		Xmpch:     pp.Xmpch,
@@ -177,7 +177,7 @@ func (pp *GcPaymentProvider) Pay(r *PayReq) (*PayResp, error) {
 		Xmpch:       pp.Xmpch,
 		Version:     "1.4",
 		Data:        base64.StdEncoding.EncodeToString(b),
-		RequestTime: util.GenerateSimpleTimeId(),
+		RequestTime: stringutil.GenerateSimpleTimeId(),
 	}
 
 	body.Sign = pp.getSign(body)
@@ -221,7 +221,7 @@ func (pp *GcPaymentProvider) Pay(r *PayReq) (*PayResp, error) {
 
 func (pp *GcPaymentProvider) getSign(body GcRequestBody) string {
 	params := fmt.Sprintf("data=%s&op=%s&requesttime=%s&version=%s&xmpch=%s%s", body.Data, body.Op, body.RequestTime, body.Version, body.Xmpch, pp.SecretKey)
-	return strings.ToUpper(util.GetMd5Hash(params))
+	return strings.ToUpper(stringutil.GetMd5Hash(params))
 }
 
 func (pp *GcPaymentProvider) isNotifySignValid(body GcRequestBody) bool {
@@ -312,7 +312,7 @@ func (pp *GcPaymentProvider) GetInvoice(paymentName string, personName string, p
 		Xmpch:       pp.Xmpch,
 		Version:     "1.4",
 		Data:        base64.StdEncoding.EncodeToString(b),
-		RequestTime: util.GenerateSimpleTimeId(),
+		RequestTime: stringutil.GenerateSimpleTimeId(),
 	}
 
 	body.Sign = pp.getSign(body)

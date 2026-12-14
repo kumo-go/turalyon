@@ -23,6 +23,7 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/go-webauthn/webauthn/protocol"
@@ -241,7 +242,7 @@ func (c *ApiController) BeginCibaPasskey() {
 		return
 	}
 
-	nonce := util.GenerateId()
+	nonce := stringutil.GenerateId()
 	challenge := object.GetCibaPasskeyChallenge(request, nonce)
 	options.Response.Challenge = challenge
 	sessionData.Challenge = base64.RawURLEncoding.EncodeToString(challenge)
@@ -250,6 +251,7 @@ func (c *ApiController) BeginCibaPasskey() {
 		c.ResponseError(err.Error())
 		return
 	}
+
 	c.SetSession("cibaPasskey", string(data))
 	c.Data["json"] = options
 	c.ServeJSON()

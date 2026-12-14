@@ -19,6 +19,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/golang-jwt/jwt/v5"
 )
@@ -110,7 +111,7 @@ func GetIdJagToken(application *Application, clientSecret string, subjectToken s
 	if err != nil {
 		return nil, nil, err
 	}
-	name := util.GenerateId()
+	name := stringutil.GenerateId()
 	claims := IdJagClaims{
 		Email:    user.Email,
 		ClientId: application.ClientId,
@@ -122,7 +123,7 @@ func GetIdJagToken(application *Application, clientSecret string, subjectToken s
 			Audience:  []string{audience},
 			ExpiresAt: jwt.NewNumericDate(nowTime.Add(idJagExpiresIn * time.Second)),
 			IssuedAt:  jwt.NewNumericDate(nowTime),
-			ID:        util.GetId(application.Owner, name),
+			ID:        stringutil.GetId(application.Owner, name),
 		},
 	}
 
@@ -141,13 +142,13 @@ func GetIdJagToken(application *Application, clientSecret string, subjectToken s
 		Application:  application.Name,
 		Organization: user.Owner,
 		User:         user.Name,
-		Code:         util.GenerateAuthorizationCode(),
+		Code:         stringutil.GenerateAuthorizationCode(),
 		AccessToken:  idJag,
 		ExpiresIn:    idJagExpiresIn,
 		Scope:        expandedScope,
 		TokenType:    "ID-JAG",
 		CodeIsUsed:   true,
-		Resource:     util.ReturnAnyNotEmpty(resource, audience),
+		Resource:     stringutil.ReturnAnyNotEmpty(resource, audience),
 		GrantType:    "urn:ietf:params:oauth:grant-type:token-exchange",
 	}
 	_, err = AddToken(token)

@@ -23,6 +23,7 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -175,7 +176,7 @@ func GetPaginationFlows(owner string, offset int, limit int, field string, value
 }
 
 func GetFlow(id string) (*Flow, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -199,11 +200,11 @@ func CheckFlow(flow *Flow) string {
 			if step.Field == "" || step.Operator == "" {
 				return fmt.Sprintf("step %d: a condition needs a field and an operator", i+1)
 			}
-			if !util.InSlice(flowOperators, step.Operator) {
+			if !stringutil.InSlice(flowOperators, step.Operator) {
 				return fmt.Sprintf("step %d: unknown operator: %s", i+1, step.Operator)
 			}
 		case FlowStepAction:
-			if !util.InSlice(allowed, step.Action) {
+			if !stringutil.InSlice(allowed, step.Action) {
 				return fmt.Sprintf("step %d: the action: %s can't run at the trigger: %s", i+1, step.Action, flow.Trigger)
 			}
 			if message := checkFlowActionParams(step); message != "" {
@@ -269,7 +270,7 @@ func AddFlow(flow *Flow) (bool, error) {
 }
 
 func UpdateFlow(id string, flow *Flow) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -343,7 +344,7 @@ func getEnabledFlows(owner string, trigger string, application string) []*Flow {
 		if flow.Trigger != trigger {
 			continue
 		}
-		if len(flow.Applications) > 0 && application != "" && !util.InSlice(flow.Applications, application) {
+		if len(flow.Applications) > 0 && application != "" && !stringutil.InSlice(flow.Applications, application) {
 			continue
 		}
 		res = append(res, flow)
@@ -416,7 +417,7 @@ func runFlow(flow *Flow, env *FlowEnv, result *FlowResult) *FlowRun {
 	start := time.Now()
 	run := &FlowRun{
 		Owner:       flow.Owner,
-		Name:        util.GenerateId(),
+		Name:        stringutil.GenerateId(),
 		CreatedTime: util.GetCurrentTime(),
 		Flow:        flow.Name,
 		Trigger:     env.Trigger,

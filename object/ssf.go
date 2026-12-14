@@ -25,6 +25,8 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/xorm-io/core"
@@ -137,7 +139,7 @@ func getSsfStream(owner string, name string) (*SsfStream, error) {
 }
 
 func GetSsfStream(id string) (*SsfStream, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	return getSsfStream(owner, name)
 }
 
@@ -182,7 +184,7 @@ func checkSsfStream(stream *SsfStream) error {
 
 func AddSsfStream(stream *SsfStream) (bool, error) {
 	if stream.Name == "" {
-		stream.Name = util.GenerateId()
+		stream.Name = stringutil.GenerateId()
 	}
 	if stream.CreatedTime == "" {
 		stream.CreatedTime = util.GetCurrentTime()
@@ -196,7 +198,7 @@ func AddSsfStream(stream *SsfStream) (bool, error) {
 }
 
 func UpdateSsfStream(id string, stream *SsfStream) (bool, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	oldStream, err := getSsfStream(owner, name)
 	if err != nil || oldStream == nil {
 		return false, err
@@ -279,7 +281,7 @@ func signSsfEvent(stream *SsfStream, eventType string, subject map[string]interf
 		"iss":    getSsfIssuer(stream),
 		"aud":    stream.Audience,
 		"iat":    time.Now().Unix(),
-		"jti":    util.GenerateId(),
+		"jti":    stringutil.GenerateId(),
 		"sub_id": subject,
 		"events": map[string]interface{}{eventType: event},
 	}
@@ -299,7 +301,7 @@ func getSsfHttpClient(stream *SsfStream) *http.Client {
 	if stream.Owner == "built-in" || conf.GetConfigBool("ssfAllowIntranet") {
 		return &http.Client{Timeout: 15 * time.Second}
 	}
-	return util.NewInternetOnlyHttpClient(15 * time.Second)
+	return netutil.NewInternetOnlyHttpClient(15 * time.Second)
 }
 
 // pushSsfEvent delivers a security event token with RFC 8935 push delivery, retrying three times

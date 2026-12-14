@@ -30,6 +30,7 @@ import (
 	"github.com/casdoor/casdoor/action"
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -107,7 +108,7 @@ func validateCertLoginPolicy(policy *object.CertLoginPolicy, lang string) error 
 	if count == 0 {
 		return errors.New(i18n.Translate(lang, "enterprise:Add at least one trusted CA certificate in PEM"))
 	}
-	if !util.InSlice(CertLoginFields, policy.CertField) || !util.InSlice(CertLoginUserFields, policy.UserField) {
+	if !stringutil.InSlice(CertLoginFields, policy.CertField) || !stringutil.InSlice(CertLoginUserFields, policy.UserField) {
 		return errors.New(i18n.Translate(lang, "enterprise:Choose the certificate field and the user attribute it matches"))
 	}
 	values := strings.Fields(strings.ReplaceAll(policy.CrlUrl, ",", " "))
@@ -343,7 +344,7 @@ func findCertUser(organization *object.Organization, userField string, value str
 		return object.GetUserByPhone(owner, value)
 	case "idCard":
 		policy := GetEnterprisePolicy(organization)
-		if policy == nil || !util.InSlice(policy.EncryptedFields, "idCard") {
+		if policy == nil || !stringutil.InSlice(policy.EncryptedFields, "idCard") {
 			return findUniqueUser(owner, "id_card", value, lang)
 		}
 		// the encrypted ID card numbers can't be queried, they are compared once decrypted
@@ -402,13 +403,14 @@ func VerifyCertLogin(organizationName string, input *CertLoginInput, lang string
 		return nil, "", errors.New(i18n.Translate(lang, "enterprise:No client certificate was presented"))
 	}
 
-	organization, err := object.GetOrganization(util.GetId("admin", organizationName))
+	organization, err := object.GetOrganization(stringutil.GetId("admin", organizationName))
 	if err != nil {
 		return nil, "", err
 	}
 	if organization == nil {
 		return nil, "", fmt.Errorf(i18n.Translate(lang, "auth:The organization: %s does not exist"), organizationName)
 	}
+
 	policy := GetEnterprisePolicy(organization)
 	if policy == nil || !policy.CertLogin.IsEnabled() {
 		return nil, "", fmt.Errorf(i18n.Translate(lang, "enterprise:Certificate login is not enabled for the organization: %s"), organizationName)
@@ -624,7 +626,7 @@ func addCertLoginTicket(kind string, application *object.Application, user strin
 
 	ticket := &CertLoginTicket{
 		Owner:       application.Organization,
-		Name:        util.GenerateId(),
+		Name:        stringutil.GenerateId(),
 		CreatedTime: util.GetCurrentTime(),
 		Kind:        kind,
 		Application: application.Name,

@@ -14,7 +14,7 @@ import (
 	"github.com/beego/beego/v2/server/web/pagination"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/edition"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 // requireEnterpriseAdmin checks that the enterprise feature is licensed and that the current user administers the
@@ -106,7 +106,7 @@ func (c *ApiController) GetOrphanAccounts() {
 	if !ok {
 		return
 	}
-	accounts, err := ee.GetOrphanAccounts(owner, util.ParseInt(c.Ctx.Input.Query("days")))
+	accounts, err := ee.GetOrphanAccounts(owner, stringutil.ParseInt(c.Ctx.Input.Query("days")))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -142,10 +142,11 @@ func (c *ApiController) getSecurityPeriod() (time.Time, time.Time, bool, error) 
 	}
 
 	now := time.Now()
-	days := util.ParseInt(c.Ctx.Input.Query("days"))
+	days := stringutil.ParseInt(c.Ctx.Input.Query("days"))
 	if days <= 0 || days > 90 {
 		days = 7
 	}
+
 	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.Local)
 	return today.AddDate(0, 0, 1-days), today.AddDate(0, 0, 1), false, nil
 }
@@ -245,7 +246,7 @@ func (c *ApiController) GetConsentLogs() {
 	if !ok {
 		return
 	}
-	limit := util.ParseInt(c.Ctx.Input.Query("pageSize"))
+	limit := stringutil.ParseInt(c.Ctx.Input.Query("pageSize"))
 	if limit <= 0 || limit > 500 {
 		limit = 20
 	}

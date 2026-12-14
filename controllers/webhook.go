@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetWebhooks
@@ -49,7 +49,7 @@ func (c *ApiController) GetWebhooks() {
 
 		c.ResponseOk(webhooks)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetWebhookCount(owner, organization, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())

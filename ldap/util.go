@@ -20,8 +20,8 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 	"github.com/lor00x/goldap/message"
 
 	ldap "github.com/kumo-go/ldapserver"
@@ -398,7 +398,7 @@ func (q *userSearchFilter) buildCondition(filter interface{}, conjunctive bool) 
 			// map it back to the Casdoor group id "owner/name" for the lookup.
 			if strings.Contains(strings.ToLower(groupId), "cn=") {
 				if name, org, err := getNameAndOrgFromDN(groupId); err == nil {
-					groupId = util.GetId(org, name)
+					groupId = stringutil.GetId(org, name)
 				}
 			}
 			users := object.GetGroupUsersWithoutError(groupId)
@@ -505,8 +505,8 @@ func GetFilteredUsers(m *ldap.Message) (filteredUsers []*object.User, code int) 
 			return nil, ldap.LDAPResultInsufficientAccessRights
 		}
 	} else {
-		requestUserId := util.GetId(m.Client.OrgName, m.Client.UserName)
-		userId := util.GetId(org, name)
+		requestUserId := stringutil.GetId(m.Client.OrgName, m.Client.UserName)
+		userId := stringutil.GetId(org, name)
 
 		hasPermission, err := object.CheckUserPermission(requestUserId, userId, true, "en")
 		if !hasPermission {
@@ -527,7 +527,7 @@ func GetFilteredUsers(m *ldap.Message) (filteredUsers []*object.User, code int) 
 			return filteredUsers, ldap.LDAPResultSuccess
 		}
 
-		organization, err := object.GetOrganization(util.GetId("admin", org))
+		organization, err := object.GetOrganization(stringutil.GetId("admin", org))
 		if err != nil {
 			panic(err)
 		}
@@ -682,7 +682,7 @@ func GetFilteredOrganizations(m *ldap.Message) ([]*object.Organization, int) {
 		}
 		return organizations, ldap.LDAPResultSuccess
 	} else if m.Client.IsOrgAdmin {
-		requestUserId := util.GetId(m.Client.OrgName, m.Client.UserName)
+		requestUserId := stringutil.GetId(m.Client.OrgName, m.Client.UserName)
 		user, err := object.GetUser(requestUserId)
 		if err != nil {
 			panic(err)

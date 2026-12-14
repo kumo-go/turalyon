@@ -21,6 +21,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -37,7 +38,7 @@ type pendingUserMerge struct {
 
 func (c *ApiController) setPendingUserMerge(user *object.User, provider string) {
 	pending := pendingUserMerge{UserId: user.GetId(), Provider: provider, Expire: time.Now().Add(10 * time.Minute).Unix()}
-	c.SetSession(pendingUserMergeSession, util.StructToJson(pending))
+	c.SetSession(pendingUserMergeSession, stringutil.StructToJson(pending))
 }
 
 func (c *ApiController) popPendingUserMerge() *pendingUserMerge {
@@ -61,7 +62,7 @@ func getUserByDest(user *object.User, destType string, dest string, countryCode 
 		other, err := object.GetUserByField(user.Owner, "email", strings.ToLower(dest))
 		return other, dest, err
 	case object.VerifyTypePhone:
-		phone, normalizedCountryCode, ok := util.GetNormalizedPhone(dest, user.GetCountryCode(countryCode))
+		phone, normalizedCountryCode, ok := stringutil.GetNormalizedPhone(dest, user.GetCountryCode(countryCode))
 		if !ok {
 			return nil, "", nil
 		}
@@ -69,7 +70,7 @@ func getUserByDest(user *object.User, destType string, dest string, countryCode 
 		if err != nil {
 			return nil, "", err
 		}
-		checkDest, _ := util.GetE164Number(phone, normalizedCountryCode)
+		checkDest, _ := stringutil.GetE164Number(phone, normalizedCountryCode)
 		return other, checkDest, nil
 	}
 	return nil, "", fmt.Errorf("unknown type: %s", destType)

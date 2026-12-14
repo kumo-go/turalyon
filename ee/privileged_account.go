@@ -12,6 +12,7 @@ import (
 	"regexp"
 
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
@@ -111,7 +112,7 @@ func (account *PrivilegedAccount) getMaxCheckoutMinutes() int {
 }
 
 func (account *PrivilegedAccount) isRequester(userName string) bool {
-	return len(account.Users) == 0 || util.InSlice(account.Users, userName)
+	return len(account.Users) == 0 || stringutil.InSlice(account.Users, userName)
 }
 
 // isApprover tells whether the user decides the account's requests: a listed approver, or an admin of the
@@ -121,7 +122,7 @@ func (account *PrivilegedAccount) isApprover(user *object.User) bool {
 		return false
 	}
 	if len(account.Approvers) > 0 {
-		return util.InSlice(account.Approvers, user.Name)
+		return stringutil.InSlice(account.Approvers, user.Name)
 	}
 	return user.IsAdmin
 }
@@ -161,7 +162,7 @@ func getPrivilegedAccount(owner string, name string) (*PrivilegedAccount, error)
 }
 
 func GetPrivilegedAccount(id string) (*PrivilegedAccount, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -204,7 +205,7 @@ func ValidatePrivilegedAccount(account *PrivilegedAccount, lang string) error {
 	if organization == nil {
 		return fmt.Errorf(i18n.Translate(lang, "auth:The organization: %s does not exist"), account.Owner)
 	}
-	if !util.InSlice(pamTypes, account.Type) {
+	if !stringutil.InSlice(pamTypes, account.Type) {
 		return fmt.Errorf(i18n.Translate(lang, "pam:Unknown privileged account type: %s"), account.Type)
 	}
 	if account.MaxCheckoutMinutes < 0 || account.RotateIntervalDays < 0 || account.Port < 0 || account.Port > 65535 {
@@ -249,7 +250,7 @@ func ValidatePrivilegedAccount(account *PrivilegedAccount, lang string) error {
 			return err
 		}
 		if user == nil {
-			return fmt.Errorf(i18n.Translate(lang, "general:The user: %s doesn't exist"), util.GetId(account.Owner, name))
+			return fmt.Errorf(i18n.Translate(lang, "general:The user: %s doesn't exist"), stringutil.GetId(account.Owner, name))
 		}
 	}
 
@@ -309,7 +310,7 @@ func AddPrivilegedAccount(account *PrivilegedAccount) (bool, error) {
 }
 
 func UpdatePrivilegedAccount(id string, account *PrivilegedAccount) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}

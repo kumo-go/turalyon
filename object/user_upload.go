@@ -21,6 +21,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/i18n"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/libtly/xlsx"
 	"github.com/casdoor/casdoor/util"
 )
@@ -49,7 +50,7 @@ func parseLineItem(line *[]string, i int) string {
 
 func parseLineItemInt(line *[]string, i int) int {
 	s := parseLineItem(line, i)
-	return util.ParseInt(s)
+	return stringutil.ParseInt(s)
 }
 
 func parseLineItemBool(line *[]string, i int) bool {
@@ -97,7 +98,7 @@ func checkUploadedOwner(owner *string, name string, organization string, lang st
 		*owner = organization
 	}
 	if *owner != organization {
-		return fmt.Errorf("%s: %s", i18n.Translate(lang, "auth:Unauthorized operation"), util.GetId(*owner, name))
+		return fmt.Errorf("%s: %s", i18n.Translate(lang, "auth:Unauthorized operation"), stringutil.GetId(*owner, name))
 	}
 
 	return nil
@@ -183,7 +184,7 @@ func UploadUsers(owner string, path string, userObj *User, lang string) (bool, e
 			user.CreatedTime = util.GetCurrentTime()
 		}
 		if user.Id == "" {
-			user.Id = util.GenerateId()
+			user.Id = stringutil.GenerateId()
 		}
 		if user.Type == "" {
 			user.Type = "normal-user"

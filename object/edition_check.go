@@ -19,7 +19,7 @@ import (
 
 	"github.com/casdoor/casdoor/ee/gm"
 	"github.com/casdoor/casdoor/libtly/edition"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 // The settings of paid features are refused when saved without a license, so that they are never kept
@@ -56,7 +56,7 @@ func CheckApplicationEdition(application *Application) error {
 	if application.InactiveTimeoutMinutes > 0 {
 		return edition.Require(edition.Commercial, edition.FeatureInactiveTimeout)
 	}
-	if util.InSlice(application.GrantTypes, MobileOneClickGrantType) {
+	if stringutil.InSlice(application.GrantTypes, MobileOneClickGrantType) {
 		return edition.Require(edition.Commercial, edition.FeatureMobileOneClick)
 	}
 	return nil

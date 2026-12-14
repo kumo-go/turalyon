@@ -18,7 +18,7 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/libtly/edition"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 func (p *Cert) IsHsmKey() bool {
@@ -313,10 +313,10 @@ func (policy *EnterprisePolicy) getPublic() *EnterprisePolicy {
 // getAdminDuty tells which of the three admins the user is when the organization separates them: a listed security
 // or audit admin, otherwise the system admin
 func (policy *EnterprisePolicy) GetAdminDuty(username string) string {
-	if util.InSlice(policy.AuditAdmins, username) {
+	if stringutil.InSlice(policy.AuditAdmins, username) {
 		return AdminDutyAudit
 	}
-	if util.InSlice(policy.SecurityAdmins, username) {
+	if stringutil.InSlice(policy.SecurityAdmins, username) {
 		return AdminDutySecurity
 	}
 	return AdminDutySystem

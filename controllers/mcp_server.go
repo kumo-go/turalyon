@@ -28,6 +28,8 @@ import (
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/mcpself"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
@@ -55,7 +57,7 @@ func (c *ApiController) ProxyServer() {
 		c.McpResponseError(1, -32600, "Invalid request", "duplicate or case-variant keys are not allowed")
 		return
 	}
-	if util.IsStringsEmpty(owner, name) {
+	if stringutil.IsStringsEmpty(owner, name) {
 		c.McpResponseError(1, -32600, "invalid server identifier", nil)
 		return
 	}
@@ -64,7 +66,7 @@ func (c *ApiController) ProxyServer() {
 		return
 	}
 
-	server, err := object.GetServer(util.GetId(owner, name))
+	server, err := object.GetServer(stringutil.GetId(owner, name))
 	if err != nil {
 		c.McpResponseError(mcpReq.ID, -32600, "server not found", err.Error())
 		return
@@ -204,7 +206,7 @@ func (c *ApiController) ProxyServer() {
 	proxy := httputil.NewSingleHostReverseProxy(targetUrl)
 	// the MCP servers of the organizations are on the Internet, unless a private deployment lets them be on its intranet
 	if server.Owner != "built-in" && !conf.GetConfigBool("mcpGatewayAllowIntranet") {
-		proxy.Transport = util.NewInternetOnlyHttpClient(30 * time.Second).Transport
+		proxy.Transport = netutil.NewInternetOnlyHttpClient(30 * time.Second).Transport
 	}
 	proxy.ErrorHandler = func(writer http.ResponseWriter, request *http.Request, proxyErr error) {
 		c.Ctx.Output.SetStatus(http.StatusBadGateway)
@@ -557,7 +559,7 @@ func (c *ApiController) GetMcpRecords() {
 		TraceId: strings.TrimSpace(c.Ctx.Input.Query("traceId")),
 		Result:  c.Ctx.Input.Query("result"),
 	}
-	limit := util.ParseInt(c.Ctx.Input.Query("pageSize"))
+	limit := stringutil.ParseInt(c.Ctx.Input.Query("pageSize"))
 	if limit <= 0 || limit > 500 {
 		limit = 100
 	}
@@ -620,7 +622,7 @@ func (c *ApiController) GetMcpApprovals() {
 // @router /get-mcp-approval [get]
 func (c *ApiController) GetMcpApproval() {
 	id := c.Ctx.Input.Query("id")
-	owner, _ := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	if _, ok := c.requireMcpApprovalAdmin(owner); !ok {
 		return
 	}
@@ -644,7 +646,7 @@ func (c *ApiController) GetMcpApproval() {
 // @router /decide-mcp-approval [post]
 func (c *ApiController) DecideMcpApproval() {
 	id := c.Ctx.Input.Query("id")
-	owner, _ := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	user, ok := c.requireMcpApprovalAdmin(owner)
 	if !ok {
 		return

@@ -11,7 +11,7 @@ import (
 
 	"github.com/beego/beego/v2/server/web/pagination"
 	"github.com/casdoor/casdoor/ee/mcptools"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 // GetMcpChanges
@@ -44,7 +44,7 @@ func (c *ApiController) GetMcpChanges() {
 		State:    c.Ctx.Input.Query("state"),
 		TraceId:  strings.TrimSpace(c.Ctx.Input.Query("traceId")),
 	}
-	limit := util.ParseInt(c.Ctx.Input.Query("pageSize"))
+	limit := stringutil.ParseInt(c.Ctx.Input.Query("pageSize"))
 	if limit <= 0 || limit > 500 {
 		limit = 50
 	}
@@ -74,11 +74,12 @@ func (c *ApiController) GetMcpChanges() {
 // @router /rollback-mcp-change [post]
 func (c *ApiController) RollbackMcpChange() {
 	id := c.Ctx.Input.Query("id")
-	owner, _, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, _, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
 	}
+
 	if !c.isAdminOfOwner(owner) {
 		c.ResponseError(c.T("auth:Unauthorized operation"))
 		return

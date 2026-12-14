@@ -20,8 +20,8 @@ package controllers
 import (
 	"fmt"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // FaceIDSigninBegin
@@ -42,7 +42,7 @@ func (c *ApiController) FaceIDSigninBegin() {
 		return
 	}
 	if user == nil {
-		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), util.GetId(userOwner, userName)))
+		c.ResponseError(fmt.Sprintf(c.T("general:The user: %s doesn't exist"), stringutil.GetId(userOwner, userName)))
 		return
 	}
 

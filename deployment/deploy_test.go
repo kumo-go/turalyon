@@ -19,14 +19,14 @@ package deployment
 import (
 	"testing"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 func TestDeployStaticFiles(t *testing.T) {
 	object.InitConfig()
 
-	provider, err := object.GetProvider(util.GetId("admin", "provider_storage_aliyun_oss"))
+	provider, err := object.GetProvider(stringutil.GetId("admin", "provider_storage_aliyun_oss"))
 	if err != nil {
 		panic(err)
 	}

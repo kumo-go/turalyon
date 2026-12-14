@@ -21,7 +21,7 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
 type TestUser struct {
@@ -44,7 +44,7 @@ func TestInsertUser(t *testing.T) {
 	db := newDatabase(&Configs[0])
 	// random generate user
 	user := &TestUser{
-		Username: util.GetRandomName(),
+		Username: stringutil.GetRandomName(),
 		Age:      rand.Intn(100) + 10,
 	}
 	_, err := db.engine.Insert(user)

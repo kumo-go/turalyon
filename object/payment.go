@@ -18,6 +18,7 @@ import (
 	"fmt"
 
 	"github.com/beego/beego/v2/core/logs"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/pp"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
@@ -133,13 +134,13 @@ func ExtendPaymentWithOrder(payments []*Payment) error {
 		}
 
 		for _, order := range orders {
-			ordersMap[util.GetId(order.Owner, order.Name)] = order
+			ordersMap[stringutil.GetId(order.Owner, order.Name)] = order
 		}
 	}
 
 	for _, payment := range payments {
 		if payment.Order != "" {
-			orderId := util.GetId(payment.Owner, payment.Order)
+			orderId := stringutil.GetId(payment.Owner, payment.Order)
 			if order, ok := ordersMap[orderId]; ok {
 				payment.OrderObj = order
 			}
@@ -167,7 +168,7 @@ func getPayment(owner string, name string) (*Payment, error) {
 }
 
 func GetPayment(id string) (*Payment, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -175,7 +176,7 @@ func GetPayment(id string) (*Payment, error) {
 }
 
 func UpdatePayment(id string, payment *Payment) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -393,7 +394,7 @@ func NotifyPayment(body []byte, owner string, paymentName string, lang string) (
 			return nil, err
 		}
 		if !affected {
-			return nil, fmt.Errorf("failed to add transaction: %s", util.StructToJson(transaction))
+			return nil, fmt.Errorf("failed to add transaction: %s", stringutil.StructToJson(transaction))
 		}
 
 		hasRecharge := false
@@ -428,7 +429,7 @@ func NotifyPayment(body []byte, owner string, paymentName string, lang string) (
 				return nil, err
 			}
 			if !affected {
-				return nil, fmt.Errorf("failed to add recharge transaction: %s", util.StructToJson(rechargeTransaction))
+				return nil, fmt.Errorf("failed to add recharge transaction: %s", stringutil.StructToJson(rechargeTransaction))
 			}
 		}
 

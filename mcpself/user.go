@@ -18,8 +18,8 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // handleGetUsersTool handles the get_users MCP tool
@@ -30,7 +30,7 @@ func (c *McpController) handleGetUsersTool(id interface{}, args GetUsersArgs) {
 		return
 	}
 
-	c.SendToolResult(id, util.StructToJsonFormatted(users))
+	c.SendToolResult(id, stringutil.StructToJsonFormatted(users))
 }
 
 // handleGetUserTool handles the get_user MCP tool
@@ -42,7 +42,7 @@ func (c *McpController) handleGetUserTool(id interface{}, args GetUserArgs) {
 	case args.Id != "":
 		user, err = object.GetUser(args.Id)
 	case args.Name != "" && args.Owner != "":
-		user, err = object.GetUser(util.GetId(args.Owner, args.Name))
+		user, err = object.GetUser(stringutil.GetId(args.Owner, args.Name))
 	case args.Email != "" && args.Owner != "":
 		user, err = object.GetUserByEmail(args.Owner, args.Email)
 	case args.Phone != "" && args.Owner != "":
@@ -63,7 +63,7 @@ func (c *McpController) handleGetUserTool(id interface{}, args GetUserArgs) {
 		return
 	}
 
-	c.SendToolResult(id, util.StructToJsonFormatted(maskedUser))
+	c.SendToolResult(id, stringutil.StructToJsonFormatted(maskedUser))
 }
 
 // handleAddUserTool handles the add_user MCP tool
@@ -140,7 +140,7 @@ func (c *McpController) handleUpdateUserTool(id interface{}, args UpdateUserArgs
 func (c *McpController) handleDeleteUserTool(id interface{}, args DeleteUserArgs) {
 	user := &args.User
 	if userId := args.GetId(); args.Id != "" || args.Name != "" {
-		owner, name, err := util.GetOwnerAndNameFromIdWithError(userId)
+		owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(userId)
 		if err != nil || owner == "" || name == "" {
 			c.SendToolErrorResult(id, "give the ID of the user (e.g., built-in/alice) or the user object with its owner and name")
 			return

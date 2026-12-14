@@ -18,6 +18,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/pp"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
@@ -244,8 +245,8 @@ func chargeSubscriptionRenewal(sub *Subscription) (*Subscription, error) {
 		PlanName:    plan.Name,
 	}}
 
-	paymentName := fmt.Sprintf("payment_%v", util.GenerateTimeId())
-	orderName := fmt.Sprintf("order_%v", util.GenerateTimeId())
+	paymentName := fmt.Sprintf("payment_%v", stringutil.GenerateTimeId())
+	orderName := fmt.Sprintf("order_%v", stringutil.GenerateTimeId())
 	order := &Order{
 		Owner:        sub.Owner,
 		Name:         orderName,
@@ -362,7 +363,7 @@ func chargeRenewalPayment(provider *Provider, payment *Payment, renewalPayment *
 			return err
 		}
 		if !affected {
-			return fmt.Errorf("failed to add transaction: %s", util.StructToJson(transaction))
+			return fmt.Errorf("failed to add transaction: %s", stringutil.StructToJson(transaction))
 		}
 		return nil
 	}
@@ -412,7 +413,7 @@ func extendSubscriptionsWithPaymentType(subscriptions []*Subscription) error {
 	}
 
 	for _, sub := range subscriptions {
-		sub.PaymentType = paymentTypes[util.GetId(sub.Owner, sub.Payment)]
+		sub.PaymentType = paymentTypes[stringutil.GetId(sub.Owner, sub.Payment)]
 	}
 	return nil
 }

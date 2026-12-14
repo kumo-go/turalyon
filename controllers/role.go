@@ -19,8 +19,8 @@ import (
 
 	"github.com/beego/beego/v2/core/utils/pagination"
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetRoles
@@ -48,7 +48,7 @@ func (c *ApiController) GetRoles() {
 
 		c.ResponseOk(roles)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetRoleCount(owner, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())

@@ -24,8 +24,8 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/netutil"
 	"github.com/casdoor/casdoor/libtly/proxy"
-	"github.com/casdoor/casdoor/util"
 )
 
 var defaultStorageProvider *Provider = nil
@@ -50,7 +50,7 @@ func getAvatarHttpClient(avatarUrl string) *http.Client {
 		}
 	}
 
-	return util.NewInternetOnlyHttpClient(30 * time.Second)
+	return netutil.NewInternetOnlyHttpClient(30 * time.Second)
 }
 
 func downloadFile(url string) (*bytes.Buffer, error) {

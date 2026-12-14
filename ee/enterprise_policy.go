@@ -16,6 +16,7 @@ import (
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -70,7 +71,7 @@ func ValidateEnterprisePolicy(policy *object.EnterprisePolicy, editor *object.Us
 		return nil
 	}
 	for _, field := range policy.EncryptedFields {
-		if !util.InSlice(EncryptableUserFields, field) {
+		if !stringutil.InSlice(EncryptableUserFields, field) {
 			return fmt.Errorf(i18n.Translate(lang, "enterprise:The field: %s cannot be encrypted"), field)
 		}
 	}
@@ -80,10 +81,10 @@ func ValidateEnterprisePolicy(policy *object.EnterprisePolicy, editor *object.Us
 	if err := validateCertLoginPolicy(policy.CertLogin, lang); err != nil {
 		return err
 	}
-	if !util.InSlice(CryptoPolicies, policy.CryptoPolicy) {
+	if !stringutil.InSlice(CryptoPolicies, policy.CryptoPolicy) {
 		return fmt.Errorf(i18n.Translate(lang, "enterprise:Unknown crypto policy: %s"), policy.CryptoPolicy)
 	}
-	if !util.InSlice([]string{"", "Delete", "Write"}, policy.McpApproval) {
+	if !stringutil.InSlice([]string{"", "Delete", "Write"}, policy.McpApproval) {
 		return fmt.Errorf(i18n.Translate(lang, "enterprise:Unknown approval of agent changes: %s"), policy.McpApproval)
 	}
 	for _, rule := range policy.SodRules {
@@ -107,7 +108,7 @@ func ValidateEnterprisePolicy(policy *object.EnterprisePolicy, editor *object.Us
 	if len(policy.SecurityAdmins) == 0 || len(policy.AuditAdmins) == 0 {
 		return errors.New(i18n.Translate(lang, "enterprise:The separation of admins needs at least one security admin and one audit admin"))
 	}
-	if editor != nil && !util.InSlice(policy.SecurityAdmins, editor.Name) {
+	if editor != nil && !stringutil.InSlice(policy.SecurityAdmins, editor.Name) {
 		return errors.New(i18n.Translate(lang, "enterprise:Add yourself to the security admins before separating the admins"))
 	}
 	return nil
@@ -150,7 +151,7 @@ func isSecurityApi(urlPath string) bool {
 		return true
 	}
 	for _, prefix := range []string{"/api/add-", "/api/update-", "/api/delete-"} {
-		if strings.HasPrefix(urlPath, prefix) && util.InSlice(securityApiObjects, strings.TrimPrefix(urlPath, prefix)) {
+		if strings.HasPrefix(urlPath, prefix) && stringutil.InSlice(securityApiObjects, strings.TrimPrefix(urlPath, prefix)) {
 			return true
 		}
 	}
@@ -224,9 +225,10 @@ func AfterEnterprisePolicyChange(oldOrganization *object.Organization, newOrgani
 	if newOrganization.EnterprisePolicy != nil {
 		newFields = newOrganization.EnterprisePolicy.EncryptedFields
 	}
-	if util.StructToJson(oldFields) == util.StructToJson(newFields) {
+	if stringutil.StructToJson(oldFields) == stringutil.StructToJson(newFields) {
 		return
 	}
+
 	util.SafeGoroutine(func() {
 		count, err := ReencryptOrganizationUsers(newOrganization.Name)
 		if err != nil {
@@ -247,9 +249,9 @@ func CheckOrganizationDutyChange(oldOrganization *object.Organization, newOrgani
 	if policy == nil || !policy.SeparationOfDuties || policy.GetAdminDuty(editor.Name) == object.AdminDutySecurity {
 		return nil
 	}
-	if util.StructToJson(oldOrganization.EnterprisePolicy) != util.StructToJson(newOrganization.EnterprisePolicy) ||
-		util.StructToJson(oldOrganization.SecurityPolicy) != util.StructToJson(newOrganization.SecurityPolicy) ||
-		oldOrganization.PasswordType != newOrganization.PasswordType || util.StructToJson(oldOrganization.PasswordOptions) != util.StructToJson(newOrganization.PasswordOptions) {
+	if stringutil.StructToJson(oldOrganization.EnterprisePolicy) != stringutil.StructToJson(newOrganization.EnterprisePolicy) ||
+		stringutil.StructToJson(oldOrganization.SecurityPolicy) != stringutil.StructToJson(newOrganization.SecurityPolicy) ||
+		oldOrganization.PasswordType != newOrganization.PasswordType || stringutil.StructToJson(oldOrganization.PasswordOptions) != stringutil.StructToJson(newOrganization.PasswordOptions) {
 		return &AdminDutyError{Key: "Only the security admin can manage permissions, roles, certs and security settings"}
 	}
 	return nil

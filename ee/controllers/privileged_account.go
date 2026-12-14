@@ -13,6 +13,7 @@ import (
 	"github.com/casdoor/casdoor/controllers"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -64,7 +65,7 @@ func (c *ApiController) GetPrivilegedAccounts() {
 		return
 	}
 
-	pageSize := util.ParseInt(limit)
+	pageSize := stringutil.ParseInt(limit)
 	count, err := ee.GetPrivilegedAccountCount(owner, field, value)
 	if err != nil {
 		c.ResponseError(err.Error())
@@ -88,7 +89,7 @@ func (c *ApiController) GetPrivilegedAccounts() {
 // @router /get-privileged-account [get]
 func (c *ApiController) GetPrivilegedAccount() {
 	id := c.Ctx.Input.Query("id")
-	owner, _ := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	if !c.requirePamAdmin(owner) {
 		return
 	}
@@ -143,7 +144,7 @@ func (c *ApiController) UpdatePrivilegedAccount() {
 		return
 	}
 	id := c.Ctx.Input.Query("id")
-	owner, _ := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	if !c.requirePamAdmin(owner) {
 		return
 	}
@@ -201,7 +202,7 @@ func (c *ApiController) RotatePrivilegedAccount() {
 		return
 	}
 	id := c.Ctx.Input.Query("id")
-	owner, _ := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	if !c.requirePamAdmin(owner) {
 		return
 	}
@@ -256,7 +257,7 @@ func (c *ApiController) GetPrivilegedRequests() {
 		return
 	}
 
-	pageSize := util.ParseInt(limit)
+	pageSize := stringutil.ParseInt(limit)
 	count, err := ee.GetPrivilegedRequestCount(owner, field, value)
 	if err != nil {
 		c.ResponseError(err.Error())
@@ -458,7 +459,7 @@ func (c *ApiController) RevealPrivilegedPassword() {
 		c.ResponseError(err.Error())
 		return
 	}
-	account, err := ee.GetPrivilegedAccount(util.GetId(request.Owner, request.Account))
+	account, err := ee.GetPrivilegedAccount(stringutil.GetId(request.Owner, request.Account))
 	if err != nil || account == nil {
 		c.ResponseError(c.T("auth:Unauthorized operation"))
 		return

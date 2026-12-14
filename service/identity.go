@@ -23,8 +23,8 @@ import (
 	"sync"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 const (
@@ -62,7 +62,7 @@ func loadSiteIdentity(site *object.Site, accessToken string) (*siteIdentity, err
 		return nil, nil
 	}
 
-	userId := util.GetId(token.Organization, token.User)
+	userId := stringutil.GetId(token.Organization, token.User)
 	user, err := object.GetUser(userId)
 	if err != nil {
 		return nil, err

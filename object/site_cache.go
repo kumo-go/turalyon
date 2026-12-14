@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/netutil"
 )
 
 var (
@@ -100,7 +100,7 @@ func refreshSiteMap() error {
 
 		if site.Domain != "" && site.PublicIp == "" {
 			go func(site *Site) {
-				site.PublicIp = util.ResolveDomainToIp(site.Domain)
+				site.PublicIp = netutil.ResolveDomainToIp(site.Domain)
 				_, err2 := UpdateSiteNoRefresh(site.GetId(), site)
 				if err2 != nil {
 					fmt.Printf("UpdateSiteNoRefresh() error: %v\n", err2)

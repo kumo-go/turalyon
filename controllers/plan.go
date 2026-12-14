@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetPlans
@@ -47,7 +47,7 @@ func (c *ApiController) GetPlans() {
 
 		c.ResponseOk(plans)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetPlanCount(owner, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
@@ -108,7 +108,7 @@ func (c *ApiController) GetPlan() {
 // @router /update-plan [post]
 func (c *ApiController) UpdatePlan() {
 	id := c.Ctx.Input.Query("id")
-	owner, _, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, _, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
@@ -120,12 +120,13 @@ func (c *ApiController) UpdatePlan() {
 		return
 	}
 	if plan.Product != "" {
-		productId := util.GetId(owner, plan.Product)
+		productId := stringutil.GetId(owner, plan.Product)
 		product, err := object.GetProduct(productId)
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
 		}
+
 		if product != nil {
 			object.UpdateProductForPlan(&plan, product)
 			_, err = object.UpdateProduct(productId, product)

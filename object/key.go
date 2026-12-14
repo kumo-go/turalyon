@@ -18,6 +18,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
 )
@@ -108,7 +109,7 @@ func getKey(owner, name string) (*Key, error) {
 }
 
 func GetKey(id string) (*Key, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return nil, err
 	}
@@ -142,7 +143,7 @@ func GetMaskedKeys(keys []*Key, isMaskEnabled bool, err error) ([]*Key, error) {
 }
 
 func UpdateKey(id string, key *Key) (bool, error) {
-	owner, name, err := util.GetOwnerAndNameFromIdWithError(id)
+	owner, name, err := stringutil.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
 		return false, err
 	}
@@ -155,7 +156,7 @@ func UpdateKey(id string, key *Key) (bool, error) {
 
 	key.AccessKey, key.AccessSecret = oldKey.AccessKey, oldKey.AccessSecret
 	if key.AccessKey == "" || key.AccessSecret == "" {
-		key.AccessKey, key.AccessSecret = util.GenerateId(), util.GenerateId()
+		key.AccessKey, key.AccessSecret = stringutil.GenerateId(), stringutil.GenerateId()
 	}
 
 	key.UpdatedTime = util.GetCurrentTime()
@@ -169,8 +170,8 @@ func UpdateKey(id string, key *Key) (bool, error) {
 }
 
 func AddKey(key *Key) (bool, error) {
-	key.AccessKey = util.GenerateId()
-	key.AccessSecret = util.GenerateId()
+	key.AccessKey = stringutil.GenerateId()
+	key.AccessSecret = stringutil.GenerateId()
 
 	affected, err := ormer.Engine.Insert(key)
 	if err != nil {

@@ -13,6 +13,7 @@ import (
 
 	"github.com/beego/beego/v2/server/web/context"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
@@ -59,7 +60,7 @@ type McpChange struct {
 }
 
 func (change *McpChange) GetId() string {
-	return util.GetId(change.Owner, change.Name)
+	return stringutil.GetId(change.Owner, change.Name)
 }
 
 func (change *McpChange) getObjects() (map[string]interface{}, map[string]interface{}) {
@@ -138,7 +139,7 @@ func GetPaginationMcpChanges(owner string, filter *McpChangeFilter, offset int, 
 }
 
 func GetMcpChange(id string) (*McpChange, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	change := McpChange{Owner: owner, Name: name}
 	existed, err := object.GetOrmer().Engine.Get(&change)
 	if err != nil || !existed {
@@ -153,7 +154,7 @@ func (change *McpChange) getRelatedIds() []string {
 	before, after := change.getObjects()
 	for _, obj := range []map[string]interface{}{before, after} {
 		if obj != nil {
-			if id := getObjectId(obj); !util.InSlice(ids, id) {
+			if id := getObjectId(obj); !stringutil.InSlice(ids, id) {
 				ids = append(ids, id)
 			}
 		}

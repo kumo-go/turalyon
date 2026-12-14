@@ -19,6 +19,7 @@ import (
 	"fmt"
 
 	"github.com/beego/beego/v2/server/web/context"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -53,7 +54,7 @@ func RecordMessage(ctx *context.Context) {
 			userName := ctx.Request.Form.Get("userName")
 
 			if userOwner != "" && userName != "" {
-				targetUserId := util.GetId(userOwner, userName)
+				targetUserId := stringutil.GetId(userOwner, userName)
 				ctx.Input.SetParam("recordTargetUserId", targetUserId)
 			}
 		}
@@ -80,7 +81,7 @@ func getOrganizationFromRequest(ctx *context.Context) string {
 			continue
 		}
 
-		organization, err := object.GetOrganization(util.GetId("admin", name))
+		organization, err := object.GetOrganization(stringutil.GetId("admin", name))
 		if err == nil && organization != nil {
 			return organization.Name
 		}
@@ -88,7 +89,7 @@ func getOrganizationFromRequest(ctx *context.Context) string {
 
 	applicationId := ctx.Input.Query("applicationId")
 	if body.Application != "" {
-		applicationId = util.GetId("admin", body.Application)
+		applicationId = stringutil.GetId("admin", body.Application)
 	}
 	if applicationId != "" {
 		application, err := object.GetApplication(applicationId)
@@ -114,7 +115,7 @@ func getOrganizationFromRequest(ctx *context.Context) string {
 // getRecordUserObject masks the user's secrets, the record is shown to admins and sent to webhooks
 func getRecordUserObject(user *object.User) string {
 	maskedUser, _ := object.GetMaskedUser(user, false)
-	return util.StructToJson(maskedUser)
+	return stringutil.StructToJson(maskedUser)
 }
 
 func AfterRecordMessage(ctx *context.Context) {
@@ -136,7 +137,7 @@ func AfterRecordMessage(ctx *context.Context) {
 	// parsing is a new feature. If it fails, we gracefully fall back to the regular
 	// userId flow or empty user/org fields, maintaining backward compatibility.
 	if record.Action == "set-password" && targetUserId != "" {
-		owner, user, err := util.GetOwnerAndNameFromIdWithError(targetUserId)
+		owner, user, err := stringutil.GetOwnerAndNameFromIdWithError(targetUserId)
 		if err != nil {
 			fmt.Printf("AfterRecordMessage() error parsing target user %s: %s\n", targetUserId, err.Error())
 		} else {

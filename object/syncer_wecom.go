@@ -26,6 +26,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -593,7 +594,7 @@ func getWecomGroupName(deptId int) string {
 // User.Groups holds full group IDs, so a bare department ID would not match any group and
 // the membership would be silently dropped by the group and permission APIs.
 func (p *WecomSyncerProvider) getWecomGroupId(deptId int) string {
-	return util.GetId(p.Syncer.Organization, getWecomGroupName(deptId))
+	return stringutil.GetId(p.Syncer.Organization, getWecomGroupName(deptId))
 }
 
 // wecomDepartmentToOriginalGroup converts WeCom department to Casdoor OriginalGroup

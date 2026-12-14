@@ -20,6 +20,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -72,7 +73,7 @@ type DcrError struct {
 // RegisterDynamicClient creates a new application based on DCR request (RFC 7591)
 func RegisterDynamicClient(req *DynamicClientRegistrationRequest, organization string, registrationClientUri string, lang string) (*DynamicClientRegistrationResponse, *DcrError, error) {
 	// Validate organization exists and has DCR enabled
-	org, err := GetOrganization(util.GetId("admin", organization))
+	org, err := GetOrganization(stringutil.GetId("admin", organization))
 	if err != nil {
 		return nil, nil, err
 	}
@@ -94,7 +95,7 @@ func RegisterDynamicClient(req *DynamicClientRegistrationRequest, organization s
 	// an organization that named a default application which cannot be loaded would register clients
 	// with hardcoded defaults instead of its own settings, so the registration fails instead
 	if org.DefaultApplication != "" {
-		if _, err = GetDefaultApplication(util.GetId(org.Owner, org.Name)); err != nil {
+		if _, err = GetDefaultApplication(stringutil.GetId(org.Owner, org.Name)); err != nil {
 			return nil, nil, err
 		}
 	}
@@ -112,7 +113,7 @@ func RegisterDynamicClient(req *DynamicClientRegistrationRequest, organization s
 
 	// Set defaults
 	if req.ClientName == "" {
-		clientIdPrefix := util.GenerateClientId()
+		clientIdPrefix := stringutil.GenerateClientId()
 		if len(clientIdPrefix) > 8 {
 			clientIdPrefix = clientIdPrefix[:8]
 		}
@@ -139,7 +140,7 @@ func RegisterDynamicClient(req *DynamicClientRegistrationRequest, organization s
 		return getReusedDynamicClientResponse(reusedApplication, req), nil, nil
 	}
 
-	registrationAccessToken := util.GenerateClientSecret()
+	registrationAccessToken := stringutil.GenerateClientSecret()
 	application := newDynamicClientApplication(req, org, "dcr")
 	application.RegistrationAccessToken = registrationAccessToken
 	setPrivateKeyJwtCredential(application, req)
@@ -205,7 +206,7 @@ func getReusableDynamicClient(req *DynamicClientRegistrationRequest, org *Organi
 	}
 
 	for _, application := range applications {
-		if util.InSlice(application.Tags, "dcr") && isSameStringSet(getDcrRedirectUriKeys(application.RedirectUris), getDcrRedirectUriKeys(req.RedirectUris)) && isSameStringSet(application.GrantTypes, req.GrantTypes) {
+		if stringutil.InSlice(application.Tags, "dcr") && isSameStringSet(getDcrRedirectUriKeys(application.RedirectUris), getDcrRedirectUriKeys(req.RedirectUris)) && isSameStringSet(application.GrantTypes, req.GrantTypes) {
 			return application, nil
 		}
 	}
@@ -283,7 +284,7 @@ func CleanupUnusedDynamicClients() error {
 	}
 
 	for _, application := range applications {
-		if !util.InSlice(application.Tags, "dcr") {
+		if !stringutil.InSlice(application.Tags, "dcr") {
 			continue
 		}
 
@@ -306,7 +307,7 @@ func CleanupUnusedDynamicClients() error {
 
 // newDynamicClientApplication builds an application for a client that registers itself, tagged with the way it registered
 func newDynamicClientApplication(req *DynamicClientRegistrationRequest, org *Organization, tag string) *Application {
-	appName := fmt.Sprintf("%s_%s", tag, util.GetRandomName())
+	appName := fmt.Sprintf("%s_%s", tag, stringutil.GetRandomName())
 
 	// Inherit providers, signin methods, and branding from the organization's default application
 	// so that DCR-registered apps have a working sign-in method and correct branding out of the box.
@@ -316,7 +317,7 @@ func newDynamicClientApplication(req *DynamicClientRegistrationRequest, org *Org
 	var inheritedThemeData *ThemeData
 	var inheritedSigninItems []*SigninItem
 	var inheritedEnableSigninSession, inheritedEnableWebAuthn bool
-	defaultApp, err := GetDefaultApplication(util.GetId(org.Owner, org.Name))
+	defaultApp, err := GetDefaultApplication(stringutil.GetId(org.Owner, org.Name))
 	if err == nil && defaultApp != nil {
 		inheritedProviders = defaultApp.Providers
 		inheritedSigninMethods = defaultApp.SigninMethods
@@ -351,8 +352,8 @@ func newDynamicClientApplication(req *DynamicClientRegistrationRequest, org *Org
 		FormCss:              inheritedFormCss,
 		SigninItems:          inheritedSigninItems,
 		HomepageUrl:          req.ClientUri,
-		ClientId:             util.GenerateClientId(),
-		ClientSecret:         util.GenerateClientSecret(),
+		ClientId:             stringutil.GenerateClientId(),
+		ClientSecret:         stringutil.GenerateClientSecret(),
 		RedirectUris:         req.RedirectUris,
 		GrantTypes:           req.GrantTypes,
 		EnablePassword:       true,
@@ -459,7 +460,7 @@ func UpdateDynamicClient(app *Application, req *DynamicClientRegistrationRequest
 	app.TokenEndpointAuthMethod = firstNonEmpty(req.TokenEndpointAuthMethod, "client_secret_basic")
 	setPrivateKeyJwtCredential(app, req)
 
-	_, err := UpdateApplication(util.GetId(app.Owner, app.Name), app, true, "", nil)
+	_, err := UpdateApplication(stringutil.GetId(app.Owner, app.Name), app, true, "", nil)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -525,7 +526,7 @@ func checkDcrClientMetadata(req *DynamicClientRegistrationRequest) *DcrError {
 		}
 	}
 
-	if req.TokenEndpointAuthMethod != "" && !util.InSlice(dcrTokenEndpointAuthMethods, req.TokenEndpointAuthMethod) {
+	if req.TokenEndpointAuthMethod != "" && !stringutil.InSlice(dcrTokenEndpointAuthMethods, req.TokenEndpointAuthMethod) {
 		return &DcrError{
 			Error:            "invalid_client_metadata",
 			ErrorDescription: fmt.Sprintf("the token_endpoint_auth_method: %s is not supported", req.TokenEndpointAuthMethod),
@@ -540,7 +541,7 @@ func checkDcrClientMetadata(req *DynamicClientRegistrationRequest) *DcrError {
 
 	grantTypes := []string{}
 	for _, grantType := range req.GrantTypes {
-		if util.InSlice(dcrGrantTypes, grantType) {
+		if stringutil.InSlice(dcrGrantTypes, grantType) {
 			grantTypes = append(grantTypes, grantType)
 		}
 	}
@@ -549,7 +550,7 @@ func checkDcrClientMetadata(req *DynamicClientRegistrationRequest) *DcrError {
 }
 
 func isDynamicClient(application *Application) bool {
-	return util.InSlice(application.Tags, "dcr") || util.InSlice(application.Tags, cimdTag)
+	return stringutil.InSlice(application.Tags, "dcr") || stringutil.InSlice(application.Tags, cimdTag)
 }
 
 func getPrivateKeyJwtCredential(application *Application) *FederatedCredential {

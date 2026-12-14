@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // GetKeys
@@ -52,13 +52,12 @@ func (c *ApiController) GetKeys() {
 
 		c.ResponseOk(maskedKeys)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetKeyCount(owner, field, value)
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
 		}
-
 		paginator := pagination.NewPaginator(c.Ctx.Request, limit, count)
 		keys, err := object.GetPaginationKeys(owner, paginator.Offset(), limit, field, value, sortField, sortOrder)
 		if err != nil {
@@ -107,7 +106,7 @@ func (c *ApiController) GetGlobalKeys() {
 
 		c.ResponseOk(maskedKeys)
 	} else {
-		limit := util.ParseInt(limit)
+		limit := stringutil.ParseInt(limit)
 		count, err := object.GetGlobalKeyCount(field, value)
 		if err != nil {
 			c.ResponseError(err.Error())

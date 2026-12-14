@@ -25,6 +25,8 @@ import (
 	"github.com/casdoor/casdoor/form"
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/libtly/cred"
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	goldap "github.com/go-ldap/ldap/v3"
 )
@@ -41,7 +43,7 @@ func CheckUserSignup(application *Application, organization *Organization, authF
 
 	// Normalize the phone number before the duplication checks below
 	if authForm.Phone != "" {
-		normalizedPhone, normalizedCountryCode, ok := util.GetNormalizedPhone(authForm.Phone, authForm.CountryCode)
+		normalizedPhone, normalizedCountryCode, ok := stringutil.GetNormalizedPhone(authForm.Phone, authForm.CountryCode)
 		if !ok {
 			return i18n.Translate(lang, "check:Phone number is invalid")
 		}
@@ -57,10 +59,10 @@ func CheckUserSignup(application *Application, organization *Organization, authF
 		if unicode.IsDigit(rune(authForm.Username[0])) {
 			return i18n.Translate(lang, "check:Username cannot start with a digit")
 		}
-		if util.IsEmailValid(authForm.Username) {
+		if stringutil.IsEmailValid(authForm.Username) {
 			return i18n.Translate(lang, "check:Username cannot be an email address")
 		}
-		if util.ReWhiteSpace.MatchString(authForm.Username) {
+		if stringutil.ReWhiteSpace.MatchString(authForm.Username) {
 			return i18n.Translate(lang, "check:Username cannot contain white spaces")
 		}
 
@@ -98,7 +100,7 @@ func CheckUserSignup(application *Application, organization *Organization, authF
 			normalizedEmail := strings.ToLower(authForm.Email)
 			if HasUserByField(organization.Name, "email", normalizedEmail) {
 				return i18n.Translate(lang, "check:Email already exists")
-			} else if !util.IsEmailValid(authForm.Email) {
+			} else if !stringutil.IsEmailValid(authForm.Email) {
 				return i18n.Translate(lang, "check:Email is invalid")
 			}
 		}
@@ -116,9 +118,9 @@ func CheckUserSignup(application *Application, organization *Organization, authF
 		} else {
 			if HasUserByPhoneAndCountryCode(organization.Name, authForm.Phone, authForm.CountryCode) {
 				return i18n.Translate(lang, "check:Phone already exists")
-			} else if !util.IsPhoneAllowInRegin(authForm.CountryCode, organization.CountryCodes) {
+			} else if !stringutil.IsPhoneAllowInRegin(authForm.CountryCode, organization.CountryCodes) {
 				return i18n.Translate(lang, "check:Your region is not allow to signup by phone")
-			} else if !util.IsPhoneValid(authForm.Phone, authForm.CountryCode) {
+			} else if !stringutil.IsPhoneValid(authForm.Phone, authForm.CountryCode) {
 				return i18n.Translate(lang, "check:Phone number is invalid")
 			}
 		}
@@ -202,7 +204,7 @@ func checkSignupTag(application *Application, tag string, lang string) string {
 	if len(options) == 0 {
 		options = application.Tags
 	}
-	if !util.InSlice(options, tag) {
+	if !stringutil.InSlice(options, tag) {
 		return fmt.Sprintf(i18n.Translate(lang, "auth:User's tag: %s is not listed in the application's tags"), tag)
 	}
 	return ""
@@ -241,7 +243,7 @@ func CheckInvitationCode(application *Application, organization *Organization, a
 }
 
 func CheckInvitationDefaultCode(code string, defaultCode string, lang string) error {
-	if matched, err := util.IsInvitationCodeMatch(code, defaultCode); err != nil {
+	if matched, err := stringutil.IsInvitationCodeMatch(code, defaultCode); err != nil {
 		return err
 	} else if !matched {
 		return errors.New(i18n.Translate(lang, "check:Default code does not match the code's matching rules"))
@@ -451,7 +453,9 @@ func CheckUserPassword(organization string, username string, password string, la
 	}
 
 	if user == nil || user.IsDeleted {
-		return nil, NewSigninError(SigninReasonUserNotFound, fmt.Sprintf(i18n.Translate(lang, "general:The user: %s doesn't exist"), util.GetId(organization, username)))
+		return nil, NewSigninError(SigninReasonUserNotFound,
+			fmt.Sprintf(i18n.Translate(lang, "general:The user: %s doesn't exist"),
+				stringutil.GetId(organization, username)))
 	}
 
 	if user.IsForbidden {
@@ -503,7 +507,7 @@ func CheckUserPermission(requestUserId, userId string, strict bool, lang string)
 		return false, errors.New(i18n.Translate(lang, "general:Please login first"))
 	}
 
-	userOwner := util.GetOwnerFromId(userId)
+	userOwner := stringutil.GetOwnerFromId(userId)
 
 	if userId != "" {
 		targetUser, err := GetUser(userId)
@@ -749,7 +753,7 @@ func CheckApplicationSignin(application *Application, user *User, clientIp strin
 			accessTags = append(accessTags, tag)
 		}
 	}
-	if !user.IsGlobalAdmin() && !user.IsAdmin && len(accessTags) > 0 && !util.HasTagInSlice(accessTags, user.Tag) {
+	if !user.IsGlobalAdmin() && !user.IsAdmin && len(accessTags) > 0 && !stringutil.HasTagInSlice(accessTags, user.Tag) {
 		return fmt.Errorf(i18n.Translate(lang, "auth:User's tag: %s is not listed in the application's tags"), user.Tag)
 	}
 
@@ -783,7 +787,7 @@ func getLoginPermissionOrganization(userOwner string, application *Application) 
 }
 
 func CheckLoginPermission(userId string, application *Application) (bool, error) {
-	owner, _, err := util.GetOwnerAndNameFromIdWithError(userId)
+	owner, _, err := stringutil.GetOwnerAndNameFromIdWithError(userId)
 	if err != nil {
 		return false, err
 	}
@@ -927,7 +931,7 @@ func CheckUsername(username string, lang string) string {
 
 	// https://stackoverflow.com/questions/58726546/github-username-convention-using-regex
 
-	if !util.ReUserName.MatchString(username) {
+	if !stringutil.ReUserName.MatchString(username) {
 		return i18n.Translate(lang, "check:The username may only contain alphanumeric characters, underlines or hyphens, cannot have consecutive hyphens or underlines, and cannot begin or end with a hyphen or underline.")
 	}
 
@@ -943,7 +947,7 @@ func CheckUsernameWithEmail(username string, lang string) string {
 
 	// https://stackoverflow.com/questions/58726546/github-username-convention-using-regex
 
-	if !util.ReUserNameWithEmail.MatchString(username) {
+	if !stringutil.ReUserNameWithEmail.MatchString(username) {
 		return i18n.Translate(lang, "check:Username supports email format. Also The username may only contain alphanumeric characters, underlines or hyphens, cannot have consecutive hyphens or underlines, and cannot begin or end with a hyphen or underline. Also pay attention to the email format.")
 	}
 	return ""
@@ -985,7 +989,7 @@ func CheckUpdateUser(oldUser, user *User, lang string) string {
 	}
 	if oldUser.Phone != user.Phone || oldUser.CountryCode != user.CountryCode {
 		if user.Phone != "" {
-			normalizedPhone, normalizedCountryCode, ok := util.GetNormalizedPhone(user.Phone, user.GetCountryCode(""))
+			normalizedPhone, normalizedCountryCode, ok := stringutil.GetNormalizedPhone(user.Phone, user.GetCountryCode(""))
 			if !ok {
 				return i18n.Translate(lang, "check:Phone number is invalid")
 			}
@@ -1017,7 +1021,7 @@ func CheckUpdateUser(oldUser, user *User, lang string) string {
 // roles and permissions of the organization owning it
 func checkUserGroups(oldUser, user *User, lang string) string {
 	for _, group := range user.Groups {
-		if !util.InSlice(oldUser.Groups, group) && !strings.HasPrefix(group, user.Owner+"/") {
+		if !stringutil.InSlice(oldUser.Groups, group) && !strings.HasPrefix(group, user.Owner+"/") {
 			return i18n.Translate(lang, "auth:Unauthorized operation")
 		}
 	}
@@ -1061,7 +1065,7 @@ func CheckToEnableCaptcha(application *Application, organization, username strin
 	case "Always":
 		return true, nil
 	case "Internet-Only":
-		return util.IsInternetIp(clientIp), nil
+		return netutil.IsInternetIp(clientIp), nil
 	}
 
 	user, err := GetUserByFields(organization, username)

@@ -31,7 +31,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/ee/gm"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/emmansun/gmsm/sm3"
 	"github.com/golang-jwt/jwt/v5"
 )
@@ -599,11 +599,11 @@ func getClaimsCustom(claims Claims, tokenField []string, tokenAttributes []*JwtI
 			for _, val := range claims.User.Permissions {
 				permissionNames = append(permissionNames, val.Name)
 			}
-			res[util.SnakeToCamel(util.CamelToSnakeCase(field))] = permissionNames
+			res[stringutil.SnakeToCamel(stringutil.CamelToSnakeCase(field))] = permissionNames
 		} else { // Use selected user field as claims.
 			userField := userValue.FieldByName(field)
 			if userField.IsValid() {
-				newfield := util.SnakeToCamel(util.CamelToSnakeCase(field))
+				newfield := stringutil.SnakeToCamel(stringutil.CamelToSnakeCase(field))
 				res[newfield] = userField.Interface()
 			}
 		}
@@ -781,8 +781,8 @@ func generateJwtTokenWithOptions(application *Application, user *User, provider 
 		return "", "", "", "", err
 	}
 
-	name := util.GenerateId()
-	jti := util.GetId(application.Owner, name)
+	name := stringutil.GenerateId()
+	jti := stringutil.GetId(application.Owner, name)
 
 	claims := Claims{
 		User:      user,
@@ -818,7 +818,7 @@ func generateJwtTokenWithOptions(application *Application, user *User, provider 
 	// and its audience stays the client even when an RFC 8707 resource retargets the access token
 	idClaims := claims
 	idClaims.TokenType = "id-token"
-	idClaims.ID = util.GetId(application.Owner, util.GenerateId())
+	idClaims.ID = stringutil.GetId(application.Owner, stringutil.GenerateId())
 	if options.SessionId != "" {
 		idClaims.Sid = GetSessionIdHash(options.SessionId)
 	}

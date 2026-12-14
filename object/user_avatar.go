@@ -23,8 +23,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/netutil"
 	"github.com/casdoor/casdoor/libtly/proxy"
-	"github.com/casdoor/casdoor/util"
 )
 
 func downloadImage(client *http.Client, url string) (*bytes.Buffer, string, error) {
@@ -104,7 +104,7 @@ func (user *User) refreshAvatar() (bool, error) {
 
 	// Favicon
 	if fileBuffer == nil && (user.AvatarType == "Auto" || user.AvatarType == "Favicon") {
-		client := util.NewInternetOnlyHttpClient(30 * time.Second)
+		client := netutil.NewInternetOnlyHttpClient(30 * time.Second)
 
 		fileBuffer, ext, err = getFaviconFileBuffer(client, user.Email)
 		if err != nil {

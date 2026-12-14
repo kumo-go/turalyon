@@ -24,6 +24,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/xorm-io/core"
@@ -130,7 +131,7 @@ func getSsfReceiver(owner string, name string) (*SsfReceiver, error) {
 }
 
 func GetSsfReceiver(id string) (*SsfReceiver, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	return getSsfReceiver(owner, name)
 }
 
@@ -187,7 +188,7 @@ func checkSsfReceiver(receiver *SsfReceiver) error {
 
 func AddSsfReceiver(receiver *SsfReceiver) (bool, error) {
 	if receiver.Name == "" {
-		receiver.Name = util.GenerateId()
+		receiver.Name = stringutil.GenerateId()
 	}
 	if receiver.CreatedTime == "" {
 		receiver.CreatedTime = util.GetCurrentTime()
@@ -201,7 +202,7 @@ func AddSsfReceiver(receiver *SsfReceiver) (bool, error) {
 }
 
 func UpdateSsfReceiver(id string, receiver *SsfReceiver) (bool, error) {
-	owner, name := util.GetOwnerAndNameFromIdNoCheck(id)
+	owner, name := stringutil.GetOwnerAndNameFromIdNoCheck(id)
 	oldReceiver, err := getSsfReceiver(owner, name)
 	if err != nil || oldReceiver == nil {
 		return false, err
@@ -425,7 +426,7 @@ func ReceiveSsfEvent(owner string, name string, authorization string, set string
 	}
 	record := &SsfReceivedEvent{
 		Owner:       owner,
-		Name:        util.GenerateId(),
+		Name:        stringutil.GenerateId(),
 		CreatedTime: util.GetCurrentTime(),
 		Receiver:    name,
 		Jti:         jti,

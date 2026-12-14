@@ -15,6 +15,7 @@
 package object
 
 import (
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -46,7 +47,7 @@ type Ldap struct {
 
 func AddLdap(ldap *Ldap) (bool, error) {
 	if len(ldap.Id) == 0 {
-		ldap.Id = util.GenerateId()
+		ldap.Id = stringutil.GenerateId()
 	}
 
 	if len(ldap.CreatedTime) == 0 {
@@ -93,7 +94,7 @@ func GetLdaps(owner string) ([]*Ldap, error) {
 }
 
 func GetLdap(id string) (*Ldap, error) {
-	if util.IsStringsEmpty(id) {
+	if stringutil.IsStringsEmpty(id) {
 		return nil, nil
 	}
 

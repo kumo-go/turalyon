@@ -13,8 +13,8 @@ import (
 	"net/url"
 
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
 )
 
 // getPageOrigin is the origin of the sign-in page that called the API, which a wallet, for one, compares with the
@@ -47,11 +47,12 @@ func (c *ApiController) getSigninPluginProvider() (*object.Application, *object.
 	}
 
 	providerName := c.Ctx.Input.Query("provider")
-	provider, err := object.GetProvider(util.GetId("admin", providerName))
+	provider, err := object.GetProvider(stringutil.GetId("admin", providerName))
 	if err != nil {
 		c.ResponseError(err.Error())
 		return nil, nil, false
 	}
+
 	if provider == nil || provider.Type != object.ProviderTypePlugin || provider.Category != "OAuth" || !application.GetProviderItem(provider.Name).IsProviderVisible() {
 		c.ResponseError(fmt.Sprintf(c.T("auth:The provider: %s is not enabled for the application"), providerName))
 		return nil, nil, false

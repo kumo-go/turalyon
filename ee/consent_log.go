@@ -7,6 +7,7 @@
 package ee
 
 import (
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -38,7 +39,7 @@ func AddConsentLog(user *object.User, application string, action string, granted
 	}
 	consentLog := &ConsentLog{
 		Owner:         user.Owner,
-		Name:          util.GenerateId(),
+		Name:          stringutil.GenerateId(),
 		CreatedTime:   util.GetCurrentTime(),
 		User:          user.GetId(),
 		Application:   application,

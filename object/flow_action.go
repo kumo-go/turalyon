@@ -28,6 +28,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -57,7 +59,7 @@ var flowUserFields = map[string]string{
 var reservedClaims = []string{"iss", "sub", "aud", "exp", "nbf", "iat", "jti", "nonce", "azp", "at_hash", "c_hash", "auth_time", "acr", "amr", "scope", "tokenType", "owner", "name", "id"}
 
 func isReservedClaim(name string) bool {
-	return util.InSlice(reservedClaims, name)
+	return stringutil.InSlice(reservedClaims, name)
 }
 
 func isFlowUserFieldWritable(field string) bool {
@@ -419,12 +421,12 @@ func changeFlowUserGroup(env *FlowEnv, group string, add bool) (string, error) {
 	user := env.User
 	groupId := group
 	if !strings.Contains(groupId, "/") {
-		groupId = util.GetId(user.Owner, group)
+		groupId = stringutil.GetId(user.Owner, group)
 	}
-	if !add && !util.InSlice(user.Groups, groupId) {
+	if !add && !stringutil.InSlice(user.Groups, groupId) {
 		return fmt.Sprintf("not in %s", group), nil
 	}
-	if add && util.InSlice(user.Groups, groupId) {
+	if add && stringutil.InSlice(user.Groups, groupId) {
 		return fmt.Sprintf("already in %s", group), nil
 	}
 
@@ -462,7 +464,7 @@ func changeFlowUserRole(env *FlowEnv, roleName string, add bool) (string, error)
 	user := env.User
 	roleId := roleName
 	if !strings.Contains(roleId, "/") {
-		roleId = util.GetId(user.Owner, roleName)
+		roleId = stringutil.GetId(user.Owner, roleName)
 	}
 	role, err := GetRole(roleId)
 	if err != nil {
@@ -473,7 +475,7 @@ func changeFlowUserRole(env *FlowEnv, roleName string, add bool) (string, error)
 	}
 
 	userId := user.GetId()
-	has := util.InSlice(role.Users, userId)
+	has := stringutil.InSlice(role.Users, userId)
 	if add == has {
 		return fmt.Sprintf("%s already %s", userId, map[bool]string{true: "has the role", false: "doesn't have the role"}[add]), nil
 	}
@@ -582,7 +584,7 @@ func callFlowHttp(step *FlowStep, env *FlowEnv, result *FlowResult) (string, err
 
 	client := &http.Client{Timeout: timeout}
 	if IsTenantOwner(env.User.Owner) {
-		client = util.NewInternetOnlyHttpClient(timeout)
+		client = netutil.NewInternetOnlyHttpClient(timeout)
 	}
 	onError := func(err error) (string, error) {
 		if step.Params["onError"] == "deny" {
@@ -617,15 +619,15 @@ func callFlowHttp(step *FlowStep, env *FlowEnv, result *FlowResult) (string, err
 
 	allowed := flowTriggerActions[env.Trigger]
 	applied := []string{}
-	if answer.Deny != "" && util.InSlice(allowed, FlowActionDeny) {
+	if answer.Deny != "" && stringutil.InSlice(allowed, FlowActionDeny) {
 		result.Deny = answer.Deny
 		applied = append(applied, "deny")
 	}
-	if answer.RequireMfa && util.InSlice(allowed, FlowActionRequireMfa) {
+	if answer.RequireMfa && stringutil.InSlice(allowed, FlowActionRequireMfa) {
 		result.RequireMfa = true
 		applied = append(applied, "requireMfa")
 	}
-	if len(answer.Claims) > 0 && util.InSlice(allowed, FlowActionAddClaim) {
+	if len(answer.Claims) > 0 && stringutil.InSlice(allowed, FlowActionAddClaim) {
 		for name, value := range answer.Claims {
 			if isReservedClaim(name) {
 				continue
@@ -637,7 +639,7 @@ func callFlowHttp(step *FlowStep, env *FlowEnv, result *FlowResult) (string, err
 		}
 		applied = append(applied, "claims")
 	}
-	if len(answer.User) > 0 && util.InSlice(allowed, FlowActionSetUserField) {
+	if len(answer.User) > 0 && stringutil.InSlice(allowed, FlowActionSetUserField) {
 		for field, value := range answer.User {
 			if !isFlowUserFieldWritable(field) {
 				continue

@@ -21,7 +21,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -86,7 +86,7 @@ func TestSyncIds(t *testing.T) {
 			continue
 		}
 
-		user.Id = util.GenerateId()
+		user.Id = stringutil.GenerateId()
 		updateUserColumn("id", user)
 	}
 }

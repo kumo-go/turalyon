@@ -27,7 +27,7 @@ package object
 //		panic(err)
 //	}
 //
-//	paymentName := util.GenerateTimeId()
+//	paymentName := stringutil.GenerateTimeId()
 //	returnUrl := ""
 //	notifyUrl := ""
 //	payUrl, _, err := pProvider.Pay(provider.Name, product.Name, "alice", paymentName, product.DisplayName, product.Price, product.Currency, returnUrl, notifyUrl)
