@@ -56,6 +56,10 @@ ut: ## UT test
 	go test -v -cover -coverprofile=coverage.out ./...
 	go tool cover -func=coverage.out
 
+.PHONY: test
+test:
+	go test -tags skipCi ./...
+
 ##@ Build
 
 .PHONY: backend
