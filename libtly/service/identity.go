@@ -23,7 +23,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/object"
+	"github.com/casdoor/casdoor/libsite/model"
 	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
@@ -48,13 +48,13 @@ var (
 	siteIdentityMutex sync.Mutex
 )
 
-func getSiteIdentityKey(site *object.Site, accessToken string) string {
+func getSiteIdentityKey(site *model.Site, accessToken string) string {
 	hash := sha256.Sum256([]byte(accessToken))
 	return fmt.Sprintf("%s|%s", site.GetId(), hex.EncodeToString(hash[:]))
 }
 
-func loadSiteIdentity(site *object.Site, accessToken string) (*siteIdentity, error) {
-	token, err := object.GetTokenByAccessToken(accessToken)
+func loadSiteIdentity(site *model.Site, accessToken string) (*siteIdentity, error) {
+	token, err := model.GetTokenByAccessToken(accessToken)
 	if err != nil {
 		return nil, err
 	}
@@ -63,7 +63,7 @@ func loadSiteIdentity(site *object.Site, accessToken string) (*siteIdentity, err
 	}
 
 	userId := stringutil.GetId(token.Organization, token.User)
-	user, err := object.GetUser(userId)
+	user, err := model.GetUser(userId)
 	if err != nil {
 		return nil, err
 	}
@@ -80,7 +80,7 @@ func loadSiteIdentity(site *object.Site, accessToken string) (*siteIdentity, err
 	}
 	identity.isActive = true
 
-	identity.isAllowed, err = object.CheckLoginPermission(userId, site.ApplicationObj)
+	identity.isAllowed, err = model.CheckLoginPermission(userId, site.ApplicationObj)
 	if err != nil {
 		return nil, err
 	}
@@ -88,7 +88,7 @@ func loadSiteIdentity(site *object.Site, accessToken string) (*siteIdentity, err
 }
 
 // getSiteIdentity returns nil if the access token is no longer known to Casdoor.
-func getSiteIdentity(site *object.Site, accessToken string) (*siteIdentity, error) {
+func getSiteIdentity(site *model.Site, accessToken string) (*siteIdentity, error) {
 	key := getSiteIdentityKey(site, accessToken)
 	now := time.Now()
 
@@ -124,7 +124,7 @@ const (
 )
 
 // authenticateSiteRequest checks the access token cookie of a request to the site, msg describes a forbidden or failed result.
-func authenticateSiteRequest(site *object.Site, r *http.Request) (*siteIdentity, siteAuthResult, string) {
+func authenticateSiteRequest(site *model.Site, r *http.Request) (*siteIdentity, siteAuthResult, string) {
 	casdoorClient, err := getCasdoorClientFromSite(site)
 	if err != nil {
 		return nil, siteAuthError, fmt.Sprintf("getCasdoorClientFromSite() error: %s", err.Error())

@@ -27,9 +27,9 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libtly/object"
-	"github.com/casdoor/casdoor/libtly/rule"
+	"github.com/casdoor/casdoor/libsite/model"
 	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/casdoor/casdoor/libsite/rule"
 )
 
 func forwardHandler(targetUrl string, writer http.ResponseWriter, request *http.Request) {
@@ -120,14 +120,14 @@ func getHostNonWww(host string) string {
 func logRequest(clientIp string, r *http.Request) {
 	if !strings.Contains(r.UserAgent(), "Uptime-Kuma") {
 		fmt.Printf("handleRequest: %s\t%s\t%s\t%s\t%s\t%s\n", clientIp, r.Method, r.Host, r.RequestURI, r.UserAgent(), r.RemoteAddr)
-		record := object.Record{
+		record := model.Record{
 			Owner:       "admin",
 			CreatedTime: util.GetCurrentTime(),
 			Method:      r.Method,
 			RequestUri:  r.RequestURI,
 			ClientIp:    clientIp,
 		}
-		object.AddRecord(&record)
+		model.AddRecord(&record)
 	}
 }
 
@@ -256,7 +256,7 @@ func handleRequest(w http.ResponseWriter, r *http.Request) {
 }
 
 // evaluateSiteRules returns whether the request is allowed by the rules of the site, if not, the status code and message to respond.
-func evaluateSiteRules(site *object.Site, r *http.Request) (bool, int, string) {
+func evaluateSiteRules(site *model.Site, r *http.Request) (bool, int, string) {
 	if len(site.Rules) == 0 {
 		return true, 0, ""
 	}
@@ -284,7 +284,7 @@ func evaluateSiteRules(site *object.Site, r *http.Request) (bool, int, string) {
 }
 
 // checkSiteRules writes the response and returns false if the request is blocked by the rules of the site.
-func checkSiteRules(w http.ResponseWriter, site *object.Site, r *http.Request) bool {
+func checkSiteRules(w http.ResponseWriter, site *model.Site, r *http.Request) bool {
 	isAllowed, statusCode, msg := evaluateSiteRules(site, r)
 	if !isAllowed {
 		w.WriteHeader(statusCode)
@@ -295,7 +295,7 @@ func checkSiteRules(w http.ResponseWriter, site *object.Site, r *http.Request) b
 
 // isSitePublicPath reports whether the path is one of the site's public paths or under one of them,
 // paths that aren't in the canonical form never count as public.
-func isSitePublicPath(site *object.Site, u *url.URL) bool {
+func isSitePublicPath(site *model.Site, u *url.URL) bool {
 	if len(site.PublicPaths) == 0 {
 		return false
 	}

@@ -20,16 +20,16 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/beego/beego/v2/server/web"
-	"github.com/casdoor/casdoor/libtly/authz"
 	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libtly/ldap"
-	"github.com/casdoor/casdoor/libtly/object"
+	"github.com/casdoor/casdoor/libsite/model"
 	"github.com/casdoor/casdoor/libsite/proxy"
-	"github.com/casdoor/casdoor/libtly/radius"
-	"github.com/casdoor/casdoor/libtly/routers"
-	"github.com/casdoor/casdoor/libtly/service"
 	"github.com/casdoor/casdoor/libsite/upgrade"
 	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/casdoor/casdoor/libsite/authz"
+	"github.com/casdoor/casdoor/libsite/ldap"
+	"github.com/casdoor/casdoor/libsite/radius"
+	"github.com/casdoor/casdoor/libsite/routers"
+	"github.com/casdoor/casdoor/libtly/service"
 )
 
 func main() {
@@ -62,17 +62,17 @@ func runServer() {
 	// web.BConfig.WebConfig.Session.SessionCookieSameSite = http.SameSiteNoneMode
 
 	routers.InitAPI()
-	object.InitFlag()
-	object.InitAdapter()
-	object.CreateTables()
+	model.InitFlag()
+	model.InitAdapter()
+	model.CreateTables()
 
-	object.InitDb()
-	object.InitSetting()
+	model.InitDb()
+	model.InitSetting()
 
 	// Handle export command
-	if object.ShouldExportData() {
-		exportPath := object.GetExportFilePath()
-		err := object.DumpToFile(exportPath)
+	if model.ShouldExportData() {
+		exportPath := model.GetExportFilePath()
+		err := model.DumpToFile(exportPath)
 		if err != nil {
 			panic(fmt.Sprintf("Error exporting data to %s: %v", exportPath, err))
 		}
@@ -80,28 +80,28 @@ func runServer() {
 		return
 	}
 
-	object.InitDefaultStorageProvider()
-	object.InitLogProviders()
-	object.InitLdapAutoSynchronizer()
+	model.InitDefaultStorageProvider()
+	model.InitLogProviders()
+	model.InitLdapAutoSynchronizer()
 	proxy.InitHttpClient()
 	authz.InitApi()
-	object.InitUserManager()
-	object.InitFromFile()
-	object.InitCleanupTokens()
-	object.InitCleanupRecords()
-	object.InitCleanupDeviceAuthMap()
-	object.InitCleanupCasTickets()
-	object.InitSamlAssertionStore()
-	object.InitExpirePermissions()
-	object.InitUpdateSubscriptionStates()
+	model.InitUserManager()
+	model.InitFromFile()
+	model.InitCleanupTokens()
+	model.InitCleanupRecords()
+	model.InitCleanupDeviceAuthMap()
+	model.InitCleanupCasTickets()
+	model.InitSamlAssertionStore()
+	model.InitExpirePermissions()
+	model.InitUpdateSubscriptionStates()
 
-	object.InitSiteMap()
-	if len(object.SiteMap) != 0 {
-		object.InitRuleMap()
-		object.StartMonitorSitesLoop()
+	model.InitSiteMap()
+	if len(model.SiteMap) != 0 {
+		model.InitRuleMap()
+		model.StartMonitorSitesLoop()
 	}
 
-	util.SafeGoroutine(func() { object.RunSyncUsersJob() })
+	util.SafeGoroutine(func() { model.RunSyncUsersJob() })
 
 	// web.DelStaticPath("/static")
 	// web.SetStaticPath("/assets", "web/build/assets")
@@ -160,12 +160,12 @@ func runServer() {
 
 	go ldap.StartLdapServer()
 	go radius.StartRadiusServer()
-	go object.ClearThroughputPerSecond()
+	go model.ClearThroughputPerSecond()
 
 	// Start webhook delivery worker
-	object.StartWebhookDeliveryWorker()
+	model.StartWebhookDeliveryWorker()
 
-	if len(object.SiteMap) != 0 {
+	if len(model.SiteMap) != 0 {
 		service.Start()
 	}
 

@@ -23,7 +23,7 @@ import (
 
 	"github.com/casdoor/casdoor-go-sdk/casdoorsdk"
 	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libtly/object"
+	"github.com/casdoor/casdoor/libsite/model"
 	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
@@ -75,7 +75,7 @@ func handleAuthCallback(w http.ResponseWriter, r *http.Request) {
 	handleSiteCallback(w, r, site, getScheme(r), r.Host, r.URL.Query())
 }
 
-func handleSiteCallback(w http.ResponseWriter, r *http.Request, site *object.Site, scheme string, host string, query url.Values) {
+func handleSiteCallback(w http.ResponseWriter, r *http.Request, site *model.Site, scheme string, host string, query url.Values) {
 	code := query.Get("code")
 	state := query.Get("state")
 	if code == "" {
@@ -87,13 +87,13 @@ func handleSiteCallback(w http.ResponseWriter, r *http.Request, site *object.Sit
 	}
 
 	// a site's owner is the organization that owns it, while applications are stored under the "admin" owner
-	application, err := object.GetApplicationByOrganizationAndName(site.Owner, site.CasdoorApplication)
+	application, err := model.GetApplicationByOrganizationAndName(site.Owner, site.CasdoorApplication)
 	if err != nil {
 		responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
 		return
 	}
 	if application == nil {
-		application, err = object.GetApplication(stringutil.GetId("admin", site.CasdoorApplication))
+		application, err = model.GetApplication(stringutil.GetId("admin", site.CasdoorApplication))
 		if err != nil {
 			responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
 			return
@@ -104,7 +104,7 @@ func handleSiteCallback(w http.ResponseWriter, r *http.Request, site *object.Sit
 		return
 	}
 
-	token, tokenError, err := object.GetAuthorizationCodeToken(application, application.ClientSecret, code, "", "", conf.GetAcceptLanguage(r.Header.Get("Accept-Language")))
+	token, tokenError, err := model.GetAuthorizationCodeToken(application, application.ClientSecret, code, "", "", conf.GetAcceptLanguage(r.Header.Get("Accept-Language")))
 	if tokenError != nil {
 		responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", tokenError.Error)
 		return

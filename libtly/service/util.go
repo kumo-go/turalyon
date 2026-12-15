@@ -23,7 +23,7 @@ import (
 
 	"github.com/casdoor/casdoor-go-sdk/casdoorsdk"
 	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libtly/object"
+	"github.com/casdoor/casdoor/libsite/model"
 )
 
 func joinPath(a string, b string) string {
@@ -85,7 +85,7 @@ func getDomainWithoutPort(domain string) string {
 	return domain
 }
 
-func getSiteByDomainWithWww(domain string) *object.Site {
+func getSiteByDomainWithWww(domain string) *model.Site {
 	hostNonWww := getHostNonWww(domain)
 	if hostNonWww != "" {
 		domain = hostNonWww
@@ -93,12 +93,12 @@ func getSiteByDomainWithWww(domain string) *object.Site {
 
 	domainWithoutPort := getDomainWithoutPort(domain)
 
-	site := object.GetSiteByDomain(domainWithoutPort)
+	site := model.GetSiteByDomain(domainWithoutPort)
 	return site
 }
 
 func getX509CertByDomain(domain string) (*tls.Certificate, error) {
-	cert, err := object.GetCertByDomain(domain)
+	cert, err := model.GetCertByDomain(domain)
 	if err != nil {
 		return nil, fmt.Errorf("getX509CertByDomain() error: %v, domain: [%s]", err, domain)
 	}
@@ -111,7 +111,7 @@ func getX509CertByDomain(domain string) (*tls.Certificate, error) {
 	return &tlsCert, certErr
 }
 
-func getCasdoorClientFromSite(site *object.Site) (*casdoorsdk.Client, error) {
+func getCasdoorClientFromSite(site *model.Site) (*casdoorsdk.Client, error) {
 	if site.ApplicationObj == nil {
 		return nil, fmt.Errorf("site.ApplicationObj is empty")
 	}

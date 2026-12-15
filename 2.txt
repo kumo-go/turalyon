@@ -1,0 +1,54 @@
+controllers 对 object 的用法要分成两截。98 个文件里有 893 个符号、2112 处引用，绝大多数不该抽成框架接口。
+
+handler 正文：不抽象
+每个 API 就是对自己那张表做 Get / Add / Update / Delete。Get 一类就有 383 个函数，User、Application、Organization、Token、Payment 这些类型直接出现在参数和返回值里。这是 Casdoor 的 handler，继续调 object 的具体类型。按实体收成接口，只是把 object 换了个包名。
+
+基类：这一层才是框架
+base.go 里每个 handler 都会走的，和具体表无关：
+
+当前是谁：GetCurrentUser、GetUser、GetAppUser、IsAppUser
+是不是管理员：IsAdminOf、IsAdminOrSelf、isGlobalAdmin，再查 GetOrganizationByUser
+当前应用：GetSessionApplication、GetApplicationByClientId
+登录会话：StartBrowserSession、RecordUserSignin、AddSession，以及 SessionSigninProvider、MfaSessionUserId 这些 session 键
+后面站点的 handler 也要这些，但不会有 User 这张表。所以抽象出来的是「当前调用者、是否管理员、当前应用、写下登录会话」，由这个站点的 object 用 User 和 Application 去实现。单个资源的增删改查留在 handler 里。
+
+
+authz 对 object 只有 4 个调用，都在 authz.go 里。其余判定（Casbin Enforce、demo 模式、哪些 API 的 object 算用户本人）不碰 object。
+
+调用	用它做什么
+GetInitializedEnforcer("built-in/api-enforcer-built-in")	启动时拿出 API enforcer，策略文本写在 authz 自己里面
+GetAppUser	调用者是应用凭证时，看它是不是全局管理员，或者是不是这个组织的管理员
+GetUser	普通用户：不存在或已删除就拒绝；全局管理员放行；本组织管理员放行
+IsServerAllowed(user, objOwner, objName)	路径是 /api/server/ 时，再问一次这个用户能不能操作这台 server
+CheckApiPermission	Casbin 没通过时，用用户自己的 permission 记录再判一次
+
+用到的字段只有这几个：IsDeleted、IsGlobalAdmin()、IsAdmin、Owner。IsServerAllowed 是唯一还把整个 *object.User 传进去的地方。
+
+抽象就收成这些，不必暴露 User：
+
+按 id 装载 API enforcer
+按 id 返回调用者：是否存在、是否删除、是否全局管理员、是否组织管理员、owner
+ServerAllowed(userId, objOwner, objName)
+ApiPermission(userId, objOwner, path, method)
+IsAllowed 的流程留在 authz。这四个查询由 object 实现。下一个看 routers。
+
+
+routers 里 12 个过滤器文件用了 object 的 60 个符号。router.go 的路由表本身不调用 object，它只登记 handler。过滤器用 object 的方式可以分成三块。
+
+和 authz 同一层，可以收进接口
+每个请求都会碰到的：
+
+调用者：GetUser、GetUserOrAppUser、IsAppUser、GetAppUserId
+令牌和密钥：GetToken、GetTokenByAccessToken、GetKeyByAccessKey、SessionSigninTokenId
+当前应用：GetApplication、GetApplicationByClientId、GetApplicationByUserId、GetDefaultApplication
+跨域：IsOriginAllowed
+审计：NewRecord、AddRecord，以及 UpdateSessionLastActiveTime
+这些和 authz 里的「按 id 取调用者」是同一件事，过滤器只是多要了令牌、应用和记一条记录。
+
+Casdoor 的登录流程，留在站点
+static_filter.go 独占了 24 个符号，是 OAuth 自动登录：授权码、consent、订阅是否有效、MFA、magic link、OIDC issuer。auto_signin_filter.go 是密码登录和 DPoP。theme_filter.go、branding.go 是按应用取主题。timeout_filter.go 读的是 GetCachedSecurityPolicy。这些都是这个产品的登录页行为，不是后面站点通用的路由框架。
+
+指标和 MCP，也是这个产品的
+prometheus_filter.go 直接改 object 上的 CpuUsage、ApiThroughput 这些计数器。IsBuiltinMcpPath、McpScopesSupported、GetServerProxyUrl 是 Casdoor 内置 MCP 的路径规则。
+
+所以路由器能抽象的只有第一块：解析调用者、校验令牌、取当前应用、判断来源、写审计。OAuth 自动登录、主题、MFA、MCP、Prometheus 继续直接用 object。下一个是 action。
