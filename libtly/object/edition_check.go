@@ -37,11 +37,7 @@ func CheckApplicationEdition(application *Application) error {
 	if err := CheckProvisioningConfig(application); err != nil {
 		return err
 	}
-	if application.FormFill != nil && application.FormFill.Enabled {
-		if err := edition.Require(edition.Enterprise, edition.FeatureFormFill); err != nil {
-			return err
-		}
-	}
+
 	if edition.Has(edition.Commercial) {
 		return nil
 	}
@@ -75,9 +71,6 @@ func CheckOrganizationEdition(organization *Organization) error {
 	}
 	if !organization.SecurityPolicy.isEmpty() {
 		return edition.Require(edition.Commercial, edition.FeatureSecurityPolicy)
-	}
-	if organization.IsTrusted {
-		return edition.Require(edition.Commercial, edition.FeatureTrustedOrg)
 	}
 	return nil
 }

@@ -171,8 +171,6 @@ export const EditionFeatures: EditionFeature[] = [
     stop: marketplace("edition=Enterprise&q=syncer")},
   {id: "gov-signin", edition: "Enterprise", category: "edition:Enterprise connections", name: "edition:Government and office sign-in", description: "edition:Government and office sign-in - Description",
     stop: marketplace("edition=Enterprise&q=idp")},
-  {id: "form-fill", edition: "Enterprise", category: "edition:Enterprise connections", name: "edition:Legacy system form autofill", description: "edition:Legacy system form autofill - Description",
-    stop: app("form-fill", "application:Form autofill", "application:Enable form autofill")},
   {id: "pam", edition: "Enterprise", category: "edition:Administration and audit", name: "edition:Privileged account management", description: "edition:Privileged account management - Description",
     stop: {path: "/privileged-accounts"}},
 ];

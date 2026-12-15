@@ -116,9 +116,6 @@ p, *, *, POST, /api/authzen/access/v1/search/action, *, *
 p, *, *, GET, /api/get-agent-card, *, *
 p, *, *, GET, /api/get-agent-cards, *, *
 p, *, *, POST, /api/web-bot-auth/sign, *, *
-p, *, *, GET, /api/get-form-fill-sites, *, *
-p, *, *, GET, /api/get-form-fill-account, *, *
-p, *, *, POST, /api/save-form-fill-account, *, *
 p, *, *, GET, /api/get-privileged-access, *, *
 p, *, *, POST, /api/request-privileged-access, *, *
 p, *, *, POST, /api/approve-privileged-request, *, *

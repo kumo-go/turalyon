@@ -63,7 +63,6 @@ const (
 	FeatureSecurityOverview = "Security dashboard and reports"
 	FeatureOtpTokenImport   = "Hardware OTP token import"
 	FeaturePluginIdp        = "Identity provider plugins"
-	FeatureFormFill         = "Form autofill"
 	FeaturePam              = "Privileged account management"
 	FeatureAccessReview     = "Access reviews"
 	FeatureDelegatedAdmin   = "Delegated administration"
@@ -97,10 +96,9 @@ func getKind() string {
 
 // The features that a license can also grant on their own, without the edition they belong to, by these keys in its
 // "features", e.g. a community edition license with "features": ["abac"], or a commercial edition license
-// with "features": ["form-fill"]
+// with "features"
 var featureKeys = map[string]string{
 	FeatureAbac:        "abac",
-	FeatureFormFill:    "form-fill",
 	FeatureCloudSignin: "cloud-signin",
 }
 

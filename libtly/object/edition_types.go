@@ -15,8 +15,6 @@
 package object
 
 import (
-	"fmt"
-
 	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/libtly/stringutil"
 )
@@ -86,56 +84,6 @@ func (p *Cert) getCertificateByKeyId(kid string) string {
 	return p.Certificate
 }
 
-// FormFill is how the browser extension signs users into a legacy system that has no SSO, by filling its sign-in
-// form with the user's managed account of the application
-type FormFill struct {
-	Enabled bool `json:"enabled"`
-	// the sign-in pages, e.g. "https://oa.example.com/login*", "*.example.com/login" or "http://10.0.0.8:8080/"
-	Urls []string `json:"urls"`
-	// CSS selectors of the form fields, found automatically when empty
-	UsernameSelector string `json:"usernameSelector"`
-	PasswordSelector string `json:"passwordSelector"`
-	SubmitSelector   string `json:"submitSelector"`
-	AutoSubmit       bool   `json:"autoSubmit"`
-	// whether users may save the account they sign in with by hand, so that it is filled the next time
-	AllowSave bool `json:"allowSave"`
-	// the desktop (C/S) programs whose sign-in windows the desktop autofill client fills
-	Programs []*FormFillProgram `json:"programs"`
-	// whether the browser extension reads the image captcha of the sign-in page (on the user's computer), the CSS
-	// selectors of the captcha input and picture (found automatically when empty), and its characters: "" (digits
-	// when the page says so, else letters and digits), "Digits", "Alphanumeric" or "Any"
-	Captcha              bool   `json:"captcha"`
-	CaptchaSelector      string `json:"captchaSelector"`
-	CaptchaImageSelector string `json:"captchaImageSelector"`
-	CaptchaCharset       string `json:"captchaCharset"`
-}
-
-func (formFill *FormFill) IsOn() bool {
-	return formFill != nil && formFill.Enabled
-}
-
-// FormFillTarget is where a client is about to fill a sign-in form: a web page, or a window of a desktop program
-type FormFillTarget struct {
-	Url string
-	// the full path of the program's executable, and the sign-in window's title
-	Program   string
-	Title     string
-	Publisher string
-	FileHash  string
-	// the client is starting the program with the account in its command line, there is no window yet
-	Launch bool
-}
-
-func (target *FormFillTarget) String() string {
-	if target.Program == "" {
-		return target.Url
-	}
-	if target.Title == "" {
-		return target.Program
-	}
-	return fmt.Sprintf("%s (%s)", target.Program, target.Title)
-}
-
 func (user *User) HasManagedAccountOf(applicationName string) bool {
 	for _, account := range user.ManagedAccounts {
 		if account.Application == applicationName && account.Username != "" {
@@ -189,33 +137,6 @@ func (policy *EnterprisePolicy) GetProtectedUsers() map[string]bool {
 		}
 	}
 	return protected
-}
-
-// FormFillProgram is a desktop (C/S) program whose sign-in window the desktop autofill client fills
-type FormFillProgram struct {
-	Name string `json:"name"`
-	// the executable: a file name like "u8client.exe", or a full path where * matches anything, like
-	// "C:\Program Files\UFIDA\*\u8client.exe"
-	Path string `json:"path"`
-	// the subject CN of the Authenticode certificate that the executable must be signed with, and its SHA-256, both
-	// optional, so that another program with the same name doesn't get the password
-	Publisher string `json:"publisher"`
-	FileHash  string `json:"fileHash"`
-	// regular expressions of the sign-in window's title and its window class, any window of the program when empty
-	WindowTitle string `json:"windowTitle"`
-	WindowClass string `json:"windowClass"`
-	// the controls, like "id=txtUser", "name=Password;type=Edit" or "type=Edit;index=1", found automatically when empty
-	UsernameControl string `json:"usernameControl"`
-	PasswordControl string `json:"passwordControl"`
-	SubmitControl   string `json:"submitControl"`
-	// "" fills the controls (UI Automation, then Win32 messages), "Keyboard" types the key sequence into the window
-	// for the programs whose controls can't be seen, like the self-drawn ones
-	FillMethod  string `json:"fillMethod"`
-	KeySequence string `json:"keySequence"`
-	// how the client starts the program from its menu or the portal, the arguments may have {username} and {password}
-	// for the programs that take the account in their command line
-	LaunchPath string `json:"launchPath"`
-	LaunchArgs string `json:"launchArgs"`
 }
 
 // EnterprisePolicy holds the organization's compliance and governance settings, which need an enterprise edition

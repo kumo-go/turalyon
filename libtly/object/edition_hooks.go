@@ -34,7 +34,6 @@ func RegisterTables(tables ...interface{}) {
 var (
 	EncryptUserFieldsHook                 func(user *User)
 	DecryptUserFieldsHook                 func(user *User)
-	KeepMaskedAccountSecretsHook          func(user *User, oldUser *User)
 	PopulateHsmContentHook                func(cert *Cert) error
 	GetHsmSecretHook                      func(cert *Cert, purpose string) (string, error)
 	GetJwtSigningKeyHook                  func(method jwt.SigningMethod, cert *Cert) (interface{}, error)
@@ -58,7 +57,6 @@ var (
 	IsProvisionedUserUpdateHook           func(columns []string) bool
 	ProvisionUserHook                     func(user *User)
 	RequestOrganizationProvisioningHook   func(organization string)
-	IsTrustedOrganizationHook             func(name string) bool
 	ClearSecurityPolicyCacheHook          func(owner string)
 	ApplyCertCryptoPolicyHook             func(cert *Cert, isNew bool, lang string) error
 	CheckApplicationCryptoPolicyHook      func(application *Application, lang string) error
@@ -96,12 +94,6 @@ func (user *User) AfterUpdate() {
 func (user *User) AfterLoad() {
 	if DecryptUserFieldsHook != nil {
 		DecryptUserFieldsHook(user)
-	}
-}
-
-func keepMaskedAccountSecrets(user *User, oldUser *User) {
-	if KeepMaskedAccountSecretsHook != nil {
-		KeepMaskedAccountSecretsHook(user, oldUser)
 	}
 }
 
@@ -244,10 +236,6 @@ func requestOrganizationProvisioning(organization string) {
 	if RequestOrganizationProvisioningHook != nil {
 		RequestOrganizationProvisioningHook(organization)
 	}
-}
-
-func isTrustedOrganization(name string) bool {
-	return IsTrustedOrganizationHook != nil && IsTrustedOrganizationHook(name)
 }
 
 // clearSecurityPolicyCache makes a saved security policy apply to the next request instead of after the cache expires

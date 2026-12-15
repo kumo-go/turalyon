@@ -1016,8 +1016,6 @@ func UpdateUser(id string, user *User, columns []string, isAdmin bool) (bool, er
 		user.Password = oldUser.Password
 	}
 
-	keepMaskedAccountSecrets(user, oldUser)
-
 	if user.FaceIds == nil {
 		user.FaceIds = oldUser.FaceIds
 	}

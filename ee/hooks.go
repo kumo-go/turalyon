@@ -29,7 +29,6 @@ func init() {
 
 	object.EncryptUserFieldsHook = EncryptUserFields
 	object.DecryptUserFieldsHook = DecryptUserFields
-	object.KeepMaskedAccountSecretsHook = keepMaskedAccountSecrets
 	object.ApplyCertCryptoPolicyHook = applyCertCryptoPolicy
 	object.CheckApplicationCryptoPolicyHook = checkApplicationCryptoPolicy
 	object.CheckCryptoAssetPolicyHook = checkCryptoAssetPolicy
@@ -54,7 +53,6 @@ func init() {
 	object.IsProvisionedUserUpdateHook = isProvisionedUserUpdate
 	object.ProvisionUserHook = provisionUser
 	object.RequestOrganizationProvisioningHook = requestOrganizationProvisioning
-	object.IsTrustedOrganizationHook = isTrustedOrganization
 	object.ClearSecurityPolicyCacheHook = func(owner string) { securityPolicyCache.Delete(owner) }
 
 	audit.FormatSiemEventHook = func(format string, event *audit.Event, eventTime time.Time) string {

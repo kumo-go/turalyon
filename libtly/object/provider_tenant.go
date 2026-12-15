@@ -25,10 +25,10 @@ import (
 )
 
 // IsTenantOwner reports an organization whose providers an organization admin manages, as opposed to
-// "admin" and "built-in", which only global admins manage, and the organizations a global admin trusts.
+// "admin" and "built-in", which only global admins manage.
 // The hosts of a tenant provider must not reach the intranet, like the webhooks of the organizations.
 func IsTenantOwner(owner string) bool {
-	return owner != "admin" && owner != "built-in" && !isTrustedOrganization(owner)
+	return owner != "admin" && owner != "built-in"
 }
 
 func isTenantProvider(provider *Provider) bool {

@@ -282,11 +282,6 @@ func (c *ApiController) UpdateApplication() {
 		return
 	}
 
-	if err = ee.ValidateFormFill(application.FormFill, c.GetAcceptLanguage()); err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-
 	if scope := c.getDelegatedScope(); scope != nil {
 		if err = c.checkDelegatedApplicationUpdate(scope, id, &application); err != nil {
 			c.ResponseError(err.Error())
@@ -346,11 +341,6 @@ func (c *ApiController) AddApplication() {
 	}
 
 	if err = object.CheckApplicationCryptoPolicy(&application, c.GetAcceptLanguage()); err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-
-	if err = ee.ValidateFormFill(application.FormFill, c.GetAcceptLanguage()); err != nil {
 		c.ResponseError(err.Error())
 		return
 	}
