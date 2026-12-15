@@ -29,7 +29,7 @@ import (
 	"github.com/casdoor/casdoor/libsite/ldap"
 	"github.com/casdoor/casdoor/libsite/radius"
 	"github.com/casdoor/casdoor/libsite/routers"
-	"github.com/casdoor/casdoor/libtly/service"
+	"github.com/casdoor/casdoor/libsite/service"
 )
 
 func main() {
