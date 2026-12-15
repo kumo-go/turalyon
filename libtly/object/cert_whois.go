@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 	"github.com/likexian/whois"
 	whoisparser "github.com/likexian/whois-parser"
 )

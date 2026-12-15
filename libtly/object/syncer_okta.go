@@ -23,7 +23,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 // OktaSyncerProvider implements SyncerProvider for Okta API-based syncers

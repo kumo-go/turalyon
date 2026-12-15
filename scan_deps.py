@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Scan Go package dependency relations inside this repo and write to 1.txt."""
 
+import argparse
 import os
 import re
 import sys
@@ -8,6 +9,8 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 MODULE = "github.com/casdoor/casdoor"
+# Dropped from the dependency graph unless --with-foundation is set.
+FOUNDATION_PREFIXES = ("libutil/", "libsite/")
 
 IMPORT_LINE = re.compile(r'^\s*(?:_\s+|\w+\s+)?"([^"]+)"')
 GO_FILE = re.compile(r'\.go$')
@@ -57,7 +60,19 @@ def parse_imports(path):
     return internal, external
 
 
+def ignore_foundation(pkg):
+    return pkg.startswith(FOUNDATION_PREFIXES)
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Scan internal Go package dependencies.")
+    parser.add_argument(
+        "--with-foundation",
+        action="store_true",
+        help="count libutil and libsite imports (ignored by default)",
+    )
+    args = parser.parse_args()
+
     pkg_of_file = {}
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d not in skip_dirs and not d.startswith(".")]
@@ -74,6 +89,8 @@ def main():
     # drop self-import (same package files)
     for pkg in deps:
         deps[pkg].discard(pkg)
+        if not args.with_foundation:
+            deps[pkg] = {d for d in deps[pkg] if not ignore_foundation(d)}
 
     # build reverse deps
     for pkg, its in deps.items():
@@ -84,7 +101,8 @@ def main():
 
     lines = []
     lines.append("=" * 100)
-    lines.append("Module dependency scan  (repo: %s, module: %s)" % (ROOT, MODULE))
+    note = "libutil and libsite imports ignored" if not args.with_foundation else "libutil and libsite imports included"
+    lines.append("Module dependency scan  (repo: %s, module: %s, %s)" % (ROOT, MODULE, note))
     lines.append("=" * 100)
     lines.append("")
 

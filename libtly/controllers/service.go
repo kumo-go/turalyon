@@ -25,7 +25,7 @@ import (
 	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 type EmailForm struct {

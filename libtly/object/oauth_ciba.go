@@ -26,7 +26,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 const (

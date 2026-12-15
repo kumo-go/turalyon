@@ -21,7 +21,7 @@ import (
 
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 	"golang.org/x/time/rate"
 )
 

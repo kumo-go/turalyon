@@ -24,12 +24,12 @@ import (
 	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libtly/ldap"
 	"github.com/casdoor/casdoor/libtly/object"
-	"github.com/casdoor/casdoor/libtly/proxy"
+	"github.com/casdoor/casdoor/libsite/proxy"
 	"github.com/casdoor/casdoor/libtly/radius"
 	"github.com/casdoor/casdoor/libtly/routers"
 	"github.com/casdoor/casdoor/libtly/service"
-	"github.com/casdoor/casdoor/libtly/upgrade"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/upgrade"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 func main() {

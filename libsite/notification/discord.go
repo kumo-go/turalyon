@@ -15,7 +15,7 @@
 package notification
 
 import (
-	"github.com/casdoor/casdoor/libtly/proxy"
+	"github.com/casdoor/casdoor/libsite/proxy"
 	notify "github.com/kumo-go/notify"
 	"github.com/kumo-go/notify/service/discord"
 )

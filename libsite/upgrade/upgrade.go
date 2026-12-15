@@ -29,9 +29,9 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libtly/edition"
-	"github.com/casdoor/casdoor/libtly/proxy"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/edition"
+	"github.com/casdoor/casdoor/libsite/proxy"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 const (

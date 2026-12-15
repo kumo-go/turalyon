@@ -22,14 +22,14 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/server/web/context"
-	"github.com/casdoor/casdoor/libtly/action"
-	"github.com/casdoor/casdoor/libtly/i18n"
-	"github.com/casdoor/casdoor/libtly/idp"
+	"github.com/casdoor/casdoor/libsite/i18n"
+	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/casdoor/casdoor/libsite/action"
+	"github.com/casdoor/casdoor/libsite/pp"
+	"github.com/casdoor/casdoor/libutil/idp"
 	"github.com/casdoor/casdoor/libutil/idv"
 	"github.com/casdoor/casdoor/libutil/log"
-	"github.com/casdoor/casdoor/libtly/pp"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
 	"github.com/xorm-io/core"
 )
 

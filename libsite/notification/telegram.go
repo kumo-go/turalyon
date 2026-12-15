@@ -15,22 +15,31 @@
 package notification
 
 import (
-	"github.com/casdoor/casdoor/libtly/proxy"
+	"strconv"
+
+	"github.com/casdoor/casdoor/libsite/proxy"
+	api "github.com/go-telegram-bot-api/telegram-bot-api"
 	notify "github.com/kumo-go/notify"
-	"github.com/kumo-go/notify/service/matrix"
-	"maunium.net/go/mautrix/id"
+	"github.com/kumo-go/notify/service/telegram"
 )
 
-func NewMatrixProvider(userId string, accessToken string, roomId string, homeServer string) (*notify.Notify, error) {
-	matrixSrv, err := matrix.New(id.UserID(userId), id.RoomID(roomId), homeServer, accessToken)
+func NewTelegramProvider(apiToken string, chatIdStr string) (notify.Notifier, error) {
+	client, err := api.NewBotAPIWithClient(apiToken, proxy.ProxyHttpClient)
+	if err != nil {
+		return nil, err
+	}
+	telegramSrv := &telegram.Telegram{}
+	telegramSrv.SetClient(client)
+
+	chatId, err := strconv.ParseInt(chatIdStr, 10, 64)
 	if err != nil {
 		return nil, err
 	}
 
-	matrixSrv.SetHttpClient(proxy.ProxyHttpClient)
+	telegramSrv.AddReceivers(chatId)
 
 	notifier := notify.New()
-	notifier.UseServices(matrixSrv)
+	notifier.UseServices(telegramSrv)
 
 	return notifier, nil
 }

@@ -19,7 +19,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 var (

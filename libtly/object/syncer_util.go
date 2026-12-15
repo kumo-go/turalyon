@@ -27,7 +27,7 @@ import (
 
 	"github.com/casdoor/casdoor/libutil/netutil"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 type Credential struct {

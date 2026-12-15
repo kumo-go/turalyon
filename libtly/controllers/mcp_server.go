@@ -28,12 +28,12 @@ import (
 
 	"github.com/beego/beego/v2/server/web/pagination"
 	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libsite/edition"
 	"github.com/casdoor/casdoor/libtly/mcpself"
 	"github.com/casdoor/casdoor/libutil/netutil"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 // ProxyServer

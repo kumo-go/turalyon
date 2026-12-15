@@ -25,7 +25,7 @@ import (
 	"unicode/utf16"
 
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 // The A2A (Agent2Agent) protocol: an agent describes itself with an agent card, and other agents call it with tokens

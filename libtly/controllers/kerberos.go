@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/form"
+	"github.com/casdoor/casdoor/libsite/form"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libutil/stringutil"
 )

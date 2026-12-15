@@ -27,9 +27,9 @@ import (
 
 	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libtly/proxy"
+	"github.com/casdoor/casdoor/libsite/proxy"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 	"github.com/go-jose/go-jose/v4"
 	"github.com/golang-jwt/jwt/v5"
 )

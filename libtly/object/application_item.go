@@ -17,7 +17,7 @@ package object
 import (
 	"reflect"
 
-	"github.com/casdoor/casdoor/libtly/form"
+	"github.com/casdoor/casdoor/libsite/form"
 )
 
 func (application *Application) GetProviderByCategory(category string) (*Provider, error) {

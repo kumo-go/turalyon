@@ -18,7 +18,7 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/libutil/cred"
-	"github.com/casdoor/casdoor/libtly/i18n"
+	"github.com/casdoor/casdoor/libsite/i18n"
 	"github.com/xorm-io/core"
 )
 

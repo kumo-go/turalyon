@@ -20,7 +20,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libtly/i18n"
+	"github.com/casdoor/casdoor/libsite/i18n"
 	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/xorm-io/builder"
 	"github.com/xorm-io/core"

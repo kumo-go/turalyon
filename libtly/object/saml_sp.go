@@ -23,8 +23,8 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/i18n"
-	"github.com/casdoor/casdoor/libtly/idp"
+	"github.com/casdoor/casdoor/libsite/i18n"
+	"github.com/casdoor/casdoor/libutil/idp"
 	"github.com/mitchellh/mapstructure"
 	saml2 "github.com/russellhaering/gosaml2"
 	dsig "github.com/russellhaering/goxmldsig"

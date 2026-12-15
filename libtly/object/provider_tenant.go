@@ -18,9 +18,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/email"
+	"github.com/casdoor/casdoor/libsite/email"
 	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libtly/notification"
+	"github.com/casdoor/casdoor/libsite/notification"
 	notify "github.com/kumo-go/notify"
 )
 

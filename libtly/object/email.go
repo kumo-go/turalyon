@@ -16,7 +16,7 @@
 
 package object
 
-import "github.com/casdoor/casdoor/libtly/email"
+import "github.com/casdoor/casdoor/libsite/email"
 
 // TestSmtpServer Test the SMTP server
 func TestSmtpServer(provider *Provider) error {

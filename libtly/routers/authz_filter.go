@@ -35,7 +35,7 @@ import (
 
 	"github.com/beego/beego/v2/server/web/context"
 	"github.com/casdoor/casdoor/libtly/authz"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 var orgOwnerObject = []string{

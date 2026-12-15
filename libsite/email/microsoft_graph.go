@@ -25,7 +25,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/proxy"
+	"github.com/casdoor/casdoor/libsite/proxy"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/clientcredentials"
 )

@@ -22,7 +22,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/proxy"
+	"github.com/casdoor/casdoor/libsite/proxy"
 )
 
 // TwilioVerify is the SMS provider type whose codes are generated, sent and checked by Twilio Verify,

@@ -17,7 +17,7 @@ package object
 import (
 	"regexp"
 
-	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libsite/edition"
 )
 
 // Casbin escapes "r.sub" in matchers to "r_sub", so both forms are matched

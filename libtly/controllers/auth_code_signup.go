@@ -18,10 +18,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/form"
+	"github.com/casdoor/casdoor/libsite/form"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 // answerCodeSigninSignup answers a verification-code sign-in of an email or phone that has

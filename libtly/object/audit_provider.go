@@ -22,7 +22,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libutil/audit"
-	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libsite/edition"
 )
 
 var (

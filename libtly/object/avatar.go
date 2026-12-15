@@ -25,7 +25,7 @@ import (
 
 	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libtly/proxy"
+	"github.com/casdoor/casdoor/libsite/proxy"
 )
 
 var defaultStorageProvider *Provider = nil

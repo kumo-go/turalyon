@@ -25,7 +25,7 @@ import (
 
 	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libutil/crypto"
-	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libsite/edition"
 	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/go-jose/go-jose/v4"
 )

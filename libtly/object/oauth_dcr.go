@@ -21,7 +21,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 // DynamicClientRegistrationRequest represents an RFC 7591 client registration request

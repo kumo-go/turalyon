@@ -19,7 +19,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/action"
+	"github.com/casdoor/casdoor/libsite/action"
 	"github.com/casdoor/casdoor/libsite/conf"
 	sender "github.com/kumo-go/go-sms-sender"
 )

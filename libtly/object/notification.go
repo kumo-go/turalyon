@@ -21,9 +21,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/notification"
+	"github.com/casdoor/casdoor/libsite/notification"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 	notify "github.com/kumo-go/notify"
 )
 

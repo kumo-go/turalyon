@@ -15,27 +15,18 @@
 package notification
 
 import (
-	"github.com/casdoor/casdoor/libtly/proxy"
+	"github.com/casdoor/casdoor/libsite/proxy"
 	notify "github.com/kumo-go/notify"
-	"github.com/kumo-go/notify/service/twitter"
+	"github.com/kumo-go/notify/service/line"
 )
 
-func NewTwitterProvider(consumerKey string, consumerSecret string, accessToken string, accessTokenSecret string, twitterId string) (*notify.Notify, error) {
-	credentials := twitter.Credentials{
-		ConsumerKey:       consumerKey,
-		ConsumerSecret:    consumerSecret,
-		AccessToken:       accessToken,
-		AccessTokenSecret: accessTokenSecret,
-	}
-	twitterSrv, err := twitter.NewWithHttpClient(credentials, proxy.ProxyHttpClient)
-	if err != nil {
-		return nil, err
-	}
+func NewLineProvider(channelSecret string, accessToken string, receiver string) (*notify.Notify, error) {
+	lineSrv, _ := line.NewWithHttpClient(channelSecret, accessToken, proxy.ProxyHttpClient)
 
-	twitterSrv.AddReceivers(twitterId)
+	lineSrv.AddReceivers(receiver)
 
 	notifier := notify.New()
-	notifier.UseServices(twitterSrv)
+	notifier.UseServices(lineSrv)
 
 	return notifier, nil
 }

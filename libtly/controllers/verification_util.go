@@ -18,9 +18,9 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/libtly/captcha"
-	"github.com/casdoor/casdoor/libtly/form"
+	"github.com/casdoor/casdoor/libsite/form"
 	"github.com/casdoor/casdoor/libtly/object"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 // verifyAuthFormCaptcha verifies the captcha with the type of the application's provider, a

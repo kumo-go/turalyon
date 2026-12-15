@@ -29,11 +29,11 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/libtly/action"
+	"github.com/casdoor/casdoor/libsite/action"
 	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libsite/edition"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 	"github.com/xorm-io/core"
 )
 

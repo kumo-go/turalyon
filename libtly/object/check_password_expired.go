@@ -18,8 +18,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/i18n"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/i18n"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 func checkPasswordExpired(user *User, lang string) error {

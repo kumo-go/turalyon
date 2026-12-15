@@ -19,9 +19,9 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/casdoor/casdoor/libtly/i18n"
+	"github.com/casdoor/casdoor/libsite/i18n"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 	"github.com/xorm-io/core"
 	"golang.org/x/crypto/ssh"
 )

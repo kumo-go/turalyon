@@ -25,7 +25,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libutil/crypto"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 // CryptoAsset is one use of a cryptographic algorithm in an organization: a signing key, how an application signs its

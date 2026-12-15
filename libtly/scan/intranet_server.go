@@ -24,7 +24,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/mcp"
+	"github.com/casdoor/casdoor/libsite/mcp"
 )
 
 const (

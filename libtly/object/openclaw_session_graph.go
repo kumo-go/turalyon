@@ -20,7 +20,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 type OpenClawSessionGraph struct {

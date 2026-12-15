@@ -20,9 +20,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/ip"
+	"github.com/casdoor/casdoor/libsite/util"
 	"github.com/casdoor/casdoor/libtly/object"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libutil/geoip"
 )
 
 type IpRule struct{}
@@ -38,7 +38,7 @@ func (r *IpRule) checkRule(expressions []*object.Expression, req *http.Request) 
 
 		// Handle "is abroad" operator
 		if expression.Operator == "is abroad" {
-			if ip.IsAbroadIp(clientIp) {
+			if geoip.IsAbroadIp(clientIp) {
 				return &RuleResult{Reason: reason}, nil
 			}
 			continue

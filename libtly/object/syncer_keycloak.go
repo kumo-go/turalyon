@@ -14,7 +14,7 @@
 
 package object
 
-import "github.com/casdoor/casdoor/libtly/edition"
+import "github.com/casdoor/casdoor/libsite/edition"
 
 // KeycloakSyncerProvider implements SyncerProvider for Keycloak database syncers
 // Keycloak syncer extends DatabaseSyncerProvider with special handling for Keycloak schema

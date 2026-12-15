@@ -22,7 +22,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/i18n"
+	"github.com/casdoor/casdoor/libsite/i18n"
 )
 
 // Hard-coded thresholds for OTP / verification-code brute force protection (per IP + dest).

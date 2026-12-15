@@ -18,9 +18,9 @@ import (
 	"fmt"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/libtly/pp"
+	"github.com/casdoor/casdoor/libsite/pp"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 	"github.com/xorm-io/core"
 )
 

@@ -23,7 +23,7 @@ import (
 	"github.com/casbin/lego/v4/registration"
 	"github.com/casdoor/casdoor/libutil/certificate"
 	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libtly/proxy"
+	"github.com/casdoor/casdoor/libsite/proxy"
 )
 
 func getLegoClientAndAccount(email string, privateKey string, devMode bool, useProxy bool) (*lego.Client, *certificate.Account, error) {

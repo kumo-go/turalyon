@@ -22,8 +22,8 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libtly/ip"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/casdoor/casdoor/libutil/geoip"
 )
 
 // GetOrganizationEmailProvider picks the email provider of the organization's default application, then any
@@ -116,7 +116,7 @@ var (
 func loadIpDb() {
 	ipDbOnce.Do(func() {
 		if file := conf.GetConfigString("ipDbFile"); file != "" {
-			if err := ip.Init(file); err != nil {
+			if err := geoip.Init(file); err != nil {
 				logs.Warn("the IP database: %s is not loaded: %s", file, err.Error())
 			} else {
 				ipDbLoaded = true
@@ -145,7 +145,7 @@ func GetIpLocation(clientIp string) string {
 	}
 
 	if ipDbLoaded && parsed.To4() != nil {
-		if info, err := ip.Find(clientIp); err == nil && info.Country != "" {
+		if info, err := geoip.Find(clientIp); err == nil && info.Country != "" {
 			return strings.Trim(strings.Join([]string{info.Country, info.Region, info.City}, " "), " ")
 		}
 	}
@@ -163,7 +163,7 @@ func GetIpDbCountry(clientIp string) string {
 	if !ipDbLoaded || parsed == nil || parsed.To4() == nil || parsed.IsLoopback() || parsed.IsPrivate() {
 		return ""
 	}
-	if info, err := ip.Find(clientIp); err == nil && info.Country != "" && info.Country != ip.Null {
+	if info, err := geoip.Find(clientIp); err == nil && info.Country != "" && info.Country != geoip.Null {
 		return info.Country
 	}
 	return ""

@@ -15,31 +15,27 @@
 package notification
 
 import (
-	"strconv"
-
-	"github.com/casdoor/casdoor/libtly/proxy"
-	api "github.com/go-telegram-bot-api/telegram-bot-api"
+	"github.com/casdoor/casdoor/libsite/proxy"
 	notify "github.com/kumo-go/notify"
-	"github.com/kumo-go/notify/service/telegram"
+	"github.com/kumo-go/notify/service/twitter"
 )
 
-func NewTelegramProvider(apiToken string, chatIdStr string) (notify.Notifier, error) {
-	client, err := api.NewBotAPIWithClient(apiToken, proxy.ProxyHttpClient)
+func NewTwitterProvider(consumerKey string, consumerSecret string, accessToken string, accessTokenSecret string, twitterId string) (*notify.Notify, error) {
+	credentials := twitter.Credentials{
+		ConsumerKey:       consumerKey,
+		ConsumerSecret:    consumerSecret,
+		AccessToken:       accessToken,
+		AccessTokenSecret: accessTokenSecret,
+	}
+	twitterSrv, err := twitter.NewWithHttpClient(credentials, proxy.ProxyHttpClient)
 	if err != nil {
 		return nil, err
 	}
-	telegramSrv := &telegram.Telegram{}
-	telegramSrv.SetClient(client)
 
-	chatId, err := strconv.ParseInt(chatIdStr, 10, 64)
-	if err != nil {
-		return nil, err
-	}
-
-	telegramSrv.AddReceivers(chatId)
+	twitterSrv.AddReceivers(twitterId)
 
 	notifier := notify.New()
-	notifier.UseServices(telegramSrv)
+	notifier.UseServices(twitterSrv)
 
 	return notifier, nil
 }

@@ -22,7 +22,7 @@ import (
 	"net/smtp"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/proxy"
+	"github.com/casdoor/casdoor/libsite/proxy"
 	"github.com/kumo-go/kmail"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/clientcredentials"

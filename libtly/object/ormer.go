@@ -27,7 +27,7 @@ import (
 	"github.com/beego/beego/v2/server/web"
 	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 	_ "github.com/go-sql-driver/mysql" // db = mysql
 	xormadapter "github.com/kumo-go/xorm-adapter"
 	_ "github.com/lib/pq"               // db = postgres

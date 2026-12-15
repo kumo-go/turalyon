@@ -27,7 +27,7 @@ import (
 	"github.com/beego/beego/v2/core/utils/pagination"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 // checkResourcePermission checks whether the current user can operate on a resource

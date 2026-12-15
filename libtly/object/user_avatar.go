@@ -24,7 +24,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libtly/proxy"
+	"github.com/casdoor/casdoor/libsite/proxy"
 )
 
 func downloadImage(client *http.Client, url string) (*bytes.Buffer, string, error) {
