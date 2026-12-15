@@ -1,9 +1,3 @@
-// Copyright 2026 Casdoor Inc. All Rights Reserved.
-//
-// This file is part of the commercial and enterprise editions of Casdoor and is licensed under the Casdoor Enterprise
-// License, not the Apache License 2.0. You may not use this file except in compliance with that license, see
-// ee/LICENSE.
-
 import * as React from "react";
 import i18next from "i18next";
 import {Badge} from "@/components/ui/badge";
@@ -12,7 +6,7 @@ import {Input} from "@/components/ui/input";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
 import * as ServerBackend from "@/backend/ServerBackend";
 
-/** The recent tool calls through the MCP gateway, recorded when the organization's security policy asks so. */
+/** Recent tool calls through the MCP gateway. */
 export function McpRecordTable({owner, server}: {owner: string; server: string}) {
   const [records, setRecords] = React.useState<any[] | null>(null);
   const [error, setError] = React.useState("");

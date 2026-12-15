@@ -9,7 +9,6 @@ import {useAccount} from "@/hooks/use-account";
 import {useOrganizationFilter, useRequestOrganization} from "@/hooks/use-organization";
 import * as GroupBackend from "@/backend/GroupBackend";
 import * as Setting from "@/lib/setting";
-import {canDelegated, isDelegatedAdmin, isDelegatedRootGroup} from "@/ee/lib/delegated-admin";
 import {newGroup} from "@/pages/defaults";
 
 export default function GroupListPage() {
@@ -17,8 +16,7 @@ export default function GroupListPage() {
   const organizationName = useRequestOrganization();
   const organizationFilter = useOrganizationFilter();
   // a delegated admin adds groups under the groups they administer and can't delete their own top groups
-  const delegated = isDelegatedAdmin(account);
-  const canManageGroups = !delegated || canDelegated(account, "groups");
+  const canManageGroups = true;
 
   const columns: ColumnDef<any>[] = [
     linkColumn({dataIndex: "name", to: (r) => `/groups/${r.owner}/${r.name}`}),
@@ -75,15 +73,13 @@ export default function GroupListPage() {
           <Button variant="outline" asChild>
             <Link to={`/trees/${organizationName}`}>{i18next.t("general:Groups")}</Link>
           </Button>
-          {delegated ? null : (
-            <XlsxImport
-              columns={Setting.getGroupColumns()}
-              templateName="import-group.xlsx"
-              uploadApi="upload-groups"
-              successMessage="Groups uploaded successfully, refreshing the page"
-              onUploaded={refresh}
-            />
-          )}
+          <XlsxImport
+            columns={Setting.getGroupColumns()}
+            templateName="import-group.xlsx"
+            uploadApi="upload-groups"
+            successMessage="Groups uploaded successfully, refreshing the page"
+            onUploaded={refresh}
+          />
         </>
       )}
       fetch={(q) =>
@@ -102,11 +98,10 @@ export default function GroupListPage() {
       editUrl={(r) => `/groups/${r.owner}/${r.name}`}
       remove={canManageGroups ? (r) => GroupBackend.deleteGroup(r) : undefined}
       deleteDisabled={(r) =>
-        (delegated && isDelegatedRootGroup(account, r.name)) ||
-        (r.haveChildren &&
+        r.haveChildren &&
           i18next.t(
             "group:You need to delete all subgroups first. You can view the subgroups in the left group tree of the [Organizations] -> [Groups] page",
-          ))
+          )
       }
     />
   );

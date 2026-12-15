@@ -6,7 +6,6 @@ import {Input} from "@/components/ui/input";
 import {Label} from "@/components/ui/label";
 import {SendCodeInput} from "@/components/auth/SendCodeInput";
 import {CodeInput} from "@/components/auth/CodeInput";
-import {PushWait} from "@/ee/components/auth/mfa/PushWait";
 import * as AuthBackend from "@/backend/AuthBackend";
 import * as Setting from "@/lib/setting";
 import {
@@ -185,11 +184,7 @@ export function MfaVerify({formValues, authParams, mfaProps, application, onSucc
           />
         </>
       ) : selected?.mfaType === PushMfaType ? (
-        <PushWait
-          key={selected?.mfaType}
-          application={Setting.getApplicationName(application)}
-          onApproved={(challengeId) => post({passcode: challengeId, enableMfaRemember: remember})}
-        />
+        <p className="text-sm text-muted-foreground">{i18next.t("mfa:Push confirmation is not enabled")}</p>
       ) : selected?.mfaType === TotpMfaType ? (
         <>
           <p className="text-sm text-muted-foreground">{prompt}</p>

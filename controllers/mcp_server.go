@@ -26,6 +26,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/beego/beego/v2/server/web/pagination"
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/libtly/mcpself"
@@ -455,6 +456,44 @@ func (c *ApiController) blockMcpToolCall(mcpReq *mcpself.McpRequest, call *mcpCa
 		object.AddMcpRecord(record)
 	}
 	c.McpResponseError(mcpReq.ID, -32600, reason, map[string]string{"traceId": call.traceId})
+}
+
+// GetMcpRecords
+// @Title GetMcpRecords
+// @Tag Server API
+// @Description get tool calls recorded by the MCP gateway
+// @router /get-mcp-records [get]
+func (c *ApiController) GetMcpRecords() {
+	owner := c.Ctx.Input.Query("owner")
+	if !c.IsAdminOfOrganization(owner) {
+		c.ResponseError(c.T("auth:Unauthorized operation"))
+		return
+	}
+
+	filter := &object.McpRecordFilter{
+		Server:  c.Ctx.Input.Query("server"),
+		Tool:    c.Ctx.Input.Query("tool"),
+		Agent:   c.Ctx.Input.Query("agent"),
+		User:    c.Ctx.Input.Query("user"),
+		TraceId: c.Ctx.Input.Query("traceId"),
+		Result:  c.Ctx.Input.Query("result"),
+	}
+	limit := stringutil.ParseInt(c.Ctx.Input.Query("pageSize"))
+	if limit <= 0 {
+		limit = 50
+	}
+	count, err := object.GetMcpRecordCount(owner, filter)
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+	paginator := pagination.SetPaginator(c.Ctx, limit, count)
+	records, err := object.GetPaginationMcpRecords(owner, filter, paginator.Offset(), limit)
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+	c.ResponseOk(records, paginator.Nums())
 }
 
 // GetMyMcpServers

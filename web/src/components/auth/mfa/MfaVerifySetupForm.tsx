@@ -18,7 +18,6 @@ import {
   mfaSetup,
 } from "@/components/auth/mfa/constants";
 import * as MfaBackend from "@/backend/MfaBackend";
-import {PushWait} from "@/ee/components/auth/mfa/PushWait";
 import {SelectField} from "@/components/common/SelectField";
 import * as Setting from "@/lib/setting";
 
@@ -240,14 +239,7 @@ export function MfaVerifySetupForm({mfaProps, application, user, onSuccess, onFa
             placeholder={i18next.t("mfa:Push notification receiver, empty for the linked account")}
             onChange={(e) => setDest(e.target.value)}
           />
-          <PushWait
-            key={`${pushProvider}-${dest}`}
-            autoSend={false}
-            provider={pushProvider}
-            receiver={dest}
-            application={Setting.getApplicationName(application)}
-            onApproved={(challengeId, receiver) => submit(undefined, {passcode: challengeId, dest: receiver})}
-          />
+          <p className="text-sm text-muted-foreground">{i18next.t("mfa:Push confirmation is not enabled")}</p>
         </>
       );
     }

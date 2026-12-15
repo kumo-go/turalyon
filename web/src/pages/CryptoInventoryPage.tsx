@@ -16,12 +16,10 @@ import * as React from "react";
 import i18next from "i18next";
 import {Link} from "react-router-dom";
 import {Badge} from "@/components/ui/badge";
-import {Button} from "@/components/ui/button";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
 import {PageHeader} from "@/components/crud/PageHeader";
 import {Loading} from "@/components/common/Loading";
 import {useRequestOrganization} from "@/hooks/use-organization";
-import {CertMigrationDialog} from "@/ee/components/cert/CertMigrationDialog";
 import * as CryptoInventoryBackend from "@/backend/CryptoInventoryBackend";
 import * as Setting from "@/lib/setting";
 
@@ -109,8 +107,6 @@ export default function CryptoInventoryPage() {
   const organizationName = useRequestOrganization();
   const [inventory, setInventory] = React.useState<any>(null);
   const [loading, setLoading] = React.useState(false);
-  const [version, setVersion] = React.useState(0);
-  const [migrating, setMigrating] = React.useState("");
 
   React.useEffect(() => {
     if (!organizationName) {
@@ -125,9 +121,8 @@ export default function CryptoInventoryPage() {
         Setting.showMessage("error", res.msg);
       }
     });
-  }, [organizationName, version]);
+  }, [organizationName]);
 
-  const preferred = inventory?.cryptoPolicy ? "ML-DSA-87-ES384" : "ML-DSA-65-ES256";
   return (
     <div className="space-y-4">
       <PageHeader title={i18next.t("cert:Crypto inventory")} description={i18next.t("cert:Crypto inventory - Tooltip")} />
@@ -152,7 +147,6 @@ export default function CryptoInventoryPage() {
                   <TableHead>{i18next.t("cert:Quantum safety")}</TableHead>
                   <TableHead>CNSA 2.0</TableHead>
                   <TableHead>{i18next.t("cert:Finding")}</TableHead>
-                  <TableHead />
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -178,13 +172,6 @@ export default function CryptoInventoryPage() {
                         ) : null}
                       </TableCell>
                       <TableCell className="max-w-md text-sm">{getIssueText(asset.issue)}</TableCell>
-                      <TableCell>
-                        {asset.migratable ? (
-                          <Button size="sm" variant="outline" onClick={() => setMigrating(`${asset.owner}/${asset.name}`)}>
-                            {i18next.t("cert:Migrate")}
-                          </Button>
-                        ) : null}
-                      </TableCell>
                     </TableRow>
                   );
                 })}
@@ -192,15 +179,6 @@ export default function CryptoInventoryPage() {
             </Table>
           </div>
         </>
-      ) : null}
-      {migrating ? (
-        <CertMigrationDialog
-          certId={migrating}
-          open={!!migrating}
-          preferred={preferred}
-          onOpenChange={(open) => !open && setMigrating("")}
-          onMigrated={() => setVersion((v) => v + 1)}
-        />
       ) : null}
     </div>
   );
