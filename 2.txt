@@ -28,22 +28,6 @@ hook 依赖：ee/hooks.go 向 libtly/object 注册 30 个 hook，核心无条件
   前端：web/src/ee 里 AccessReview 相关
   判定：定期权限复核流程（等保/审计驱动）。无合规要求就删。
 
-模块 3：用户供给 provisioning（~1,067 行）
-  文件：ee/provisioning.go (576) ee/provisioning_database.go (193)
-        ee/provisioning_scim.go (297) ee/controllers/provisioning.go (172)
-  路由：router.go:128-132（test/sync/retry-provisioning、get-provisioned-accounts、get-provisioning-tasks）
-  hook：CheckProvisioningConfigHook / ClearProvisioningApplicationCacheHook /
-        IsProvisionedUserUpdateHook / ProvisionUserHook / RequestOrganizationProvisioningHook
-        （删模块 = ee/hooks.go 删这 5 行注册 + libtly/object/edition_hooks.go 的变量和包装函数删掉）
-  判定：上游 HR/AD 系统自动开号。没有上游系统就删。
-
-模块 4：表单填充 form fill（~478 行）
-  文件：ee/form_fill.go (342) ee/form_fill_program.go (136) ee/controllers/form_fill.go (136)
-  路由：router.go:221-223（get-form-fill-sites / get-form-fill-account / save-form-fill-account）
-  前端：web/src/ee form fill 相关
-  hook：无直接 hook，但 object.FormFill 类型在 libtly/object/edition_types.go
-        （删则连 edition_types.go 的 FormFill 结构一起删，参照 CertLoginPolicy 先例）
-  判定：给用友 U8 等 C/S 桌面软件做单点登录自动填充。明显用不上，删。
 
 模块 5：MCP 网关/审批/保险库/工具过滤 + mcptools（~2,620 行）
   文件：ee/mcp_gateway.go (550) ee/mcp_approval.go (322) ee/mcp_vault.go (59)
@@ -66,11 +50,6 @@ hook 依赖：ee/hooks.go 向 libtly/object 注册 30 个 hook，核心无条件
   hook：MergePaidIntegrationsHook / NewPluginSyncerProviderHook / CheckProviderEditionHook
   判定：Casdoor 商业插件生态对接。自建 fork 永远用不上，删。
         web3-wallet 之类的付费 idp 插件（web/src/ee/lib/plugin-signin.ts）一起删。
-
-模块 7：跨组织信任（~22 行 + 调用点）
-  文件：ee/trusted_organization.go (22)
-  hook：IsTrustedOrganizationHook
-  判定：多组织联邦信任。单组织部署删。
 
 模块 8：云登录 + 微信合并（~177 行）
   文件：ee/cloud_signin.go (86) ee/wechat_merge.go (91)

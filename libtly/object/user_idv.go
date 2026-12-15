@@ -200,7 +200,6 @@ func InstallIdvProvider(application *Application, user *User, host string, lang 
 	if err != nil {
 		return nil, false, err
 	}
-	ClearProvisioningApplicationCache()
 	return provider, installed, nil
 }
 

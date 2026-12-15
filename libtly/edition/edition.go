@@ -69,8 +69,6 @@ const (
 	FeatureMcpApproval      = "MCP tool call approval"
 	FeatureMcpManagement    = "MCP management tools"
 	FeatureMcpRollback      = "Rollback of agent changes"
-	FeatureScimProvisioning = "SCIM provisioning"
-	FeatureDbProvisioning   = "Provisioning to legacy databases"
 	FeatureTrustedOrg       = "Trusted organizations"
 	FeatureAdaptiveRisk     = "Adaptive risk policy"
 	FeatureCloudSignin      = "Casdoor Cloud console sign-in"

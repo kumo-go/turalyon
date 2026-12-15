@@ -138,14 +138,11 @@ func ownerNameFromForm(ctx *context.Context) (string, string) {
 	return ctx.Request.Form.Get("owner"), ctx.Request.Form.Get("name")
 }
 
-var provisioningObject = []string{
-	"/api/test-provisioning",
-	"/api/sync-provisioning",
-	"/api/retry-provisioning",
-	"/api/get-provisioned-accounts",
-	"/api/get-provisioning-tasks",
-	"/api/test-federated-token",
-}
+var (
+	provisioningObject = []string{
+		"/api/test-federated-token",
+	}
+)
 
 func getProvisioningObject(ctx *context.Context) (string, string, error) {
 	application, err := object.GetApplication(ctx.Input.Query("id"))

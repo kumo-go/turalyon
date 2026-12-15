@@ -243,8 +243,6 @@ type Application struct {
 	SslMode      string   `xorm:"varchar(100)" json:"sslMode"`
 	SslCert      string   `xorm:"varchar(100)" json:"sslCert"`
 
-	Provisioning *ProvisioningConfig `xorm:"json" json:"provisioning"`
-
 	CertObj *Cert `xorm:"-"`
 
 	RegistrationAccessToken string `xorm:"varchar(100)" json:"registrationAccessToken"`
@@ -628,8 +626,6 @@ func UpdateApplication(id string, application *Application, isGlobalAdmin bool, 
 	if err != nil {
 		return false, err
 	}
-
-	ClearProvisioningApplicationCache()
 	return affected != 0, nil
 }
 

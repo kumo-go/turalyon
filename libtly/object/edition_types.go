@@ -15,46 +15,8 @@
 package object
 
 import (
-	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/libtly/stringutil"
 )
-
-// ProvisioningConfig pushes the accounts of an application's users to the system behind it: created when a user can
-// use the application, updated when the user changes, and disabled or deleted when the user leaves, is forbidden or no
-// longer belongs to the chosen groups. A downstream system with a SCIM 2.0 API is the target itself, a legacy one is
-// reached through a database syncer whose connection and column mapping write its user table.
-type ProvisioningConfig struct {
-	IsEnabled bool   `json:"isEnabled"`
-	Type      string `json:"type"`
-
-	// SCIM: the base URL ending before "/Users" and the bearer token of the SCIM API
-	Url   string `json:"url"`
-	Token string `json:"token"`
-	// SCIM: the user field that becomes "userName": "Name", "Email", "Phone" or "Id"
-	UserNameField string `json:"userNameField"`
-
-	// Database: the database syncer ("<organization>/<name>") whose connection and table columns are used
-	Syncer string `json:"syncer"`
-
-	// only the users in these groups (or the groups under them), every user of the organization when empty
-	Groups []string `json:"groups"`
-	// "Disable" or "Delete" the account of a user who leaves
-	Deprovision string `json:"deprovision"`
-	// reconcile every user every so many minutes, 0 for only on changes and on demand
-	SyncIntervalMinutes int    `json:"syncIntervalMinutes"`
-	LastSyncTime        string `json:"lastSyncTime"`
-}
-
-func (config *ProvisioningConfig) IsActive() bool {
-	return config != nil && config.IsEnabled
-}
-
-func (config *ProvisioningConfig) GetFeature() (string, string) {
-	if config.Type == ProvisioningTypeDatabase {
-		return edition.Enterprise, edition.FeatureDbProvisioning
-	}
-	return edition.Commercial, edition.FeatureScimProvisioning
-}
 
 const PermissionResourceTypeMcpTool = "MCP tool"
 
@@ -261,23 +223,6 @@ func (policy *SecurityPolicy) getPublic() *SecurityPolicy {
 		MaskSensitiveData:    policy.MaskSensitiveData,
 	}
 }
-
-const (
-	ProvisioningTypeScim     = "SCIM"
-	ProvisioningTypeDatabase = "Database"
-
-	ProvisioningDeprovisionDisable = "Disable"
-	ProvisioningDeprovisionDelete  = "Delete"
-
-	ProvisionedAccountActive   = "Active"
-	ProvisionedAccountDisabled = "Disabled"
-	ProvisionedAccountDeleted  = "Deleted"
-
-	ProvisioningTaskPending  = "Pending"
-	ProvisioningTaskRetrying = "Retrying"
-	ProvisioningTaskDone     = "Done"
-	ProvisioningTaskFailed   = "Failed"
-)
 
 const (
 	AdminDutySystem   = "system"

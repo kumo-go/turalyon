@@ -100,8 +100,6 @@ export const EditionFeatures: EditionFeature[] = [
     stop: {path: "/agent-changes"}},
   {id: "mcp-changes", edition: "Commercial", category: "edition:AI agents", name: "edition:What agents changed", description: "edition:What agents changed - Description",
     stop: {path: "/agent-changes"}},
-  {id: "scim-provisioning", edition: "Commercial", category: "edition:Keys and access control", name: "edition:SCIM provisioning", description: "edition:SCIM provisioning - Description",
-    stop: app("provisioning", "application:Provisioning", "application:Enable provisioning")},
   {id: "id-jag", edition: "Commercial", category: "edition:AI agents", name: "edition:Identity assertion grants", description: "edition:Identity assertion grants - Description",
     stop: org("advanced", "provider:Advanced", "organization:Trusted ID-JAG issuers")},
 
@@ -138,9 +136,6 @@ export const EditionFeatures: EditionFeature[] = [
     stop: org("enterprise", "general:Compliance", "organization:Record consents")},
   {id: "siem", edition: "Enterprise", category: "edition:Administration and audit", name: "edition:CEF and LEEF log forwarding", description: "edition:CEF and LEEF log forwarding - Description",
     stop: {path: "/providers"}},
-
-  {id: "db-provisioning", edition: "Enterprise", category: "edition:Enterprise connections", name: "edition:Provisioning to legacy databases", description: "edition:Provisioning to legacy databases - Description",
-    stop: app("provisioning", "application:Provisioning", "application:Enable provisioning")},
   {id: "mcp-approval", edition: "Enterprise", category: "edition:AI agents", name: "edition:Approval of tool calls", description: "edition:Approval of tool calls - Description",
     stop: {object: "server", label: "server:Needs approval"}},
   {id: "mcp-change-approval", edition: "Enterprise", category: "edition:AI agents", name: "edition:Approval of agent changes", description: "edition:Approval of agent changes - Description",

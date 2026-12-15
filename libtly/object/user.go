@@ -1070,9 +1070,6 @@ func UpdateUser(id string, user *User, columns []string, isAdmin bool) (bool, er
 	if affected != 0 {
 		triggerUserForbiddenWebhook(oldUser, user, columns)
 		triggerUserDeletedWebhook(oldUser, user, columns)
-		if isProvisionedUserUpdate(columns) {
-			provisionUser(oldUser)
-		}
 		if len(columns) == 0 || stringutil.InSlice(columns, "is_forbidden") || stringutil.InSlice(columns, "is_deleted") {
 			onUserAccessChanged(oldUser, user)
 		}
@@ -1162,7 +1159,6 @@ func UpdateUserForAllFields(id string, user *User) (bool, error) {
 	if affected != 0 {
 		triggerUserForbiddenWebhook(oldUser, user, nil)
 		triggerUserDeletedWebhook(oldUser, user, nil)
-		provisionUser(oldUser)
 	}
 
 	if affected != 0 && isUserAccessRevoked(oldUser, user, nil) {
@@ -1295,9 +1291,6 @@ func AddUser(user *User, lang string) (bool, error) {
 		return false, err
 	}
 
-	if affected != 0 {
-		provisionUser(user)
-	}
 	return affected != 0, nil
 }
 
@@ -1405,7 +1398,6 @@ func addUsersInBatch(users []*User, keepHash bool) (bool, error) {
 	for _, user := range users {
 		if !owners[user.Owner] {
 			owners[user.Owner] = true
-			requestOrganizationProvisioning(user.Owner)
 		}
 	}
 	return affected, nil
@@ -1568,7 +1560,6 @@ func DeleteUser(user *User) (bool, error) {
 
 	affected, err := deleteUser(user)
 	if err == nil && affected {
-		provisionUser(user)
 		if oldUser != nil {
 			user = oldUser
 		}

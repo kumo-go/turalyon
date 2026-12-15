@@ -34,9 +34,6 @@ func CheckApplicationEdition(application *Application) error {
 			return err
 		}
 	}
-	if err := CheckProvisioningConfig(application); err != nil {
-		return err
-	}
 
 	if edition.Has(edition.Commercial) {
 		return nil

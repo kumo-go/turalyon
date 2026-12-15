@@ -17,8 +17,6 @@ func init() {
 	object.RegisterTables(
 		new(SigninTrace),
 		new(McpApproval),
-		new(ProvisionedAccount),
-		new(ProvisioningTask),
 		new(ConsentLog),
 		new(PrivilegedAccount),
 		new(AccessReview),
@@ -48,11 +46,6 @@ func init() {
 		return &PluginSyncerProvider{Syncer: syncer}
 	}
 	object.GetUserByWechatUnionIdHook = GetUserByWechatUnionId
-	object.CheckProvisioningConfigHook = CheckProvisioningConfig
-	object.ClearProvisioningApplicationCacheHook = ClearProvisioningApplicationCache
-	object.IsProvisionedUserUpdateHook = isProvisionedUserUpdate
-	object.ProvisionUserHook = provisionUser
-	object.RequestOrganizationProvisioningHook = requestOrganizationProvisioning
 	object.ClearSecurityPolicyCacheHook = func(owner string) { securityPolicyCache.Delete(owner) }
 
 	audit.FormatSiemEventHook = func(format string, event *audit.Event, eventTime time.Time) string {

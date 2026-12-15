@@ -32,35 +32,30 @@ func RegisterTables(tables ...interface{}) {
 }
 
 var (
-	EncryptUserFieldsHook                 func(user *User)
-	DecryptUserFieldsHook                 func(user *User)
-	PopulateHsmContentHook                func(cert *Cert) error
-	GetHsmSecretHook                      func(cert *Cert, purpose string) (string, error)
-	GetJwtSigningKeyHook                  func(method jwt.SigningMethod, cert *Cert) (interface{}, error)
-	GetJwtVerifyKeyHook                   func(token *jwt.Token, certificate string) (interface{}, error)
-	SignJwtTokenHook                      func(token *jwt.Token, key interface{}) (string, error)
-	NewCertXmlSigningContextHook          func(cert *Cert, certificate string) (*dsig.SigningContext, error)
-	GetPreviousJsonWebKeyHook             func(cert *Cert) *jose.JSONWebKey
-	GetCachedSecurityPolicyHook           func(owner string) *SecurityPolicy
-	GetEnterprisePolicyHook               func(organization *Organization) *EnterprisePolicy
-	CheckPasswordSecurityPolicyHook       func(organization *Organization, password string, username string, lang string) string
-	CheckSmsSecurityPolicyHook            func(organization *Organization, phone string, lang string) error
-	CheckSmsVolumeHook                    func(organization *Organization)
-	AddChainedRecordHook                  func(record *Record) (int64, error)
-	ConsumePushChallengeHook              func(id string, provider string, receiver string) error
-	CheckProviderEditionHook              func(provider *Provider) error
-	MergePaidIntegrationsHook             func(index *MarketplaceIndex)
-	NewPluginSyncerProviderHook           func(syncer *Syncer) SyncerProvider
-	GetUserByWechatUnionIdHook            func(owner string, unionId string) (*User, error)
-	CheckProvisioningConfigHook           func(application *Application) error
-	ClearProvisioningApplicationCacheHook func()
-	IsProvisionedUserUpdateHook           func(columns []string) bool
-	ProvisionUserHook                     func(user *User)
-	RequestOrganizationProvisioningHook   func(organization string)
-	ClearSecurityPolicyCacheHook          func(owner string)
-	ApplyCertCryptoPolicyHook             func(cert *Cert, isNew bool, lang string) error
-	CheckApplicationCryptoPolicyHook      func(application *Application, lang string) error
-	CheckCryptoAssetPolicyHook            func(owner string, alg string, keySize int) (string, bool)
+	EncryptUserFieldsHook            func(user *User)
+	DecryptUserFieldsHook            func(user *User)
+	PopulateHsmContentHook           func(cert *Cert) error
+	GetHsmSecretHook                 func(cert *Cert, purpose string) (string, error)
+	GetJwtSigningKeyHook             func(method jwt.SigningMethod, cert *Cert) (interface{}, error)
+	GetJwtVerifyKeyHook              func(token *jwt.Token, certificate string) (interface{}, error)
+	SignJwtTokenHook                 func(token *jwt.Token, key interface{}) (string, error)
+	NewCertXmlSigningContextHook     func(cert *Cert, certificate string) (*dsig.SigningContext, error)
+	GetPreviousJsonWebKeyHook        func(cert *Cert) *jose.JSONWebKey
+	GetCachedSecurityPolicyHook      func(owner string) *SecurityPolicy
+	GetEnterprisePolicyHook          func(organization *Organization) *EnterprisePolicy
+	CheckPasswordSecurityPolicyHook  func(organization *Organization, password string, username string, lang string) string
+	CheckSmsSecurityPolicyHook       func(organization *Organization, phone string, lang string) error
+	CheckSmsVolumeHook               func(organization *Organization)
+	AddChainedRecordHook             func(record *Record) (int64, error)
+	ConsumePushChallengeHook         func(id string, provider string, receiver string) error
+	CheckProviderEditionHook         func(provider *Provider) error
+	MergePaidIntegrationsHook        func(index *MarketplaceIndex)
+	NewPluginSyncerProviderHook      func(syncer *Syncer) SyncerProvider
+	GetUserByWechatUnionIdHook       func(owner string, unionId string) (*User, error)
+	ClearSecurityPolicyCacheHook     func(owner string)
+	ApplyCertCryptoPolicyHook        func(cert *Cert, isNew bool, lang string) error
+	CheckApplicationCryptoPolicyHook func(application *Application, lang string) error
+	CheckCryptoAssetPolicyHook       func(owner string, alg string, keySize int) (string, bool)
 )
 
 var errEnterpriseFeatures = fmt.Errorf("this needs the enterprise features of Casdoor")
@@ -207,35 +202,6 @@ func GetUserByWechatUnionId(owner string, unionId string) (*User, error) {
 		return nil, nil
 	}
 	return GetUserByWechatUnionIdHook(owner, unionId)
-}
-
-func CheckProvisioningConfig(application *Application) error {
-	if CheckProvisioningConfigHook == nil {
-		return nil
-	}
-	return CheckProvisioningConfigHook(application)
-}
-
-func ClearProvisioningApplicationCache() {
-	if ClearProvisioningApplicationCacheHook != nil {
-		ClearProvisioningApplicationCacheHook()
-	}
-}
-
-func isProvisionedUserUpdate(columns []string) bool {
-	return IsProvisionedUserUpdateHook != nil && IsProvisionedUserUpdateHook(columns)
-}
-
-func provisionUser(user *User) {
-	if ProvisionUserHook != nil {
-		ProvisionUserHook(user)
-	}
-}
-
-func requestOrganizationProvisioning(organization string) {
-	if RequestOrganizationProvisioningHook != nil {
-		RequestOrganizationProvisioningHook(organization)
-	}
 }
 
 // clearSecurityPolicyCache makes a saved security policy apply to the next request instead of after the cache expires

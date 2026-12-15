@@ -1041,8 +1041,6 @@
       "upstreamHost": "",
       "sslMode": "",
       "sslCert": "",
-      "formFill": null,
-      "provisioning": null,
       "CertObj": null,
       "registrationAccessToken": "",
       "tokenEndpointAuthMethod": "",

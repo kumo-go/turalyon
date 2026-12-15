@@ -285,7 +285,6 @@ func GetMaskedApplication(application *Application, userId string) *Application 
 		application.PreviousClientSecret = "***"
 	}
 	application.ClientCert = "***"
-	application.Provisioning = nil
 	application.Cert = "***"
 	application.RegistrationAccessToken = "***"
 	application.IpWhitelist = "***"

@@ -168,7 +168,6 @@ func runServer() {
 
 	// Start webhook delivery worker
 	object.StartWebhookDeliveryWorker()
-	ee.StartProvisioningWorker()
 
 	if len(object.SiteMap) != 0 {
 		service.Start()

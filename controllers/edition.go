@@ -122,10 +122,6 @@ func (c *ApiController) getEditionFeatureName(feature string) string {
 		return c.T("edition:MCP management tools")
 	case edition.FeatureMcpRollback:
 		return c.T("edition:Rollback of agent changes")
-	case edition.FeatureScimProvisioning:
-		return c.T("edition:SCIM provisioning")
-	case edition.FeatureDbProvisioning:
-		return c.T("edition:Provisioning to legacy databases")
 	case edition.FeatureTrustedOrg:
 		return c.T("edition:Trusted organizations")
 	case edition.FeatureAdaptiveRisk:
