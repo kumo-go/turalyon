@@ -24,7 +24,7 @@ import (
 	"github.com/casdoor/casdoor/libsite/util"
 	"github.com/casdoor/casdoor/libutil/storage"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/oss"
+	"github.com/casdoor/casdoor/oss"
 )
 
 func deployStaticFiles(provider *model.Provider) {

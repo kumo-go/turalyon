@@ -25,10 +25,10 @@ import (
 
 	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libsite/i18n"
+	"github.com/casdoor/casdoor/libsite/util"
 	"github.com/casdoor/casdoor/libutil/storage"
 	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/oss"
+	"github.com/casdoor/casdoor/oss"
 )
 
 var isCloudIntranet = sync.OnceValue(func() bool {

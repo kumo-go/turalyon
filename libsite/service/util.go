@@ -21,9 +21,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/casdoor/casdoor-go-sdk/casdoorsdk"
 	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libsite/model"
+	"github.com/casdoor/casdoor/tlysdk"
 )
 
 func joinPath(a string, b string) string {
@@ -111,7 +111,7 @@ func getX509CertByDomain(domain string) (*tls.Certificate, error) {
 	return &tlsCert, certErr
 }
 
-func getCasdoorClientFromSite(site *model.Site) (*casdoorsdk.Client, error) {
+func getCasdoorClientFromSite(site *model.Site) (*tlysdk.Client, error) {
 	if site.ApplicationObj == nil {
 		return nil, fmt.Errorf("site.ApplicationObj is empty")
 	}
@@ -129,7 +129,7 @@ func getCasdoorClientFromSite(site *model.Site) (*casdoorsdk.Client, error) {
 		certificate = site.ApplicationObj.CertObj.Certificate
 	}
 
-	res := casdoorsdk.NewClient(casdoorEndpoint, clientId, clientSecret, certificate, site.ApplicationObj.Organization, site.CasdoorApplication)
+	res := tlysdk.NewClient(casdoorEndpoint, clientId, clientSecret, certificate, site.ApplicationObj.Organization, site.CasdoorApplication)
 	return res, nil
 }
 

@@ -21,29 +21,29 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/casdoor/casdoor-go-sdk/casdoorsdk"
 	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libsite/model"
 	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/casdoor/casdoor/tlysdk"
 )
 
-func getSigninUrl(casdoorClient *casdoorsdk.Client, callbackUrl string, originalPath string) string {
+func getSigninUrl(casdoorClient *tlysdk.Client, callbackUrl string, originalPath string) string {
 	scope := "read"
 	return fmt.Sprintf("%s/login/oauth/authorize?client_id=%s&response_type=code&redirect_uri=%s&scope=%s&state=%s",
 		casdoorClient.Endpoint, casdoorClient.ClientId, url.QueryEscape(callbackUrl), scope, url.QueryEscape(originalPath))
 }
 
-func getSiteSigninUrl(casdoorClient *casdoorsdk.Client, scheme string, host string, originalPath string) string {
+func getSiteSigninUrl(casdoorClient *tlysdk.Client, scheme string, host string, originalPath string) string {
 	callbackUrl := fmt.Sprintf("%s://%s/caswaf-handler", scheme, host)
 	return getSigninUrl(casdoorClient, callbackUrl, originalPath)
 }
 
-func redirectToCasdoor(casdoorClient *casdoorsdk.Client, w http.ResponseWriter, r *http.Request) {
+func redirectToCasdoor(casdoorClient *tlysdk.Client, w http.ResponseWriter, r *http.Request) {
 	signinUrl := getSiteSigninUrl(casdoorClient, getScheme(r), r.Host, r.RequestURI)
 	http.Redirect(w, r, signinUrl, http.StatusFound)
 }
 
-func checkSiteAccessToken(casdoorClient *casdoorsdk.Client, accessToken string) error {
+func checkSiteAccessToken(casdoorClient *tlysdk.Client, accessToken string) error {
 	claims, err := casdoorClient.ParseJwtToken(accessToken)
 	if err != nil {
 		return err

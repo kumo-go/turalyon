@@ -19,8 +19,8 @@ import (
 
 	"github.com/aliyun/aliyun-oss-go-sdk/oss"
 	"github.com/aliyun/credentials-go/credentials"
-	casdoorOss "github.com/casdoor/oss"
-	"github.com/casdoor/oss/aliyun"
+	casdoorOss "github.com/casdoor/casdoor/oss"
+	"github.com/casdoor/casdoor/oss/aliyun"
 )
 
 func NewAliyunOssStorageProvider(clientId string, clientSecret string, region string, bucket string, endpoint string) casdoorOss.StorageInterface {
