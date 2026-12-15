@@ -20,13 +20,6 @@ import (
 	"github.com/beego/beego/v2/server/web"
 )
 
-type Quota struct {
-	Organization int `json:"organization"`
-	User         int `json:"user"`
-	Application  int `json:"application"`
-	Provider     int `json:"provider"`
-}
-
 var quota = &Quota{-1, -1, -1, -1}
 
 func init() {

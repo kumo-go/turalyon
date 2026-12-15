@@ -1,0 +1,210 @@
+# conf/config.toml
+# Casdoor configuration file in TOML format.
+# All keys under [system] are managed by the application and loaded into a
+# strongly-typed struct via Viper. Keys under [user] are reserved for
+# user-defined fields and are isolated from [system] (no overriding).
+#
+# IMPORTANT: keep every flat [system] key above the first [system.xxx] sub-table.
+# A bare key that appears after a sub-table header is absorbed into that sub-table.
+
+[system]
+# Application name, used for logging, display, and default log file naming.
+app_name = "turalyon"
+
+# HTTP port the server listens on.
+http_port = 8000
+
+# Run mode of the Beego framework: "dev", "prod", or "test".
+run_mode = "dev"
+
+# Whether to copy the request body before handling, needed when reading body multiple times.
+copy_request_body = true
+
+# Database driver to use: "mysql", "postgres", or "sqlite".
+# Selects which [system.mysql] / [system.postgres] / [system.sqlite] block is active.
+driver_name = "mysql"
+
+# Table name prefix for all ORM tables; empty means no prefix.
+table_name_prefix = ""
+
+# Whether to print generated SQL statements to the log.
+show_sql = false
+
+# Redis endpoint for caching/session, e.g. "localhost:6379"; empty disables Redis.
+redis_endpoint = ""
+
+# Name of the default storage provider; empty means none configured.
+default_storage_provider = ""
+
+# Whether the deployment runs inside a cloud intranet environment.
+is_cloud_intranet = false
+
+# OAuth state parameter value used during authentication.
+auth_state = "casdoor"
+
+# SOCKS5 proxy address used for outbound requests, e.g. "127.0.0.1:10808"; empty disables proxy.
+socks5_proxy = "127.0.0.1:10808"
+
+# Verification code validity period in minutes; falls back to 10 when missing or invalid.
+verification_code_timeout = 10
+
+# Initial score assigned to a newly registered user.
+init_score = 0
+
+# Whether to log only POST requests.
+log_post_only = true
+
+# Whether usernames are forced to lowercase.
+is_username_lowered = false
+
+# Allowed origin for CORS; empty means not restricted.
+origin = ""
+
+# Allowed origin for the frontend; empty means not restricted.
+origin_frontend = ""
+
+# Base URL for static assets (CDN); defaults to "https://cdn.casbin.org" when empty.
+static_base_url = "https://cdn.casbin.org"
+
+# Whether the instance runs in demo mode (restricts mutating operations).
+is_demo_mode = false
+
+# Batch size used for bulk database operations; defaults to 100 when invalid.
+batch_size = 100
+
+# Whether to show the "Fork me on GitHub" corner in the UI.
+show_github_corner = false
+
+# Force the UI language to a specific code; empty means use user preference.
+force_language = ""
+
+# Default UI language when no preference is available.
+default_language = "en"
+
+# Name of the default application shown after login.
+default_application = "app-built-in"
+
+# Maximum number of items shown in a flat menu before collapsing.
+max_items_for_flat_menu = 7
+
+# Whether to mask internal error details in API responses.
+enable_error_mask = false
+
+# Whether to enable gzip compression for HTTP responses.
+enable_gzip = true
+
+# Session inactivity timeout in minutes; empty means no timeout.
+inactive_timeout_minutes = ""
+
+# LDAP server port for LDAP sync/authentication.
+ldap_server_port = 389
+
+# Certificate ID used for LDAPS; empty means LDAPS not configured with a cert.
+ldaps_cert_id = ""
+
+# LDAPS server port for secure LDAP connections.
+ldaps_server_port = 636
+
+# RADIUS server port for RADIUS authentication.
+radius_server_port = 1812
+
+# Default organization assigned to RADIUS-authenticated users.
+radius_default_organization = "built-in"
+
+# Shared secret for RADIUS authentication.
+radius_secret = "secret"
+
+# Whether to initialize data only when the database is new.
+init_data_new_only = false
+
+# Path to the JSON file used for initial data seeding.
+init_data_file = "./init_data.json"
+
+# Directory containing the built frontend assets.
+frontend_base_dir = "../cc_0"
+
+
+######################################################################
+# Database configuration. Only the block selected by driver_name is used.
+######################################################################
+
+# ---------- MySQL connection ----------
+# Active when driver_name = "mysql".
+[system.mysql]
+# Database server host.
+host = "localhost"
+# Database server port.
+port = 3306
+# Database user name.
+user = "root"
+# Database user password.
+passwd = "123456"
+# Database name to connect to.
+database = "turalyon"
+# Optional connection parameters appended to DSN, e.g. "charset=utf8mb4&parseTime=True&loc=Local".
+# Leave empty to use the driver's defaults.
+params = "charset=utf8mb4&parseTime=True&loc=Local"
+
+
+# ---------- PostgreSQL connection ----------
+# Active when driver_name = "postgres".
+[system.postgres]
+# Database server host.
+host = "localhost"
+# Database server port.
+port = 5432
+# Database user name.
+user = "root"
+# Database user password.
+passwd = "123456"
+# Database name to connect to.
+database = "turalyon"
+# SSL mode: "disable", "require", "verify-ca", "verify-full".
+sslmode = "disable"
+# Optional extra connection parameters appended to DSN, e.g. "TimeZone=UTC".
+# Leave empty to use the driver's defaults.
+params = ""
+
+
+# ---------- SQLite connection ----------
+# Active when driver_name = "sqlite".
+[system.sqlite]
+# Path to the SQLite database file.
+# Relative paths are resolved against the working directory.
+path = "./data/turalyon.db"
+# Optional connection parameters appended to DSN, e.g. "?_busy_timeout=5000&_journal_mode=WAL".
+# Leave empty to use the driver's defaults.
+params = ""
+
+
+# Resource quotas per entity; -1 means unlimited.
+[system.quota]
+# Organization quota.
+organization = -1
+# User quota.
+user = -1
+# Application quota.
+application = -1
+# Provider quota.
+provider = -1
+
+
+# Logging configuration.
+[system.log_config]
+# Log adapter, e.g. "file", "console".
+adapter = "file"
+# Log file path.
+filename = "logs/casdoor.log"
+# Number of days to retain log files.
+max_days = 99999
+# File permission bits for the log file, kept as a string to preserve leading zero.
+perm = "0770"
+
+
+##################################################################################
+# User-defined fields live here. This section is isolated from [system]:
+# keys here do NOT override system keys, they are only accessible as user config.
+[user]
+# Example:
+# theme = "dark"
+# custom_domain = "example.com"
