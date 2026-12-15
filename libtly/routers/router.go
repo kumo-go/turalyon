@@ -25,7 +25,7 @@ package routers
 
 import (
 	"github.com/beego/beego/v2/server/web"
-	"github.com/casdoor/casdoor/controllers"
+	"github.com/casdoor/casdoor/libtly/controllers"
 	"github.com/casdoor/casdoor/libtly/mcpself"
 )
 
