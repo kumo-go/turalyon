@@ -20,7 +20,6 @@ import (
 	"path/filepath"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
-	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
 )
@@ -77,18 +76,10 @@ func (c *ApiController) GetMarketplaceBundle() {
 // @Success 200 {file} file The file
 // @router /download-marketplace-file [get]
 func (c *ApiController) DownloadMarketplaceFile() {
-	integrationId := c.Ctx.Input.Query("integrationId")
 	path := c.Ctx.Input.Query("path")
-
-	data, err := ee.GetMarketplaceDownload(integrationId, path)
-	if err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-
+	
 	c.Ctx.Output.Header("Content-Type", "application/octet-stream")
 	c.Ctx.Output.Header("Content-Disposition", fmt.Sprintf("attachment; filename=%q", filepath.Base(path)))
-	_ = c.Ctx.Output.Body(data)
 }
 
 // GetIntegrationNameConflict

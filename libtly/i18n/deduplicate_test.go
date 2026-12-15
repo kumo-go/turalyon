@@ -101,7 +101,7 @@ func findDuplicateKeysInJSON(filePath string) ([]DuplicateInfo, error) {
 
 // TestDeduplicateFrontendI18n checks for duplicate i18n keys in the frontend en.json file
 func TestDeduplicateFrontendI18n(t *testing.T) {
-	filePath := "../web/src/locales/en/data.json"
+	filePath := "../../web/src/locales/en/data.json"
 
 	// Find duplicate keys
 	duplicates, err := findDuplicateKeysInJSON(filePath)
@@ -121,7 +121,7 @@ func TestDeduplicateFrontendI18n(t *testing.T) {
 
 // TestDeduplicateBackendI18n checks for duplicate i18n keys in the backend en.json file
 func TestDeduplicateBackendI18n(t *testing.T) {
-	filePath := "../i18n/locales/en/data.json"
+	filePath := "locales/en/data.json"
 
 	// Find duplicate keys
 	duplicates, err := findDuplicateKeysInJSON(filePath)

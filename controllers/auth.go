@@ -29,7 +29,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/libtly/form"
@@ -187,13 +186,15 @@ func getUpstreamAuthTime(token *oauth2.Token) int64 {
 	return int64(authTime)
 }
 
+// getMfaAuthProps returns the MFA the user verifies a sign-in with.
+func (c *ApiController) getMfaAuthProps(user *object.User, mfaType string) *object.MfaProps {
+	return user.GetMfaProps(mfaType, false)
+}
+
 // HandleLoggedIn ...
 func (c *ApiController) HandleLoggedIn(application *object.Application, user *object.User, form *form.AuthForm) (resp *Response) {
 
 	if !c.checkApplicationSignin(application, user) || !c.checkCredentialApplication(user, application, form) {
-		return
-	}
-	if c.checkSigninRiskOnLoggedIn(application, user) {
 		return
 	}
 
@@ -444,7 +445,6 @@ func (c *ApiController) HandleLoggedIn(application *object.Application, user *ob
 			c.ResponseError(err.Error(), nil)
 			return
 		}
-		ee.CheckSigninRisk(user, clientIp, c.Ctx.Request.Header.Get("X-Casdoor-Device"), c.Ctx.Request.UserAgent(), c.Ctx.Request.Header)
 		if c.Ctx.Input.Param("sessionSignin") != "true" {
 			object.RunSigninFlows(user, application.Name, clientIp, c.Ctx.Request, object.FlowTriggerPostSignin, nil)
 		}
@@ -686,31 +686,21 @@ func (c *ApiController) promptMfaSetupAfterMfa(user *object.User) bool {
 }
 
 func checkMfaEnable(c *ApiController, user *object.User, organization *object.Organization, verificationType string) bool {
-	assessment, denied := c.assessSigninRisk(user)
-	if denied {
-		return true
-	}
-	// a risky sign-in takes the MFA challenge even on a device that remembers the MFA
-	isRiskMfa := assessment != nil && assessment.Decision == ee.RiskDecisionMfa
 	// a trusted device is the second factor of a password, not of a sign-in that the device itself is the credential of
 	deviceSatisfiesMfa, _ := c.Ctx.Input.GetData("deviceSatisfiesMfa").(bool)
 	if isDeviceSignin, _ := c.Ctx.Input.GetData("deviceSignin").(bool); isDeviceSignin {
 		deviceSatisfiesMfa = false
 	}
 
-	if user.IsMfaEnabled() && (isRiskMfa || (!deviceSatisfiesMfa && !object.IsMfaRemembered(user, c.Ctx.GetCookie(object.MfaRememberCookieName)))) {
+	if user.IsMfaEnabled() && !deviceSatisfiesMfa && !object.IsMfaRemembered(user, c.Ctx.GetCookie(object.MfaRememberCookieName)) {
 		c.setMfaUserSession(user.GetId())
 		mfaList := object.GetAllMfaProps(user, true)
 		mfaAllowList := []*object.MfaProps{}
-		mfaRememberInHours := organization.MfaRememberInHours
-		if isRiskMfa {
-			mfaRememberInHours = 0
-		}
 		for _, prop := range mfaList {
 			if prop.MfaType == verificationType || !prop.Enabled {
 				continue
 			}
-			prop.MfaRememberInHours = mfaRememberInHours
+			prop.MfaRememberInHours = organization.MfaRememberInHours
 			mfaAllowList = append(mfaAllowList, prop)
 		}
 		if len(mfaAllowList) >= 1 {
@@ -721,21 +711,6 @@ func checkMfaEnable(c *ApiController, user *object.User, organization *object.Or
 		}
 	}
 
-	if isRiskMfa {
-		// without an MFA of their own, the user proves the email or the phone of the account
-		props := getRiskMfaProps(user, verificationType)
-		if len(props) == 0 {
-			c.ResponseErrorWithCode(riskDeniedCode, c.T("auth:This sign-in looks risky and needs multi-factor authentication, but your account has no email, phone or authenticator to verify, please contact your administrator"))
-			return true
-		}
-		c.setMfaUserSession(user.GetId())
-		c.SetSession(riskMfaSessionKey, user.GetId())
-		c.SetSession("verificationCodeType", verificationType)
-		c.Ctx.Input.CruSession.SessionRelease(context.Background(), c.Ctx.ResponseWriter)
-		c.ResponseOk(object.NextMfa, props)
-		return true
-	}
-
 	return c.promptMfaSetup(user, organization)
 }
 
@@ -743,13 +718,7 @@ func checkMfaEnable(c *ApiController, user *object.User, organization *object.Or
 // admin trusts, the MFA enrollment the organization requires is still asked for
 func checkMfaEnableForSignin(c *ApiController, user *object.User, organization *object.Organization, verificationType string, skipMfa bool) bool {
 	if skipMfa {
-		assessment, denied := c.assessSigninRisk(user)
-		if denied {
-			return true
-		}
-		if assessment == nil || assessment.Decision != ee.RiskDecisionMfa {
-			return c.promptMfaSetup(user, organization)
-		}
+		return c.promptMfaSetup(user, organization)
 	}
 
 	return checkMfaEnable(c, user, organization, verificationType)
@@ -833,9 +802,6 @@ func getUserByProvider(organization string, provider *object.Provider, providerI
 		return object.GetUserByFieldIgnoreCase(organization, provider.Type, providerId)
 	}
 	// a member who signed in through another WeChat app of the same open platform account
-	if provider.Type == "WeChat" && len(extra) > 0 {
-		return object.GetUserByWechatUnionId(organization, extra[0]["wechat_unionid"])
-	}
 	return nil, nil
 }
 
@@ -1084,10 +1050,6 @@ func (c *ApiController) Login() {
 				return
 			}
 
-			if _, denied := c.assessSigninRisk(user); denied {
-				return
-			}
-
 			// disable the verification code
 			err = object.DisableVerificationCode(user.Owner, user, checkDest)
 			if err != nil {
@@ -1214,25 +1176,7 @@ func (c *ApiController) Login() {
 				}
 			}
 
-			err = ee.CheckCredentialStuffing(authForm.Organization, clientIp, c.GetAcceptLanguage())
-			if err == nil {
-				user, err = object.CheckUserPassword(authForm.Organization, lookupUsername, password, c.GetAcceptLanguage(), enableCaptcha, isSigninViaLdap, isPasswordWithLdapEnabled)
-				if err != nil && !isSigninViaLdap {
-					// a user imported without a password signs in with the one of the old system
-					if migratedUser, migrateErr := ee.MigratePasswordOnSignin(authForm.Organization, lookupUsername, password); migrateErr == nil && migratedUser != nil {
-						user, err = migratedUser, nil
-					}
-				}
-				if err != nil {
-					ee.RecordCredentialStuffingFailure(authForm.Organization, clientIp, lookupUsername)
-					ee.RecordSigninFailure(authForm.Organization, clientIp, lookupUsername)
-				} else {
-					ee.ClearCredentialStuffingFailure(authForm.Organization, clientIp, user.Name)
-					if !isSigninViaLdap && user.Ldap == "" {
-						ee.MarkWeakPasswordOnSignin(user, password)
-					}
-				}
-			}
+			user, err = object.CheckUserPassword(authForm.Organization, lookupUsername, password, c.GetAcceptLanguage(), enableCaptcha, isSigninViaLdap, isPasswordWithLdapEnabled)
 		}
 
 		if err != nil {
@@ -1335,17 +1279,12 @@ func (c *ApiController) Login() {
 			}
 			idpInfo.CodeVerifier = authForm.CodeVerifier
 			idpInfo.State = authForm.CallbackState
-			var idProvider idp.IdProvider
 			if provider.Type == object.ProviderTypePlugin {
-				// the challenge a sign-in script was given is single-use, answered or not
-				challenge, _ := c.GetSession(ee.PluginChallengeSessionKey).(string)
-				if challenge != "" {
-					c.DelSession(ee.PluginChallengeSessionKey)
-				}
-				idProvider, err = ee.GetPluginIdProvider(provider, authForm.RedirectUri, challenge)
-			} else {
-				idProvider, err = idp.GetIdProvider(idpInfo, authForm.RedirectUri)
+				c.ResponseError(fmt.Sprintf(c.T("auth:The provider: %s is not enabled for the application"), provider.Name))
+				return
 			}
+			var idProvider idp.IdProvider
+			idProvider, err = idp.GetIdProvider(idpInfo, authForm.RedirectUri)
 			if err != nil {
 				c.ResponseError(err.Error())
 				return

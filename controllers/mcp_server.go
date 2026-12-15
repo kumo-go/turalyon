@@ -16,6 +16,8 @@ package controllers
 
 import (
 	"bytes"
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -24,8 +26,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/beego/beego/v2/server/web/pagination"
-	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/libtly/mcpself"
@@ -96,8 +96,7 @@ func (c *ApiController) ProxyServer() {
 		return
 	}
 
-	// one trace ID ties the agent, the gateway, the MCP server and the business systems behind it together
-	traceId, upstreamTraceparent := ee.GetMcpTraceContext(c.Ctx.Request.Header.Get("traceparent"), c.Ctx.Request.Header.Get(mcpTraceIdHeader))
+	traceId, upstreamTraceparent := newMcpTrace(c.Ctx.Request.Header.Get("traceparent"), c.Ctx.Request.Header.Get(mcpTraceIdHeader))
 	c.Ctx.Output.Header(mcpTraceIdHeader, traceId)
 	call := &mcpCall{server: server, caller: caller, traceId: traceId}
 
@@ -126,20 +125,6 @@ func (c *ApiController) ProxyServer() {
 			return
 		}
 
-		arguments := map[string]interface{}{}
-		if len(params.Arguments) > 0 {
-			_ = json.Unmarshal(params.Arguments, &arguments)
-		}
-		reason, err := ee.CheckMcpToolPermission(server, caller, params.Name, arguments)
-		if err != nil {
-			c.McpResponseError(mcpReq.ID, -32603, "failed to check the tool permission", err.Error())
-			return
-		}
-		if reason != "" {
-			c.blockMcpToolCall(mcpReq, call, reason)
-			return
-		}
-
 		// a tool that needs scopes the token lacks: the MCP client asks the user for them and calls again
 		tool := server.GetTool(params.Name)
 		if missing := getMissingMcpToolScopes(tool, caller); len(missing) > 0 {
@@ -158,17 +143,9 @@ func (c *ApiController) ProxyServer() {
 			return
 		}
 
-		if tool != nil && (tool.RequireApproval || needsApproval) {
-			approval, isApproved, err := ee.CheckMcpApproval(server, caller, params.Name, string(params.Arguments), traceId, util.GetClientIpFromRequest(c.Ctx.Request), c.Ctx.Request.Host)
-			if err != nil {
-				c.blockMcpToolCall(mcpReq, call, err.Error())
-				return
-			}
-			if !isApproved {
-				c.holdMcpToolCall(mcpReq, call, approval)
-				return
-			}
-			call.approval = approval.GetId()
+		if needsApproval {
+			c.blockMcpToolCall(mcpReq, call, "the tool needs approval")
+			return
 		}
 
 		if tool != nil && tool.ReadsUntrustedContent {
@@ -177,29 +154,6 @@ func (c *ApiController) ProxyServer() {
 				c.McpResponseError(mcpReq.ID, -32603, "failed to record the untrusted content", err.Error())
 				return
 			}
-		}
-	}
-
-	vaultToken := ""
-	if server.VaultProvider != "" {
-		var problem *ee.McpVaultProblem
-		vaultToken, problem, err = ee.GetMcpVaultToken(server, caller, c.Ctx.Request.Host)
-		if err != nil {
-			c.McpResponseError(mcpReq.ID, -32603, "failed to get the token of the connected account", err.Error())
-			return
-		}
-		if problem != nil {
-			c.answerMcpVaultProblem(mcpReq, call, problem)
-			return
-		}
-	}
-
-	identityToken := ""
-	if server.IdentityHeader != "" {
-		identityToken, call.identityTokenId, err = ee.GetMcpIdentityToken(server, caller, traceId, call.params.Name, c.Ctx.Request.Host)
-		if err != nil {
-			c.McpResponseError(mcpReq.ID, -32603, "failed to sign the identity token", err.Error())
-			return
 		}
 	}
 
@@ -234,45 +188,24 @@ func (c *ApiController) ProxyServer() {
 			}
 		}
 
-		if vaultToken != "" {
-			if strings.EqualFold(server.GetVaultHeader(), "Authorization") {
-				request.Header.Set("Authorization", "Bearer "+vaultToken)
-			} else {
-				request.Header.Set(server.GetVaultHeader(), vaultToken)
-			}
-		}
-
 		request.Header.Set("traceparent", upstreamTraceparent)
 		request.Header.Set(mcpTraceIdHeader, traceId)
-		if identityToken != "" {
-			if strings.EqualFold(server.IdentityHeader, "Authorization") {
-				request.Header.Set("Authorization", "Bearer "+identityToken)
-			} else {
-				request.Header.Set(server.IdentityHeader, identityToken)
-			}
-		}
 	}
 
 	// the proxy writes the response itself, Beego would otherwise look for a template afterwards and crash before the
 	// audit record of the request is written
 	c.EnableRender = false
 
-	if mcpReq.Method == "tools/list" && (len(server.Tools) > 0 || server.EnableToolPermissions || server.PinToolDefinitions) {
-		filter, err := ee.NewMcpToolFilter(server, caller)
-		if err != nil {
-			c.McpResponseError(mcpReq.ID, -32603, "failed to check the tool permissions", err.Error())
-			return
-		}
+	if mcpReq.Method == "tools/list" && (len(server.Tools) > 0 || server.PinToolDefinitions) {
 		director := proxy.Director
 		proxy.Director = func(request *http.Request) {
 			director(request)
-			// the list is read and filtered, so it must come back uncompressed
 			request.Header.Del("Accept-Encoding")
 		}
 		clientIp := util.GetClientIpFromRequest(c.Ctx.Request)
 		proxy.ModifyResponse = func(response *http.Response) error {
 			return filterMcpToolsListResponse(response, mcpReq.ID, func(tools []*mcpToolItem) []*mcpToolItem {
-				return filterMcpToolItems(server, filter, tools, clientIp)
+				return filterMcpToolItems(server, tools, clientIp)
 			})
 		}
 	}
@@ -292,17 +225,38 @@ func (c *ApiController) ProxyServer() {
 const mcpTraceIdHeader = "X-Casdoor-Trace-Id"
 
 // mcpCall is what the gateway knows about a request: the server, who calls and the trace, for the records
+type mcpCaller struct {
+	User        string
+	Application string
+	ClientId    string
+	AuthMethod  string
+	TokenId     string
+	Scopes      []string
+}
+
 type mcpCall struct {
 	server          *object.Server
-	caller          *ee.McpCaller
+	caller          *mcpCaller
 	params          mcpself.McpCallToolParams
 	traceId         string
 	identityTokenId string
-	approval        string
+}
+
+func newMcpTrace(traceparent string, header string) (string, string) {
+	if header != "" {
+		return header, traceparent
+	}
+	buf := make([]byte, 16)
+	_, _ = rand.Read(buf)
+	id := hex.EncodeToString(buf)
+	if traceparent == "" {
+		traceparent = "00-" + id + "-" + hex.EncodeToString(buf[:8]) + "-01"
+	}
+	return id, traceparent
 }
 
 // getMcpCaller tells who calls the gateway from the credential that the AutoSigninFilter has already verified
-func (c *ApiController) getMcpCaller() (*ee.McpCaller, error) {
+func (c *ApiController) getMcpCaller() (*mcpCaller, error) {
 	userId := c.GetSessionUsername()
 
 	accessKey := c.Ctx.Request.Header.Get("X-Casdoor-Access-Key")
@@ -325,7 +279,13 @@ func (c *ApiController) getMcpCaller() (*ee.McpCaller, error) {
 			return nil, err
 		}
 		if token != nil {
-			return ee.NewMcpCallerByToken(userId, token)
+			return &mcpCaller{
+				User:        userId,
+				Application: token.Application,
+				AuthMethod:  "Access token",
+				TokenId:     stringutil.GetId(token.Owner, token.Name),
+				Scopes:      strings.Fields(token.Scope),
+			}, nil
 		}
 	}
 	if accessKey != "" {
@@ -334,10 +294,10 @@ func (c *ApiController) getMcpCaller() (*ee.McpCaller, error) {
 			return nil, err
 		}
 		if key != nil {
-			return ee.NewMcpCallerByKey(userId, key)
+			return &mcpCaller{User: userId, AuthMethod: "Access key"}, nil
 		}
 	}
-	return &ee.McpCaller{User: userId, AuthMethod: "Session"}, nil
+	return &mcpCaller{User: userId, AuthMethod: "Session"}, nil
 }
 
 // mcpResponseRecorder keeps the status and the beginning of the upstream response for the tool call record
@@ -376,13 +336,10 @@ func (c *ApiController) newMcpRecord(call *mcpCall) *object.McpRecord {
 		Tool:            call.params.Name,
 		Arguments:       string(call.params.Arguments),
 		Application:     call.caller.Application,
-		Agent:           call.caller.GetAgentId(),
-		Actor:           call.caller.GetActorJson(),
 		AuthMethod:      call.caller.AuthMethod,
 		TokenId:         call.caller.TokenId,
 		TraceId:         call.traceId,
 		IdentityTokenId: call.identityTokenId,
-		Approval:        call.approval,
 	}
 }
 
@@ -400,13 +357,10 @@ func (c *ApiController) setMcpAuditRecord(call *mcpCall, result string, detail s
 		"arguments":   json.RawMessage(nonEmptyJson(call.params.Arguments)),
 		"user":        call.caller.User,
 		"application": call.caller.Application,
-		"agent":       call.caller.GetAgentId(),
-		"actor":       call.caller.Actor,
 		"authMethod":  call.caller.AuthMethod,
 		"traceId":     call.traceId,
 		"result":      result,
 		"detail":      detail,
-		"approval":    call.approval,
 	}
 	data, err := json.Marshal(summary)
 	if err != nil {
@@ -501,164 +455,6 @@ func (c *ApiController) blockMcpToolCall(mcpReq *mcpself.McpRequest, call *mcpCa
 		object.AddMcpRecord(record)
 	}
 	c.McpResponseError(mcpReq.ID, -32600, reason, map[string]string{"traceId": call.traceId})
-}
-
-// holdMcpToolCall answers a call that waits for approval with a tool result, so that the agent tells the user to get
-// it approved and to call again
-func (c *ApiController) holdMcpToolCall(mcpReq *mcpself.McpRequest, call *mcpCall, approval *ee.McpApproval) {
-	call.approval = approval.GetId()
-	approvalUrl := ee.GetMcpApprovalUrl(c.Ctx.Request.Host, approval)
-	text := fmt.Sprintf("The call of the tool \"%s\" needs approval before it runs. An administrator can approve it at %s, then call the tool again with the same arguments within an hour of the approval. Approval: %s, trace ID: %s",
-		call.params.Name, approvalUrl, approval.GetId(), call.traceId)
-
-	c.setMcpAuditRecord(call, "Pending approval", approval.GetId())
-	if object.IsMcpToolCallRecorded(call.server.Owner) {
-		record := c.newMcpRecord(call)
-		record.Result = "Pending approval"
-		record.Response = approvalUrl
-		object.AddMcpRecord(record)
-	}
-
-	result := mcpself.McpCallToolResult{
-		Content: []mcpself.TextContent{{Type: "text", Text: text}},
-		IsError: true,
-	}
-	c.Ctx.Output.Header("Content-Type", "application/json")
-	c.Data["json"] = mcpself.BuildMcpResponse(mcpReq.ID, result, nil)
-	c.ServeJSON()
-}
-
-// GetMcpRecords
-// @Title GetMcpRecords
-// @Tag Server API
-// @Description get the tool calls through the MCP gateway of an organization
-// @Param   owner    query string true  "The organization"
-// @Param   server   query string false "The server name"
-// @Param   tool     query string false "The tool name"
-// @Param   agent    query string false "The agent ID"
-// @Param   user     query string false "The user ID"
-// @Param   traceId  query string false "The trace ID"
-// @Param   result   query string false "The result"
-// @Param   p        query string false "The page"
-// @Param   pageSize query string false "The page size"
-// @Success 200 {array} object.McpRecord The Response object
-// @router /get-mcp-records [get]
-func (c *ApiController) GetMcpRecords() {
-	owner := c.Ctx.Input.Query("owner")
-	user := c.GetCurrentUser()
-	if user == nil || !(c.IsGlobalAdmin() || (user.IsAdmin && user.Owner == owner)) {
-		c.ResponseError(c.T("auth:Unauthorized operation"))
-		return
-	}
-
-	filter := &object.McpRecordFilter{
-		Server:  c.Ctx.Input.Query("server"),
-		Tool:    c.Ctx.Input.Query("tool"),
-		Agent:   c.Ctx.Input.Query("agent"),
-		User:    c.Ctx.Input.Query("user"),
-		TraceId: strings.TrimSpace(c.Ctx.Input.Query("traceId")),
-		Result:  c.Ctx.Input.Query("result"),
-	}
-	limit := stringutil.ParseInt(c.Ctx.Input.Query("pageSize"))
-	if limit <= 0 || limit > 500 {
-		limit = 100
-	}
-
-	count, err := object.GetMcpRecordCount(owner, filter)
-	if err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-	paginator := pagination.SetPaginator(c.Ctx, limit, count)
-	records, err := object.GetPaginationMcpRecords(owner, filter, paginator.Offset(), limit)
-	if err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-	c.ResponseOk(records, paginator.Nums())
-}
-
-func (c *ApiController) requireMcpApprovalAdmin(owner string) (*object.User, bool) {
-	user := c.GetCurrentUser()
-	if user == nil || !(c.IsGlobalAdmin() || (user.IsAdmin && user.Owner == owner)) {
-		c.ResponseError(c.T("auth:Unauthorized operation"))
-		return nil, false
-	}
-	if err := edition.Require(edition.Enterprise, edition.FeatureMcpApproval); err != nil {
-		c.ResponseError(err.Error())
-		return nil, false
-	}
-	return user, true
-}
-
-// GetMcpApprovals
-// @Title GetMcpApprovals
-// @Tag Server API
-// @Description get the tool calls through the MCP gateway that wait for or got an approval
-// @Param   owner query string true  "The organization"
-// @Param   state query string false "Pending, Approved, Rejected or Used"
-// @Success 200 {array} ee.McpApproval The Response object
-// @router /get-mcp-approvals [get]
-func (c *ApiController) GetMcpApprovals() {
-	owner := c.Ctx.Input.Query("owner")
-	if _, ok := c.requireMcpApprovalAdmin(owner); !ok {
-		return
-	}
-
-	approvals, err := ee.GetMcpApprovals(owner, c.Ctx.Input.Query("state"))
-	if err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-	c.ResponseOk(approvals)
-}
-
-// GetMcpApproval
-// @Title GetMcpApproval
-// @Tag Server API
-// @Description get a tool call that waits for or got an approval
-// @Param   id query string true "The ID of the approval"
-// @Success 200 {object} ee.McpApproval The Response object
-// @router /get-mcp-approval [get]
-func (c *ApiController) GetMcpApproval() {
-	id := c.Ctx.Input.Query("id")
-	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(id)
-	if _, ok := c.requireMcpApprovalAdmin(owner); !ok {
-		return
-	}
-
-	approval, err := ee.GetMcpApproval(id)
-	if err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-	c.ResponseOk(approval)
-}
-
-// DecideMcpApproval
-// @Title DecideMcpApproval
-// @Tag Server API
-// @Description approve or reject a tool call that waits for approval
-// @Param   id       query string true  "The ID of the approval"
-// @Param   approved query string true  "true to approve, false to reject"
-// @Param   comment  query string false "The comment"
-// @Success 200 {object} controllers.Response The Response object
-// @router /decide-mcp-approval [post]
-func (c *ApiController) DecideMcpApproval() {
-	id := c.Ctx.Input.Query("id")
-	owner, _ := stringutil.GetOwnerAndNameFromIdNoCheck(id)
-	user, ok := c.requireMcpApprovalAdmin(owner)
-	if !ok {
-		return
-	}
-
-	affected, err := ee.DecideMcpApproval(id, user, c.Ctx.Input.Query("approved") == "true", c.Ctx.Input.Query("comment"))
-	if err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-	c.Data["json"] = WrapActionResponse(affected)
-	c.ServeJSON()
 }
 
 // GetMyMcpServers

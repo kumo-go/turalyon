@@ -18,7 +18,6 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
-	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
 )
@@ -177,11 +176,6 @@ func (c *ApiController) UpdateCert() {
 		return
 	}
 
-	if err = object.ApplyCertCryptoPolicy(&cert, false, c.GetAcceptLanguage()); err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-
 	c.Data["json"] = WrapActionResponse(object.UpdateCert(id, &cert))
 	c.ServeJSON()
 }
@@ -207,11 +201,6 @@ func (c *ApiController) AddCert() {
 	}
 
 	if err = object.CheckCertEdition(&cert); err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-
-	if err = object.ApplyCertCryptoPolicy(&cert, true, c.GetAcceptLanguage()); err != nil {
 		c.ResponseError(err.Error())
 		return
 	}
@@ -299,10 +288,5 @@ func (c *ApiController) RotateCert() {
 		return
 	}
 
-	err = ee.RotateCert(cert)
-	if err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-	c.ResponseOk(cert.KeyId)
+	c.ResponseError(c.T("auth:Unauthorized operation"))
 }

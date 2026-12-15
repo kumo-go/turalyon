@@ -18,7 +18,6 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
-	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
 )
@@ -167,9 +166,6 @@ func (c *ApiController) UpdateOrganization() {
 	}
 
 	affected, err := object.UpdateOrganization(id, &organization, isGlobalAdmin, c.GetAcceptLanguage())
-	if err == nil && affected {
-		ee.AfterEnterprisePolicyChange(oldOrganization, &organization)
-	}
 	c.Data["json"] = WrapActionResponse(affected, err)
 	c.ServeJSON()
 }

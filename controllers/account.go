@@ -24,7 +24,6 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/captcha"
 	"github.com/casdoor/casdoor/libtly/form"
 	"github.com/casdoor/casdoor/libtly/netutil"
@@ -922,19 +921,13 @@ func (c *ApiController) GetAccount() {
 	}
 	u.AccessToken = accessToken
 
-	delegatedAdmin, err := ee.GetDelegatedAdminInfo(user)
-	if err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-
 	resp := Response{
 		Status: "ok",
 		Sub:    user.Id,
 		Name:   user.Name,
 		Data:   u,
 		Data2:  organization,
-		Data3:  map[string]interface{}{"delegatedAdmin": delegatedAdmin},
+		Data3:  map[string]interface{}{},
 	}
 	c.Data["json"] = resp
 	c.ServeJSON()

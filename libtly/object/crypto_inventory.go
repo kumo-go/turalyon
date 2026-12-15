@@ -308,17 +308,6 @@ func GetCryptoInventory(owner string) (*CryptoInventory, error) {
 		})
 	}
 
-	if CheckCryptoAssetPolicyHook != nil {
-		for _, asset := range res.Assets {
-			if asset.Category != "Signing key" && asset.Category != "Token signing" {
-				continue
-			}
-			var allowed bool
-			res.CryptoPolicy, allowed = CheckCryptoAssetPolicyHook(owner, asset.Algorithm, asset.KeySize)
-			asset.PolicyViolation = !allowed
-		}
-	}
-
 	sort.SliceStable(res.Assets, func(i, j int) bool {
 		return riskOrder[res.Assets[i].Risk] < riskOrder[res.Assets[j].Risk]
 	})

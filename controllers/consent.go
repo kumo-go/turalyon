@@ -19,10 +19,8 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/libtly/util"
 )
 
 // RevokeConsent revokes a consent record
@@ -120,11 +118,6 @@ func (c *ApiController) RevokeConsent() {
 	if application != nil {
 		object.NotifyAgentConnectionRevoked(userObj, application)
 	}
-	err = ee.AddConsentLog(userObj, consent.Application, "revoke", consent.GrantedScopes, nil, util.GetClientIpFromRequest(c.Ctx.Request), c.Ctx.Request.UserAgent())
-	if err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
 	c.ResponseOk(success)
 }
 
@@ -218,14 +211,6 @@ func (c *ApiController) GrantConsent() {
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
-	}
-
-	if record := object.GetConsentRecordOfUser(userObj, application); record != nil {
-		err = ee.AddConsentLog(userObj, application.GetId(), "grant", record.GrantedScopes, record.DeniedScopes, util.GetClientIpFromRequest(c.Ctx.Request), c.Ctx.Request.UserAgent())
-		if err != nil {
-			c.ResponseError(err.Error())
-			return
-		}
 	}
 
 	// Now get the OAuth code

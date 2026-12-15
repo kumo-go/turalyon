@@ -27,7 +27,6 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/controllers"
-	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/mcpself"
 	"github.com/casdoor/casdoor/libtly/netutil"
@@ -761,25 +760,6 @@ func authorizeRequest(ctx *context.Context, subOwner string, subName string, met
 		}
 	}
 
-	// a delegated admin may administer the users, groups and applications in their scope, the controllers check
-	// the objects against the scope
-	scope, err := checkDelegatedAdmin(ctx, subOwner, subName, method, urlPath, objects)
-	if err != nil {
-		return false, "", "", err
-	}
-	if scope != nil && !isAllowed {
-		isAllowed = true
-		objOwner, objName = objects[0].Owner, objects[0].Name
-	}
-
-	// the separation of the system, security and audit admins narrows what an allowed admin may do
-	if isAllowed {
-		err := ee.CheckAdminDuty(subOwner, subName, method, urlPath, objOwner, objName)
-		if dutyErr, ok := err.(*ee.AdminDutyError); ok {
-			return false, "", "", errors.New(translateAdminDutyError(ctx, dutyErr))
-		}
-	}
-
 	return isAllowed, objOwner, objName, nil
 }
 
@@ -928,19 +908,4 @@ func formatExtraInfo(extra map[string]interface{}) string {
 		return ""
 	}
 	return string(b)
-}
-
-// translateAdminDutyError names each message literally, for the i18n generator
-func translateAdminDutyError(ctx *context.Context, err *ee.AdminDutyError) string {
-	switch err.Key {
-	case "The audit admin can only view, not change anything":
-		return T(ctx, "enterprise:The audit admin can only view, not change anything")
-	case "Only the audit admin can view the audit records":
-		return T(ctx, "enterprise:Only the audit admin can view the audit records")
-	case "The security admin can only manage permissions, roles, certs and security settings":
-		return T(ctx, "enterprise:The security admin can only manage permissions, roles, certs and security settings")
-	case "Only the security admin can manage permissions, roles, certs and security settings":
-		return T(ctx, "enterprise:Only the security admin can manage permissions, roles, certs and security settings")
-	}
-	return err.Key
 }

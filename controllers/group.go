@@ -30,11 +30,6 @@ import (
 // @Success 200 {array} object.Group The Response object
 // @router /get-groups [get]
 func (c *ApiController) GetGroups() {
-	if scope := c.getDelegatedScope(); scope != nil {
-		c.getDelegatedGroups(scope)
-		return
-	}
-
 	owner := c.Ctx.Input.Query("owner")
 	limit := c.Ctx.Input.Query("pageSize")
 	page := c.Ctx.Input.Query("p")
@@ -127,11 +122,6 @@ func (c *ApiController) GetGroup() {
 		return
 	}
 
-	if scope := c.getDelegatedScope(); scope != nil && (group == nil || group.Owner != scope.Organization || !scope.HasGroup(group.Name)) {
-		c.ResponseError(c.T("auth:Unauthorized operation"))
-		return
-	}
-
 	if withUsers != "false" {
 		err = object.ExtendGroupWithUsers(group)
 		if err != nil {
@@ -161,22 +151,6 @@ func (c *ApiController) UpdateGroup() {
 		return
 	}
 
-	if scope := c.getDelegatedScope(); scope != nil {
-		oldGroup, err := object.GetGroup(id)
-		if err != nil {
-			c.ResponseError(err.Error())
-			return
-		}
-		if oldGroup == nil {
-			c.ResponseError(c.T("auth:Unauthorized operation"))
-			return
-		}
-		if err = scope.CheckGroupUpdate(oldGroup, &group, c.GetAcceptLanguage()); err != nil {
-			c.ResponseError(err.Error())
-			return
-		}
-	}
-
 	c.Data["json"] = WrapActionResponse(object.UpdateGroup(id, &group, c.IsGlobalAdmin(), c.GetAcceptLanguage()))
 	c.ServeJSON()
 }
@@ -200,13 +174,6 @@ func (c *ApiController) AddGroup() {
 		return
 	}
 
-	if scope := c.getDelegatedScope(); scope != nil {
-		if err = scope.CheckGroupUpdate(nil, &group, c.GetAcceptLanguage()); err != nil {
-			c.ResponseError(err.Error())
-			return
-		}
-	}
-
 	c.Data["json"] = WrapActionResponse(object.AddGroup(&group))
 	c.ServeJSON()
 }
@@ -224,19 +191,6 @@ func (c *ApiController) DeleteGroup() {
 	if err != nil {
 		c.ResponseError(err.Error())
 		return
-	}
-
-	if scope := c.getDelegatedScope(); scope != nil {
-		storedGroup, err := object.GetGroup(stringutil.GetId(group.Owner, group.Name))
-		if err != nil {
-			c.ResponseError(err.Error())
-			return
-		}
-		if storedGroup == nil || storedGroup.Owner != scope.Organization || !scope.HasGroup(storedGroup.Name) || scope.IsRootGroup(storedGroup.Name) {
-			c.ResponseError(c.T("auth:Unauthorized operation"))
-			return
-		}
-		group = object.Group{Owner: storedGroup.Owner, Name: storedGroup.Name}
 	}
 
 	c.Data["json"] = WrapActionResponse(object.DeleteGroup(&group))

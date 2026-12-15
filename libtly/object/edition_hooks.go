@@ -22,208 +22,71 @@ import (
 	dsig "github.com/russellhaering/goxmldsig"
 )
 
-// The commercial and enterprise features in ee/ set these hooks when they are compiled in, the core works without them
-
-var editionTables []interface{}
-
-// RegisterTables adds tables that are created and synced with the core ones
-func RegisterTables(tables ...interface{}) {
-	editionTables = append(editionTables, tables...)
-}
-
-var (
-	EncryptUserFieldsHook            func(user *User)
-	DecryptUserFieldsHook            func(user *User)
-	PopulateHsmContentHook           func(cert *Cert) error
-	GetHsmSecretHook                 func(cert *Cert, purpose string) (string, error)
-	GetJwtSigningKeyHook             func(method jwt.SigningMethod, cert *Cert) (interface{}, error)
-	GetJwtVerifyKeyHook              func(token *jwt.Token, certificate string) (interface{}, error)
-	SignJwtTokenHook                 func(token *jwt.Token, key interface{}) (string, error)
-	NewCertXmlSigningContextHook     func(cert *Cert, certificate string) (*dsig.SigningContext, error)
-	GetPreviousJsonWebKeyHook        func(cert *Cert) *jose.JSONWebKey
-	GetCachedSecurityPolicyHook      func(owner string) *SecurityPolicy
-	GetEnterprisePolicyHook          func(organization *Organization) *EnterprisePolicy
-	CheckPasswordSecurityPolicyHook  func(organization *Organization, password string, username string, lang string) string
-	CheckSmsSecurityPolicyHook       func(organization *Organization, phone string, lang string) error
-	CheckSmsVolumeHook               func(organization *Organization)
-	AddChainedRecordHook             func(record *Record) (int64, error)
-	ConsumePushChallengeHook         func(id string, provider string, receiver string) error
-	CheckProviderEditionHook         func(provider *Provider) error
-	MergePaidIntegrationsHook        func(index *MarketplaceIndex)
-	NewPluginSyncerProviderHook      func(syncer *Syncer) SyncerProvider
-	GetUserByWechatUnionIdHook       func(owner string, unionId string) (*User, error)
-	ClearSecurityPolicyCacheHook     func(owner string)
-	ApplyCertCryptoPolicyHook        func(cert *Cert, isNew bool, lang string) error
-	CheckApplicationCryptoPolicyHook func(application *Application, lang string) error
-	CheckCryptoAssetPolicyHook       func(owner string, alg string, keySize int) (string, bool)
-)
-
-var errEnterpriseFeatures = fmt.Errorf("this needs the enterprise features of Casdoor")
-
-// The xorm processors keep the encrypted personal fields encrypted in the database and in plaintext everywhere else
-
-func (user *User) BeforeInsert() {
-	if EncryptUserFieldsHook != nil {
-		EncryptUserFieldsHook(user)
-	}
-}
-
-func (user *User) AfterInsert() {
-	if DecryptUserFieldsHook != nil {
-		DecryptUserFieldsHook(user)
-	}
-}
-
-func (user *User) BeforeUpdate() {
-	if EncryptUserFieldsHook != nil {
-		EncryptUserFieldsHook(user)
-	}
-}
-
-func (user *User) AfterUpdate() {
-	if DecryptUserFieldsHook != nil {
-		DecryptUserFieldsHook(user)
-	}
-}
-
-func (user *User) AfterLoad() {
-	if DecryptUserFieldsHook != nil {
-		DecryptUserFieldsHook(user)
-	}
-}
-
-func getHsmSecret(cert *Cert, purpose string) (string, error) {
-	if GetHsmSecretHook == nil {
-		return "", errEnterpriseFeatures
-	}
-	return GetHsmSecretHook(cert, purpose)
-}
-
 func getJwtSigningKey(method jwt.SigningMethod, cert *Cert) (interface{}, error) {
-	if GetJwtSigningKeyHook != nil {
-		return GetJwtSigningKeyHook(method, cert)
-	}
 	return ParseJwtSigningKey(method, cert)
 }
 
 func getJwtVerifyKey(token *jwt.Token, certificate string) (interface{}, error) {
-	if GetJwtVerifyKeyHook != nil {
-		return GetJwtVerifyKeyHook(token, certificate)
-	}
 	return ParseJwtVerifyKey(token, certificate)
 }
 
 func signJwtToken(token *jwt.Token, key interface{}) (string, error) {
-	if SignJwtTokenHook != nil {
-		return SignJwtTokenHook(token, key)
-	}
 	return token.SignedString(key)
 }
 
 func newCertXmlSigningContext(cert *Cert, certificate string) (*dsig.SigningContext, error) {
-	if NewCertXmlSigningContextHook != nil {
-		return NewCertXmlSigningContextHook(cert, certificate)
-	}
 	return dsig.NewDefaultSigningContext(&X509Key{PrivateKey: cert.PrivateKey, X509Certificate: certificate}), nil
 }
 
 func getPreviousJsonWebKey(cert *Cert) *jose.JSONWebKey {
-	if GetPreviousJsonWebKeyHook == nil {
-		return nil
-	}
-	return GetPreviousJsonWebKeyHook(cert)
+	return nil
 }
 
-// GetCachedSecurityPolicy is the security policy of an organization, nil without the commercial features
 func GetCachedSecurityPolicy(owner string) *SecurityPolicy {
-	if GetCachedSecurityPolicyHook == nil {
-		return nil
-	}
-	return GetCachedSecurityPolicyHook(owner)
+	return nil
 }
 
-// GetEnterprisePolicy is the enterprise policy of an organization, nil without the enterprise features
 func GetEnterprisePolicy(organization *Organization) *EnterprisePolicy {
-	if GetEnterprisePolicyHook == nil {
-		return nil
-	}
-	return GetEnterprisePolicyHook(organization)
+	return nil
 }
 
 func checkPasswordSecurityPolicy(organization *Organization, password string, username string, lang string) string {
-	if CheckPasswordSecurityPolicyHook == nil {
-		return ""
-	}
-	return CheckPasswordSecurityPolicyHook(organization, password, username, lang)
+	return ""
 }
 
 func checkSmsSecurityPolicy(organization *Organization, phone string, lang string) error {
-	if CheckSmsSecurityPolicyHook == nil {
-		return nil
-	}
-	return CheckSmsSecurityPolicyHook(organization, phone, lang)
+	return nil
 }
 
 func checkSmsVolume(organization *Organization) {
-	if CheckSmsVolumeHook != nil {
-		CheckSmsVolumeHook(organization)
-	}
 }
 
 func addChainedRecord(record *Record) (int64, error) {
-	if AddChainedRecordHook == nil {
-		return addRecord(record)
-	}
-	return AddChainedRecordHook(record)
+	return addRecord(record)
 }
 
 func consumePushChallenge(id string, provider string, receiver string) error {
-	if ConsumePushChallengeHook == nil {
-		return errEnterpriseFeatures
-	}
-	return ConsumePushChallengeHook(id, provider, receiver)
+	return fmt.Errorf("push confirmation is not enabled")
 }
 
 func CheckProviderEdition(provider *Provider) error {
-	if CheckProviderEditionHook == nil {
-		return nil
-	}
-	return CheckProviderEditionHook(provider)
+	return nil
 }
 
 func mergePaidIntegrations(index *MarketplaceIndex) {
-	if MergePaidIntegrationsHook != nil {
-		MergePaidIntegrationsHook(index)
-	}
 }
 
 func GetUserByWechatUnionId(owner string, unionId string) (*User, error) {
-	if GetUserByWechatUnionIdHook == nil {
-		return nil, nil
-	}
-	return GetUserByWechatUnionIdHook(owner, unionId)
+	return nil, nil
 }
 
-// clearSecurityPolicyCache makes a saved security policy apply to the next request instead of after the cache expires
 func clearSecurityPolicyCache(owner string) {
-	if ClearSecurityPolicyCacheHook != nil {
-		ClearSecurityPolicyCacheHook(owner)
-	}
 }
 
-// ApplyCertCryptoPolicy refuses a signing algorithm the crypto policy of the organization doesn't allow, a new cert
-// without a key yet gets the algorithm the policy prefers instead
 func ApplyCertCryptoPolicy(cert *Cert, isNew bool, lang string) error {
-	if ApplyCertCryptoPolicyHook == nil {
-		return nil
-	}
-	return ApplyCertCryptoPolicyHook(cert, isNew, lang)
+	return nil
 }
 
-// CheckApplicationCryptoPolicy refuses a token signing method the crypto policy of the organization doesn't allow
 func CheckApplicationCryptoPolicy(application *Application, lang string) error {
-	if CheckApplicationCryptoPolicyHook == nil {
-		return nil
-	}
-	return CheckApplicationCryptoPolicyHook(application, lang)
+	return nil
 }

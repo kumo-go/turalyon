@@ -24,7 +24,6 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/mcpself"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
@@ -38,7 +37,7 @@ type mcpToolItem struct {
 
 // filterMcpToolItems keeps the tools of a tools/list result that the caller may see. With definitions pinned, a tool
 // whose definition differs from the accepted one is stored for review and left out.
-func filterMcpToolItems(server *object.Server, filter *ee.McpToolFilter, items []*mcpToolItem, clientIp string) []*mcpToolItem {
+func filterMcpToolItems(server *object.Server, items []*mcpToolItem, clientIp string) []*mcpToolItem {
 	accepted := map[string]bool{}
 	if server.PinToolDefinitions {
 		tools := []*mcpsdk.Tool{}
@@ -54,10 +53,16 @@ func filterMcpToolItems(server *object.Server, filter *ee.McpToolFilter, items [
 
 	res := []*mcpToolItem{}
 	for _, item := range items {
-		isAccepted := !server.PinToolDefinitions || accepted[item.tool.Name]
-		if filter.IsVisible(item.tool.Name, isAccepted) {
-			res = append(res, item)
+		if server.PinToolDefinitions && !accepted[item.tool.Name] {
+			continue
 		}
+		if len(server.Tools) > 0 {
+			tool := server.GetTool(item.tool.Name)
+			if tool == nil || !tool.IsAllowed {
+				continue
+			}
+		}
+		res = append(res, item)
 	}
 	return res
 }
@@ -204,7 +209,7 @@ func rewriteSseEvent(event []byte, idJson []byte, fn func([]*mcpToolItem) []*mcp
 
 // getMissingMcpToolScopes lists the scopes of a tool that the caller's access token lacks. Sessions and access keys
 // have no scopes and are not checked.
-func getMissingMcpToolScopes(tool *object.Tool, caller *ee.McpCaller) []string {
+func getMissingMcpToolScopes(tool *object.Tool, caller *mcpCaller) []string {
 	if tool == nil || caller.AuthMethod != "Access token" {
 		return nil
 	}
@@ -243,31 +248,3 @@ func (c *ApiController) denyMcpToolScope(mcpReq *mcpself.McpRequest, call *mcpCa
 	})
 }
 
-// answerMcpVaultProblem tells the agent that the user must connect their account first. A tool call gets a tool result,
-// so that the agent passes the link on to the user, other requests a JSON-RPC error.
-func (c *ApiController) answerMcpVaultProblem(mcpReq *mcpself.McpRequest, call *mcpCall, problem *ee.McpVaultProblem) {
-	text := problem.Message
-	if problem.ConnectUrl != "" && !strings.Contains(text, problem.ConnectUrl) {
-		text += ". The user can connect it at: " + problem.ConnectUrl
-	}
-
-	c.setMcpAuditRecord(call, "Needs connection", text)
-	if call.params.Name != "" && object.IsMcpToolCallRecorded(call.server.Owner) {
-		record := c.newMcpRecord(call)
-		record.Result = "Needs connection"
-		record.Response = text
-		object.AddMcpRecord(record)
-	}
-
-	if mcpReq.Method != "tools/call" {
-		c.McpResponseError(mcpReq.ID, -32001, text, map[string]string{"connectUrl": problem.ConnectUrl, "traceId": call.traceId})
-		return
-	}
-	result := mcpself.McpCallToolResult{
-		Content: []mcpself.TextContent{{Type: "text", Text: text}},
-		IsError: true,
-	}
-	c.Ctx.Output.Header("Content-Type", "application/json")
-	c.Data["json"] = mcpself.BuildMcpResponse(mcpReq.ID, result, nil)
-	c.ServeJSON()
-}

@@ -20,7 +20,6 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/beego/beego/v2/server/web"
-	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/ldap"
 	"github.com/casdoor/casdoor/libtly/authz"
 	"github.com/casdoor/casdoor/libtly/conf"
@@ -95,8 +94,6 @@ func runServer() {
 	object.InitSamlAssertionStore()
 	object.InitExpirePermissions()
 	object.InitUpdateSubscriptionStates()
-	ee.InitSecurityPolicyJobs()
-	ee.InitPrivilegedAccessJobs()
 
 	object.InitSiteMap()
 	if len(object.SiteMap) != 0 {

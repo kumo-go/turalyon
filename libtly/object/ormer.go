@@ -621,13 +621,6 @@ func (a *Ormer) createTable() {
 	if err != nil {
 		panic(err)
 	}
-
-	for _, table := range editionTables {
-		err = a.sync(table)
-		if err != nil {
-			panic(err)
-		}
-	}
 }
 
 // sync creates or updates the tables of the beans, and also widens the varchar or smaller text columns of a MySQL
