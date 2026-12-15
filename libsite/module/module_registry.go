@@ -41,10 +41,12 @@ func NewRegistry() *Registry {
 //   - a nil module
 //   - a module whose Name() is empty
 //   - a duplicate name
-//   - a module that depends on a name not yet registered
 //
-// Dependency names must refer to modules already added to the registry.
-// Callers are responsible for adding dependencies before dependents.
+// Add does not validate dependencies and does not sort. Go init() functions
+// run in unspecified order, so a module may legitimately be added before
+// the modules it depends on. Dependency validation and topological ordering
+// are deferred to SortedModules, which is called once from main after all
+// modules have been registered.
 func (r *Registry) Add(m Module) error {
 	if m == nil {
 		return fmt.Errorf("cannot register nil module")
@@ -59,19 +61,6 @@ func (r *Registry) Add(m Module) error {
 
 	if _, exists := r.modules[name]; exists {
 		return fmt.Errorf("module %q already registered", name)
-	}
-
-	// Every declared dependency must already be present.
-	for _, dep := range m.Dependencies() {
-		if dep == "" {
-			return fmt.Errorf("module %q declares an empty dependency name", name)
-		}
-		if dep == name {
-			return fmt.Errorf("module %q cannot depend on itself", name)
-		}
-		if _, exists := r.modules[dep]; !exists {
-			return fmt.Errorf("module %q depends on %q, which is not registered yet", name, dep)
-		}
 	}
 
 	r.modules[name] = m
@@ -108,14 +97,31 @@ func (r *Registry) Len() int {
 	return len(r.modules)
 }
 
-// Modules returns all registered modules in dependency order: every module
-// appears after all of its dependencies. The returned slice is a copy; the
-// caller may retain or modify it freely.
+// Modules returns all registered modules in unspecified order. Use
+// SortedModules when dependency order matters.
+func (r *Registry) Modules() []Module {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+
+	mods := make([]Module, 0, len(r.modules))
+	for _, m := range r.modules {
+		mods = append(mods, m)
+	}
+	return mods
+}
+
+// SortedModules validates dependencies and returns all registered modules in
+// dependency order: every module appears after all of its dependencies.
+// The returned slice is a copy; the caller may retain or modify it freely.
 //
-// It returns an error when a dependency cycle exists. A cycle should be
-// impossible if Add enforced dependencies-first registration, but Modules
-// recomputes the graph from scratch and still guards against it.
-func (r *Registry) Modules() ([]Module, error) {
+// It returns an error when:
+//   - a module depends on a name that is not registered
+//   - a dependency cycle exists
+//
+// Call it once from main after all modules have been added; it is the point
+// where the dependency graph is checked and ordered. The result is cached
+// until the next Add.
+func (r *Registry) SortedModules() ([]Module, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 
@@ -132,9 +138,10 @@ func (r *Registry) Modules() ([]Module, error) {
 	return r.snapshotLocked(), nil
 }
 
-// Names returns module names in dependency order.
+// Names returns module names in dependency order. It is equivalent to
+// SortedModules followed by extracting Name() from each module.
 func (r *Registry) Names() ([]string, error) {
-	mods, err := r.Modules()
+	mods, err := r.SortedModules()
 	if err != nil {
 		return nil, err
 	}
@@ -158,6 +165,9 @@ func (r *Registry) snapshotLocked() []Module {
 // topologicalOrderLocked computes a Kahn topological order over the
 // registered module graph. Edges point from a module to the modules it
 // depends on; a node is emitted only after all its dependencies.
+//
+// This is where dependency validation happens. Add no longer checks
+// dependencies, so a missing dependency is reported here.
 // Caller must hold r.mu.
 func (r *Registry) topologicalOrderLocked() ([]string, error) {
 	// inDegree[name] = number of unresolved dependencies of name.
@@ -180,10 +190,10 @@ func (r *Registry) topologicalOrderLocked() ([]string, error) {
 		}
 		inDegree[name] = len(unique)
 		for _, d := range unique {
+			if d == name {
+				return nil, fmt.Errorf("module %q depends on itself", name)
+			}
 			if _, ok := r.modules[d]; !ok {
-				// Add should have prevented this. Re-check here so a registry
-				// mutated through Get or future APIs cannot silently produce
-				// an invalid order.
 				return nil, fmt.Errorf("module %q depends on unregistered module %q", name, d)
 			}
 			dependents[d] = append(dependents[d], name)
@@ -200,8 +210,6 @@ func (r *Registry) topologicalOrderLocked() ([]string, error) {
 
 	order := make([]string, 0, len(r.modules))
 	for len(ready) > 0 {
-		// Pop the first ready node. Using a slice as a FIFO keeps the
-		// traversal deterministic enough for a given registration order.
 		name := ready[0]
 		ready = ready[1:]
 		order = append(order, name)
@@ -232,7 +240,9 @@ func (r *Registry) topologicalOrderLocked() ([]string, error) {
 // isolated Registry instances for testing.
 var DefaultRegistry = NewRegistry()
 
-// Register adds a module to DefaultRegistry.
+// Register adds a module to DefaultRegistry without sorting or dependency
+// validation. Call SortedRegisteredModules once from main after all modules
+// have been registered.
 func Register(m Module) error {
 	return DefaultRegistry.Add(m)
 }
@@ -242,7 +252,17 @@ func MustRegister(m Module) {
 	DefaultRegistry.MustAdd(m)
 }
 
-// RegisteredModules returns all modules in DefaultRegistry in dependency order.
+// SortedRegisteredModules returns all modules in DefaultRegistry in
+// dependency order. It is the main-function entry point: call it after all
+// init-time registration is done to validate dependencies and obtain the
+// ordered module list.
+func SortedRegisteredModules() ([]Module, error) {
+	return DefaultRegistry.SortedModules()
+}
+
+// RegisteredModules is kept for compatibility with earlier call sites.
+// It delegates to SortedRegisteredModules, so the returned list is in
+// dependency order.
 func RegisteredModules() ([]Module, error) {
-	return DefaultRegistry.Modules()
+	return DefaultRegistry.SortedModules()
 }

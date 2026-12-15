@@ -73,6 +73,11 @@ func positionMap(names []string) map[string]int {
 	return m
 }
 
+// ============================================================================
+// Add: only nil / empty name / duplicate checks. Dependencies are NOT
+// validated here, because init() registration order is unspecified.
+// ============================================================================
+
 func TestRegistryAddAndGet(t *testing.T) {
 	r := NewRegistry()
 	a := newTestModule("a")
@@ -109,28 +114,43 @@ func TestRegistryAddRejectsInvalid(t *testing.T) {
 	if err := r.Add(newTestModule("a")); err == nil {
 		t.Error("Add(duplicate a) = nil, want error")
 	}
-
-	if err := r.Add(newTestModule("b", "missing")); err == nil {
-		t.Error("Add(b depending on unregistered module) = nil, want error")
-	}
-	if err := r.Add(newTestModule("c", "c")); err == nil {
-		t.Error("Add(c depending on itself) = nil, want error")
-	}
-	if err := r.Add(newTestModule("d", "")); err == nil {
-		t.Error("Add(d with empty dependency name) = nil, want error")
-	}
 }
 
-func TestRegistryModulesTopologicalOrder(t *testing.T) {
+// TestRegistryAddAcceptsUnresolvedDependencies verifies that Add no longer
+// validates dependencies. A module may be added before the modules it
+// depends on, because init() order is unspecified.
+func TestRegistryAddAcceptsUnresolvedDependencies(t *testing.T) {
+	r := NewRegistry()
+	// b depends on a, but a is not registered yet.
+	if err := r.Add(newTestModule("b", "a")); err != nil {
+		t.Fatalf("Add(b depending on unregistered a): %v", err)
+	}
+	if err := r.Add(newTestModule("a")); err != nil {
+		t.Fatalf("Add(a): %v", err)
+	}
+
+	mods, err := r.SortedModules()
+	if err != nil {
+		t.Fatalf("SortedModules(): %v", err)
+	}
+	assertNames(t, namesOf(mods), []string{"a", "b"})
+}
+
+// ============================================================================
+// SortedModules: dependency validation + topological order.
+// ============================================================================
+
+func TestRegistrySortedModulesTopologicalOrder(t *testing.T) {
 	r := NewRegistry()
 	// Chain: a <- b <- c (b depends on a, c depends on b).
-	r.MustAdd(newTestModule("a"))
-	r.MustAdd(newTestModule("b", "a"))
+	// Added out of order to prove Add does not require dependency-first.
 	r.MustAdd(newTestModule("c", "b"))
+	r.MustAdd(newTestModule("b", "a"))
+	r.MustAdd(newTestModule("a"))
 
-	mods, err := r.Modules()
+	mods, err := r.SortedModules()
 	if err != nil {
-		t.Fatalf("Modules(): %v", err)
+		t.Fatalf("SortedModules(): %v", err)
 	}
 	assertNames(t, namesOf(mods), []string{"a", "b", "c"})
 }
@@ -138,14 +158,14 @@ func TestRegistryModulesTopologicalOrder(t *testing.T) {
 func TestRegistryDiamondDependency(t *testing.T) {
 	r := NewRegistry()
 	// Diamond: b and c depend on a; d depends on b and c.
-	r.MustAdd(newTestModule("a"))
+	r.MustAdd(newTestModule("d", "b", "c"))
 	r.MustAdd(newTestModule("b", "a"))
 	r.MustAdd(newTestModule("c", "a"))
-	r.MustAdd(newTestModule("d", "b", "c"))
+	r.MustAdd(newTestModule("a"))
 
-	mods, err := r.Modules()
+	mods, err := r.SortedModules()
 	if err != nil {
-		t.Fatalf("Modules(): %v", err)
+		t.Fatalf("SortedModules(): %v", err)
 	}
 	names := namesOf(mods)
 	if len(names) != 4 {
@@ -170,49 +190,123 @@ func TestRegistryDuplicateDependenciesDeduped(t *testing.T) {
 	// reach inDegree 0 and appear in the order.
 	r.MustAdd(newTestModule("b", "a", "a", "a"))
 
-	mods, err := r.Modules()
+	mods, err := r.SortedModules()
 	if err != nil {
-		t.Fatalf("Modules(): %v", err)
+		t.Fatalf("SortedModules(): %v", err)
 	}
 	assertNames(t, namesOf(mods), []string{"a", "b"})
 }
 
-func TestRegistryDetectsCycle(t *testing.T) {
+func TestRegistrySortedModulesMissingDependency(t *testing.T) {
 	r := NewRegistry()
-	// Bypass Add, which rejects cycles, and build a cycle directly so the
-	// defensive check inside Modules() can be exercised.
-	r.modules["a"] = newTestModule("a", "b")
-	r.modules["b"] = newTestModule("b", "a")
-	r.dirty = true
+	r.MustAdd(newTestModule("b", "missing"))
 
-	if _, err := r.Modules(); err == nil {
-		t.Fatal("Modules() with cycle = nil, want error")
+	if _, err := r.SortedModules(); err == nil {
+		t.Fatal("SortedModules() with missing dependency = nil, want error")
 	}
 }
 
-func TestRegistryOrderCacheInvalidation(t *testing.T) {
+func TestRegistrySortedModulesEmptyDependencyName(t *testing.T) {
+	r := NewRegistry()
+	r.MustAdd(newTestModule("a", ""))
+
+	if _, err := r.SortedModules(); err == nil {
+		t.Fatal("SortedModules() with empty dependency name = nil, want error")
+	}
+}
+
+func TestRegistrySortedModulesSelfDependency(t *testing.T) {
+	r := NewRegistry()
+	r.MustAdd(newTestModule("c", "c"))
+
+	if _, err := r.SortedModules(); err == nil {
+		t.Fatal("SortedModules() with self dependency = nil, want error")
+	}
+}
+
+func TestRegistryDetectsCycle(t *testing.T) {
+	r := NewRegistry()
+	// Add no longer rejects cycles, so register both and let SortedModules
+	// detect the cycle.
+	r.MustAdd(newTestModule("a", "b"))
+	r.MustAdd(newTestModule("b", "a"))
+
+	if _, err := r.SortedModules(); err == nil {
+		t.Fatal("SortedModules() with cycle = nil, want error")
+	}
+}
+
+func TestRegistrySortedModulesCacheInvalidation(t *testing.T) {
 	r := NewRegistry()
 	r.MustAdd(newTestModule("a"))
 
-	first, err := r.Modules()
+	first, err := r.SortedModules()
 	if err != nil {
-		t.Fatalf("first Modules(): %v", err)
+		t.Fatalf("first SortedModules(): %v", err)
 	}
 	assertNames(t, namesOf(first), []string{"a"})
 
 	// Adding a dependent invalidates the cached order.
 	r.MustAdd(newTestModule("b", "a"))
-	second, err := r.Modules()
+	second, err := r.SortedModules()
 	if err != nil {
-		t.Fatalf("second Modules(): %v", err)
+		t.Fatalf("second SortedModules(): %v", err)
 	}
 	assertNames(t, namesOf(second), []string{"a", "b"})
 }
 
-func TestRegistryNames(t *testing.T) {
+// TestRegistrySortedModulesResolvesDependencyAfterLaterAdd verifies that a
+// failed SortedModules (missing dependency) can succeed after the missing
+// module is added, because Add invalidates the cache.
+func TestRegistrySortedModulesResolvesDependencyAfterLaterAdd(t *testing.T) {
+	r := NewRegistry()
+	r.MustAdd(newTestModule("b", "a"))
+
+	if _, err := r.SortedModules(); err == nil {
+		t.Fatal("first SortedModules() with missing dependency = nil, want error")
+	}
+
+	r.MustAdd(newTestModule("a"))
+	mods, err := r.SortedModules()
+	if err != nil {
+		t.Fatalf("second SortedModules(): %v", err)
+	}
+	assertNames(t, namesOf(mods), []string{"a", "b"})
+}
+
+// ============================================================================
+// Modules(): unordered list, no error.
+// ============================================================================
+
+func TestRegistryModulesUnordered(t *testing.T) {
 	r := NewRegistry()
 	r.MustAdd(newTestModule("a"))
 	r.MustAdd(newTestModule("b", "a"))
+	r.MustAdd(newTestModule("c", "b"))
+
+	mods := r.Modules()
+	if len(mods) != 3 {
+		t.Fatalf("Modules() len = %d, want 3", len(mods))
+	}
+	seen := make(map[string]bool, len(mods))
+	for _, m := range mods {
+		seen[m.Name()] = true
+	}
+	for _, name := range []string{"a", "b", "c"} {
+		if !seen[name] {
+			t.Errorf("Modules() missing %q", name)
+		}
+	}
+}
+
+// ============================================================================
+// Names(): dependency-ordered names.
+// ============================================================================
+
+func TestRegistryNames(t *testing.T) {
+	r := NewRegistry()
+	r.MustAdd(newTestModule("b", "a"))
+	r.MustAdd(newTestModule("a"))
 
 	names, err := r.Names()
 	if err != nil {
@@ -220,6 +314,10 @@ func TestRegistryNames(t *testing.T) {
 	}
 	assertNames(t, names, []string{"a", "b"})
 }
+
+// ============================================================================
+// Concurrency.
+// ============================================================================
 
 func TestRegistryConcurrentReads(t *testing.T) {
 	r := NewRegistry()
@@ -232,7 +330,8 @@ func TestRegistryConcurrentReads(t *testing.T) {
 		go func() {
 			defer wg.Done()
 			for j := 0; j < 100; j++ {
-				_, _ = r.Modules()
+				_, _ = r.SortedModules()
+				_ = r.Modules()
 				_ = r.Get("a")
 				_ = r.Has("b")
 				_ = r.Len()
@@ -242,6 +341,10 @@ func TestRegistryConcurrentReads(t *testing.T) {
 	wg.Wait()
 }
 
+// ============================================================================
+// DefaultRegistry package-level helpers.
+// ============================================================================
+
 func TestDefaultRegistryFunctions(t *testing.T) {
 	// DefaultRegistry is a package-level singleton; snapshot and restore so
 	// this test does not pollute others.
@@ -249,19 +352,37 @@ func TestDefaultRegistryFunctions(t *testing.T) {
 	DefaultRegistry = NewRegistry()
 	defer func() { DefaultRegistry = orig }()
 
+	if err := Register(newTestModule("b", "a")); err != nil {
+		t.Fatalf("Register(b): %v", err)
+	}
 	if err := Register(newTestModule("a")); err != nil {
 		t.Fatalf("Register(a): %v", err)
 	}
-	mods, err := RegisteredModules()
+
+	mods, err := SortedRegisteredModules()
+	if err != nil {
+		t.Fatalf("SortedRegisteredModules(): %v", err)
+	}
+	assertNames(t, namesOf(mods), []string{"a", "b"})
+
+	// RegisteredModules is the compatibility alias for SortedRegisteredModules.
+	mods, err = RegisteredModules()
 	if err != nil {
 		t.Fatalf("RegisteredModules(): %v", err)
 	}
-	assertNames(t, namesOf(mods), []string{"a"})
-
-	MustRegister(newTestModule("b", "a"))
-	mods, err = RegisteredModules()
-	if err != nil {
-		t.Fatalf("RegisteredModules() after MustRegister: %v", err)
-	}
 	assertNames(t, namesOf(mods), []string{"a", "b"})
+}
+
+func TestDefaultRegistryMustRegisterPanics(t *testing.T) {
+	orig := DefaultRegistry
+	DefaultRegistry = NewRegistry()
+	defer func() { DefaultRegistry = orig }()
+
+	MustRegister(newTestModule("a"))
+	defer func() {
+		if recover() == nil {
+			t.Error("MustRegister(duplicate) did not panic")
+		}
+	}()
+	MustRegister(newTestModule("a"))
 }
