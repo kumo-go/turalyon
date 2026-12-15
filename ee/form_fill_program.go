@@ -14,7 +14,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/i18n"
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 var (

@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/audit"
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 func init() {

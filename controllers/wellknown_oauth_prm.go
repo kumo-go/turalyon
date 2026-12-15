@@ -17,7 +17,7 @@ package controllers
 import (
 	"net/http"
 
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 // GetOauthProtectedResourceMetadata

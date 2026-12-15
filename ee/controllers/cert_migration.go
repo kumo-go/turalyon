@@ -8,7 +8,7 @@ package controllers
 
 import (
 	"github.com/casdoor/casdoor/ee"
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 // MigrateCert

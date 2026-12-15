@@ -147,7 +147,7 @@ def main():
     for p in zero:
         for e in ext_deps.get(p, ()):
             ext_all[e].add(p)
-    for e in sorted(ext_all, key=lambda x: -len(ext_all[x])):
+    for e in sorted(ext_all, key=lambda x: (-len(ext_all[x]), x)):
         lines.append("  %-55s used by %d zero-dep pkg(s)" % (e, len(ext_all[e])))
     lines.append("")
 

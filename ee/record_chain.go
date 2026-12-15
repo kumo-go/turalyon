@@ -11,8 +11,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/casdoor/casdoor/ee/gm"
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/crypto"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 // The records of an organization with tamper-proof records form a hash chain: each record keeps the SM3 hash of the
@@ -35,7 +35,7 @@ func getRecordHash(record *object.Record, prevHash string) string {
 		// the length prefix keeps the fields apart, whatever they contain
 		sb.WriteString(fmt.Sprintf("%d:%s;", len(field), field))
 	}
-	return gm.Sm3Hex([]byte(sb.String()))
+	return crypto.Sm3Hex([]byte(sb.String()))
 }
 
 func getRecordChainHead(owner string) (string, error) {

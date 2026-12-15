@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/object"
 	"github.com/golang-jwt/jwt/v5"
 )
 

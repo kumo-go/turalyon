@@ -9,7 +9,7 @@ package ee
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 // McpVaultProblem is why the gateway has no vault token for a call, and where the user can fix it

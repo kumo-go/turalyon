@@ -16,7 +16,7 @@ import (
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/libtly/action"
 	"github.com/casdoor/casdoor/libtly/i18n"
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 // runPasswordChecks runs the organization's password check actions, returning the reason of the first that refuses

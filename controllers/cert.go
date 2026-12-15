@@ -19,8 +19,8 @@ import (
 
 	"github.com/beego/beego/v2/core/utils/pagination"
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/object"
 )
 
 // getMaskedCerts hides the private keys of the certs the current user doesn't

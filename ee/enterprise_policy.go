@@ -16,9 +16,9 @@ import (
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/libtly/i18n"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/util"
 )
 
 // GetEnterprisePolicy returns the organization's enterprise policy, or nil when there is none or the license gives

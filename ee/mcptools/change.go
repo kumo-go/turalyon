@@ -13,9 +13,9 @@ import (
 
 	"github.com/beego/beego/v2/server/web/context"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/util"
 	"github.com/xorm-io/core"
 	"github.com/xorm-io/xorm"
 )

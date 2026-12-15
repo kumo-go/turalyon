@@ -13,8 +13,8 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/libtly/edition"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/object"
+	"github.com/casdoor/casdoor/libtly/util"
 	"github.com/go-jose/go-jose/v4"
 	"github.com/xorm-io/core"
 )

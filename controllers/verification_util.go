@@ -17,10 +17,10 @@ package controllers
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/captcha"
+	"github.com/casdoor/casdoor/libtly/captcha"
 	"github.com/casdoor/casdoor/libtly/form"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/object"
+	"github.com/casdoor/casdoor/libtly/util"
 )
 
 // verifyAuthFormCaptcha verifies the captcha with the type of the application's provider, a

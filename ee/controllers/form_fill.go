@@ -10,7 +10,7 @@ import (
 	"encoding/json"
 
 	"github.com/casdoor/casdoor/ee"
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 // getFormFillTarget reads where the client fills the form: the page URL for the browser extension, the program and

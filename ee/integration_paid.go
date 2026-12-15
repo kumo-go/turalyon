@@ -13,7 +13,7 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/libtly/edition"
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 // mergePaidIntegrations adds the paid integrations of the Marketplace server to the index from the CDN. With a

@@ -8,8 +8,8 @@ package ee
 
 import (
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/object"
 )
 
 // isTrustedOrganization lets the providers of an organization that a global admin trusts reach the intranet

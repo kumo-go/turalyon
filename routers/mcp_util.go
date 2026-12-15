@@ -18,9 +18,9 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/server/web/context"
+	"github.com/casdoor/casdoor/libtly/mcpself"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/mcpself"
-	"github.com/casdoor/casdoor/object"
 )
 
 // applicationStub is a lightweight struct for extracting owner/name from application data

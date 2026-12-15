@@ -17,9 +17,9 @@ import (
 	"sync"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/ee/gm"
 	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/crypto"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/emmansun/gmsm/sm3"
 	"github.com/xorm-io/core"
 )
@@ -70,7 +70,7 @@ func encryptField(owner string, field string, value string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	aead, err := gm.NewSm4Gcm(key)
+	aead, err := crypto.NewSm4Gcm(key)
 	if err != nil {
 		return "", err
 	}
@@ -94,7 +94,7 @@ func decryptField(owner string, field string, value string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	aead, err := gm.NewSm4Gcm(key)
+	aead, err := crypto.NewSm4Gcm(key)
 	if err != nil {
 		return "", err
 	}

@@ -19,8 +19,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/scan"
+	"github.com/casdoor/casdoor/libtly/object"
+	"github.com/casdoor/casdoor/libtly/scan"
 )
 
 // SyncIntranetServers

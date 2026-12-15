@@ -20,8 +20,8 @@ import (
 	"io"
 
 	"github.com/beego/beego/v2/server/web/pagination"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/object"
+	"github.com/casdoor/casdoor/libtly/util"
 )
 
 // readDeviceBody reads the body of a request of the device agent and authenticates the device that signed it

@@ -7,7 +7,7 @@
 package ee
 
 import (
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 // McpToolFilter tells which tools of an MCP server a caller may see in tools/list: the allowed tools whose definition

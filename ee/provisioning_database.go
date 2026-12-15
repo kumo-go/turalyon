@@ -10,8 +10,8 @@ import (
 	"fmt"
 	"sync"
 
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/object"
 )
 
 // databaseProvisioningTarget writes the accounts into the user table of a legacy system that has no provisioning API,

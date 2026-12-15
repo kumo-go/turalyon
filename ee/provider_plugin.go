@@ -16,7 +16,7 @@ import (
 	"github.com/casdoor/casdoor/libtly/action"
 	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/libtly/idp"
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 	"golang.org/x/oauth2"
 )
 

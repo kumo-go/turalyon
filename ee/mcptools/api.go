@@ -17,7 +17,7 @@ import (
 	"github.com/beego/beego/v2/server/web"
 	"github.com/beego/beego/v2/server/web/context"
 	"github.com/casdoor/casdoor/controllers"
-	"github.com/casdoor/casdoor/mcpself"
+	"github.com/casdoor/casdoor/libtly/mcpself"
 )
 
 // apiResponse is the response of a REST API of Casdoor

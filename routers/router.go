@@ -27,7 +27,7 @@ import (
 	"github.com/beego/beego/v2/server/web"
 	"github.com/casdoor/casdoor/controllers"
 	eecontrollers "github.com/casdoor/casdoor/ee/controllers"
-	"github.com/casdoor/casdoor/mcpself"
+	"github.com/casdoor/casdoor/libtly/mcpself"
 )
 
 func InitAPI() {

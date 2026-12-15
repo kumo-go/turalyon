@@ -14,7 +14,7 @@
 
 package controllers
 
-import "github.com/casdoor/casdoor/object"
+import "github.com/casdoor/casdoor/libtly/object"
 
 // GetDashboard
 // @Title GetDashboard

@@ -14,7 +14,7 @@
 
 package controllers
 
-import "github.com/casdoor/casdoor/object"
+import "github.com/casdoor/casdoor/libtly/object"
 
 // the APIs that a session still verifying the contact its sign-in requires can use, besides signinPendingApis
 var contactPendingApis = map[string]bool{

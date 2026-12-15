@@ -11,8 +11,8 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/i18n"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/object"
 )
 
 const (

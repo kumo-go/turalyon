@@ -18,8 +18,8 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/server/web/context"
-	"github.com/casdoor/casdoor/ee/tracing"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/tracing"
+	"github.com/casdoor/casdoor/libtly/util"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
 )

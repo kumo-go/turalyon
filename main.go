@@ -20,19 +20,19 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/beego/beego/v2/server/web"
-	"github.com/casdoor/casdoor/authz"
 	"github.com/casdoor/casdoor/ee"
-	"github.com/casdoor/casdoor/ee/tlsserver"
-	"github.com/casdoor/casdoor/ee/tracing"
 	"github.com/casdoor/casdoor/ldap"
+	"github.com/casdoor/casdoor/libtly/authz"
 	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/proxy"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/radius"
+	"github.com/casdoor/casdoor/libtly/radius"
+	"github.com/casdoor/casdoor/libtly/service"
+	"github.com/casdoor/casdoor/libtly/tlsserver"
+	"github.com/casdoor/casdoor/libtly/tracing"
+	"github.com/casdoor/casdoor/libtly/upgrade"
+	"github.com/casdoor/casdoor/libtly/util"
 	"github.com/casdoor/casdoor/routers"
-	"github.com/casdoor/casdoor/service"
-	"github.com/casdoor/casdoor/upgrade"
-	"github.com/casdoor/casdoor/util"
 )
 
 func main() {

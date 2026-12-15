@@ -23,7 +23,7 @@ import (
 
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 	ldap "github.com/kumo-go/ldapserver"
 	"github.com/lor00x/goldap/message"
 )

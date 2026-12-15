@@ -22,8 +22,8 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/edition"
-	"github.com/casdoor/casdoor/upgrade"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/upgrade"
+	"github.com/casdoor/casdoor/libtly/util"
 	"github.com/go-git/go-git/v5"
 )
 

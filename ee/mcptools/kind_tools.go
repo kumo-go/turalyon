@@ -12,7 +12,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/util"
 )
 
 // the kinds that get the generic tools, applications and users have the tools of the server itself

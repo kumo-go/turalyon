@@ -7,9 +7,9 @@
 package ee
 
 import (
-	"github.com/casdoor/casdoor/ee/gm"
+	"github.com/casdoor/casdoor/libtly/crypto"
 	"github.com/casdoor/casdoor/libtly/edition"
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/golang-jwt/jwt/v5"
 )
 
@@ -19,18 +19,18 @@ func getJwtSigningKey(method jwt.SigningMethod, cert *object.Cert) (interface{},
 	if cert.IsHsmKey() {
 		return getCertSigner(cert)
 	}
-	if method == gm.SigningMethodSm2 {
+	if method == crypto.SigningMethodSM2 {
 		if err := edition.Require(edition.Enterprise, edition.FeatureGuomi); err != nil {
 			return nil, err
 		}
-		return gm.ParsePrivateKey(cert.PrivateKey)
+		return crypto.ParsePrivateKey(cert.PrivateKey)
 	}
 	return object.ParseJwtSigningKey(method, cert)
 }
 
 func getJwtVerifyKey(token *jwt.Token, certificate string) (interface{}, error) {
-	if token.Method == gm.SigningMethodSm2 {
-		return gm.ParsePublicKey(certificate)
+	if token.Method == crypto.SigningMethodSM2 {
+		return crypto.ParsePublicKey(certificate)
 	}
 	return object.ParseJwtVerifyKey(token, certificate)
 }

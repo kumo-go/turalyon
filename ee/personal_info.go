@@ -10,9 +10,9 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/util"
 )
 
 // PersonalInfoFields are the fields masked in the console when the organization's policy asks so

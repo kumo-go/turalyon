@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/object"
 )
 
 // requireBrowserUser returns the user signed in with the browser. An application or agent holding the user's token or a

@@ -16,10 +16,10 @@ import (
 
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/edition"
+	"github.com/casdoor/casdoor/libtly/mcpself"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/mcpself"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/util"
 )
 
 // BuiltinServer is the server name that the records and approvals of Casdoor's own MCP server are kept under

@@ -10,9 +10,9 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/libtly/action"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/util"
 )
 
 // PluginSyncerProvider imports users through an action of kind "syncer" installed from the Marketplace, such as the

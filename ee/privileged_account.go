@@ -12,9 +12,9 @@ import (
 	"regexp"
 
 	"github.com/casdoor/casdoor/libtly/i18n"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/util"
 	"github.com/xorm-io/core"
 )
 

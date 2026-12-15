@@ -15,9 +15,9 @@ import (
 
 	"github.com/casdoor/casdoor/controllers"
 	"github.com/casdoor/casdoor/ee"
-	"github.com/casdoor/casdoor/ee/tlsserver"
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libtly/tlsserver"
 )
 
 func getHostname(host string) string {

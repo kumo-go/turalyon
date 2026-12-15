@@ -13,8 +13,8 @@ import (
 	"net/url"
 
 	"github.com/casdoor/casdoor/ee"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/object"
 )
 
 // getPageOrigin is the origin of the sign-in page that called the API, which a wallet, for one, compares with the

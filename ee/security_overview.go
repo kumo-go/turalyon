@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 type SecurityCount struct {

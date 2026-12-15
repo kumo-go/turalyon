@@ -17,7 +17,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 // Hardware OTP tokens (such as those of Feitian and Jianshi) come with their seeds in a PSKC file (RFC 6030) or a

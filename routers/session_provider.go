@@ -29,7 +29,7 @@ import (
 	"github.com/beego/beego/v2/server/web/session"
 	_ "github.com/beego/beego/v2/server/web/session/redis"
 	_ "github.com/beego/beego/v2/server/web/session/redis_cluster"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/util"
 )
 
 const fileSessionGcInterval = time.Hour

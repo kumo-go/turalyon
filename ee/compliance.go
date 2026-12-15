@@ -10,11 +10,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/ee/gm"
 	"github.com/casdoor/casdoor/libtly/cred"
+	"github.com/casdoor/casdoor/libtly/crypto"
+	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/util"
 )
 
 // ComplianceItem is one check of an organization's settings against a requirement of the MLPS 2.0 level 3 (等保 2.0
@@ -277,7 +277,7 @@ func GetComplianceReport(organizationName string, lang string) (*ComplianceRepor
 
 	sm2Applications, otherApplications := []string{}, []string{}
 	for _, application := range applications {
-		if application.TokenSigningMethod == gm.Alg {
+		if application.TokenSigningMethod == crypto.AlgSM2 {
 			sm2Applications = append(sm2Applications, application.Name)
 		} else {
 			otherApplications = append(otherApplications, application.Name)

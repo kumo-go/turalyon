@@ -17,7 +17,7 @@ package controllers
 import (
 	"context"
 
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 // GetMySessions

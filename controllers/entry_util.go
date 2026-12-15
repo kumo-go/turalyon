@@ -21,8 +21,8 @@ import (
 
 	"github.com/beego/beego/v2/server/web/context"
 	"github.com/casdoor/casdoor/libtly/log"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/object"
+	"github.com/casdoor/casdoor/libtly/util"
 )
 
 func responseOtlpError(ctx *context.Context, status int, body []byte, format string, args ...interface{}) {

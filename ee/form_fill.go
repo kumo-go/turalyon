@@ -15,7 +15,7 @@ import (
 
 	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/libtly/i18n"
-	"github.com/casdoor/casdoor/object"
+	"github.com/casdoor/casdoor/libtly/object"
 )
 
 // FormFillSite is an application whose sign-in form the extension fills for the current user, without the passwords

@@ -9,8 +9,8 @@ package ee
 import (
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/libtly/action"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libtly/object"
+	"github.com/casdoor/casdoor/libtly/util"
 )
 
 // MigratePasswordOnSignin moves the password of a user imported without one (from Authing or another system that
