@@ -15,7 +15,7 @@
 package object
 
 import (
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
 // IsCodeSigninAllowedForUser checks the groups that an application limits the sign-in with a verification

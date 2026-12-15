@@ -26,9 +26,9 @@ import (
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/libtly/captcha"
 	"github.com/casdoor/casdoor/libtly/form"
-	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libutil/netutil"
 	"github.com/casdoor/casdoor/libtly/object"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/casdoor/casdoor/libtly/util"
 )
 

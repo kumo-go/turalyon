@@ -31,7 +31,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libtly/util"
 )
 

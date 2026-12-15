@@ -17,7 +17,7 @@ package ip
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libutil/netutil"
 )
 
 func InitIpDb() {

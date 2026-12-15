@@ -18,7 +18,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 	"golang.org/x/time/rate"
 )
 

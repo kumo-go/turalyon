@@ -30,8 +30,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/crypto"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/crypto"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/emmansun/gmsm/sm3"
 	"github.com/golang-jwt/jwt/v5"
 )

@@ -20,7 +20,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/corazawaf/coraza/v3"
 	"github.com/corazawaf/coraza/v3/types"

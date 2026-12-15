@@ -20,7 +20,7 @@ import (
 	"strings"
 
 	"github.com/PaddleHQ/paddle-go-sdk"
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 )
 
 type PaddlePaymentProvider struct {

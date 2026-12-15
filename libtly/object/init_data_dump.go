@@ -15,7 +15,7 @@
 package object
 
 import (
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
 func DumpToFile(filePath string) error {

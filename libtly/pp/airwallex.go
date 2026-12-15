@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 )
 
 type AirwallexPaymentProvider struct {

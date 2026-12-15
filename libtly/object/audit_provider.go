@@ -21,7 +21,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/audit"
+	"github.com/casdoor/casdoor/libutil/audit"
 	"github.com/casdoor/casdoor/libtly/edition"
 )
 

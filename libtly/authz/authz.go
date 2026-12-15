@@ -18,9 +18,9 @@ import (
 	"strings"
 
 	"github.com/casbin/casbin/v2"
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libtly/object"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	stringadapter "github.com/qiangmzsx/string-adapter/v2"
 )
 

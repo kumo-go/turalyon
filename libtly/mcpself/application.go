@@ -17,9 +17,9 @@ package mcpself
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libtly/object"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
 // handleGetApplicationsTool handles the get_applications MCP tool

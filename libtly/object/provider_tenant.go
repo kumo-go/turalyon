@@ -19,7 +19,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/email"
-	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libutil/netutil"
 	"github.com/casdoor/casdoor/libtly/notification"
 	notify "github.com/kumo-go/notify"
 )

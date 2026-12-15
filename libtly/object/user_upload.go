@@ -21,9 +21,9 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/i18n"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/casdoor/casdoor/libtly/util"
-	"github.com/casdoor/casdoor/libtly/xlsx"
+	"github.com/casdoor/casdoor/libutil/xlsx"
 )
 
 func getUserMap(owner string) (map[string]*User, error) {

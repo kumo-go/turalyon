@@ -22,11 +22,11 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/casdoor/casdoor/libtly/cred"
+	"github.com/casdoor/casdoor/libutil/cred"
 	"github.com/casdoor/casdoor/libtly/form"
 	"github.com/casdoor/casdoor/libtly/i18n"
-	"github.com/casdoor/casdoor/libtly/netutil"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/netutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/casdoor/casdoor/libtly/util"
 	goldap "github.com/go-ldap/ldap/v3"
 )

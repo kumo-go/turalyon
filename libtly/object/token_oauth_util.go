@@ -27,7 +27,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/i18n"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/casdoor/casdoor/libtly/util"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/xorm-io/core"

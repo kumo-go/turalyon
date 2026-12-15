@@ -25,7 +25,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/nyaruka/phonenumbers"
 	"golang.org/x/oauth2"
 	"google.golang.org/api/idtoken"

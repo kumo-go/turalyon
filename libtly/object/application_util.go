@@ -22,9 +22,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libtly/i18n"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
 func getProviderMap(owner string) (m map[string]*Provider, err error) {

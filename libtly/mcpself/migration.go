@@ -21,7 +21,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/object"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
 // how long a tool waits for a migration run before it tells the agent to look again with get_migration

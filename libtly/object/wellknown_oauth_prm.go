@@ -19,7 +19,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
 // OauthProtectedResourceMetadata represents RFC 9728 OAuth 2.0 Protected Resource Metadata

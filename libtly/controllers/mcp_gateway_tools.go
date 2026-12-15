@@ -26,7 +26,7 @@ import (
 
 	"github.com/casdoor/casdoor/libtly/mcpself"
 	"github.com/casdoor/casdoor/libtly/object"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 )
 

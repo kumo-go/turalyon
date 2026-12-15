@@ -21,7 +21,7 @@ import (
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/beego/beego/v2/server/web"
 	"github.com/casdoor/casdoor/libtly/authz"
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libtly/ldap"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/proxy"

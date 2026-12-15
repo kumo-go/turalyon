@@ -20,7 +20,7 @@ import (
 	"fmt"
 
 	"github.com/casdoor/casdoor/libtly/object"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
 // RevokeConsent revokes a consent record

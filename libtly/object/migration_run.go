@@ -23,8 +23,8 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/libtly/action"
-	"github.com/casdoor/casdoor/libtly/cred"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/cred"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/casdoor/casdoor/libtly/util"
 	"github.com/xorm-io/core"
 )

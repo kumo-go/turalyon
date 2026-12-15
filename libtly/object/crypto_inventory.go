@@ -24,7 +24,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/crypto"
+	"github.com/casdoor/casdoor/libutil/crypto"
 	"github.com/casdoor/casdoor/libtly/util"
 )
 

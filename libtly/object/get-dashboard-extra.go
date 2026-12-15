@@ -18,7 +18,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 )
 
 // ProviderTypeCount holds a provider type label and its count.

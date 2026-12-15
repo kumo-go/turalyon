@@ -20,7 +20,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/authenticator"
+	"github.com/casdoor/casdoor/libutil/authenticator"
 	"layeh.com/radius"
 	"layeh.com/radius/rfc2865"
 )

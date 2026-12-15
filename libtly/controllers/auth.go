@@ -29,15 +29,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libtly/edition"
 	"github.com/casdoor/casdoor/libtly/form"
 	"github.com/casdoor/casdoor/libtly/i18n"
 	"github.com/casdoor/casdoor/libtly/idp"
-	"github.com/casdoor/casdoor/libtly/netutil"
+	"github.com/casdoor/casdoor/libutil/netutil"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/proxy"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/casdoor/casdoor/libtly/util"
 	"golang.org/x/oauth2"
 )

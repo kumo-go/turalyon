@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	"github.com/casbin/casbin/v2/errors"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 
 	"github.com/casbin/casbin/v2"
 )

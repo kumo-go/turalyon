@@ -19,9 +19,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libtly/object"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/casdoor/casdoor/libtly/util"
 	"github.com/elimity-com/scim"
 	"github.com/elimity-com/scim/errors"

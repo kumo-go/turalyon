@@ -21,7 +21,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/util"
-	"github.com/casdoor/casdoor/libtly/xlsx"
+	"github.com/casdoor/casdoor/libutil/xlsx"
 )
 
 // ApplicationUploadResult tells what an import of applications did, row by row for the failed ones

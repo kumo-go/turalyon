@@ -19,7 +19,7 @@ import (
 	"sync"
 
 	"github.com/casdoor/casdoor/libtly/edition"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/casdoor/casdoor/libtly/upgrade"
 	"github.com/casdoor/casdoor/libtly/util"
 	"github.com/xorm-io/core"

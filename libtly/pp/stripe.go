@@ -19,7 +19,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/stripe/stripe-go/v74"
 	stripeCheckout "github.com/stripe/stripe-go/v74/checkout/session"
 	stripeIntent "github.com/stripe/stripe-go/v74/paymentintent"

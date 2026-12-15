@@ -21,7 +21,7 @@ import (
 	"log"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/conf"
+	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libtly/object"
 	ldap "github.com/kumo-go/ldapserver"
 	"github.com/lor00x/goldap/message"

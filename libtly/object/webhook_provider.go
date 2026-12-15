@@ -20,7 +20,7 @@ import (
 	"html"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
 const webhookReceiverUser = "$user"

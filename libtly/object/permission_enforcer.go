@@ -22,8 +22,8 @@ import (
 	"github.com/casbin/casbin/v2/config"
 	"github.com/casbin/casbin/v2/log"
 	"github.com/casbin/casbin/v2/model"
-	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libsite/conf"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	xormadapter "github.com/kumo-go/xorm-adapter"
 )
 

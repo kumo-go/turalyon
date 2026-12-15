@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/xlsx"
+	"github.com/casdoor/casdoor/libutil/xlsx"
 )
 
 func getRoleMap(roles []*Role) (map[string]*Role, error) {

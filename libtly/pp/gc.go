@@ -25,7 +25,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
 type GcPaymentProvider struct {

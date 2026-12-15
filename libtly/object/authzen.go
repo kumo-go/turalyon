@@ -21,7 +21,7 @@ import (
 	"strings"
 
 	"github.com/casbin/casbin/v2"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
 // The OpenID AuthZEN Authorization API 1.0: a policy enforcement point (an API, an MCP server, a RAG retriever) asks

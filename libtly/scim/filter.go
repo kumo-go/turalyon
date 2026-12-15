@@ -19,7 +19,7 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libtly/object"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/elimity-com/scim/errors"
 	"github.com/scim2/filter-parser/v2"
 	"github.com/xorm-io/builder"

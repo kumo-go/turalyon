@@ -20,9 +20,9 @@ import (
 	"testing"
 
 	"github.com/beego/beego/v2/server/web"
-	"github.com/casdoor/casdoor/libtly/certificate"
+	"github.com/casdoor/casdoor/libutil/certificate"
 	"github.com/casdoor/casdoor/libtly/proxy"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/stretchr/testify/assert"
 )
 

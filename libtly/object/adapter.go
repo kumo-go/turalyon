@@ -19,9 +19,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libtly/conf"
-	"github.com/casdoor/casdoor/libtly/netutil"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libsite/conf"
+	"github.com/casdoor/casdoor/libutil/netutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	xormadapter "github.com/kumo-go/xorm-adapter"
 	"github.com/xorm-io/core"
 	"github.com/xorm-io/xorm"

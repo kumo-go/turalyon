@@ -22,7 +22,7 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/libtly/notification"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/casdoor/casdoor/libtly/util"
 	notify "github.com/kumo-go/notify"
 )

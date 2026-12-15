@@ -18,10 +18,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/casdoor/casdoor/libtly/certificate"
-	"github.com/casdoor/casdoor/libtly/crypto"
+	"github.com/casdoor/casdoor/libutil/certificate"
+	"github.com/casdoor/casdoor/libutil/crypto"
 	"github.com/casdoor/casdoor/libtly/i18n"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/casdoor/casdoor/libtly/util"
 	"github.com/xorm-io/core"
 	"golang.org/x/net/publicsuffix"

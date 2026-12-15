@@ -17,9 +17,9 @@ package object
 import (
 	"encoding/json"
 
-	"github.com/casdoor/casdoor/libtly/crypto"
+	"github.com/casdoor/casdoor/libutil/crypto"
 	"github.com/casdoor/casdoor/libtly/edition"
-	"github.com/casdoor/casdoor/libtly/stringutil"
+	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
 // The settings of paid features are refused when saved without a license, so that they are never kept
