@@ -18,7 +18,7 @@ import (
 	"encoding/json"
 )
 
-// Cert has the same definition as https://github.com/casdoor/casdoor/blob/master/object/cert.go#L24
+// Cert has the same definition as https://github.com/kumo-go/turalyon/blob/master/object/cert.go#L24
 type Cert struct {
 	Owner       string `xorm:"varchar(100) notnull pk" json:"owner"`
 	Name        string `xorm:"varchar(100) notnull pk" json:"name"`

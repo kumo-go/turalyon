@@ -15,8 +15,8 @@
 package storage
 
 import (
-	"github.com/casdoor/casdoor/oss"
-	"github.com/casdoor/casdoor/oss/googlecloud"
+	"github.com/kumo-go/turalyon/oss"
+	"github.com/kumo-go/turalyon/oss/googlecloud"
 )
 
 func NewGoogleCloudStorageProvider(clientSecret string, bucket string, endpoint string) oss.StorageInterface {

@@ -83,7 +83,7 @@ type Userinfo struct {
 	Permissions   []string `json:"permissions,omitempty"`
 }
 
-// User has the same definition as https://github.com/casdoor/casdoor/blob/master/object/user.go#L24
+// User has the same definition as https://github.com/kumo-go/turalyon/blob/master/object/user.go#L24
 type User struct {
 	Owner       string `xorm:"varchar(100) notnull pk" json:"owner"`
 	Name        string `xorm:"varchar(255) notnull pk" json:"name"`

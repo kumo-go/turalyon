@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // VerificationCodeGrantType lets a native app sign a user in with the code sent to the

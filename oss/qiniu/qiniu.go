@@ -30,7 +30,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/oss"
+	"github.com/kumo-go/turalyon/oss"
 	"github.com/qiniu/go-sdk/v7/auth/qbox"
 	"github.com/qiniu/go-sdk/v7/storage"
 )

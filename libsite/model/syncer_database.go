@@ -21,10 +21,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/go-sql-driver/mysql"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libutil/netutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -229,7 +229,7 @@ func (p *DatabaseSyncerProvider) GetOriginalUsers() ([]*OriginalUser, error) {
 	}
 
 	// Memory leak problem handling
-	// https://github.com/casdoor/casdoor/issues/1256
+	// https://github.com/kumo-go/turalyon/issues/1256
 	users := p.Syncer.getOriginalUsersFromMap(results)
 	// Clear map contents to help garbage collection
 	for i := range results {

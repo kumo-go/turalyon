@@ -20,7 +20,7 @@ import (
 	"net"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/i18n"
+	"github.com/kumo-go/turalyon/libsite/i18n"
 )
 
 func CheckEntryIp(clientIp string, user *User, application *Application, organization *Organization, lang string) error {

@@ -19,9 +19,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/action"
-	"github.com/casdoor/casdoor/libsite/conf"
 	sender "github.com/kumo-go/go-sms-sender"
+	"github.com/kumo-go/turalyon/libsite/action"
+	"github.com/kumo-go/turalyon/libsite/conf"
 )
 
 func getSmsClient(provider *Provider) (sender.SmsClient, error) {

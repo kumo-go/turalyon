@@ -28,7 +28,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/oss"
+	"github.com/kumo-go/turalyon/oss"
 )
 
 var _ oss.StorageInterface = (*Client)(nil)

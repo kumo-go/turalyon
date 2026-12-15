@@ -20,8 +20,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libutil/xlsx"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/xlsx"
 )
 
 // ApplicationUploadResult tells what an import of applications did, row by row for the failed ones

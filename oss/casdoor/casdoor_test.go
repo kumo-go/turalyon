@@ -3,8 +3,8 @@ package casdoor_test
 import (
 	"testing"
 
-	"github.com/casdoor/casdoor/oss/casdoor"
-	"github.com/casdoor/casdoor/oss/tests"
+	"github.com/kumo-go/turalyon/oss/casdoor"
+	"github.com/kumo-go/turalyon/oss/tests"
 )
 
 var client *casdoor.Client

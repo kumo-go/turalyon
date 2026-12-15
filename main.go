@@ -20,16 +20,16 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/beego/beego/v2/server/web"
-	"github.com/casdoor/casdoor/libsite/authz"
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/ldap"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libsite/proxy"
-	"github.com/casdoor/casdoor/libsite/radius"
-	"github.com/casdoor/casdoor/libsite/routers"
-	"github.com/casdoor/casdoor/libsite/service"
-	"github.com/casdoor/casdoor/libsite/upgrade"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/authz"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/ldap"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/proxy"
+	"github.com/kumo-go/turalyon/libsite/radius"
+	"github.com/kumo-go/turalyon/libsite/routers"
+	"github.com/kumo-go/turalyon/libsite/service"
+	"github.com/kumo-go/turalyon/libsite/upgrade"
+	"github.com/kumo-go/turalyon/libsite/util"
 )
 
 func main() {

@@ -33,7 +33,7 @@ import (
 	"time"
 
 	"github.com/Azure/azure-storage-blob-go/azblob"
-	"github.com/casdoor/casdoor/oss"
+	"github.com/kumo-go/turalyon/oss"
 )
 
 // Client azure blob storage

@@ -26,8 +26,8 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/edition"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/edition"
 )
 
 // the steps after the check before installing at which Casdoor reads the meta of the version again

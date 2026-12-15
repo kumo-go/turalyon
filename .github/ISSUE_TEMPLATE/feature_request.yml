@@ -7,7 +7,7 @@ body:
       value: |
         **Please write in English**, so that every maintainer and user can follow the issue.
 
-        Search the [existing issues](https://github.com/casdoor/casdoor/issues) and the [documentation](https://casdoor.ai/docs) first, the feature may already exist or be planned.
+        Search the [existing issues](https://github.com/kumo-go/turalyon/issues) and the [documentation](https://casdoor.ai/docs) first, the feature may already exist or be planned.
   - type: textarea
     id: problem
     attributes:

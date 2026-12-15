@@ -18,13 +18,13 @@ import (
 	"crypto/tls"
 	"fmt"
 	"hash/fnv"
-	"strconv"
 	"log"
+	"strconv"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/model"
 	ldap "github.com/kumo-go/ldapserver"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/model"
 	"github.com/lor00x/goldap/message"
 )
 

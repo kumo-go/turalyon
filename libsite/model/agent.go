@@ -19,8 +19,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/core"
 )
 

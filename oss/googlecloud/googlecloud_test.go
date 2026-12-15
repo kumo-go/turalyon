@@ -20,7 +20,7 @@ import (
 	"io/ioutil"
 	"testing"
 
-	"github.com/casdoor/casdoor/oss/googlecloud"
+	"github.com/kumo-go/turalyon/oss/googlecloud"
 )
 
 func getClient() *googlecloud.Client {

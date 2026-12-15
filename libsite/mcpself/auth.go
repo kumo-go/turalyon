@@ -20,9 +20,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // SessionData represents session metadata

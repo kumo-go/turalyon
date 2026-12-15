@@ -19,9 +19,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // Identity Assertion JWT Authorization Grant (ID-JAG), as used by MCP Enterprise-Managed Authorization.

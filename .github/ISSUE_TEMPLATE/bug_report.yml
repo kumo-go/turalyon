@@ -7,7 +7,7 @@ body:
       value: |
         **Please write in English**, so that every maintainer and user can follow the issue.
 
-        Do not report security vulnerabilities here, see the [security policy](https://github.com/casdoor/casdoor/security/policy) instead. For usage questions, read the [documentation](https://casdoor.ai/docs) or ask on [Discord](https://discord.gg/5rPsrAzK7S).
+        Do not report security vulnerabilities here, see the [security policy](https://github.com/kumo-go/turalyon/security/policy) instead. For usage questions, read the [documentation](https://casdoor.ai/docs) or ask on [Discord](https://discord.gg/5rPsrAzK7S).
   - type: input
     id: version
     attributes:

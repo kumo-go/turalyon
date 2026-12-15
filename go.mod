@@ -1,4 +1,4 @@
-module github.com/casdoor/casdoor
+module github.com/kumo-go/turalyon
 
 go 1.27.2
 

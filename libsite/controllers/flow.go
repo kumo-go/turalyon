@@ -19,9 +19,9 @@ import (
 	"fmt"
 
 	"github.com/beego/beego/v2/server/web/pagination"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // requireOrganizationAdmin checks that the current user administers the organization in the query parameter "owner",

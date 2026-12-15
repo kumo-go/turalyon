@@ -24,7 +24,7 @@ import (
 	"github.com/fsnotify/fsnotify"
 	"github.com/spf13/viper"
 
-	"github.com/casdoor/casdoor/libsite/module"
+	"github.com/kumo-go/turalyon/libsite/module"
 )
 
 var (
@@ -171,20 +171,20 @@ type SystemConfig struct {
 	AcmePrivateKey     string `mapstructure:"acme_private_key" json:"acme_private_key"`
 
 	// Marketplace, license and edition.
-	MarketplaceUrl       string `mapstructure:"marketplace_url" json:"marketplace_url"`
-	MarketplaceServerUrl string `mapstructure:"marketplace_server_url" json:"marketplace_server_url"`
-	LicenseServer        string `mapstructure:"license_server" json:"license_server"`
-	License              string `mapstructure:"license" json:"license"`
-	ReleaseDownloadUrl   string `mapstructure:"release_download_url" json:"release_download_url"`
-	DisableVersionCheck  bool   `mapstructure:"disable_version_check" json:"disable_version_check"`
-	DisableUpgrade       bool   `mapstructure:"disable_upgrade" json:"disable_upgrade"`
-	AllowVendorUpgrade   bool   `mapstructure:"allow_vendor_upgrade" json:"allow_vendor_upgrade"`
-	ThemeShowcase        bool   `mapstructure:"theme_showcase" json:"theme_showcase"`
-	EditionDemoUrls      string `mapstructure:"edition_demo_urls" json:"edition_demo_urls"`
-	UntrustedContentTaintMinutes int64 `mapstructure:"untrusted_content_taint_minutes" json:"untrusted_content_taint_minutes"`
-	McpGatewayAllowIntranet      bool  `mapstructure:"mcp_gateway_allow_intranet" json:"mcp_gateway_allow_intranet"`
-	SsfAllowIntranet             bool  `mapstructure:"ssf_allow_intranet" json:"ssf_allow_intranet"`
-	EnableErrorMask2             bool  `mapstructure:"enable_error_mask2" json:"enable_error_mask2"`
+	MarketplaceUrl               string `mapstructure:"marketplace_url" json:"marketplace_url"`
+	MarketplaceServerUrl         string `mapstructure:"marketplace_server_url" json:"marketplace_server_url"`
+	LicenseServer                string `mapstructure:"license_server" json:"license_server"`
+	License                      string `mapstructure:"license" json:"license"`
+	ReleaseDownloadUrl           string `mapstructure:"release_download_url" json:"release_download_url"`
+	DisableVersionCheck          bool   `mapstructure:"disable_version_check" json:"disable_version_check"`
+	DisableUpgrade               bool   `mapstructure:"disable_upgrade" json:"disable_upgrade"`
+	AllowVendorUpgrade           bool   `mapstructure:"allow_vendor_upgrade" json:"allow_vendor_upgrade"`
+	ThemeShowcase                bool   `mapstructure:"theme_showcase" json:"theme_showcase"`
+	EditionDemoUrls              string `mapstructure:"edition_demo_urls" json:"edition_demo_urls"`
+	UntrustedContentTaintMinutes int64  `mapstructure:"untrusted_content_taint_minutes" json:"untrusted_content_taint_minutes"`
+	McpGatewayAllowIntranet      bool   `mapstructure:"mcp_gateway_allow_intranet" json:"mcp_gateway_allow_intranet"`
+	SsfAllowIntranet             bool   `mapstructure:"ssf_allow_intranet" json:"ssf_allow_intranet"`
+	EnableErrorMask2             bool   `mapstructure:"enable_error_mask2" json:"enable_error_mask2"`
 	GatewayHTTPPort              int    `mapstructure:"gateway_http_port" json:"gateway_http_port"`
 	GatewayHTTPSPort             int    `mapstructure:"gateway_https_port" json:"gateway_https_port"`
 
@@ -335,78 +335,78 @@ func applyConfigLocked() error {
 // not change. Generated from the mapstructure tags of SystemConfig plus the
 // beego-owned keys below.
 var envKeyMap = map[string]string{
-	"appName":                  "app_name",
-	"appname":                  "app_name",
-	"httpport":                 "http_port",
-	"httpPort":                 "http_port",
-	"copyrequestbody":          "copy_request_body",
-	"copyRequestBody":          "copy_request_body",
-	"driverName":               "driver_name",
-	"tableNamePrefix":          "table_name_prefix",
-	"showSql":                  "show_sql",
-	"redisEndpoint":            "redis_endpoint",
-	"defaultStorageProvider":   "default_storage_provider",
-	"isCloudIntranet":          "is_cloud_intranet",
-	"authState":                "auth_state",
-	"socks5Proxy":              "socks5_proxy",
-	"verificationCodeTimeout":  "verification_code_timeout",
-	"initScore":                "init_score",
-	"logPostOnly":              "log_post_only",
-	"isUsernameLowered":        "is_username_lowered",
-	"origin":                   "origin",
-	"originFrontend":           "origin_frontend",
-	"staticBaseUrl":            "static_base_url",
-	"isDemoMode":               "is_demo_mode",
-	"batchSize":                "batch_size",
-	"showGithubCorner":         "show_github_corner",
-	"forceLanguage":            "force_language",
-	"defaultLanguage":          "default_language",
-	"defaultApplication":       "default_application",
-	"maxItemsForFlatMenu":      "max_items_for_flat_menu",
-	"enableErrorMask":          "enable_error_mask",
-	"enableErrorMask2":         "enable_error_mask2",
-	"enableGzip":               "enable_gzip",
-	"inactiveTimeoutMinutes":   "inactive_timeout_minutes",
-	"ldapServerPort":           "ldap_server_port",
-	"ldapsCertId":              "ldaps_cert_id",
-	"ldapsServerPort":          "ldaps_server_port",
-	"radiusServerPort":         "radius_server_port",
-	"radiusDefaultOrganization": "radius_default_organization",
-	"radiusSecret":             "radius_secret",
-	"initDataNewOnly":          "init_data_new_only",
-	"initDataFile":             "init_data_file",
-	"initDataMerge":            "init_data_merge",
-	"initDataWatchInterval":    "init_data_watch_interval_minutes",
-	"initAdminPassword":        "init_admin_password",
-	"frontendBaseDir":          "frontend_base_dir",
-	"frontendCdnUrl":           "frontend_cdn_url",
-	"basePath":                 "base_path",
-	"ipDbFile":                 "ip_db_file",
-	"trustedProxies":           "trusted_proxies",
-	"webAuthnRpId":             "webauthn_rp_id",
-	"webAuthnRpOrigins":        "webauthn_rp_origins",
-	"formCssAllowedUrls":       "form_css_allowed_urls",
-	"marketplaceUrl":           "marketplace_url",
-	"marketplaceServerUrl":     "marketplace_server_url",
-	"license":                  "license",
-	"licenseServer":            "license_server",
-	"releaseDownloadUrl":       "release_download_url",
-	"disableVersionCheck":      "disable_version_check",
-	"disableUpgrade":           "disable_upgrade",
-	"allowVendorUpgrade":       "allow_vendor_upgrade",
-	"gatewayHttpPort":          "gateway_http_port",
-	"gatewayHttpsPort":         "gateway_https_port",
-	"themeShowcase":            "theme_showcase",
-	"editionDemoUrls":          "edition_demo_urls",
-	"acmeEmail":                "acme_email",
-	"acmePrivateKey":           "acme_private_key",
+	"appName":                      "app_name",
+	"appname":                      "app_name",
+	"httpport":                     "http_port",
+	"httpPort":                     "http_port",
+	"copyrequestbody":              "copy_request_body",
+	"copyRequestBody":              "copy_request_body",
+	"driverName":                   "driver_name",
+	"tableNamePrefix":              "table_name_prefix",
+	"showSql":                      "show_sql",
+	"redisEndpoint":                "redis_endpoint",
+	"defaultStorageProvider":       "default_storage_provider",
+	"isCloudIntranet":              "is_cloud_intranet",
+	"authState":                    "auth_state",
+	"socks5Proxy":                  "socks5_proxy",
+	"verificationCodeTimeout":      "verification_code_timeout",
+	"initScore":                    "init_score",
+	"logPostOnly":                  "log_post_only",
+	"isUsernameLowered":            "is_username_lowered",
+	"origin":                       "origin",
+	"originFrontend":               "origin_frontend",
+	"staticBaseUrl":                "static_base_url",
+	"isDemoMode":                   "is_demo_mode",
+	"batchSize":                    "batch_size",
+	"showGithubCorner":             "show_github_corner",
+	"forceLanguage":                "force_language",
+	"defaultLanguage":              "default_language",
+	"defaultApplication":           "default_application",
+	"maxItemsForFlatMenu":          "max_items_for_flat_menu",
+	"enableErrorMask":              "enable_error_mask",
+	"enableErrorMask2":             "enable_error_mask2",
+	"enableGzip":                   "enable_gzip",
+	"inactiveTimeoutMinutes":       "inactive_timeout_minutes",
+	"ldapServerPort":               "ldap_server_port",
+	"ldapsCertId":                  "ldaps_cert_id",
+	"ldapsServerPort":              "ldaps_server_port",
+	"radiusServerPort":             "radius_server_port",
+	"radiusDefaultOrganization":    "radius_default_organization",
+	"radiusSecret":                 "radius_secret",
+	"initDataNewOnly":              "init_data_new_only",
+	"initDataFile":                 "init_data_file",
+	"initDataMerge":                "init_data_merge",
+	"initDataWatchInterval":        "init_data_watch_interval_minutes",
+	"initAdminPassword":            "init_admin_password",
+	"frontendBaseDir":              "frontend_base_dir",
+	"frontendCdnUrl":               "frontend_cdn_url",
+	"basePath":                     "base_path",
+	"ipDbFile":                     "ip_db_file",
+	"trustedProxies":               "trusted_proxies",
+	"webAuthnRpId":                 "webauthn_rp_id",
+	"webAuthnRpOrigins":            "webauthn_rp_origins",
+	"formCssAllowedUrls":           "form_css_allowed_urls",
+	"marketplaceUrl":               "marketplace_url",
+	"marketplaceServerUrl":         "marketplace_server_url",
+	"license":                      "license",
+	"licenseServer":                "license_server",
+	"releaseDownloadUrl":           "release_download_url",
+	"disableVersionCheck":          "disable_version_check",
+	"disableUpgrade":               "disable_upgrade",
+	"allowVendorUpgrade":           "allow_vendor_upgrade",
+	"gatewayHttpPort":              "gateway_http_port",
+	"gatewayHttpsPort":             "gateway_https_port",
+	"themeShowcase":                "theme_showcase",
+	"editionDemoUrls":              "edition_demo_urls",
+	"acmeEmail":                    "acme_email",
+	"acmePrivateKey":               "acme_private_key",
 	"untrustedContentTaintMinutes": "untrusted_content_taint_minutes",
-	"sessionCookieLifeTime":    "session_cookie_life_time",
-	"dataSourceName":           "data_source_name",
-	"dbName":                   "db_name",
-	"dataSourceNameDocker":     "data_source_name_docker",
-	"logConfig":                "log_config",
-	"quota":                    "quota",
+	"sessionCookieLifeTime":        "session_cookie_life_time",
+	"dataSourceName":               "data_source_name",
+	"dbName":                       "db_name",
+	"dataSourceNameDocker":         "data_source_name_docker",
+	"logConfig":                    "log_config",
+	"quota":                        "quota",
 }
 
 // overlayEnvLocked copies legacy camelCase environment variables into the

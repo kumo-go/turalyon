@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // requireBrowserUser returns the user signed in with the browser. An application or agent holding the user's token or a

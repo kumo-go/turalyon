@@ -21,10 +21,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/tlysdk"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/turalyon/tlysdk"
 )
 
 func getSigninUrl(casdoorClient *tlysdk.Client, callbackUrl string, originalPath string) string {

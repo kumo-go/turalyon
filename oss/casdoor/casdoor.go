@@ -24,8 +24,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/oss"
-	"github.com/casdoor/casdoor/tlysdk"
+	"github.com/kumo-go/turalyon/oss"
+	"github.com/kumo-go/turalyon/tlysdk"
 )
 
 type Client struct {

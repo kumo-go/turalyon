@@ -24,7 +24,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/casdoor/casdoor/oss"
+	"github.com/kumo-go/turalyon/oss"
 )
 
 func TestAll(storage oss.StorageInterface, t *testing.T) {

@@ -17,7 +17,7 @@ package model
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/util"
 )
 
 func (syncer *Syncer) getOriginalGroups() ([]*OriginalGroup, error) {

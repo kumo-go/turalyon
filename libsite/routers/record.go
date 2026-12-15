@@ -19,9 +19,9 @@ import (
 	"fmt"
 
 	"github.com/beego/beego/v2/server/web/context"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 func getUser(ctx *context.Context) string {

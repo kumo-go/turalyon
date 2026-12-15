@@ -24,7 +24,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/util"
 )
 
 // LarkSyncerProvider implements SyncerProvider for Lark API-based syncers

@@ -15,8 +15,8 @@
 package storage
 
 import (
-	"github.com/casdoor/casdoor/oss"
-	"github.com/casdoor/casdoor/oss/azureblob"
+	"github.com/kumo-go/turalyon/oss"
+	"github.com/kumo-go/turalyon/oss/azureblob"
 )
 
 func NewAzureBlobStorageProvider(clientId string, clientSecret string, region string, bucket string, endpoint string) oss.StorageInterface {

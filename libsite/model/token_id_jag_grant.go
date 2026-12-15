@@ -21,8 +21,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 var (

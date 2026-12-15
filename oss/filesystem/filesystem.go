@@ -21,7 +21,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/casdoor/casdoor/oss"
+	"github.com/kumo-go/turalyon/oss"
 )
 
 // FileSystem file system storage

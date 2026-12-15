@@ -29,7 +29,7 @@ import (
 
 	"mime/multipart"
 
-	"github.com/casdoor/casdoor/oss"
+	"github.com/kumo-go/turalyon/oss"
 )
 
 // Client Synology NAS storage

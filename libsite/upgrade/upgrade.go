@@ -28,16 +28,16 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/edition"
-	"github.com/casdoor/casdoor/libsite/proxy"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/edition"
+	"github.com/kumo-go/turalyon/libsite/proxy"
+	"github.com/kumo-go/turalyon/libsite/util"
 )
 
 const (
 	latestReleaseUrl   = "https://api.github.com/repos/casdoor/casdoor/releases/latest"
 	releaseByTagUrl    = "https://api.github.com/repos/casdoor/casdoor/releases/tags/"
-	releaseDownloadUrl = "https://github.com/casdoor/casdoor/releases/download"
+	releaseDownloadUrl = "https://github.com/kumo-go/turalyon/releases/download"
 	checkCacheTtl      = time.Hour
 	checkErrorCacheTtl = 10 * time.Minute
 

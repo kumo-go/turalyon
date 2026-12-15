@@ -21,9 +21,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/go-webauthn/webauthn/protocol"
 	"github.com/go-webauthn/webauthn/webauthn"
+	"github.com/kumo-go/turalyon/libsite/conf"
 )
 
 func GetWebAuthnObject(host string) (*webauthn.WebAuthn, error) {
@@ -36,8 +36,8 @@ func GetWebAuthnObject(host string) (*webauthn.WebAuthn, error) {
 
 	webAuthn, err := webauthn.New(&webauthn.Config{
 		RPDisplayName: conf.GetSystemConfig().AppName, // Display Name for your site
-		RPID:          rpId,                            // Generally the domain name for your site
-		RPOrigins:     rpOrigins,                       // The origin URLs for WebAuthn requests, without the base path
+		RPID:          rpId,                           // Generally the domain name for your site
+		RPOrigins:     rpOrigins,                      // The origin URLs for WebAuthn requests, without the base path
 		// RPIcon:     "https://duo.com/logo.png",           // Optional icon URL for your site
 	})
 	if err != nil {

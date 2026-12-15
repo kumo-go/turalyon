@@ -24,7 +24,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/casdoor/casdoor/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/conf"
 )
 
 // frontendCdnUrl is where the frontend build published as an npm package (casdoor-web) is served from, with "{name}"

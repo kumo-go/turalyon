@@ -11,7 +11,7 @@ import (
 	"github.com/lor00x/goldap/message"
 	"github.com/xorm-io/builder"
 
-	"github.com/casdoor/casdoor/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/model"
 )
 
 func args(exp ...interface{}) []interface{} {

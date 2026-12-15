@@ -8,7 +8,7 @@ import sys
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-MODULE = "github.com/casdoor/casdoor"
+MODULE = "github.com/kumo-go/turalyon"
 # Dropped from the dependency graph unless --with-foundation is set.
 FOUNDATION_PREFIXES = ("libutil/", "libsite/")
 

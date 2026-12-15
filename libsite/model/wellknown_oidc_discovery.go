@@ -23,11 +23,11 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libutil/crypto"
-	"github.com/casdoor/casdoor/libsite/edition"
-	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/go-jose/go-jose/v4"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/edition"
+	"github.com/kumo-go/turalyon/libutil/crypto"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 type OidcDiscovery struct {

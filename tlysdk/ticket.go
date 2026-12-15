@@ -20,7 +20,7 @@ import (
 	"strconv"
 )
 
-// TicketMessage has the same definition as https://github.com/casdoor/casdoor/blob/master/object/ticket.go
+// TicketMessage has the same definition as https://github.com/kumo-go/turalyon/blob/master/object/ticket.go
 type TicketMessage struct {
 	Author    string `json:"author"`
 	Text      string `json:"text"`
@@ -28,7 +28,7 @@ type TicketMessage struct {
 	IsAdmin   bool   `json:"isAdmin"`
 }
 
-// Ticket has the same definition as https://github.com/casdoor/casdoor/blob/master/object/ticket.go
+// Ticket has the same definition as https://github.com/kumo-go/turalyon/blob/master/object/ticket.go
 //
 // The ticket APIs act on behalf of a signed-in user, Casdoor rejects the application's own
 // credentials with "Please sign in first". Call them on a client from WithAccessToken(), with

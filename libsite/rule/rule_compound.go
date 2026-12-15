@@ -19,7 +19,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/casdoor/casdoor/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/model"
 )
 
 type CompoundRule struct{}

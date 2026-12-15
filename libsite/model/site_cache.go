@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libutil/netutil"
+	"github.com/kumo-go/turalyon/libutil/netutil"
 )
 
 var (

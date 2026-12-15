@@ -720,7 +720,7 @@ export default function SystemInfoPage() {
           </p>
           <div>
             GitHub:{" "}
-            <a href="https://github.com/casdoor/casdoor" target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
+            <a href="https://github.com/kumo-go/turalyon" target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
               Casdoor
             </a>
           </div>
@@ -728,7 +728,7 @@ export default function SystemInfoPage() {
             {i18next.t("system:Version")}:{" "}
             {versionInfo?.version ? (
               <a
-                href={`https://github.com/casdoor/casdoor/releases/tag/${versionInfo.version}`}
+                href={`https://github.com/kumo-go/turalyon/releases/tag/${versionInfo.version}`}
                 target="_blank"
                 rel="noreferrer"
                 className="underline-offset-4 hover:underline"

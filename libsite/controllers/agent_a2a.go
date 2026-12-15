@@ -19,7 +19,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/casdoor/casdoor/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/model"
 )
 
 func (c *ApiController) serveRawJson(status int, value interface{}) {

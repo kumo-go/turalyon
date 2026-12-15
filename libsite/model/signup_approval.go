@@ -14,7 +14,7 @@
 
 package model
 
-import "github.com/casdoor/casdoor/libsite/i18n"
+import "github.com/kumo-go/turalyon/libsite/i18n"
 
 // ApplySignupApproval keeps a user who signs up through an application that needs approval forbidden until an
 // administrator approves the user by turning off "Is forbidden"

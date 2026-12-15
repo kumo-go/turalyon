@@ -17,7 +17,7 @@ package filesystem
 import (
 	"testing"
 
-	"github.com/casdoor/casdoor/oss/tests"
+	"github.com/kumo-go/turalyon/oss/tests"
 )
 
 func TestAll(t *testing.T) {

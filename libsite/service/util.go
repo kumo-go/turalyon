@@ -21,9 +21,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/tlysdk"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/tlysdk"
 )
 
 func joinPath(a string, b string) string {

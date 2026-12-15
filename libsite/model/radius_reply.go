@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // RadiusReplyAttribute is a RADIUS attribute the built-in RADIUS server puts into the Access-Accept

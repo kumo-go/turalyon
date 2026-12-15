@@ -14,7 +14,7 @@
 
 package model
 
-import "github.com/casdoor/casdoor/libsite/edition"
+import "github.com/kumo-go/turalyon/libsite/edition"
 
 // KeycloakSyncerProvider implements SyncerProvider for Keycloak database syncers
 // Keycloak syncer extends DatabaseSyncerProvider with special handling for Keycloak schema

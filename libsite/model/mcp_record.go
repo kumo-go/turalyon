@@ -16,8 +16,8 @@ package model
 
 import (
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/libsite/edition"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/edition"
+	"github.com/kumo-go/turalyon/libsite/util"
 	"github.com/xorm-io/xorm"
 )
 

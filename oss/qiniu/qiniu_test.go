@@ -17,9 +17,9 @@ package qiniu_test
 import (
 	"testing"
 
-	"github.com/casdoor/casdoor/oss/qiniu"
-	"github.com/casdoor/casdoor/oss/tests"
 	"github.com/jinzhu/configor"
+	"github.com/kumo-go/turalyon/oss/qiniu"
+	"github.com/kumo-go/turalyon/oss/tests"
 )
 
 type Config struct {

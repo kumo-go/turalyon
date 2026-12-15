@@ -20,10 +20,10 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libsite/pp"
-	"github.com/casdoor/casdoor/libutil/idp"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/pp"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/idp"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 func checkPricingIsAllowed(owner string, pricingName string, user *User) error {

@@ -1,13 +1,13 @@
 # OSS
 
-[![Go Report Card](https://goreportcard.com/badge/github.com/casdoor/casdoor/oss)](https://goreportcard.com/report/github.com/casdoor/casdoor/oss)
-[![Go](https://github.com/casdoor/casdoor/oss/actions/workflows/ci.yml/badge.svg)](https://github.com/casdoor/casdoor/oss/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/casdoor/casdoor/oss.svg)](https://pkg.go.dev/github.com/casdoor/casdoor/oss)
+[![Go Report Card](https://goreportcard.com/badge/github.com/kumo-go/turalyon/oss)](https://goreportcard.com/report/github.com/kumo-go/turalyon/oss)
+[![Go](https://github.com/kumo-go/turalyon/oss/actions/workflows/ci.yml/badge.svg)](https://github.com/kumo-go/turalyon/oss/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/kumo-go/turalyon/oss.svg)](https://pkg.go.dev/github.com/kumo-go/turalyon/oss)
 ![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/casdoor/oss)
 
 Casdoor OSS aims to provide a common interface to operate files with any kinds of storages, like cloud storages, FTP, file system etc
 
-- [Local File System](https://github.com/casdoor/casdoor/oss/tree/master/filesystem)
+- [Local File System](https://github.com/kumo-go/turalyon/oss/tree/master/filesystem)
 - [MinIO (Open Source)](https://min.io)
 - [AWS S3](https://aws.amazon.com/s3)
 - [Azure Blob Storage](https://azure.microsoft.com/en-us/products/storage/blobs)
@@ -21,7 +21,7 @@ Casdoor OSS aims to provide a common interface to operate files with any kinds o
 ## Installation
 
 ```
-git clone https://github.com/casdoor/casdoor/oss
+git clone https://github.com/kumo-go/turalyon/oss
 ```
 
 ## Create Client

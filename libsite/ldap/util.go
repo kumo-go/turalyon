@@ -20,8 +20,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/lor00x/goldap/message"
 
 	ldap "github.com/kumo-go/ldapserver"

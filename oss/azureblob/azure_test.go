@@ -20,7 +20,7 @@ import (
 	"io/ioutil"
 	"testing"
 
-	"github.com/casdoor/casdoor/oss/tests"
+	"github.com/kumo-go/turalyon/oss/tests"
 )
 
 var client *Client

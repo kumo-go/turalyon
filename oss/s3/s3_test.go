@@ -19,9 +19,9 @@ import (
 	"testing"
 
 	awss3 "github.com/aws/aws-sdk-go/service/s3"
-	"github.com/casdoor/casdoor/oss/s3"
-	"github.com/casdoor/casdoor/oss/tests"
 	"github.com/jinzhu/configor"
+	"github.com/kumo-go/turalyon/oss/s3"
+	"github.com/kumo-go/turalyon/oss/tests"
 )
 
 type Config struct {

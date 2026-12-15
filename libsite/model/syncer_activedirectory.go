@@ -22,8 +22,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/casdoor/casdoor/libsite/util"
 	goldap "github.com/go-ldap/ldap/v3"
+	"github.com/kumo-go/turalyon/libsite/util"
 )
 
 // convertGUIDToString converts a binary GUID byte array to a standard UUID string format

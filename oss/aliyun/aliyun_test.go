@@ -18,9 +18,9 @@ import (
 	"testing"
 
 	aliyunoss "github.com/aliyun/aliyun-oss-go-sdk/oss"
-	"github.com/casdoor/casdoor/oss/aliyun"
-	"github.com/casdoor/casdoor/oss/tests"
 	"github.com/jinzhu/configor"
+	"github.com/kumo-go/turalyon/oss/aliyun"
+	"github.com/kumo-go/turalyon/oss/tests"
 )
 
 type Config struct {

@@ -2679,7 +2679,7 @@ function getOriginalName(name) {
 export function getRepoUrl(name) {
   name = getOriginalName(name);
   if (name === "casdoor") {
-    return "https://github.com/casdoor/casdoor";
+    return "https://github.com/kumo-go/turalyon";
   } else {
     return `https://github.com/casbin/${name}`;
   }

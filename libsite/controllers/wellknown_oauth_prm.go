@@ -17,7 +17,7 @@ package controllers
 import (
 	"net/http"
 
-	"github.com/casdoor/casdoor/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/model"
 )
 
 // GetOauthProtectedResourceMetadata

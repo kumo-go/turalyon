@@ -17,7 +17,7 @@ keywords:
   - ldap
   - authentication
 sources:
-  - https://github.com/casdoor/casdoor
+  - https://github.com/kumo-go/turalyon
 maintainers:
   - name: Casdoor
     email: admin@casdoor.org

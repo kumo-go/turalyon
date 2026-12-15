@@ -21,9 +21,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/kumo-go/turalyon/libutil/netutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // LogoutTokenClaims represents the claims in an OIDC Back-Channel Logout token.

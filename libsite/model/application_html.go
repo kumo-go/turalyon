@@ -19,7 +19,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/conf"
 	"golang.org/x/net/html"
 )
 

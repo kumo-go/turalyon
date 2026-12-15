@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 const openClawTranscriptSyncInterval = 10 * time.Second

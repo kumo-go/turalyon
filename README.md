@@ -20,16 +20,16 @@
   </p>
 
   <p>
-    <a href="https://github.com/casdoor/casdoor/releases/latest">
+    <a href="https://github.com/kumo-go/turalyon/releases/latest">
       <img src="https://img.shields.io/github/v/release/casdoor/casdoor?style=flat-square&color=blue" alt="Release">
     </a>
     <a href="https://hub.docker.com/r/casbin/casdoor">
       <img src="https://img.shields.io/docker/pulls/casbin/casdoor?style=flat-square&color=brightgreen" alt="Docker Pulls">
     </a>
-    <a href="https://github.com/casdoor/casdoor/actions/workflows/build.yml">
+    <a href="https://github.com/kumo-go/turalyon/actions/workflows/build.yml">
       <img src="https://img.shields.io/github/actions/workflow/status/casdoor/casdoor/build.yml?style=flat-square&label=build" alt="Build Status">
     </a>
-    <a href="https://github.com/casdoor/casdoor/actions/workflows/golangci-lint.yml">
+    <a href="https://github.com/kumo-go/turalyon/actions/workflows/golangci-lint.yml">
       <img src="https://img.shields.io/github/actions/workflow/status/casdoor/casdoor/golangci-lint.yml?style=flat-square&label=golangci-lint&logo=go&logoColor=white" alt="golangci-lint">
     </a>
     <a href="https://www.bestpractices.dev/projects/15254">
@@ -38,7 +38,7 @@
     <a href="https://discord.gg/5rPsrAzK7S">
       <img src="https://img.shields.io/discord/1022748306096537660?style=flat-square&logo=discord&label=Discord&color=5865F2" alt="Discord">
     </a>
-    <a href="https://github.com/casdoor/casdoor/blob/master/LICENSE">
+    <a href="https://github.com/kumo-go/turalyon/blob/master/LICENSE">
       <img src="https://img.shields.io/github/license/casdoor/casdoor?style=flat-square&color=orange" alt="License">
     </a>
   </p>
@@ -195,7 +195,7 @@ Organizations, applications, users, providers, roles and permissions can be kept
 Use this if you intend to modify Casdoor. Prerequisites: **Go 1.26+** (see [`go.mod`](go.mod)), **Node.js 20 LTS**, **Yarn 1.x**, and a supported database (MySQL, PostgreSQL, SQLite, SQL Server and others).
 
 ```bash
-git clone https://github.com/casdoor/casdoor.git
+git clone https://github.com/kumo-go/turalyon.git
 cd casdoor
 ```
 
@@ -228,7 +228,7 @@ At this point you have a running identity provider with nothing connected to it 
 - **LDAP** — sync from a directory, or serve as one
 - **WebAuthn / passkeys** — passwordless sign-in
 - **TOTP / MFA** — multi-factor authentication, including email and SMS codes
-- **[Casdoor Authenticator](https://app.casdoor.ai)** — open-source TOTP app for Android and iOS that syncs your MFA accounts with Casdoor ([source](https://github.com/casdoor/casdoor-authenticator))
+- **[Casdoor Authenticator](https://app.casdoor.ai)** — open-source TOTP app for Android and iOS that syncs your MFA accounts with Casdoor ([source](https://github.com/kumo-go/turalyon-authenticator))
 - **Face ID** — biometric sign-in
 
 **🏢 Organizations and access control**
@@ -255,7 +255,7 @@ At this point you have a running identity provider with nothing connected to it 
 
 **🧩 Marketplace**
 
-Install ready-made integrations from the **Marketplace** page of the console. Casdoor creates the objects with your values filled in, and uninstalling removes them or restores what was there before. Browse them at **[marketplace.casdoor.com](https://marketplace.casdoor.com)**; contributions go to [casdoor-integrations](https://github.com/casdoor/casdoor-integrations).
+Install ready-made integrations from the **Marketplace** page of the console. Casdoor creates the objects with your values filled in, and uninstalling removes them or restores what was there before. Browse them at **[marketplace.casdoor.com](https://marketplace.casdoor.com)**; contributions go to [casdoor-integrations](https://github.com/kumo-go/turalyon-integrations).
 
 - **App integrations** — single sign-on for Grafana, GitLab, Nextcloud, Vaultwarden, Argo CD, Immich, Open WebUI, Portainer, Gitea and Proxmox VE, with a step-by-step guide for the app's side
 - **Identity provider templates** — sign in to Casdoor with Keycloak, authentik, ZITADEL, Authelia or GitLab Self-Managed
@@ -265,7 +265,7 @@ Install ready-made integrations from the **Marketplace** page of the console. Ca
 
 Casdoor is a frontend–backend separated application:
 
-- **Backend** — Go with the [Beego](https://github.com/beego/beego) framework, exposing REST APIs ([repository root](https://github.com/casdoor/casdoor))
+- **Backend** — Go with the [Beego](https://github.com/beego/beego) framework, exposing REST APIs ([repository root](https://github.com/kumo-go/turalyon))
 - **Frontend** — React 18 with [shadcn/ui](https://ui.shadcn.com/) on Tailwind CSS, built with Vite ([`web/`](web)). The previous Ant Design console is kept for reference at [`web-old/`](web-old) and is no longer built or served.
 - **Database** — MySQL, PostgreSQL, SQLite, SQL Server and others through [XORM](https://xorm.io/)
 - **Cache** — Redis, optional; needed if you run more than one Casdoor replica
@@ -287,14 +287,14 @@ The full documentation lives at **[casdoor.ai/docs](https://casdoor.ai/docs/over
 
 Official SDKs and framework integrations, by language:
 
-- **Go** — [casdoor-go-sdk](https://github.com/casdoor/casdoor-go-sdk)
-- **Java** — [casdoor-java-sdk](https://github.com/casdoor/casdoor-java-sdk) &middot; [Spring Boot starter](https://github.com/casdoor/casdoor-spring-boot-starter)
-- **Python** — [casdoor-python-sdk](https://github.com/casdoor/casdoor-python-sdk)
-- **Node.js** — [casdoor-nodejs-sdk](https://github.com/casdoor/casdoor-nodejs-sdk)
-- **JavaScript** — [casdoor-js-sdk](https://github.com/casdoor/casdoor-js-sdk) &middot; [React](https://github.com/casdoor/casdoor-react-sdk) &middot; [Vue](https://github.com/casdoor/casdoor-vue-sdk) &middot; [Angular](https://github.com/casdoor/casdoor-angular-sdk)
+- **Go** — [casdoor-go-sdk](https://github.com/kumo-go/turalyon-go-sdk)
+- **Java** — [casdoor-java-sdk](https://github.com/kumo-go/turalyon-java-sdk) &middot; [Spring Boot starter](https://github.com/kumo-go/turalyon-spring-boot-starter)
+- **Python** — [casdoor-python-sdk](https://github.com/kumo-go/turalyon-python-sdk)
+- **Node.js** — [casdoor-nodejs-sdk](https://github.com/kumo-go/turalyon-nodejs-sdk)
+- **JavaScript** — [casdoor-js-sdk](https://github.com/kumo-go/turalyon-js-sdk) &middot; [React](https://github.com/kumo-go/turalyon-react-sdk) &middot; [Vue](https://github.com/kumo-go/turalyon-vue-sdk) &middot; [Angular](https://github.com/kumo-go/turalyon-angular-sdk)
 - **.NET** — [casdoor-dotnet-sdk](https://github.com/casdoor-net/casdoor-dotnet-sdk)
-- **PHP** — [casdoor-php-sdk](https://github.com/casdoor/casdoor-php-sdk)
-- **Rust** — [casdoor-rust-sdk](https://github.com/casdoor/casdoor-rust-sdk)
+- **PHP** — [casdoor-php-sdk](https://github.com/kumo-go/turalyon-php-sdk)
+- **Rust** — [casdoor-rust-sdk](https://github.com/kumo-go/turalyon-rust-sdk)
 
 The complete list, including reverse proxies and third-party applications, is in the [Integrations](https://casdoor.ai/docs/category/integrations) documentation. Self-hosted apps with a one-click setup are on the [Casdoor Marketplace](https://marketplace.casdoor.com/apps/).
 
@@ -314,8 +314,8 @@ Before exposing a Casdoor instance to the internet:
 ## 🤝 Community and support
 
 - **Discord** — [join the community](https://discord.gg/5rPsrAzK7S) for questions and help
-- **GitHub Discussions** — [ask and search here](https://github.com/casdoor/casdoor/discussions)
-- **GitHub Issues** — [bug reports and feature requests](https://github.com/casdoor/casdoor/issues)
+- **GitHub Discussions** — [ask and search here](https://github.com/kumo-go/turalyon/discussions)
+- **GitHub Issues** — [bug reports and feature requests](https://github.com/kumo-go/turalyon/issues)
 - **Commercial support** — [SLA-backed support, procurement docs and migration help](https://www.casdoor.com/enterprise?utm_source=github&utm_medium=readme&utm_content=support)
 - **Managed hosting** — [Casdoor Cloud](https://www.casdoor.com/?utm_source=github&utm_medium=readme&utm_content=support) runs and upgrades Casdoor for you
 
@@ -361,7 +361,7 @@ Casdoor is licensed under the [Apache License 2.0](LICENSE), except for the dire
 
 If Casdoor is useful to you, a star helps other people find it.
 
-<a href="https://github.com/casdoor/casdoor/stargazers"><img src="https://img.shields.io/github/stars/casdoor/casdoor?style=social&logo=github&label=Star" alt="GitHub Stars"></a>
+<a href="https://github.com/kumo-go/turalyon/stargazers"><img src="https://img.shields.io/github/stars/casdoor/casdoor?style=social&logo=github&label=Star" alt="GitHub Stars"></a>
 
 <sub>© 2026 <a href="https://casdoor.ai">Casdoor</a> &middot; <a href="LICENSE">Apache License 2.0</a></sub>
 

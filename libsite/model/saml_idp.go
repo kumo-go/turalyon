@@ -32,8 +32,8 @@ import (
 	"unicode/utf8"
 
 	"github.com/beevik/etree"
-	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	saml "github.com/russellhaering/gosaml2"
 	dsig "github.com/russellhaering/goxmldsig"
 )

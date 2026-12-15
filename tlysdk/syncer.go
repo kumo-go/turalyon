@@ -29,7 +29,7 @@ type TableColumn struct {
 	Values      []string `json:"values"`
 }
 
-// Syncer has the same definition as https://github.com/casdoor/casdoor/blob/master/object/syncer.go#L24
+// Syncer has the same definition as https://github.com/kumo-go/turalyon/blob/master/object/syncer.go#L24
 type Syncer struct {
 	Owner       string `xorm:"varchar(100) notnull pk" json:"owner"`
 	Name        string `xorm:"varchar(100) notnull pk" json:"name"`

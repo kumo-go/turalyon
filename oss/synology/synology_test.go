@@ -17,9 +17,9 @@ package synology_test
 import (
 	"testing"
 
-	"github.com/casdoor/casdoor/oss/synology"
-	"github.com/casdoor/casdoor/oss/tests"
 	"github.com/jinzhu/configor"
+	"github.com/kumo-go/turalyon/oss/synology"
+	"github.com/kumo-go/turalyon/oss/tests"
 )
 
 type Config struct {

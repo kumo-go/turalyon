@@ -22,8 +22,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libutil/netutil"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libutil/netutil"
 )
 
 const (

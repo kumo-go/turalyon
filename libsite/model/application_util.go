@@ -22,9 +22,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/i18n"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/i18n"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 func getProviderMap(owner string) (m map[string]*Provider, err error) {

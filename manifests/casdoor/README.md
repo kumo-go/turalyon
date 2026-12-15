@@ -3,7 +3,7 @@
 [Casdoor](https://casdoor.ai) is an open-source Identity and Access Management (IAM) / single sign-on platform with a web UI, supporting OAuth 2.0, OIDC, SAML, CAS, LDAP, SCIM, WebAuthn, TOTP and MFA. This is the official Helm chart, published with every Casdoor release.
 
 - Documentation: <https://casdoor.ai/docs/basic/try-with-helm>
-- Source: <https://github.com/casdoor/casdoor/tree/master/manifests/casdoor>
+- Source: <https://github.com/kumo-go/turalyon/tree/master/manifests/casdoor>
 - Demo: <https://door.casdoor.com>
 
 ## Prerequisites
@@ -43,7 +43,7 @@ helm uninstall casdoor
 
 ## Configuration
 
-Override any value from [values.yaml](https://github.com/casdoor/casdoor/blob/master/manifests/casdoor/values.yaml) using `--set` or a custom values file.
+Override any value from [values.yaml](https://github.com/kumo-go/turalyon/blob/master/manifests/casdoor/values.yaml) using `--set` or a custom values file.
 
 ### Core parameters
 

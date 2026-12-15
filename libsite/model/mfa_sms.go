@@ -17,7 +17,7 @@ package model
 import (
 	"errors"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 type SmsMfa struct {

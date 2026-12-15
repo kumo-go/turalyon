@@ -25,7 +25,7 @@ type Header struct {
 	Value string `json:"value"`
 }
 
-// Webhook has the same definition as https://github.com/casdoor/casdoor/blob/master/object/webhook.go#L30
+// Webhook has the same definition as https://github.com/kumo-go/turalyon/blob/master/object/webhook.go#L30
 type Webhook struct {
 	Owner       string `xorm:"varchar(100) notnull pk" json:"owner"`
 	Name        string `xorm:"varchar(100) notnull pk" json:"name"`

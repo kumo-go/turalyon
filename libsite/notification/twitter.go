@@ -15,9 +15,9 @@
 package notification
 
 import (
-	"github.com/casdoor/casdoor/libsite/proxy"
 	notify "github.com/kumo-go/notify"
 	"github.com/kumo-go/notify/service/twitter"
+	"github.com/kumo-go/turalyon/libsite/proxy"
 )
 
 func NewTwitterProvider(consumerKey string, consumerSecret string, accessToken string, accessTokenSecret string, twitterId string) (*notify.Notify, error) {

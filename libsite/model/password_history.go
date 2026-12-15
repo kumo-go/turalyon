@@ -17,8 +17,8 @@ package model
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/libutil/cred"
-	"github.com/casdoor/casdoor/libsite/i18n"
+	"github.com/kumo-go/turalyon/libsite/i18n"
+	"github.com/kumo-go/turalyon/libutil/cred"
 	"github.com/xorm-io/core"
 )
 

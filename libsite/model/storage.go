@@ -23,12 +23,12 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/i18n"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libutil/storage"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/oss"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/i18n"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/storage"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/turalyon/oss"
 )
 
 var isCloudIntranet = sync.OnceValue(func() bool {

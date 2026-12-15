@@ -19,8 +19,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 type ClaimsStandard struct {

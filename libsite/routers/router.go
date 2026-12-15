@@ -25,8 +25,8 @@ package routers
 
 import (
 	"github.com/beego/beego/v2/server/web"
-	"github.com/casdoor/casdoor/libsite/controllers"
-	"github.com/casdoor/casdoor/libsite/mcpself"
+	"github.com/kumo-go/turalyon/libsite/controllers"
+	"github.com/kumo-go/turalyon/libsite/mcpself"
 )
 
 func InitAPI() {

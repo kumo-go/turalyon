@@ -17,7 +17,7 @@ package model
 import (
 	"reflect"
 
-	"github.com/casdoor/casdoor/libsite/form"
+	"github.com/kumo-go/turalyon/libsite/form"
 )
 
 func (application *Application) GetProviderByCategory(category string) (*Provider, error) {

@@ -15,9 +15,9 @@
 package notification
 
 import (
-	"github.com/casdoor/casdoor/libsite/proxy"
 	notify "github.com/kumo-go/notify"
 	"github.com/kumo-go/notify/service/line"
+	"github.com/kumo-go/turalyon/libsite/proxy"
 )
 
 func NewLineProvider(channelSecret string, accessToken string, receiver string) (*notify.Notify, error) {

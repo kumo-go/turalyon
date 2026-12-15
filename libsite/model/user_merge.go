@@ -19,8 +19,8 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/i18n"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/i18n"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/core"
 	"github.com/xorm-io/xorm/names"
 )

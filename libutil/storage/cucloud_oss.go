@@ -2,8 +2,8 @@ package storage
 
 import (
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
-	"github.com/casdoor/casdoor/oss"
-	"github.com/casdoor/casdoor/oss/s3"
+	"github.com/kumo-go/turalyon/oss"
+	"github.com/kumo-go/turalyon/oss/s3"
 )
 
 func NewCUCloudOssStorageProvider(clientId string, clientSecret string, region string, bucket string, endpoint string) oss.StorageInterface {

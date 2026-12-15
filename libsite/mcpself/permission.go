@@ -15,7 +15,7 @@
 package mcpself
 
 import (
-	"github.com/casdoor/casdoor/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/model"
 )
 
 // BuiltinScopes defines the default scope-to-tool mappings for Casdoor's MCP server

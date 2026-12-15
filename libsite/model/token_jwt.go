@@ -30,10 +30,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/crypto"
-	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/emmansun/gmsm/sm3"
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/kumo-go/turalyon/libutil/crypto"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // OidcIdTokenClaims are the ID token claims that depend on how the user signed in and on the

@@ -22,7 +22,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/netutil"
+	"github.com/kumo-go/turalyon/libutil/netutil"
 	"golang.org/x/oauth2"
 )
 

@@ -1,8 +1,8 @@
 package storage
 
 import (
-	"github.com/casdoor/casdoor/oss"
-	"github.com/casdoor/casdoor/oss/casdoor"
+	"github.com/kumo-go/turalyon/oss"
+	"github.com/kumo-go/turalyon/oss/casdoor"
 )
 
 func NewCasdoorStorageProvider(providerType string, clientId string, clientSecret string, region string, bucket string, endpoint string, cert string, content string) oss.StorageInterface {

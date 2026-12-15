@@ -15,9 +15,9 @@
 package notification
 
 import (
-	"github.com/casdoor/casdoor/libsite/proxy"
 	notify "github.com/kumo-go/notify"
 	"github.com/kumo-go/notify/service/discord"
+	"github.com/kumo-go/turalyon/libsite/proxy"
 )
 
 func NewDiscordProvider(token string, channelId string) (*notify.Notify, error) {
