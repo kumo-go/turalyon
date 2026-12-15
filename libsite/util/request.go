@@ -40,7 +40,7 @@ func isTrustedProxy(ip string) bool {
 		return false
 	}
 
-	trustedProxies := strings.TrimSpace(conf.GetConfigString("trustedProxies"))
+	trustedProxies := strings.TrimSpace(conf.GetSystemConfig().TrustedProxies)
 	if trustedProxies == "" {
 		return parsedIp.IsLoopback() || parsedIp.IsPrivate()
 	}

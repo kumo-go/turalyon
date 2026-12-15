@@ -176,10 +176,10 @@ func createOpenClawTranscriptDefaultStorageProvider(logProvider *Provider) (*Pro
 }
 
 func getOpenClawDefaultStorageDomain() string {
-	if origin := strings.TrimSpace(conf.GetConfigString("origin")); origin != "" {
+	if origin := strings.TrimSpace(conf.GetSystemConfig().Origin); origin != "" {
 		return origin
 	}
-	return strings.TrimSpace(conf.GetConfigString("originFrontend"))
+	return strings.TrimSpace(conf.GetSystemConfig().OriginFrontend)
 }
 
 func getOpenClawTranscriptStoragePath(owner string, providerName string, sessionID string, nonce string) string {

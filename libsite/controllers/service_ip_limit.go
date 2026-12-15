@@ -31,7 +31,7 @@ var (
 )
 
 func isSendEmailRateLimitEnabled() bool {
-	return conf.GetConfigBool("showGithubCorner")
+	return conf.GetSystemConfig().ShowGithubCorner
 }
 
 func getSendEmailLimiter(ip string) *rate.Limiter {

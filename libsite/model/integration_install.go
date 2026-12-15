@@ -226,7 +226,7 @@ var (
 )
 
 func getMarketplaceUrls() []string {
-	marketplaceUrl := conf.GetConfigString("marketplaceUrl")
+	marketplaceUrl := conf.GetSystemConfig().MarketplaceUrl
 	if marketplaceUrl == "" {
 		return []string{defaultMarketplaceUrl, fallbackMarketplaceUrl}
 	}
@@ -674,7 +674,7 @@ func installAppIntegration(integration *Integration, bundle *IntegrationBundle, 
 	}
 	logo := integration.Logo
 	if logo == "" {
-		logo = fmt.Sprintf("%s/img/casdoor-logo_1185x256.png", conf.GetConfigString("staticBaseUrl"))
+		logo = fmt.Sprintf("%s/img/casdoor-logo_1185x256.png", conf.GetSystemConfig().StaticBaseURL)
 	}
 
 	application := &Application{
@@ -1182,7 +1182,7 @@ func InstallIntegration(req *IntegrationInstallRequest, isGlobalAdmin bool, host
 
 // readUninstalledStep tells the Marketplace server only about what it checked when installing: not files or a catalog of one's own
 func readUninstalledStep(integration *Integration) {
-	isFromMarketplace := integration.Source == "" && (integration.LicenseId != "" || conf.GetConfigString("marketplaceUrl") == "")
+	isFromMarketplace := integration.Source == "" && (integration.LicenseId != "" || conf.GetSystemConfig().MarketplaceUrl == "")
 	if isFromMarketplace {
 		ReadMarketplaceVersionMetaStep(integration.IntegrationId, integration.Version, integration.LicenseId != "", marketplaceStepUninstalled, "")
 	}

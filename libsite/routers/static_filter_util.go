@@ -17,13 +17,18 @@ package routers
 import (
 	"net/http"
 	"strings"
+	"sync"
 
 	"github.com/casdoor/casdoor/libsite/conf"
 )
 
 var (
-	forceLanguage   = conf.GetConfigString("forceLanguage")
-	defaultLanguage = conf.GetConfigString("defaultLanguage")
+	forceLanguage = sync.OnceValue(func() string {
+		return conf.GetSystemConfig().ForceLanguage
+	})
+	defaultLanguage = sync.OnceValue(func() string {
+		return conf.GetSystemConfig().DefaultLanguage
+	})
 )
 
 // supportedLanguages mirrors the list used by the frontend in web/src/i18n.ts.
@@ -68,13 +73,13 @@ func parseAcceptLanguage(header string) string {
 // the server can (localStorage is not visible to the server): forceLanguage first,
 // then the browser's Accept-Language, then defaultLanguage, falling back to "en".
 func getIndexHtmlLanguage(r *http.Request) string {
-	if lang := normalizeLanguage(forceLanguage); lang != "" {
+	if lang := normalizeLanguage(forceLanguage()); lang != "" {
 		return lang
 	}
 	if lang := parseAcceptLanguage(r.Header.Get("Accept-Language")); lang != "" {
 		return lang
 	}
-	if lang := normalizeLanguage(defaultLanguage); lang != "" {
+	if lang := normalizeLanguage(defaultLanguage()); lang != "" {
 		return lang
 	}
 	return "en"

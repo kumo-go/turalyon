@@ -1281,7 +1281,7 @@ func AddUser(user *User, lang string) (bool, error) {
 		}
 	}
 
-	isUsernameLowered := conf.GetConfigBool("isUsernameLowered")
+	isUsernameLowered := conf.GetSystemConfig().IsUsernameLowered
 	if isUsernameLowered {
 		user.Name = strings.ToLower(user.Name)
 	}
@@ -1312,7 +1312,7 @@ func addUsers(users []*User, keepHash bool) (bool, error) {
 		}
 	}
 
-	isUsernameLowered := conf.GetConfigBool("isUsernameLowered")
+	isUsernameLowered := conf.GetSystemConfig().IsUsernameLowered
 
 	// organization := GetOrganizationByUser(users[0])
 	for _, user := range users {
@@ -1374,7 +1374,7 @@ func addUsersInBatch(users []*User, keepHash bool) (bool, error) {
 		return false, fmt.Errorf("no users are provided")
 	}
 
-	batchSize := conf.GetConfigBatchSize()
+	batchSize := conf.GetSystemConfig().GetBatchSize()
 
 	affected := false
 	for i := 0; i < len(users); i += batchSize {

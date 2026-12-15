@@ -812,7 +812,7 @@ func GetExistUuids(owner string, uuids []string) ([]string, error) {
 
 	// PostgreSQL only supports up to 65535 parameters per query, so we batch the uuids
 	const batchSize = 100
-	tableNamePrefix := conf.GetConfigString("tableNamePrefix")
+	tableNamePrefix := conf.GetSystemConfig().TableNamePrefix
 	for i := 0; i < len(uuids); i += batchSize {
 		end := i + batchSize
 		if end > len(uuids) {

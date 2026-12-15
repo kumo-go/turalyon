@@ -172,7 +172,7 @@ func (c *McpController) handleDeleteUserTool(id interface{}, args DeleteUserArgs
 
 // checkQuotaForUser checks if the user quota is exceeded
 func checkQuotaForUser() error {
-	quota := conf.GetConfigQuota().User
+	quota := conf.GetSystemConfig().Quota.User
 	if quota == -1 {
 		return nil
 	}

@@ -90,8 +90,8 @@ func getAcmeClient(email string, privateKey string, devMode bool, useProxy bool)
 }
 
 func GetAcmeClient(useProxy bool) (*lego.Client, error) {
-	acmeEmail := conf.GetConfigString("acmeEmail")
-	acmePrivateKey := conf.GetConfigString("acmePrivateKey")
+	acmeEmail := conf.GetSystemConfig().AcmeEmail
+	acmePrivateKey := conf.GetSystemConfig().AcmePrivateKey
 	if acmeEmail == "" {
 		return nil, fmt.Errorf("acmeEmail should not be empty")
 	}

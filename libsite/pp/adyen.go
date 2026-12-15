@@ -35,7 +35,7 @@ func NewAdyenPaymentProvider(apiKey string, merchantAccount string) (*AdyenPayme
 		Environment: common.TestEnv,
 	}
 
-	if conf.GetConfigString("runmode") == "prod" {
+	if conf.GetSystemConfig().RunMode == "prod" {
 		config.Environment = common.LiveEnv
 	}
 

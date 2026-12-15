@@ -52,7 +52,7 @@ func GetDashboardProviderDistribution(owner string) ([]*ProviderTypeCount, error
 	if owner == "All" {
 		owner = ""
 	}
-	tableNamePrefix := conf.GetConfigString("tableNamePrefix")
+	tableNamePrefix := conf.GetSystemConfig().TableNamePrefix
 	tableName := tableNamePrefix + "provider"
 
 	var providers []*Provider
@@ -89,7 +89,7 @@ func GetDashboardMfaCoverage(owner string) (*MfaCoverageData, error) {
 	if owner == "All" {
 		owner = ""
 	}
-	tableNamePrefix := conf.GetConfigString("tableNamePrefix")
+	tableNamePrefix := conf.GetSystemConfig().TableNamePrefix
 	tableName := tableNamePrefix + "user"
 
 	totalQuery := ormer.Engine.Table(tableName)
@@ -126,7 +126,7 @@ func GetDashboardLoginHeatmap(owner string) (*LoginHeatmapData, error) {
 	if owner == "All" {
 		owner = ""
 	}
-	tableNamePrefix := conf.GetConfigString("tableNamePrefix")
+	tableNamePrefix := conf.GetSystemConfig().TableNamePrefix
 	tableName := tableNamePrefix + "record"
 
 	type recordItem struct {

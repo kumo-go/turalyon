@@ -406,7 +406,7 @@ func isFederatedUsernameValid(username string) bool {
 // addFederatedUser creates the user on its first sign-in with a token of the trusted issuer. A concurrent
 // first sign-in that created the same user first is taken as it is, so the same subject never makes two users.
 func addFederatedUser(application *Application, username string, claims jwt.MapClaims) (*User, *TokenError, error) {
-	if conf.GetConfigBool("isUsernameLowered") {
+	if conf.GetSystemConfig().IsUsernameLowered {
 		username = strings.ToLower(username)
 	}
 	username = strings.TrimSpace(username)

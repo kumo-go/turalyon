@@ -31,7 +31,7 @@ func NewPaddlePaymentProvider(apiKey string) (*PaddlePaymentProvider, error) {
 	var client *paddle.SDK
 	var err error
 
-	if conf.GetConfigString("runmode") == "prod" {
+	if conf.GetSystemConfig().RunMode == "prod" {
 		client, err = paddle.New(apiKey)
 	} else {
 		client, err = paddle.NewSandbox(apiKey)

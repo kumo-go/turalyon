@@ -57,7 +57,7 @@ func CorsFilter(ctx *context.Context) {
 	ctx.ResponseWriter.Header().Add(headerVary, headerOrigin)
 
 	origin := ctx.Input.Header(headerOrigin)
-	originConf := conf.GetConfigString("origin")
+	originConf := conf.GetSystemConfig().Origin
 	originHostname := getHostname(origin)
 	host := removePort(ctx.Request.Host)
 

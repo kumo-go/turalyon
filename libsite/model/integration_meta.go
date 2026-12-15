@@ -87,7 +87,7 @@ type marketplaceStatus struct {
 // page: the versions withdrawn right now, which the catalog from the CDN may not have yet. Like meta.json, the
 // address carries nothing about this Casdoor.
 func refreshMarketplaceStatus() {
-	if conf.GetConfigString("marketplaceUrl") != "" || isMarketplaceServerDown() {
+	if conf.GetSystemConfig().MarketplaceUrl != "" || isMarketplaceServerDown() {
 		return
 	}
 	var err error
@@ -157,7 +157,7 @@ type MarketplaceVersionMeta struct {
 // isOfficialMarketplace tells whether the catalog is the official one, which the Marketplace server knows about,
 // rather than a catalog of one's own set in marketplaceUrl
 func isOfficialMarketplace(item *MarketplaceIntegration) bool {
-	return item.Edition != "" || conf.GetConfigString("marketplaceUrl") == ""
+	return item.Edition != "" || conf.GetSystemConfig().MarketplaceUrl == ""
 }
 
 // getMarketplaceVersionMeta returns the meta of a version and the Marketplace server it came from, or nil when no
@@ -218,7 +218,7 @@ var defaultMarketplaceServerUrls = []string{"https://marketplace.casdoor.com/dat
 const licenseHeader = "X-Casdoor-License"
 
 func GetMarketplaceServerUrls() []string {
-	serverUrl := conf.GetConfigString("marketplaceServerUrl")
+	serverUrl := conf.GetSystemConfig().MarketplaceServerUrl
 	if serverUrl == "" {
 		return defaultMarketplaceServerUrls
 	}

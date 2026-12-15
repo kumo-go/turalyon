@@ -316,7 +316,7 @@ func AddPermissions(permissions []*Permission) (bool, error) {
 }
 
 func AddPermissionsInBatch(permissions []*Permission) (bool, error) {
-	batchSize := conf.GetConfigBatchSize()
+	batchSize := conf.GetSystemConfig().GetBatchSize()
 
 	if len(permissions) == 0 {
 		return false, nil

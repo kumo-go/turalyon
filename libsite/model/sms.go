@@ -77,7 +77,7 @@ func SendSms(provider *Provider, content string, phoneNumbers ...string) error {
 		}
 	}
 
-	minutes := strconv.FormatInt(conf.GetVerificationCodeTimeout(), 10)
+	minutes := strconv.FormatInt(conf.GetSystemConfig().GetVerificationCodeTimeout(), 10)
 	params := map[string]string{}
 	if provider.Type == sender.TencentCloud {
 		names, err := parseSmsTemplateParams(provider.TemplateParams)

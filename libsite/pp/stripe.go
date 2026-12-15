@@ -35,7 +35,7 @@ type StripePaymentProvider struct {
 
 func NewStripePaymentProvider(PublishableKey, SecretKey string) (*StripePaymentProvider, error) {
 	isProd := false
-	if conf.GetConfigString("runmode") == "prod" {
+	if conf.GetSystemConfig().RunMode == "prod" {
 		isProd = true
 	}
 	pp := &StripePaymentProvider{

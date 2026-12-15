@@ -22,8 +22,6 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/go-sql-driver/mysql"
 )
 
 const dataSourceFieldChars = "?#/()'\"\\=;& \t\r\n"
@@ -73,35 +71,25 @@ func isTrustedDbHost(organizationName string, host string, port int) bool {
 }
 
 func getOwnDbAddress() (host string, port int, ok bool) {
-	dataSourceName := conf.GetConfigDataSourceName()
-	switch conf.GetConfigString("driverName") {
+	cfg := conf.GetSystemConfig()
+	switch cfg.DriverName {
 	case "mysql":
-		cfg, err := mysql.ParseDSN(dataSourceName)
-		if err != nil {
-			return "", 0, false
+		host, port = cfg.MySQL.Host, cfg.MySQL.Port
+		if port == 0 {
+			port = 3306
 		}
-		if cfg.Net == "unix" {
-			return "localhost", 3306, true
-		}
-		return splitDbHostPort(cfg.Addr, 3306)
 	case "postgres":
-		host = strings.Trim(stringutil.GetValueFromDataSourceName("host", dataSourceName), `'"`)
-		if host == "" || strings.HasPrefix(host, "/") {
-			host = "localhost"
+		host, port = cfg.Postgres.Host, cfg.Postgres.Port
+		if port == 0 {
+			port = 5432
 		}
-		port = 5432
-		if value := strings.Trim(stringutil.GetValueFromDataSourceName("port", dataSourceName), `'"`); value != "" {
-			port, _ = strconv.Atoi(value)
-		}
-		return host, port, true
-	case "mssql":
-		urlObj, err := url.Parse(dataSourceName)
-		if err != nil || urlObj.Hostname() == "" {
-			return "", 0, false
-		}
-		return splitDbHostPort(urlObj.Host, 1433)
+	default:
+		return "", 0, false
 	}
-	return "", 0, false
+	if host == "" || strings.HasPrefix(host, "/") {
+		host = "localhost"
+	}
+	return conf.ReplaceDataSourceNameByDocker(host), port, true
 }
 
 func splitDbHostPort(address string, defaultPort int) (string, int, bool) {

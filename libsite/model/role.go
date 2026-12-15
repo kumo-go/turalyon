@@ -175,7 +175,7 @@ func AddRoles(roles []*Role) bool {
 }
 
 func AddRolesInBatch(roles []*Role) bool {
-	batchSize := conf.GetConfigBatchSize()
+	batchSize := conf.GetSystemConfig().GetBatchSize()
 
 	if len(roles) == 0 {
 		return false

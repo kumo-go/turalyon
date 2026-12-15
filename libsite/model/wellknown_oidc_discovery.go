@@ -100,12 +100,12 @@ func isIpAddress(host string) bool {
 }
 
 func getOriginFromHostInternal(host string) (string, string) {
-	origin := conf.GetConfigString("origin")
+	origin := conf.GetSystemConfig().Origin
 	if origin != "" {
 		return origin, origin
 	}
 
-	isDev := conf.GetConfigString("runmode") == "dev"
+	isDev := conf.GetSystemConfig().RunMode == "dev"
 	// "door.casdoor.com"
 	protocol := "https://"
 	if !strings.Contains(host, ".") {
@@ -127,7 +127,7 @@ func getOriginFromHostInternal(host string) (string, string) {
 func GetOriginFromHost(host string) (string, string) {
 	originF, originB := getOriginFromHostInternal(host)
 
-	originFrontend := conf.GetConfigString("originFrontend")
+	originFrontend := conf.GetSystemConfig().OriginFrontend
 	if originFrontend != "" {
 		originF = originFrontend
 	}

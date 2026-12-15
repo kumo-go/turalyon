@@ -1,0 +1,167 @@
+# conf/app.toml
+# Casdoor configuration file in TOML format, loaded by conf.LoadConfig.
+# All keys under [system] are decoded into a strongly-typed struct. Keys under
+# [user] are reserved for user-defined fields and are isolated from [system].
+#
+# IMPORTANT: keep every flat [system] key above the first [system.xxx] sub-table.
+# A bare key that appears after a sub-table header is absorbed into that sub-table.
+#
+# Environment variables with the legacy camelCase names (driverName, dbName, ...)
+# override the values here; a "NAME_FILE" variable holds the path of a file whose
+# whole content is the value.
+#
+# app_name, http_port, run_mode and copy_request_body are copied onto beego's
+# BConfig in code. Beego does not read a config file.
+
+[system]
+app_name = "casdoor"
+http_port = 8000
+run_mode = "dev"
+copy_request_body = true
+
+driver_name = "mysql"
+table_name_prefix = ""
+show_sql = false
+
+redis_endpoint = ""
+default_storage_provider = ""
+is_cloud_intranet = false
+
+auth_state = "casdoor"
+socks5_proxy = "127.0.0.1:10808"
+verification_code_timeout = 10
+init_score = 0
+log_post_only = true
+is_username_lowered = false
+
+origin = ""
+origin_frontend = ""
+static_base_url = "https://cdn.casbin.org"
+
+is_demo_mode = false
+batch_size = 100
+show_github_corner = false
+force_language = ""
+default_language = "en"
+default_application = "app-built-in"
+max_items_for_flat_menu = 7
+
+enable_error_mask = false
+enable_error_mask2 = false
+enable_gzip = true
+
+inactive_timeout_minutes = ""
+session_cookie_life_time = 0
+
+ldap_server_port = 389
+ldaps_cert_id = ""
+ldaps_server_port = 636
+
+radius_server_port = 1812
+radius_default_organization = "built-in"
+radius_secret = "secret"
+
+# Path of the JSON/YAML file used for initial data seeding.
+init_data_file = "./init_data.json"
+init_data_new_only = false
+init_data_merge = false
+init_data_watch_interval_minutes = 0
+
+# Password of built-in/admin when Casdoor creates the database.
+init_admin_password = ""
+
+# Directory containing the built frontend assets.
+frontend_base_dir = "../cc_0"
+frontend_cdn_url = ""
+
+# Base path Casdoor is served under behind a reverse proxy, like "/casdoor".
+base_path = ""
+
+# Optional WebAuthn overrides, empty means derived from the origin.
+webauthn_rp_id = ""
+webauthn_rp_origins = ""
+
+# Comma-separated list of CSS URLs applications may load besides the allowed ones.
+form_css_allowed_urls = ""
+
+# Path of the ipip.net-format IP database, empty disables IP location lookup.
+ip_db_file = ""
+
+# Comma-separated list of proxies whose X-Forwarded-For is trusted; empty means loopback and private ranges.
+trusted_proxies = ""
+
+# Marketplace and license (Kumo commercial features).
+marketplace_url = ""
+marketplace_server_url = ""
+license = ""
+license_server = ""
+release_download_url = ""
+disable_version_check = false
+disable_upgrade = false
+allow_vendor_upgrade = false
+theme_showcase = false
+edition_demo_urls = ""
+
+# ACME account for the site certificate.
+acme_email = ""
+acme_private_key = ""
+
+# Minutes an agent's read of untrusted content taints its tool calls; 0 means the default of 30.
+untrusted_content_taint_minutes = 0
+
+# Ports of the site proxy server, only used when sites are configured.
+gateway_http_port = 80
+gateway_https_port = 443
+
+
+######################################################################
+# Database configuration. Only the block selected by driver_name is used.
+######################################################################
+
+# Active when driver_name = "mysql".
+[system.mysql]
+host = "localhost"
+port = 3306
+user = "root"
+passwd = "123456"
+database = "casdoor"
+params = ""
+
+# Active when driver_name = "postgres".
+[system.postgres]
+host = "localhost"
+port = 5432
+user = "root"
+passwd = "123456"
+database = "casdoor"
+sslmode = "disable"
+params = ""
+
+# Active when driver_name = "sqlite".
+[system.sqlite]
+path = "./data/casdoor.db"
+params = ""
+
+
+# Resource quotas per entity; -1 means unlimited.
+[system.quota]
+organization = -1
+user = -1
+application = -1
+provider = -1
+
+# Logging configuration.
+[system.log_config]
+adapter = "file"
+filename = "logs/casdoor.log"
+max_days = 99999
+perm = "0770"
+
+
+##################################################################################
+# User-defined fields live here. This section is isolated from [system]:
+# keys here do NOT override system keys, they are only accessible as user config.
+[user]
+# Example:
+# theme = "dark"
+# custom_domain = "example.com"

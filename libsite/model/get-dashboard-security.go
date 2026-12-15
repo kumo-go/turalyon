@@ -63,7 +63,7 @@ type DashboardSecurity struct {
 }
 
 func getDashboardTable(name string) string {
-	return conf.GetConfigString("tableNamePrefix") + name
+	return conf.GetSystemConfig().TableNamePrefix + name
 }
 
 func GetDashboardSecurity(owner string) (*DashboardSecurity, error) {

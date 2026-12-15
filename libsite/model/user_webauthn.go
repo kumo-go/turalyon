@@ -35,7 +35,7 @@ func GetWebAuthnObject(host string) (*webauthn.WebAuthn, error) {
 	}
 
 	webAuthn, err := webauthn.New(&webauthn.Config{
-		RPDisplayName: conf.GetConfigString("appname"), // Display Name for your site
+		RPDisplayName: conf.GetSystemConfig().AppName, // Display Name for your site
 		RPID:          rpId,                            // Generally the domain name for your site
 		RPOrigins:     rpOrigins,                       // The origin URLs for WebAuthn requests, without the base path
 		// RPIcon:     "https://duo.com/logo.png",           // Optional icon URL for your site
@@ -57,8 +57,8 @@ func getWebAuthnRpIdAndOrigins(originBackend string) (string, []string, error) {
 	rpId := strings.Split(localUrl.Host, ":")[0]
 	rpOrigins := []string{localUrl.Scheme + "://" + localUrl.Host}
 
-	rpIdConf := strings.ToLower(strings.TrimSpace(conf.GetConfigString("webAuthnRpId")))
-	rpOriginsConf := strings.TrimSpace(conf.GetConfigString("webAuthnRpOrigins"))
+	rpIdConf := strings.ToLower(strings.TrimSpace(conf.GetSystemConfig().WebAuthnRpId))
+	rpOriginsConf := strings.TrimSpace(conf.GetSystemConfig().WebAuthnRpOrigins)
 	if rpIdConf == "" && rpOriginsConf == "" {
 		return rpId, rpOrigins, nil
 	}

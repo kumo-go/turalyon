@@ -124,9 +124,9 @@ func getClientOrganization(client *model.RadiusClient, organization string) (str
 }
 
 func StartRadiusServer() {
-	secret := conf.GetConfigString("radiusSecret")
+	secret := conf.GetSystemConfig().RadiusSecret
 	server := radius.PacketServer{
-		Addr:         "0.0.0.0:" + conf.GetConfigString("radiusServerPort"),
+		Addr:         fmt.Sprintf("0.0.0.0:%d", conf.GetSystemConfig().RadiusServerPort),
 		Handler:      radius.HandlerFunc(handlerRadius),
 		SecretSource: &radiusSecretSource{globalSecret: []byte(secret)},
 	}
@@ -167,7 +167,7 @@ func getRadiusOrganization(organization string) string {
 		return organization
 	}
 
-	organization = conf.GetConfigString("radiusDefaultOrganization")
+	organization = conf.GetSystemConfig().RadiusDefaultOrg
 	if organization == "" {
 		return "built-in"
 	}

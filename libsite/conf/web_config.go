@@ -110,31 +110,32 @@ type WebConfig struct {
 func GetWebConfig() *WebConfig {
 	config := &WebConfig{}
 
-	config.ShowGithubCorner = GetConfigBool("showGithubCorner")
+	sys := GetSystemConfig()
+	config.ShowGithubCorner = sys.ShowGithubCorner
 	// an empty forceLanguage means "don't force any language", it must not become "en"
-	config.ForceLanguage = GetConfigString("forceLanguage")
+	config.ForceLanguage = sys.ForceLanguage
 	if config.ForceLanguage != "" {
 		config.ForceLanguage = GetLanguage(config.ForceLanguage)
 	}
-	config.DefaultLanguage = GetLanguage(GetConfigString("defaultLanguage"))
-	config.IsDemoMode = IsDemoMode()
-	config.StaticBaseUrl = GetConfigString("staticBaseUrl")
-	config.DefaultApplication = GetConfigString("defaultApplication")
+	config.DefaultLanguage = GetLanguage(sys.DefaultLanguage)
+	config.IsDemoMode = sys.IsDemoMode
+	config.StaticBaseUrl = sys.StaticBaseURL
+	config.DefaultApplication = sys.DefaultApplication
 	if config.DefaultApplication == "" {
 		config.DefaultApplication = "app-built-in"
 	}
 
-	maxItemsForFlatMenu, err := GetConfigInt64("maxItemsForFlatMenu")
-	if err != nil {
+	maxItemsForFlatMenu := sys.MaxItemsForFlatMenu
+	if maxItemsForFlatMenu <= 0 {
 		maxItemsForFlatMenu = 7
 	}
-	config.MaxItemsForFlatMenu = maxItemsForFlatMenu
+	config.MaxItemsForFlatMenu = int64(maxItemsForFlatMenu)
 
-	config.ThemeShowcase = GetConfigBool("themeShowcase") || IsDemoMode() || IsDemoDatabase()
+	config.ThemeShowcase = sys.ThemeShowcase || sys.IsDemoMode || IsDemoDatabase()
 	if config.ThemeShowcase {
-		config.MarketplaceUrl = GetConfigString("marketplaceUrl")
+		config.MarketplaceUrl = sys.MarketplaceUrl
 		// where the demo site of each edition is, e.g. "Commercial=https://demo-commercial.{domain},Enterprise=..."
-		config.EditionDemoUrls = GetConfigString("editionDemoUrls")
+		config.EditionDemoUrls = sys.EditionDemoUrls
 	}
 
 	config.Edition = "Community"

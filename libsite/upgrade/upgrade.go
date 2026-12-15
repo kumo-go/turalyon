@@ -115,15 +115,15 @@ var (
 )
 
 func isCheckDisabled() bool {
-	return conf.GetConfigBool("disableVersionCheck")
+	return conf.GetSystemConfig().DisableVersionCheck
 }
 
 func isUpgradeDisabled() bool {
-	return conf.GetConfigBool("disableUpgrade") || conf.IsDemoMode()
+	return conf.GetSystemConfig().DisableUpgrade || conf.IsDemoMode()
 }
 
 func isVendorUpgradeAllowed() bool {
-	return conf.GetConfigBool("allowVendorUpgrade")
+	return conf.GetSystemConfig().AllowVendorUpgrade
 }
 
 func isDocker() bool {

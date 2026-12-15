@@ -1,54 +1,84 @@
-controllers 对 object 的用法要分成两截。98 个文件里有 893 个符号、2112 处引用，绝大多数不该抽成框架接口。
+# 模块框架接入执行计划
 
-handler 正文：不抽象
-每个 API 就是对自己那张表做 Get / Add / Update / Delete。Get 一类就有 383 个函数，User、Application、Organization、Token、Payment 这些类型直接出现在参数和返回值里。这是 Casdoor 的 handler，继续调 object 的具体类型。按实体收成接口，只是把 object 换了个包名。
+基线:libsite/module(registry + 拓扑排序,已完成)、libsite/conf/config.go(viper LoadConfig,已写好但无调用方,框架未通电)。
+目标:全仓库以 module 框架组织服务,config 一律类型安全结构体,main 收敛为固定生命周期序列。
 
-基类：这一层才是框架
-base.go 里每个 handler 都会走的，和具体表无关：
+范围约束:
+- libtly/objectbackup/ 不动,该目录待删。
+- 第一期不做 conf 校验,先接通。
+- 新代码只许走 viper 路径(GetSystemConfig / 模块自身结构体),不再新增 conf.GetConfig* 调用。
 
-当前是谁：GetCurrentUser、GetUser、GetAppUser、IsAppUser
-是不是管理员：IsAdminOf、IsAdminOrSelf、isGlobalAdmin，再查 GetOrganizationByUser
-当前应用：GetSessionApplication、GetApplicationByClientId
-登录会话：StartBrowserSession、RecordUserSignin、AddSession，以及 SessionSigninProvider、MfaSessionUserId 这些 session 键
-后面站点的 handler 也要这些，但不会有 User 这张表。所以抽象出来的是「当前调用者、是否管理员、当前应用、写下登录会话」，由这个站点的 object 用 User 和 Application 去实现。单个资源的增删改查留在 handler 里。
+## 第一期:通电 + 一次性替换(硬编码路径版)
 
+### 1. 生成 conf/app.toml
+从 conf/app.conf 机械转换(app.conf 全部 40 行已核对过):
+- camelCase key → snake_case,归入 [system](SystemConfig 的 mapstructure tag 一一对应)。
+- logConfig 的 JSON 字符串 → [system.log_config] 表。
+- quota 的 JSON 字符串 → [system.quota] 表。
+- dataSourceName/dbName 无 1:1 映射(新结构是 mysql/postgres/sqlite 嵌套块),按现值填一个 [system.mysql] 块。
+- httpport/appname/runmode/copyrequestbody 属于 beego 运行时配置,留在 app.conf,由 beego 直读,不进 toml。
+- 转换脚本一次性,放 tmp/ 或直接手写,不进仓库。
 
-authz 对 object 只有 4 个调用，都在 authz.go 里。其余判定（Casbin Enforce、demo 模式、哪些 API 的 object 算用户本人）不碰 object。
+### 2. main.go 接线(硬编码路径)
+runServer() 开头:
+    conf.LoadConfig("conf/app.toml")
+- 路径写死(按决策,不引入 flag/cobra,后续命令行重构另立一期)。
+- LoadConfig 失败 → panic,不做降级。
+- LoadConfig 内部完成:
+  a. env 预注入:遍历 os.Environ(),camelCase 变量名(driverName 等)按映射写入 viper,保持 env > file 优先级和现有变量名(容器部署依赖,KEY_FILE 机制保留)。
+  b. 默认值:staticBaseUrl="https://cdn.casbin.org"、logConfig 兜底(logs/{appname}.log)、verificationCodeTimeout 缺省 10,写进 applyConfigLocked 的 fresh 结构体初始化。
+- beego 侧保持现状:web.LoadAppConfig("ini", "conf/app.conf") 照旧(InitFlag 内),双文件并存,本期不合并。
 
-调用	用它做什么
-GetInitializedEnforcer("built-in/api-enforcer-built-in")	启动时拿出 API enforcer，策略文本写在 authz 自己里面
-GetAppUser	调用者是应用凭证时，看它是不是全局管理员，或者是不是这个组织的管理员
-GetUser	普通用户：不存在或已删除就拒绝；全局管理员放行；本组织管理员放行
-IsServerAllowed(user, objOwner, objName)	路径是 /api/server/ 时，再问一次这个用户能不能操作这台 server
-CheckApiPermission	Casbin 没通过时，用用户自己的 permission 记录再判一次
+### 3. 一次性替换 188 处调用点(机械扫描)
+替换规则(GetConfig* 家族全灭):
+- conf.GetConfigString("driverName") → conf.GetSystemConfig().DriverName
+- conf.GetConfigBool("isDemoMode") → .IsDemoMode
+- conf.GetConfigInt64("batchSize") → .BatchSize
+- conf.GetConfigQuota().Application → .Quota.Application(GetConfigQuota 整个删除)
+- conf.GetConfigBatchSize() → .BatchSize
+- conf.GetConfigDataSourceName() → 删除,见第 4 步
+- conf.GetVerificationCodeTimeout() → .VerificationCodeTimeout(默认值进结构体)
+范围:libsite + main.go,排除 libtly/。可按包拆成 3~4 个 commit。
+lint:扫完 rg "conf\.GetConfig" 必须零命中(除 libtly)。
 
-用到的字段只有这几个：IsDeleted、IsGlobalAdmin()、IsAdmin、Owner。IsServerAllowed 是唯一还把整个 *object.User 传进去的地方。
+### 4. 四处结构性直改
+- libsite/model/data_source.go:76 + adapter 初始化:dataSourceName/dbName 改从 MySQL/Postgres/SQLite 块拼 DSN。
+- main.go logConfig JSON 解析 → GetSystemConfig().LogConfig。
+- quota 消费方(util.go/mcpself)已在第 3 步规则覆盖。
 
-抽象就收成这些，不必暴露 User：
+### 5. 清 init 债(5 处,本期必做,否则 viper 通电后 init 阶段读零值)
+- libsite/routers/frontend_cdn.go:32 包级 var → sync.OnceValue 惰性读 GetSystemConfig()
+- libsite/i18n/util.go:33 enableErrorMask → 同上
+- libsite/routers/timeout_filter.go:33 inactiveTimeoutMinutes → 惰性读(注意分钟数缺省="无超时"语义)
+- libsite/model/record.go:66 logPostOnly → 惰性读
+- libsite/model/storage.go:43 isCloudIntranet → 惰性读
+保留不动:conf/conf.go:31 env→AppConfig 注入(infra)、edition/edition.go:154 getter 注册(无 I/O)。
 
-按 id 装载 API enforcer
-按 id 返回调用者：是否存在、是否删除、是否全局管理员、是否组织管理员、owner
-ServerAllowed(userId, objOwner, objName)
-ApiPermission(userId, objOwner, path, method)
-IsAllowed 的流程留在 authz。这四个查询由 object 实现。下一个看 routers。
+### 6. 验收
+- go build ./... 通过
+- 启动:OnConfigLoaded 按拓扑序派发(module.RegisteredModules 现有调用方即 conf 自身)
+- app.toml 改文件触发 fsnotify → OnConfigChanged 顺序派发
+- 老行为回归:登录、quota、radius 端口、logPostOnly
 
+## 第二期:模块化迁移(依赖序,每步全仓可编译)
 
-routers 里 12 个过滤器文件用了 object 的 60 个符号。router.go 的路由表本身不调用 object，它只登记 handler。过滤器用 object 的方式可以分成三块。
+接口补齐:Module 增加 Start(ctx)/Stop(ctx);module 包加路由收集器(Controllers→Routes→web.Router,同 path+method 冲突报错)和公开路由表(ApiFilter 改查表)。
 
-和 authz 同一层，可以收进接口
-每个请求都会碰到的：
+迁移顺序(模块清单及归属已在会话中定稿):
+1. storage(model 的 InitAdapter/InitDb/InitSetting/CreateTables)
+2. authz → auth → user/org/application
+3. 协议服务器:ldap/radius/scim/sync/webhook(消灭 main 的 go func 集合)
+4. provider 家族:captcha/email/notification/payment
+5. 长尾:mcp/proxy/monitor/site/upgrade/edition;router.go 542 行按域拆进各模块 Routes() 后删除
+6. ee/ 按同机制注册
 
-调用者：GetUser、GetUserOrAppUser、IsAppUser、GetAppUserId
-令牌和密钥：GetToken、GetTokenByAccessToken、GetKeyByAccessKey、SessionSigninTokenId
-当前应用：GetApplication、GetApplicationByClientId、GetApplicationByUserId、GetDefaultApplication
-跨域：IsOriginAllowed
-审计：NewRecord、AddRecord，以及 UpdateSessionLastActiveTime
-这些和 authz 里的「按 id 取调用者」是同一件事，过滤器只是多要了令牌、应用和记一条记录。
+## 第三期:命令行重构(本期明确不做)
+cobra 引入,`--config` flag 替代硬编码路径,export/createDatabase 等 model/ormer.go 的 flag 集合收编为子命令(serve/export/migrate)。等第二期 main 收敛后再做,届时 main 已是薄壳,收编成本低。
 
-Casdoor 的登录流程，留在站点
-static_filter.go 独占了 24 个符号，是 OAuth 自动登录：授权码、consent、订阅是否有效、MFA、magic link、OIDC issuer。auto_signin_filter.go 是密码登录和 DPoP。theme_filter.go、branding.go 是按应用取主题。timeout_filter.go 读的是 GetCachedSecurityPolicy。这些都是这个产品的登录页行为，不是后面站点通用的路由框架。
-
-指标和 MCP，也是这个产品的
-prometheus_filter.go 直接改 object 上的 CpuUsage、ApiThroughput 这些计数器。IsBuiltinMcpPath、McpScopesSupported、GetServerProxyUrl 是 Casdoor 内置 MCP 的路径规则。
-
-所以路由器能抽象的只有第一块：解析调用者、校验令牌、取当前应用、判断来源、写审计。OAuth 自动登录、主题、MFA、MCP、Prometheus 继续直接用 object。下一个是 action。
+## 附:扫描结论(2026-12-16 已核实)
+- conf.GetConfig* 调用点:188 处 / 100 文件(rg 全仓,排除 *_test.go;libtly 另有镜像拷贝不计)
+- 动态 key(运行时拼 key 名):零命中,全部是字符串字面量 → 支持一次性机械替换
+- 已类型化 getter(直接映射结构体):GetConfigQuota(6 处)、GetConfigBatchSize(3 处)、GetConfigDataSourceName(1 处)、GetVerificationCodeTimeout(若干)
+- init 阶段读配置:5 处(frontend_cdn/i18n/timeout_filter/model.record/model.storage)
+- LoadConfig 现状:零调用方(定义在 libsite/conf/config.go,框架未通电)
+- 命令行现状:flag 包散在 model/ormer.go InitFlag(config/createDatabase/export/exportPath),upgrade/restart_*.go 透传 os.Args

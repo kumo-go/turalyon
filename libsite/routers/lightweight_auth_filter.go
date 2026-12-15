@@ -37,10 +37,10 @@ func getLightweightAuthScriptPath(scriptName string) string {
 		filepath.Join(getWebBuildFolder(), scriptName),
 	}
 
-	if frontendBaseDir != "" {
+	if frontendBaseDir() != "" {
 		candidates = append(candidates,
-			filepath.Join(frontendBaseDir, "public", scriptName),
-			filepath.Join(filepath.Dir(frontendBaseDir), "public", scriptName),
+			filepath.Join(frontendBaseDir(), "public", scriptName),
+			filepath.Join(filepath.Dir(frontendBaseDir()), "public", scriptName),
 		)
 	}
 

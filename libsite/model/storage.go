@@ -21,6 +21,7 @@ import (
 	"path"
 	"path/filepath"
 	"strings"
+	"sync"
 
 	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libsite/i18n"
@@ -30,7 +31,9 @@ import (
 	"github.com/casdoor/oss"
 )
 
-var isCloudIntranet bool
+var isCloudIntranet = sync.OnceValue(func() bool {
+	return conf.GetSystemConfig().IsCloudIntranet
+})
 
 const (
 	ProviderTypeGoogleCloudStorage = "Google Cloud Storage"
@@ -40,13 +43,9 @@ const (
 	ProviderTypeMinIO              = "MinIO"
 )
 
-func init() {
-	isCloudIntranet = conf.GetConfigBool("isCloudIntranet")
-}
-
 func getProviderEndpoint(provider *Provider) string {
 	endpoint := provider.Endpoint
-	if provider.IntranetEndpoint != "" && isCloudIntranet {
+	if provider.IntranetEndpoint != "" && isCloudIntranet() {
 		endpoint = provider.IntranetEndpoint
 	}
 	return endpoint

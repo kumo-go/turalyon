@@ -18,12 +18,15 @@ import (
 	"embed"
 	"fmt"
 	"strings"
+	"sync"
 
 	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libutil/stringutil"
 )
 
-var enableErrorMask = false
+var enableErrorMask = sync.OnceValue(func() bool {
+	return conf.GetSystemConfig().EnableErrorMask
+})
 
 //go:embed locales/*/data.json
 var f embed.FS
@@ -31,7 +34,6 @@ var f embed.FS
 var langMap = make(map[string]map[string]map[string]string) // for example : langMap[en][account][Invalid information] = Invalid information
 
 func init() {
-	enableErrorMask = conf.GetConfigBool("enableErrorMask")
 	loadLangMap()
 }
 
@@ -107,7 +109,7 @@ func applyData(data1 *I18nData, data2 *I18nData) {
 
 func Translate(language string, errorText string) string {
 	modified := false
-	if enableErrorMask {
+	if enableErrorMask() {
 		if errorText == "general:The user: %s doesn't exist" ||
 			errorText == "check:password or code is incorrect, you have %s remaining chances" {
 			modified = true

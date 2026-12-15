@@ -57,7 +57,7 @@ func isAddressOpen(address string) bool {
 }
 
 func getProxyHttpClient() *http.Client {
-	socks5Proxy := conf.GetConfigString("socks5Proxy")
+	socks5Proxy := conf.GetSystemConfig().Socks5Proxy
 	if socks5Proxy == "" {
 		return &http.Client{}
 	}

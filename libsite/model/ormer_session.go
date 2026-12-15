@@ -85,7 +85,7 @@ func GetSessionForUser(owner string, offset, limit int, field, value, sortField,
 		sortField = "created_time"
 	}
 
-	tableNamePrefix := conf.GetConfigString("tableNamePrefix")
+	tableNamePrefix := conf.GetSystemConfig().TableNamePrefix
 	tableName := tableNamePrefix + "user"
 	if offset == -1 {
 		if sortOrder == "ascend" {

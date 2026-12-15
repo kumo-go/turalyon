@@ -19,7 +19,7 @@ package model
 import (
 	"testing"
 
-	"github.com/beego/beego/v2/server/web"
+	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/casdoor/casdoor/libutil/certificate"
 	"github.com/casdoor/casdoor/libsite/proxy"
 	"github.com/casdoor/casdoor/libutil/stringutil"
@@ -33,8 +33,7 @@ func TestGenerateEccKey(t *testing.T) {
 }
 
 func TestGetAcmeClient(t *testing.T) {
-	err := web.LoadAppConfig("ini", "../conf/app.conf")
-	if err != nil {
+	if err := conf.LoadConfig("../../conf/app.toml"); err != nil {
 		panic(err)
 	}
 

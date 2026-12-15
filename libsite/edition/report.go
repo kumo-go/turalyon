@@ -213,7 +213,7 @@ func report() error {
 	}
 
 	// the config item overrides the server in the license, e.g. "none" for an instance without Internet access
-	server := strings.TrimRight(conf.GetConfigString("licenseServer"), "/")
+	server := strings.TrimRight(conf.GetSystemConfig().LicenseServer, "/")
 	if server == "" {
 		server = strings.TrimRight(license.Server, "/")
 	}

@@ -105,9 +105,9 @@ func collectEnvironment() *Environment {
 		Arch:       runtime.GOARCH,
 		CpuCores:   runtime.NumCPU(),
 		Supervisor: getSupervisor(),
-		DbType:     conf.GetConfigString("driverName"),
+		DbType:     conf.GetSystemConfig().DriverName,
 		GoVersion:  runtime.Version(),
-		Origin:     conf.GetConfigString("origin"),
+		Origin:     conf.GetSystemConfig().Origin,
 		PrivateIps: getPrivateIps(),
 		StartTime:  startTime.Format(time.RFC3339),
 	}

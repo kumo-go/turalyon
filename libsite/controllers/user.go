@@ -372,7 +372,7 @@ func (c *ApiController) UpdateUser() {
 		return
 	}
 
-	isUsernameLowered := conf.GetConfigBool("isUsernameLowered")
+	isUsernameLowered := conf.GetSystemConfig().IsUsernameLowered
 	if isUsernameLowered {
 		user.Name = strings.ToLower(user.Name)
 	}
@@ -562,7 +562,7 @@ func (c *ApiController) GetEmailAndPhone() {
 	organization := c.Ctx.Request.Form.Get("organization")
 	username := c.Ctx.Request.Form.Get("username")
 
-	enableErrorMask2 := conf.GetConfigBool("enableErrorMask2")
+	enableErrorMask2 := conf.GetSystemConfig().EnableErrorMask2
 	if enableErrorMask2 {
 		c.ResponseError("Error")
 		return

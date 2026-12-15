@@ -621,8 +621,8 @@ func getCssUrlPrefixes() []string {
 		prefixes = append(prefixes, prefix)
 	}
 
-	addPrefix(conf.GetConfigString("origin"))
-	for _, prefix := range strings.Split(conf.GetConfigString("formCssAllowedUrls"), ",") {
+	addPrefix(conf.GetSystemConfig().Origin)
+	for _, prefix := range strings.Split(conf.GetSystemConfig().FormCssAllowedUrls, ",") {
 		addPrefix(prefix)
 	}
 	for _, prefix := range conf.GetCustomHtmlAllowedUrls() {

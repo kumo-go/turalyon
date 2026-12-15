@@ -888,7 +888,7 @@ func signinToUserOrganization(authForm *form.AuthForm) error {
 // and not when unknown users are masked as wrong passwords
 func (c *ApiController) withOtherOrganizationHint(err error, authForm *form.AuthForm) error {
 	var signinErr *model.SigninError
-	if authForm.Type != ResponseTypeLogin || authForm.Organization != model.CasdoorOrganization || conf.GetConfigBool("enableErrorMask") || !errors.As(err, &signinErr) || signinErr.Reason != model.SigninReasonUserNotFound {
+	if authForm.Type != ResponseTypeLogin || authForm.Organization != model.CasdoorOrganization || conf.GetSystemConfig().EnableErrorMask || !errors.As(err, &signinErr) || signinErr.Reason != model.SigninReasonUserNotFound {
 		return err
 	}
 	return model.NewSigninError(signinErr.Reason, fmt.Sprintf(c.T("auth:The user: %s doesn't exist. If your account belongs to another organization, sign in on the page /login/<organization> or enter <organization>/<username> as the username"), stringutil.GetId(authForm.Organization, authForm.Username)))
@@ -1297,8 +1297,8 @@ func (c *ApiController) Login() {
 			setHttpClient(idProvider, provider)
 
 			stateApplicationName := strings.Split(authForm.State, "-org-")[0]
-			if authForm.State != conf.GetConfigString("authState") && stateApplicationName != application.Name {
-				c.ResponseError(fmt.Sprintf(c.T("auth:State expected: %s, but got: %s"), conf.GetConfigString("authState"), authForm.State))
+			if authForm.State != conf.GetSystemConfig().AuthState && stateApplicationName != application.Name {
+				c.ResponseError(fmt.Sprintf(c.T("auth:State expected: %s, but got: %s"), conf.GetSystemConfig().AuthState, authForm.State))
 				return
 			}
 

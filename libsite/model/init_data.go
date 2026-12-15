@@ -68,13 +68,13 @@ var (
 )
 
 func InitFromFile() {
-	initDataFile := conf.GetConfigString("initDataFile")
+	initDataFile := conf.GetSystemConfig().InitDataFile
 	if initDataFile == "" {
 		return
 	}
 
-	initDataNewOnly = conf.GetConfigBool("initDataNewOnly")
-	initDataMerge = conf.GetConfigBool("initDataMerge")
+	initDataNewOnly = conf.GetSystemConfig().InitDataNewOnly
+	initDataMerge = conf.GetSystemConfig().InitDataMerge
 
 	path, err := filepath.Abs(initDataFile)
 	if err != nil {
@@ -100,8 +100,8 @@ func InitFromFile() {
 		fmt.Printf("Initialized data from the init data file: %s\n", path)
 	}
 
-	interval, err := conf.GetConfigInt64("initDataWatchInterval")
-	if err == nil && interval > 0 {
+	interval := conf.GetSystemConfig().InitDataWatchMinutes
+	if interval > 0 {
 		startInitDataWatchLoop(initDataFile, interval)
 	}
 }

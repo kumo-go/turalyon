@@ -43,7 +43,7 @@ func GetDashboard(owner string) (*map[string][]int64, error) {
 	time30day := time.Now().AddDate(0, 0, -30)
 	var wg sync.WaitGroup
 	var err error
-	tableNamePrefix := conf.GetConfigString("tableNamePrefix")
+	tableNamePrefix := conf.GetSystemConfig().TableNamePrefix
 	wg.Add(len(tableNames))
 	ch := make(chan error, len(tableNames))
 	for _, tableName := range tableNames {

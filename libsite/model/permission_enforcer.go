@@ -165,7 +165,7 @@ func (p *Permission) setEnforcerAdapter(enforcer *casbin.Enforcer) error {
 			tableName = adapterObj.Table
 		}
 	}
-	tableNamePrefix := conf.GetConfigString("tableNamePrefix")
+	tableNamePrefix := conf.GetSystemConfig().TableNamePrefix
 	adapter, err := xormadapter.NewAdapterByEngineWithTableName(ormer.Engine, tableName, tableNamePrefix)
 	if err != nil {
 		return err

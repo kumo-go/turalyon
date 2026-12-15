@@ -222,12 +222,10 @@ func (adapter *Adapter) InitAdapter() error {
 	var driverName string
 	var dataSourceName string
 	if adapter.UseSameDb || adapter.isBuiltIn() {
-		driverName = conf.GetConfigString("driverName")
-		dataSourceName = conf.GetConfigString("dataSourceName")
-		if conf.GetConfigString("driverName") == "mysql" {
-			dataSourceName = dataSourceName + conf.GetConfigString("dbName")
-		} else if driverName == "sqlite3" {
-			driverName = "sqlite"
+		var dbName string
+		driverName, dataSourceName, dbName = conf.GetSystemConfig().OwnDataSource()
+		if driverName == "mysql" {
+			dataSourceName = dataSourceName + dbName
 		}
 	} else {
 		driverName = adapter.DatabaseType
@@ -263,7 +261,7 @@ func (adapter *Adapter) InitAdapter() error {
 		}
 	}
 
-	if !isCloudIntranet {
+	if !isCloudIntranet() {
 		dataSourceName = strings.ReplaceAll(dataSourceName, "dbi.", "db.")
 	}
 

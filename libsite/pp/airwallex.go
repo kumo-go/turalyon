@@ -19,7 +19,7 @@ type AirwallexPaymentProvider struct {
 }
 
 func NewAirwallexPaymentProvider(clientId string, apiKey string) (*AirwallexPaymentProvider, error) {
-	isProd := conf.GetConfigString("runmode") == "prod"
+	isProd := conf.GetSystemConfig().RunMode == "prod"
 	apiEndpoint := "https://api.sandbox.airwallex.com/api/v1"
 	apiCheckout := "https://checkout-demo.airwallex.com/#/standalone/checkout?"
 	if isProd {

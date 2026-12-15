@@ -214,7 +214,7 @@ func isCrossOriginCookieRequest(ctx *context.Context) bool {
 	}
 
 	origin := ctx.Request.Header.Get("Origin")
-	if origin == "" || netutil.IsCredentialedOrigin(origin, conf.GetConfigString("origin"), ctx.Request.Host) {
+	if origin == "" || netutil.IsCredentialedOrigin(origin, conf.GetSystemConfig().Origin, ctx.Request.Host) {
 		return false
 	}
 

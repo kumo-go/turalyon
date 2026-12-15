@@ -17,6 +17,8 @@ package conf
 
 import (
 	"fmt"
+	"os"
+	"strings"
 	"sync"
 
 	"github.com/fsnotify/fsnotify"
@@ -133,6 +135,9 @@ type SystemConfig struct {
 	// empty value meaning "no timeout".
 	InactiveTimeoutMinutes string `mapstructure:"inactive_timeout_minutes" json:"inactive_timeout_minutes"`
 
+	// Session cookie lifetime in seconds, 0 means the default of 30 days.
+	SessionCookieLifeTime int `mapstructure:"session_cookie_life_time" json:"session_cookie_life_time"`
+
 	// LDAP / LDAPS.
 	LDAPServerPort  int    `mapstructure:"ldap_server_port" json:"ldap_server_port"`
 	LDAPSCertID     string `mapstructure:"ldaps_cert_id" json:"ldaps_cert_id"`
@@ -144,11 +149,44 @@ type SystemConfig struct {
 	RadiusSecret     string `mapstructure:"radius_secret" json:"radius_secret"`
 
 	// Initial data seeding.
-	InitDataNewOnly bool   `mapstructure:"init_data_new_only" json:"init_data_new_only"`
-	InitDataFile    string `mapstructure:"init_data_file" json:"init_data_file"`
+	InitDataNewOnly      bool   `mapstructure:"init_data_new_only" json:"init_data_new_only"`
+	InitDataFile         string `mapstructure:"init_data_file" json:"init_data_file"`
+	InitDataMerge        bool   `mapstructure:"init_data_merge" json:"init_data_merge"`
+	InitDataWatch        bool   `mapstructure:"init_data_watch" json:"init_data_watch"`
+	InitDataWatchMinutes int64  `mapstructure:"init_data_watch_interval_minutes" json:"init_data_watch_interval_minutes"`
+	InitAdminPassword    string `mapstructure:"init_admin_password" json:"init_admin_password"`
 
 	// Frontend asset directory.
 	FrontendBaseDir string `mapstructure:"frontend_base_dir" json:"frontend_base_dir"`
+	FrontendCdnUrl  string `mapstructure:"frontend_cdn_url" json:"frontend_cdn_url"`
+
+	// Custom (legacy) config keys: still consumed at runtime.
+	BasePath           string `mapstructure:"base_path" json:"base_path"`
+	IpDbFile           string `mapstructure:"ip_db_file" json:"ip_db_file"`
+	TrustedProxies     string `mapstructure:"trusted_proxies" json:"trusted_proxies"`
+	WebAuthnRpId       string `mapstructure:"webauthn_rp_id" json:"webauthn_rp_id"`
+	WebAuthnRpOrigins  string `mapstructure:"webauthn_rp_origins" json:"webauthn_rp_origins"`
+	FormCssAllowedUrls string `mapstructure:"form_css_allowed_urls" json:"form_css_allowed_urls"`
+	AcmeEmail          string `mapstructure:"acme_email" json:"acme_email"`
+	AcmePrivateKey     string `mapstructure:"acme_private_key" json:"acme_private_key"`
+
+	// Marketplace, license and edition.
+	MarketplaceUrl       string `mapstructure:"marketplace_url" json:"marketplace_url"`
+	MarketplaceServerUrl string `mapstructure:"marketplace_server_url" json:"marketplace_server_url"`
+	LicenseServer        string `mapstructure:"license_server" json:"license_server"`
+	License              string `mapstructure:"license" json:"license"`
+	ReleaseDownloadUrl   string `mapstructure:"release_download_url" json:"release_download_url"`
+	DisableVersionCheck  bool   `mapstructure:"disable_version_check" json:"disable_version_check"`
+	DisableUpgrade       bool   `mapstructure:"disable_upgrade" json:"disable_upgrade"`
+	AllowVendorUpgrade   bool   `mapstructure:"allow_vendor_upgrade" json:"allow_vendor_upgrade"`
+	ThemeShowcase        bool   `mapstructure:"theme_showcase" json:"theme_showcase"`
+	EditionDemoUrls      string `mapstructure:"edition_demo_urls" json:"edition_demo_urls"`
+	UntrustedContentTaintMinutes int64 `mapstructure:"untrusted_content_taint_minutes" json:"untrusted_content_taint_minutes"`
+	McpGatewayAllowIntranet      bool  `mapstructure:"mcp_gateway_allow_intranet" json:"mcp_gateway_allow_intranet"`
+	SsfAllowIntranet             bool  `mapstructure:"ssf_allow_intranet" json:"ssf_allow_intranet"`
+	EnableErrorMask2             bool  `mapstructure:"enable_error_mask2" json:"enable_error_mask2"`
+	GatewayHTTPPort              int    `mapstructure:"gateway_http_port" json:"gateway_http_port"`
+	GatewayHTTPSPort             int    `mapstructure:"gateway_https_port" json:"gateway_https_port"`
 
 	// Nested sub-tables.
 	MySQL     RemoteDataBase `mapstructure:"mysql" json:"mysql"`
@@ -156,6 +194,32 @@ type SystemConfig struct {
 	SQLite    LocalDataBase  `mapstructure:"sqlite" json:"sqlite"`
 	Quota     Quota          `mapstructure:"quota" json:"quota"`
 	LogConfig LogConfig      `mapstructure:"log_config" json:"log_config"`
+}
+
+// GetSessionCookieLifeTime returns the session cookie lifetime in seconds.
+// 0 means the default of 30 days.
+func (c *SystemConfig) GetSessionCookieLifeTime() int {
+	if c.SessionCookieLifeTime > 0 {
+		return c.SessionCookieLifeTime
+	}
+	return 3600 * 24 * 30
+}
+
+// GetVerificationCodeTimeout returns the verification code timeout in minutes.
+// Invalid or missing values fall back to 10 minutes.
+func (c *SystemConfig) GetVerificationCodeTimeout() int64 {
+	if c.VerificationCodeTimeout <= 0 {
+		return 10
+	}
+	return int64(c.VerificationCodeTimeout)
+}
+
+// GetBatchSize returns the batch size for bulk operations, 100 by default.
+func (c *SystemConfig) GetBatchSize() int {
+	if c.BatchSize <= 0 {
+		return 100
+	}
+	return c.BatchSize
 }
 
 // LoadConfig reads path, decodes [system] into sysConfig, splits the
@@ -172,6 +236,7 @@ func LoadConfig(path string) error {
 		reloadMu.Unlock()
 		return fmt.Errorf("read config %q: %w", path, err)
 	}
+	overlayEnvLocked()
 	if err := applyConfigLocked(); err != nil {
 		reloadMu.Unlock()
 		return err
@@ -217,6 +282,7 @@ func reload() error {
 		reloadMu.Unlock()
 		return fmt.Errorf("re-read config: %w", err)
 	}
+	overlayEnvLocked()
 	if err := applyConfigLocked(); err != nil {
 		reloadMu.Unlock()
 		return err
@@ -255,12 +321,140 @@ func applyConfigLocked() error {
 	sysViper = sys
 	userViper = user
 
-	fresh := &SystemConfig{}
+	fresh := defaultSystemConfig()
 	if err := sys.Unmarshal(fresh); err != nil {
 		return fmt.Errorf("unmarshal [system]: %w", err)
 	}
 	sysConfig = fresh
 	return nil
+}
+
+// envKeyMap maps the legacy camelCase environment variable names (driverName,
+// redisEndpoint, ...) to their [system] TOML keys. Containers and the Helm
+// chart set these directly, so the names are a deployment contract and must
+// not change. Generated from the mapstructure tags of SystemConfig plus the
+// beego-owned keys below.
+var envKeyMap = map[string]string{
+	"appName":                  "app_name",
+	"appname":                  "app_name",
+	"httpport":                 "http_port",
+	"httpPort":                 "http_port",
+	"copyrequestbody":          "copy_request_body",
+	"copyRequestBody":          "copy_request_body",
+	"driverName":               "driver_name",
+	"tableNamePrefix":          "table_name_prefix",
+	"showSql":                  "show_sql",
+	"redisEndpoint":            "redis_endpoint",
+	"defaultStorageProvider":   "default_storage_provider",
+	"isCloudIntranet":          "is_cloud_intranet",
+	"authState":                "auth_state",
+	"socks5Proxy":              "socks5_proxy",
+	"verificationCodeTimeout":  "verification_code_timeout",
+	"initScore":                "init_score",
+	"logPostOnly":              "log_post_only",
+	"isUsernameLowered":        "is_username_lowered",
+	"origin":                   "origin",
+	"originFrontend":           "origin_frontend",
+	"staticBaseUrl":            "static_base_url",
+	"isDemoMode":               "is_demo_mode",
+	"batchSize":                "batch_size",
+	"showGithubCorner":         "show_github_corner",
+	"forceLanguage":            "force_language",
+	"defaultLanguage":          "default_language",
+	"defaultApplication":       "default_application",
+	"maxItemsForFlatMenu":      "max_items_for_flat_menu",
+	"enableErrorMask":          "enable_error_mask",
+	"enableErrorMask2":         "enable_error_mask2",
+	"enableGzip":               "enable_gzip",
+	"inactiveTimeoutMinutes":   "inactive_timeout_minutes",
+	"ldapServerPort":           "ldap_server_port",
+	"ldapsCertId":              "ldaps_cert_id",
+	"ldapsServerPort":          "ldaps_server_port",
+	"radiusServerPort":         "radius_server_port",
+	"radiusDefaultOrganization": "radius_default_organization",
+	"radiusSecret":             "radius_secret",
+	"initDataNewOnly":          "init_data_new_only",
+	"initDataFile":             "init_data_file",
+	"initDataMerge":            "init_data_merge",
+	"initDataWatchInterval":    "init_data_watch_interval_minutes",
+	"initAdminPassword":        "init_admin_password",
+	"frontendBaseDir":          "frontend_base_dir",
+	"frontendCdnUrl":           "frontend_cdn_url",
+	"basePath":                 "base_path",
+	"ipDbFile":                 "ip_db_file",
+	"trustedProxies":           "trusted_proxies",
+	"webAuthnRpId":             "webauthn_rp_id",
+	"webAuthnRpOrigins":        "webauthn_rp_origins",
+	"formCssAllowedUrls":       "form_css_allowed_urls",
+	"marketplaceUrl":           "marketplace_url",
+	"marketplaceServerUrl":     "marketplace_server_url",
+	"license":                  "license",
+	"licenseServer":            "license_server",
+	"releaseDownloadUrl":       "release_download_url",
+	"disableVersionCheck":      "disable_version_check",
+	"disableUpgrade":           "disable_upgrade",
+	"allowVendorUpgrade":       "allow_vendor_upgrade",
+	"gatewayHttpPort":          "gateway_http_port",
+	"gatewayHttpsPort":         "gateway_https_port",
+	"themeShowcase":            "theme_showcase",
+	"editionDemoUrls":          "edition_demo_urls",
+	"acmeEmail":                "acme_email",
+	"acmePrivateKey":           "acme_private_key",
+	"untrustedContentTaintMinutes": "untrusted_content_taint_minutes",
+	"sessionCookieLifeTime":    "session_cookie_life_time",
+	"dataSourceName":           "data_source_name",
+	"dbName":                   "db_name",
+	"dataSourceNameDocker":     "data_source_name_docker",
+	"logConfig":                "log_config",
+	"quota":                    "quota",
+}
+
+// overlayEnvLocked copies legacy camelCase environment variables into the
+// viper tree, keeping env > file priority. A "KEY_FILE" variable holds the
+// path of a file whose whole content is the value. Caller must hold reloadMu.
+func overlayEnvLocked() {
+	for _, entry := range os.Environ() {
+		name, value, ok := strings.Cut(entry, "=")
+		if !ok {
+			continue
+		}
+		if value == "" {
+			continue
+		}
+		key, mapped := envKeyMap[name]
+		if !mapped {
+			if fileKey, ok := strings.CutSuffix(name, "_FILE"); ok {
+				if k, mapped := envKeyMap[fileKey]; mapped {
+					content, err := os.ReadFile(value)
+					if err != nil {
+						panic(fmt.Errorf("failed to read %s_FILE: %w", fileKey, err))
+					}
+					key = k
+					value = strings.TrimRight(string(content), "\r\n")
+				}
+			}
+			if key == "" {
+				continue
+			}
+		}
+		configViper.Set("system."+key, value)
+	}
+}
+
+// defaultSystemConfig holds the defaults applied when a key is missing from
+// the TOML, so the zero value of a field is never mistaken for a real one.
+// They mirror the fallbacks the old app.conf getters had.
+func defaultSystemConfig() *SystemConfig {
+	return &SystemConfig{
+		StaticBaseURL: "https://cdn.casbin.org",
+		LogConfig: LogConfig{
+			Adapter:  "file",
+			MaxDays:  99999,
+			Perm:     "0770",
+			Filename: "logs/casdoor.log",
+		},
+		Quota: Quota{Organization: -1, User: -1, Application: -1, Provider: -1},
+	}
 }
 
 // GetSystemConfig returns the current decoded [system] section.

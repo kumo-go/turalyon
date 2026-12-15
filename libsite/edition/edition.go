@@ -231,7 +231,7 @@ func GetLicenseIdentity() (string, string) {
 // readConfiguredLicense takes the "license" config item (or environment variable), which is either the license
 // itself or the path of a file holding it
 func readConfiguredLicense() string {
-	value := strings.TrimSpace(conf.GetConfigString("license"))
+	value := strings.TrimSpace(conf.GetSystemConfig().License)
 	if value == "" {
 		return ""
 	}

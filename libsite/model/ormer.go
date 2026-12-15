@@ -18,7 +18,6 @@ import (
 	"database/sql"
 	"flag"
 	"fmt"
-	"os"
 	"regexp"
 	"runtime"
 	"strings"
@@ -39,35 +38,27 @@ import (
 )
 
 const (
-	defaultConfigPath     = "conf/app.conf"
 	defaultExportFilePath = "init_data_dump.json"
 )
 
 var (
 	ormer          *Ormer = nil
 	createDatabase        = true
-	configPath            = defaultConfigPath
 	exportData            = false
 	exportFilePath        = defaultExportFilePath
 )
 
 func InitFlag() {
 	createDatabasePtr := flag.Bool("createDatabase", false, "true if you need to create database")
-	configPathPtr := flag.String("config", defaultConfigPath, "set it to \"/your/path/app.conf\" if your config file is not in: \"/conf/app.conf\"")
+	// Kept so a process restarted with the old -config argument still parses.
+	_ = flag.String("config", "conf/app.toml", "ignored; configuration is conf/app.toml")
 	exportDataPtr := flag.Bool("export", false, "export database to JSON file and exit (use -exportPath to specify custom location)")
 	exportFilePathPtr := flag.String("exportPath", defaultExportFilePath, "path to the exported data file (used with -export)")
 	flag.Parse()
 
 	createDatabase = *createDatabasePtr
-	configPath = *configPathPtr
 	exportData = *exportDataPtr
 	exportFilePath = *exportFilePathPtr
-
-	// Load beego config from the specified config path
-	err := web.LoadAppConfig("ini", configPath)
-	if err != nil {
-		panic(fmt.Sprintf("failed to load config from %s: %v", configPath, err))
-	}
 }
 
 func ShouldExportData() bool {
@@ -79,8 +70,7 @@ func GetExportFilePath() string {
 }
 
 func InitConfig() {
-	err := web.LoadAppConfig("ini", "../conf/app.conf")
-	if err != nil {
+	if err := conf.LoadConfig("../../conf/app.toml"); err != nil {
 		panic(err)
 	}
 
@@ -91,31 +81,25 @@ func InitConfig() {
 }
 
 func InitAdapter() {
-	if conf.GetConfigString("driverName") == "" {
-		if !util.FileExist(configPath) {
-			dir, err := os.Getwd()
-			if err != nil {
-				panic(err)
-			}
-			dir = strings.ReplaceAll(dir, "\\", "/")
-			panic(fmt.Sprintf("The Casdoor config file: \"app.conf\" was not found, it should be placed at: \"%s/conf/app.conf\"", dir))
-		}
+	if conf.GetSystemConfig().DriverName == "" {
+		panic("driver_name is empty in conf/app.toml")
 	}
 
+	driverName, dataSourceName, dbName := conf.GetSystemConfig().OwnDataSource()
 	if createDatabase {
-		err := createDatabaseForPostgres(conf.GetConfigString("driverName"), conf.GetConfigDataSourceName(), conf.GetConfigString("dbName"))
+		err := createDatabaseForPostgres(driverName, dataSourceName, dbName)
 		if err != nil {
 			panic(err)
 		}
 	}
 
 	var err error
-	ormer, err = NewAdapter(conf.GetConfigString("driverName"), conf.GetConfigDataSourceName(), conf.GetConfigString("dbName"))
+	ormer, err = NewAdapter(driverName, dataSourceName, dbName)
 	if err != nil {
 		panic(err)
 	}
 
-	tableNamePrefix := conf.GetConfigString("tableNamePrefix")
+	tableNamePrefix := conf.GetSystemConfig().TableNamePrefix
 	tbMapper := names.NewPrefixMapper(names.SnakeMapper{}, tableNamePrefix)
 	ormer.Engine.SetTableMapper(tbMapper)
 }
@@ -337,7 +321,7 @@ func (a *Ormer) close() {
 }
 
 func (a *Ormer) createTable() {
-	showSql := conf.GetConfigBool("showSql")
+	showSql := conf.GetSystemConfig().ShowSQL
 	a.Engine.ShowSQL(showSql)
 
 	err := a.sync(new(Organization))

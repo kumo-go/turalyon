@@ -18,6 +18,7 @@ import (
 	"crypto/tls"
 	"fmt"
 	"hash/fnv"
+	"strconv"
 	"log"
 	"strings"
 
@@ -28,8 +29,8 @@ import (
 )
 
 func StartLdapServer() {
-	ldapServerPort := conf.GetConfigString("ldapServerPort")
-	ldapsServerPort := conf.GetConfigString("ldapsServerPort")
+	ldapServerPort := strconv.Itoa(conf.GetSystemConfig().LDAPServerPort)
+	ldapsServerPort := strconv.Itoa(conf.GetSystemConfig().LDAPSServerPort)
 
 	server := ldap.NewServer()
 	serverSsl := ldap.NewServer()
@@ -54,7 +55,7 @@ func StartLdapServer() {
 		if ldapsServerPort == "" || ldapsServerPort == "0" {
 			return
 		}
-		ldapsCertId := conf.GetConfigString("ldapsCertId")
+		ldapsCertId := conf.GetSystemConfig().LDAPSCertID
 		if ldapsCertId == "" {
 			return
 		}

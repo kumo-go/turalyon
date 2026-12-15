@@ -33,7 +33,7 @@ type PaypalPaymentProvider struct {
 func NewPaypalPaymentProvider(clientID string, secret string) (*PaypalPaymentProvider, error) {
 	pp := &PaypalPaymentProvider{}
 	isProd := false
-	if conf.GetConfigString("runmode") == "prod" {
+	if conf.GetSystemConfig().RunMode == "prod" {
 		isProd = true
 	}
 	client, err := paypal.NewClient(clientID, secret, isProd)

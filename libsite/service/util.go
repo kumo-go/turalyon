@@ -116,7 +116,7 @@ func getCasdoorClientFromSite(site *model.Site) (*casdoorsdk.Client, error) {
 		return nil, fmt.Errorf("site.ApplicationObj is empty")
 	}
 
-	casdoorEndpoint := conf.GetConfigString("origin")
+	casdoorEndpoint := conf.GetSystemConfig().Origin
 	if casdoorEndpoint == "" {
 		casdoorEndpoint = "http://localhost:8000"
 	}

@@ -24,6 +24,7 @@ import (
 	"mime/multipart"
 	"regexp"
 	"strings"
+	"sync"
 
 	"github.com/beego/beego/v2/server/web/context"
 	"github.com/casdoor/casdoor/libsite/conf"
@@ -32,7 +33,9 @@ import (
 )
 
 var (
-	logPostOnly          bool
+	logPostOnly = sync.OnceValue(func() bool {
+		return conf.GetSystemConfig().LogPostOnly
+	})
 	secretJsonRegex      *regexp.Regexp
 	secretFormRegex      *regexp.Regexp
 	secretMultipartRegex *regexp.Regexp
@@ -64,7 +67,6 @@ var alwaysLoggedActions = map[string]bool{
 }
 
 func init() {
-	logPostOnly = conf.GetConfigBool("logPostOnly")
 	keys := strings.Join(append(append([]string{}, secretRecordKeys...), secretRecordKeyPatterns...), "|")
 	jsonString := `"(?:[^"\\]|\\.)*"`
 	secretJsonRegex = regexp.MustCompile(`(?i)"(` + keys + `)"\s*:\s*(?:` + jsonString + `|\[(?:` + jsonString + `|[^\]"])*\])`)
@@ -262,7 +264,7 @@ func addRecord(record *Record) (int64, error) {
 }
 
 func AddRecord(record *Record) bool {
-	if logPostOnly {
+	if logPostOnly() {
 		// an API that doesn't exist is only recorded for a caller with credentials, an integration to fix
 		if record.Method == "GET" && !alwaysLoggedActions[record.Action] && record.StatusCode != 404 {
 			return false

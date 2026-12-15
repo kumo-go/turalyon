@@ -138,7 +138,7 @@ func (c *McpController) handleDeleteApplicationTool(id interface{}, args DeleteA
 
 // checkQuotaForApplication checks if the application quota is exceeded
 func checkQuotaForApplication(count int) error {
-	quota := conf.GetConfigQuota().Application
+	quota := conf.GetSystemConfig().Quota.Application
 	if quota == -1 {
 		return nil
 	}

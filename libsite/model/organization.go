@@ -16,7 +16,6 @@ package model
 
 import (
 	"fmt"
-	"strconv"
 	"strings"
 
 	"github.com/casdoor/casdoor/libsite/conf"
@@ -864,7 +863,7 @@ func (org *Organization) GetInitScore() (int, error) {
 	if org != nil {
 		return org.InitScore, nil
 	} else {
-		return strconv.Atoi(conf.GetConfigString("initScore"))
+		return conf.GetSystemConfig().InitScore, nil
 	}
 }
 

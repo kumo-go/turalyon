@@ -27,6 +27,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
@@ -40,27 +41,27 @@ import (
 
 var (
 	oldStaticBaseUrl = "https://cdn.casbin.org"
-	newStaticBaseUrl = conf.GetConfigString("staticBaseUrl")
-	enableGzip       = conf.GetConfigBool("enableGzip")
-	frontendBaseDir  = conf.GetConfigString("frontendBaseDir")
+	newStaticBaseUrl = sync.OnceValue(func() string { return conf.GetSystemConfig().StaticBaseURL })
+	enableGzip       = sync.OnceValue(func() bool { return conf.GetSystemConfig().EnableGzip })
+	frontendBaseDir  = sync.OnceValue(func() string { return conf.GetSystemConfig().FrontendBaseDir })
 )
 
 func getWebBuildFolder() string {
 	path := "web/build"
-	if util.FileExist(filepath.Join(path, "index.html")) || frontendBaseDir == "" {
+	if util.FileExist(filepath.Join(path, "index.html")) || frontendBaseDir() == "" {
 		return path
 	}
 
-	if util.FileExist(filepath.Join(frontendBaseDir, "index.html")) {
-		return frontendBaseDir
+	if util.FileExist(filepath.Join(frontendBaseDir(), "index.html")) {
+		return frontendBaseDir()
 	}
 
-	path = filepath.Join(frontendBaseDir, "web/build")
+	path = filepath.Join(frontendBaseDir(), "web/build")
 	if util.FileExist(filepath.Join(path, "index.html")) {
 		return path
 	}
 
-	casdoorDir := filepath.Join(filepath.Dir(frontendBaseDir), "casdoor")
+	casdoorDir := filepath.Join(filepath.Dir(frontendBaseDir()), "casdoor")
 	if util.FileExist(filepath.Join(casdoorDir, "index.html")) {
 		return casdoorDir
 	}
@@ -75,13 +76,13 @@ func getWebBuildFolder() string {
 // conf, logs and files can serve the swagger of the shared Casdoor code on the same machine
 func GetSwaggerFolder() string {
 	path := "swagger"
-	if util.FileExist(filepath.Join(path, "swagger.json")) || frontendBaseDir == "" {
+	if util.FileExist(filepath.Join(path, "swagger.json")) || frontendBaseDir() == "" {
 		return path
 	}
 
 	candidates := []string{
-		filepath.Join(frontendBaseDir, "swagger"),
-		filepath.Join(filepath.Dir(frontendBaseDir), "casdoor", "swagger"),
+		filepath.Join(frontendBaseDir(), "swagger"),
+		filepath.Join(filepath.Dir(frontendBaseDir()), "casdoor", "swagger"),
 	}
 	for _, candidate := range candidates {
 		if util.FileExist(filepath.Join(candidate, "swagger.json")) {
@@ -436,7 +437,7 @@ func StaticFilter(ctx *context.Context) {
 		return
 	}
 
-	if oldStaticBaseUrl == newStaticBaseUrl {
+	if oldStaticBaseUrl == newStaticBaseUrl() {
 		makeGzipResponse(ctx.ResponseWriter, ctx.Request, path, organizationThemeCookie)
 	} else {
 		serveFileWithReplace(ctx.ResponseWriter, ctx.Request, path, organizationThemeCookie)
@@ -490,7 +491,7 @@ func serveFileWithReplace(w http.ResponseWriter, r *http.Request, name string, o
 		}
 	}
 
-	newContent = strings.ReplaceAll(newContent, oldStaticBaseUrl, newStaticBaseUrl)
+	newContent = strings.ReplaceAll(newContent, oldStaticBaseUrl, newStaticBaseUrl())
 
 	http.ServeContent(w, r, d.Name(), modTime, strings.NewReader(newContent))
 }
@@ -559,7 +560,7 @@ func (w gzipResponseWriter) Write(b []byte) (int, error) {
 }
 
 func makeGzipResponse(w http.ResponseWriter, r *http.Request, path string, organizationThemeCookie *OrganizationThemeCookie) {
-	if !enableGzip || !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+	if !enableGzip() || !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
 		serveFileWithReplace(w, r, path, organizationThemeCookie)
 		return
 	}

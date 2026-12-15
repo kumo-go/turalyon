@@ -38,7 +38,7 @@ type RedisConfig struct {
 // first field, separated by ";", turns on Redis Cluster mode, e.g.
 // "10.0.0.1:6379;10.0.0.2:6379,100,password".
 func GetRedisConfig() *RedisConfig {
-	endpoint := GetConfigString("redisEndpoint")
+	endpoint := GetSystemConfig().RedisEndpoint
 	if endpoint == "" {
 		return nil
 	}

@@ -85,14 +85,15 @@ func CheckSyncerDatabaseTarget(syncer *Syncer) error {
 			return nil
 		}
 	}
-	if !isCloudIntranet {
+	if !isCloudIntranet() {
 		host = strings.ReplaceAll(host, "dbi.", "db.")
 		ownHost = strings.ReplaceAll(ownHost, "dbi.", "db.")
 	}
 	if !isSameDbServer(host, syncer.Port, ownHost, ownPort) {
 		return nil
 	}
-	if strings.EqualFold(syncer.Database, conf.GetConfigString("dbName")) {
+	_, _, dbName := conf.GetSystemConfig().OwnDataSource()
+	if strings.EqualFold(syncer.Database, dbName) {
 		return fmt.Errorf("the database: %s of the syncer is Casdoor's own database, which cannot be synced", syncer.Database)
 	}
 	if isTrustedDbHost(syncer.Organization, syncer.Host, syncer.Port) {
@@ -153,7 +154,7 @@ func (p *DatabaseSyncerProvider) InitAdapter() error {
 		sslCerts := ""
 		if sslMode != "disable" && p.Syncer.hasPostgresCerts() {
 			host := p.Syncer.Host
-			if !isCloudIntranet {
+			if !isCloudIntranet() {
 				host = strings.ReplaceAll(host, "dbi.", "db.")
 			}
 			sslMode, err = p.Syncer.registerPostgresTLSConfig(sslMode, host)
@@ -206,7 +207,7 @@ func (p *DatabaseSyncerProvider) InitAdapter() error {
 		}
 	}
 
-	if !isCloudIntranet {
+	if !isCloudIntranet() {
 		dataSourceName = strings.ReplaceAll(dataSourceName, "dbi.", "db.")
 	}
 

@@ -89,7 +89,7 @@ func hashMagicLinkCode(name string, code string) string {
 }
 
 func getMagicLinkTimeout() int64 {
-	return conf.GetVerificationCodeTimeout()
+	return conf.GetSystemConfig().GetVerificationCodeTimeout()
 }
 
 func isLoopbackHost(host string) bool {
@@ -107,7 +107,7 @@ func isLoopbackHost(host string) bool {
 // token or code in the link to the attacker's own site, so without a configured origin
 // only a loopback host, which nobody else can receive, is trusted.
 func getTrustedOriginFrontend(host string) (string, bool) {
-	if conf.GetConfigString("origin") == "" && conf.GetConfigString("originFrontend") == "" && !isLoopbackHost(host) {
+	if conf.GetSystemConfig().Origin == "" && conf.GetSystemConfig().OriginFrontend == "" && !isLoopbackHost(host) {
 		return "", false
 	}
 

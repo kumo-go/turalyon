@@ -55,7 +55,7 @@ func (c *ApiController) ResponseError(error string, data ...interface{}) {
 
 // ResponseErrorWithCode ...
 func (c *ApiController) ResponseErrorWithCode(code string, error string, data ...interface{}) {
-	enableErrorMask2 := conf.GetConfigBool("enableErrorMask2")
+	enableErrorMask2 := conf.GetSystemConfig().EnableErrorMask2
 	if enableErrorMask2 {
 		error = c.T("subscription:Error")
 
@@ -67,7 +67,7 @@ func (c *ApiController) ResponseErrorWithCode(code string, error string, data ..
 	if code == "" {
 		code = i18n.GetErrorCode(c.GetAcceptLanguage(), error)
 	}
-	if code == model.SigninReasonUserNotFound && conf.GetConfigBool("enableErrorMask") {
+	if code == model.SigninReasonUserNotFound && conf.GetSystemConfig().EnableErrorMask {
 		code = model.SigninReasonWrongPassword
 	}
 
@@ -200,7 +200,7 @@ func (c *ApiController) RequireSignedInUser() (*model.User, bool) {
 // signed-in user, e.g. a cross-site form posting the attacker's own provider code to be linked.
 func (c *ApiController) checkCredentialedOrigin() bool {
 	origin := c.Ctx.Request.Header.Get("Origin")
-	if origin == "" || netutil.IsCredentialedOrigin(origin, conf.GetConfigString("origin"), c.Ctx.Request.Host) {
+	if origin == "" || netutil.IsCredentialedOrigin(origin, conf.GetSystemConfig().Origin, c.Ctx.Request.Host) {
 		return true
 	}
 
@@ -417,7 +417,7 @@ func (c *ApiController) GetProviderFromContext(category string) (*model.Provider
 }
 
 func checkQuotaForApplication(count int) error {
-	quota := conf.GetConfigQuota().Application
+	quota := conf.GetSystemConfig().Quota.Application
 	if quota == -1 {
 		return nil
 	}
@@ -428,7 +428,7 @@ func checkQuotaForApplication(count int) error {
 }
 
 func checkQuotaForOrganization(count int) error {
-	quota := conf.GetConfigQuota().Organization
+	quota := conf.GetSystemConfig().Quota.Organization
 	if quota == -1 {
 		return nil
 	}
@@ -439,7 +439,7 @@ func checkQuotaForOrganization(count int) error {
 }
 
 func checkQuotaForProvider(count int) error {
-	quota := conf.GetConfigQuota().Provider
+	quota := conf.GetSystemConfig().Quota.Provider
 	if quota == -1 {
 		return nil
 	}
@@ -450,7 +450,7 @@ func checkQuotaForProvider(count int) error {
 }
 
 func checkQuotaForUser() error {
-	quota := conf.GetConfigQuota().User
+	quota := conf.GetSystemConfig().Quota.User
 	if quota == -1 {
 		return nil
 	}

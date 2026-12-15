@@ -148,11 +148,11 @@ func initBuiltInOrganization() bool {
 		CreatedTime:        util.GetCurrentTime(),
 		DisplayName:        "Built-in Organization",
 		WebsiteUrl:         "https://example.com",
-		Favicon:            fmt.Sprintf("%s/img/casbin/favicon.ico", conf.GetConfigString("staticBaseUrl")),
+		Favicon:            fmt.Sprintf("%s/img/casbin/favicon.ico", conf.GetSystemConfig().StaticBaseURL),
 		PasswordType:       "bcrypt",
 		PasswordOptions:    []string{"AtLeast6"},
 		CountryCodes:       []string{"US", "ES", "FR", "DE", "GB", "CN", "JP", "KR", "VN", "ID", "SG", "IN"},
-		DefaultAvatar:      fmt.Sprintf("%s/img/casbin.svg", conf.GetConfigString("staticBaseUrl")),
+		DefaultAvatar:      fmt.Sprintf("%s/img/casbin.svg", conf.GetSystemConfig().StaticBaseURL),
 		DefaultTokenFormat: "JWT",
 		DefaultTokenFields: []string{},
 		UserTypes:          []string{},
@@ -191,7 +191,7 @@ func initBuiltInUser() {
 		Type:              "normal-user",
 		Password:          getInitAdminPassword(),
 		DisplayName:       "Admin",
-		Avatar:            fmt.Sprintf("%s/img/casbin.svg", conf.GetConfigString("staticBaseUrl")),
+		Avatar:            fmt.Sprintf("%s/img/casbin.svg", conf.GetSystemConfig().StaticBaseURL),
 		Email:             "admin@example.com",
 		Phone:             "12345678910",
 		CountryCode:       "US",
@@ -222,7 +222,7 @@ func initBuiltInUser() {
 // getInitAdminPassword is the password of built-in/admin when it is created. Without initAdminPassword the
 // password is left empty and set on the welcome page, the demo site keeps the well-known "123".
 func getInitAdminPassword() string {
-	password := conf.GetConfigString("initAdminPassword")
+	password := conf.GetSystemConfig().InitAdminPassword
 	if password == "" && (conf.IsDemoMode() || conf.IsDemoDatabase()) {
 		return "123"
 	}
@@ -327,7 +327,7 @@ func initBuiltInApplication() {
 		Category:       "Default",
 		Type:           "All",
 		Scopes:         []*ScopeItem{},
-		Logo:           fmt.Sprintf("%s/img/casdoor-logo_1185x256.png", conf.GetConfigString("staticBaseUrl")),
+		Logo:           fmt.Sprintf("%s/img/casdoor-logo_1185x256.png", conf.GetSystemConfig().StaticBaseURL),
 		HomepageUrl:    "https://casdoor.org",
 		Organization:   "built-in",
 		Cert:           "cert-built-in",

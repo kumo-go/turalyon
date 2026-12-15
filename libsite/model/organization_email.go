@@ -115,7 +115,7 @@ var (
 
 func loadIpDb() {
 	ipDbOnce.Do(func() {
-		if file := conf.GetConfigString("ipDbFile"); file != "" {
+		if file := conf.GetSystemConfig().IpDbFile; file != "" {
 			if err := geoip.Init(file); err != nil {
 				logs.Warn("the IP database: %s is not loaded: %s", file, err.Error())
 			} else {

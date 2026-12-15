@@ -22,6 +22,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"sync"
 
 	"github.com/casdoor/casdoor/libsite/conf"
 )
@@ -29,7 +30,9 @@ import (
 // frontendCdnUrl is where the frontend build published as an npm package (casdoor-web) is served from, with "{name}"
 // and "{version}" taken from the package.json in the build folder, e.g. "https://cdn.jsdelivr.net/npm/{name}@{version}".
 // Only a build installed from that package has the package.json, any other build is served from this server.
-var frontendCdnUrl = conf.GetConfigString("frontendCdnUrl")
+var frontendCdnUrl = sync.OnceValue(func() string {
+	return conf.GetSystemConfig().FrontendCdnUrl
+})
 
 const frontendCdnOffCookie = "casdoor_cdn_off"
 
@@ -79,7 +82,7 @@ type frontendPackage struct {
 }
 
 func getFrontendCdnBase(htmlPath string) string {
-	if frontendCdnUrl == "" {
+	if frontendCdnUrl() == "" {
 		return ""
 	}
 
@@ -94,7 +97,7 @@ func getFrontendCdnBase(htmlPath string) string {
 		return ""
 	}
 
-	res := strings.ReplaceAll(frontendCdnUrl, "{name}", pkg.Name)
+	res := strings.ReplaceAll(frontendCdnUrl(), "{name}", pkg.Name)
 	res = strings.ReplaceAll(res, "{version}", pkg.Version)
 	return strings.TrimSuffix(res, "/")
 }

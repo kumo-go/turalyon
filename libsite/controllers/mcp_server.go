@@ -160,7 +160,7 @@ func (c *ApiController) ProxyServer() {
 
 	proxy := httputil.NewSingleHostReverseProxy(targetUrl)
 	// the MCP servers of the organizations are on the Internet, unless a private deployment lets them be on its intranet
-	if server.Owner != "built-in" && !conf.GetConfigBool("mcpGatewayAllowIntranet") {
+	if server.Owner != "built-in" && !conf.GetSystemConfig().McpGatewayAllowIntranet {
 		proxy.Transport = netutil.NewInternetOnlyHttpClient(30 * time.Second).Transport
 	}
 	proxy.ErrorHandler = func(writer http.ResponseWriter, request *http.Request, proxyErr error) {

@@ -400,7 +400,7 @@ func GetGroupUserCount(groupId string, field, value string, status string) (int6
 	if field == "" && value == "" && status == "" {
 		return int64(len(names)), nil
 	} else {
-		tableNamePrefix := conf.GetConfigString("tableNamePrefix")
+		tableNamePrefix := conf.GetSystemConfig().TableNamePrefix
 		prefixedUserTable := tableNamePrefix + "user"
 		session := ormer.Engine.Table(prefixedUserTable).
 			Where("owner = ?", owner).In("name", names)
@@ -425,7 +425,7 @@ func GetPaginationGroupUsers(groupId string, offset, limit int, field, value, so
 		return nil, err
 	}
 
-	tableNamePrefix := conf.GetConfigString("tableNamePrefix")
+	tableNamePrefix := conf.GetSystemConfig().TableNamePrefix
 	prefixedUserTable := tableNamePrefix + "user"
 	session := ormer.Engine.Table(prefixedUserTable).
 		Where("owner = ?", owner).In("name", names)

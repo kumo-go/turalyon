@@ -50,7 +50,7 @@ func (progressWriter) Write(p []byte) (int, error) {
 // getReleaseFileUrl takes releaseDownloadUrl from app.conf for a mirror of GitHub Releases, e.g. one inside the
 // customer's network, laid out as <url>/<tag>/<file>
 func getReleaseFileUrl(tag string, name string) string {
-	baseUrl := strings.TrimRight(conf.GetConfigString("releaseDownloadUrl"), "/")
+	baseUrl := strings.TrimRight(conf.GetSystemConfig().ReleaseDownloadUrl, "/")
 	if baseUrl == "" {
 		baseUrl = releaseDownloadUrl
 	}

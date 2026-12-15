@@ -353,13 +353,13 @@ func Start() {
 	serverMux.HandleFunc("/", handleRequest)
 	serverMux.HandleFunc("/caswaf-handler", handleAuthCallback)
 
-	gatewayHttpPort, err := conf.GetConfigInt64("gatewayHttpPort")
-	if err != nil {
+	gatewayHttpPort := conf.GetSystemConfig().GatewayHTTPPort
+	if gatewayHttpPort <= 0 {
 		gatewayHttpPort = 80
 	}
 
-	gatewayHttpsPort, err := conf.GetConfigInt64("gatewayHttpsPort")
-	if err != nil {
+	gatewayHttpsPort := conf.GetSystemConfig().GatewayHTTPSPort
+	if gatewayHttpsPort <= 0 {
 		gatewayHttpsPort = 443
 	}
 

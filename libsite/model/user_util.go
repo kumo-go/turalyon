@@ -113,14 +113,14 @@ func HasUserByPhoneAndCountryCode(organizationName string, phone string, country
 }
 
 func GetUserByName(organization string, name string) (*User, error) {
-	if conf.GetConfigBool("isUsernameLowered") {
+	if conf.GetSystemConfig().IsUsernameLowered {
 		name = strings.ToLower(name)
 	}
 	return GetUserByField(organization, "name", strings.TrimSpace(name))
 }
 
 func GetUserByFields(organization string, field string) (*User, error) {
-	isUsernameLowered := conf.GetConfigBool("isUsernameLowered")
+	isUsernameLowered := conf.GetSystemConfig().IsUsernameLowered
 	if isUsernameLowered {
 		field = strings.ToLower(field)
 	}

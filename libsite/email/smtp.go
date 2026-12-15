@@ -41,7 +41,7 @@ func NewSmtpEmailProvider(userName string, password string, host string, port in
 	// If sslMode is "Auto" or empty, don't set dialer.SSL - let kmail decide based on port
 
 	if enableProxy {
-		socks5Proxy := conf.GetConfigString("socks5Proxy")
+		socks5Proxy := conf.GetSystemConfig().Socks5Proxy
 		if socks5Proxy != "" {
 			dialer.SetSocks5Proxy(socks5Proxy)
 		}

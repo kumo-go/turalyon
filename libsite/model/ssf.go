@@ -250,7 +250,7 @@ func getSsfIssuer(stream *SsfStream) string {
 	if stream.Issuer != "" {
 		return stream.Issuer
 	}
-	return GetOidcIssuer(conf.GetConfigString("origin"))
+	return GetOidcIssuer(conf.GetSystemConfig().Origin)
 }
 
 // signSsfEvent signs a security event token (RFC 8417) for the stream with the certificate of its application
@@ -298,7 +298,7 @@ func signSsfEvent(stream *SsfStream, eventType string, subject map[string]interf
 }
 
 func getSsfHttpClient(stream *SsfStream) *http.Client {
-	if stream.Owner == "built-in" || conf.GetConfigBool("ssfAllowIntranet") {
+	if stream.Owner == "built-in" || conf.GetSystemConfig().SsfAllowIntranet {
 		return &http.Client{Timeout: 15 * time.Second}
 	}
 	return netutil.NewInternetOnlyHttpClient(15 * time.Second)

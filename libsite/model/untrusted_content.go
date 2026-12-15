@@ -56,8 +56,8 @@ type TraceTaint struct {
 }
 
 func getTaintMinutes() int {
-	minutes, err := conf.GetConfigInt64("untrustedContentTaintMinutes")
-	if err != nil || minutes <= 0 {
+	minutes := conf.GetSystemConfig().UntrustedContentTaintMinutes
+	if minutes <= 0 {
 		return defaultTaintMinutes
 	}
 	return int(minutes)

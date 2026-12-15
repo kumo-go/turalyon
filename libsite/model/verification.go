@@ -300,7 +300,7 @@ func CheckVerificationCode(owner string, user *User, dest string, code string, l
 		return &VerifyResult{noRecordError, i18n.Translate(lang, "verification:The verification code has already been used!")}, nil
 	}
 
-	timeoutInMinutes := conf.GetVerificationCodeTimeout()
+	timeoutInMinutes := conf.GetSystemConfig().GetVerificationCodeTimeout()
 
 	now := time.Now().Unix()
 	if now-record.Time > timeoutInMinutes*60 {

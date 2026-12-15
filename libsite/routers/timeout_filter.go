@@ -17,6 +17,8 @@ package routers
 import (
 	stdcontext "context"
 	"fmt"
+	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -25,18 +27,22 @@ import (
 	"github.com/casdoor/casdoor/libsite/model"
 )
 
-var (
-	inactiveTimeoutMinutes int64
-	requestTimeMap         sync.Map
-)
+// Empty inactiveTimeoutMinutes means no timeout, matching the old ini value.
+var inactiveTimeoutMinutes = sync.OnceValue(func() int64 {
+	raw := strings.TrimSpace(conf.GetSystemConfig().InactiveTimeoutMinutes)
+	if raw == "" {
+		return 0
+	}
+	n, err := strconv.ParseInt(raw, 10, 64)
+	if err != nil {
+		return 0
+	}
+	return n
+})
+
+var requestTimeMap sync.Map
 
 func init() {
-	var err error
-	inactiveTimeoutMinutes, err = conf.GetConfigInt64("inactiveTimeoutMinutes")
-	if err != nil {
-		inactiveTimeoutMinutes = 0
-	}
-
 	go func() {
 		for range time.Tick(time.Hour) {
 			requestTimeMap.Range(func(key, value interface{}) bool {
@@ -64,7 +70,7 @@ func TimeoutFilter(ctx *context.Context) {
 	}
 
 	// the organization's security policy overrides the global setting
-	minutes := inactiveTimeoutMinutes
+	minutes := inactiveTimeoutMinutes()
 	if policy := model.GetCachedSecurityPolicy(owner); policy != nil && policy.InactiveTimeoutMinutes > 0 {
 		minutes = int64(policy.InactiveTimeoutMinutes)
 	}

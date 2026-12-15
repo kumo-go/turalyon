@@ -31,7 +31,7 @@ import (
 var defaultStorageProvider *Provider = nil
 
 func InitDefaultStorageProvider() {
-	defaultStorageProviderStr := conf.GetConfigString("defaultStorageProvider")
+	defaultStorageProviderStr := conf.GetSystemConfig().DefaultStorageProvider
 	if defaultStorageProviderStr != "" {
 		var err error
 		defaultStorageProvider, err = getProvider("admin", defaultStorageProviderStr)
