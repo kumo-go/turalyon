@@ -182,7 +182,7 @@ func newCertCryptoAsset(cert *Cert) *CryptoAsset {
 	if t, err := time.Parse(time.RFC3339, asset.ExpireTime); err == nil && t.Before(time.Now()) {
 		asset.Risk, asset.Issue = "High", "expired"
 	}
-	asset.Migratable = cert.Type == "x509" && cert.PrivateKey != "" && !cert.IsHsmKey() && !IsPqcAlgorithm(asset.Algorithm)
+	asset.Migratable = cert.Type == "x509" && cert.PrivateKey != "" && !IsPqcAlgorithm(asset.Algorithm)
 	return asset
 }
 

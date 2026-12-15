@@ -182,11 +182,6 @@ func (c *ApiController) UpdateCert() {
 		return
 	}
 
-	if err = c.checkHsmCertChange(&cert, id); err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-
 	c.Data["json"] = WrapActionResponse(object.UpdateCert(id, &cert))
 	c.ServeJSON()
 }
@@ -217,11 +212,6 @@ func (c *ApiController) AddCert() {
 	}
 
 	if err = object.ApplyCertCryptoPolicy(&cert, true, c.GetAcceptLanguage()); err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-
-	if err = c.checkHsmCertChange(&cert, ""); err != nil {
 		c.ResponseError(err.Error())
 		return
 	}

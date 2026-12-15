@@ -26,10 +26,7 @@ import (
 	"github.com/casdoor/casdoor/libtly/mcpself"
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/libtly/tracing"
 	"github.com/casdoor/casdoor/libtly/util"
-	"go.opentelemetry.io/otel/attribute"
-	"go.opentelemetry.io/otel/trace"
 )
 
 // ApiController
@@ -497,10 +494,4 @@ func (c *ApiController) McpResponseError(id interface{}, code int, message strin
 	c.Ctx.Output.Header("Content-Type", "application/json")
 	c.Data["json"] = resp
 	c.ServeJSON()
-}
-
-// traceStep starts a child span of the request's trace, for the steps of the sign-in
-func (c *ApiController) traceStep(name string, attributes ...attribute.KeyValue) (context.Context, trace.Span) {
-	parent, _ := c.Ctx.Input.GetData("otelContext").(context.Context)
-	return tracing.Start(parent, name, attributes...)
 }

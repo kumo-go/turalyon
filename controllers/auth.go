@@ -39,9 +39,7 @@ import (
 	"github.com/casdoor/casdoor/libtly/object"
 	"github.com/casdoor/casdoor/libtly/proxy"
 	"github.com/casdoor/casdoor/libtly/stringutil"
-	"github.com/casdoor/casdoor/libtly/tracing"
 	"github.com/casdoor/casdoor/libtly/util"
-	"go.opentelemetry.io/otel/attribute"
 	"golang.org/x/oauth2"
 )
 
@@ -191,8 +189,6 @@ func getUpstreamAuthTime(token *oauth2.Token) int64 {
 
 // HandleLoggedIn ...
 func (c *ApiController) HandleLoggedIn(application *object.Application, user *object.User, form *form.AuthForm) (resp *Response) {
-	_, span := c.traceStep("signin.issue", attribute.String("casdoor.application", application.Name), attribute.String("casdoor.user", user.GetId()))
-	defer span.End()
 
 	if !c.checkApplicationSignin(application, user) || !c.checkCredentialApplication(user, application, form) {
 		return
@@ -972,12 +968,10 @@ func (c *ApiController) Login() {
 	// a magic link posts no username, the one-time token in the link is the credential.
 	// The passcode of a sign-in that already asked for MFA is answered further below
 	isMagicLinkSignin := authForm.SigninMethod == "Magic link" && c.GetMfaUserSession() == ""
-	// a certificate (UKey) sign-in posts the ticket of /api/login/cert, or a certificate with its signature of a challenge
-	isCertSignin := authForm.SigninMethod == object.SigninMethodCertificate && c.GetMfaUserSession() == ""
 	// a trusted device signs the challenge through the device agent, the device is the credential
 	isDeviceSignin := authForm.SigninMethod == object.SigninMethodDevice && c.GetMfaUserSession() == ""
 
-	if authForm.Username != "" || isMagicLinkSignin || isCertSignin || isDeviceSignin {
+	if authForm.Username != "" || isMagicLinkSignin || isDeviceSignin {
 		var user *object.User
 		if isMagicLinkSignin {
 			// the one-time link in the email is the credential, it proves the address
@@ -986,8 +980,6 @@ func (c *ApiController) Login() {
 				verificationType = "email"
 				mfaSigninMethod = "Magic link"
 			}
-		} else if isCertSignin {
-			user, err = c.checkCertSignin(&authForm)
 		} else if isDeviceSignin {
 			user, err = object.CheckDeviceSignin(c.Ctx.Request, authForm.Organization)
 			if err == nil {
@@ -1224,9 +1216,7 @@ func (c *ApiController) Login() {
 
 			err = ee.CheckCredentialStuffing(authForm.Organization, clientIp, c.GetAcceptLanguage())
 			if err == nil {
-				_, passwordSpan := c.traceStep("signin.password", attribute.String("casdoor.organization", authForm.Organization), attribute.Bool("casdoor.ldap", isSigninViaLdap))
 				user, err = object.CheckUserPassword(authForm.Organization, lookupUsername, password, c.GetAcceptLanguage(), enableCaptcha, isSigninViaLdap, isPasswordWithLdapEnabled)
-				tracing.End(passwordSpan, err)
 				if err != nil && !isSigninViaLdap {
 					// a user imported without a password signs in with the one of the old system
 					if migratedUser, migrateErr := ee.MigratePasswordOnSignin(authForm.Organization, lookupUsername, password); migrateErr == nil && migratedUser != nil {
@@ -1379,10 +1369,8 @@ func (c *ApiController) Login() {
 			}
 
 			// https://github.com/golang/oauth2/issues/123#issuecomment-103715338
-			_, tokenSpan := c.traceStep("signin.provider.token", attribute.String("casdoor.provider", provider.Name), attribute.String("casdoor.provider_type", provider.Type))
 			codeKey := getProviderCodeKey(provider.GetId(), authForm.Code)
 			token, err = idProvider.GetToken(authForm.Code)
-			tracing.End(tokenSpan, err)
 			if err != nil {
 				if strings.Contains(err.Error(), "invalid_grant") {
 					if failure, ok := getProviderCodeFailure(codeKey); ok {
@@ -1409,9 +1397,7 @@ func (c *ApiController) Login() {
 				c.Ctx.Input.SetParam("upstreamAuthTime", strconv.FormatInt(upstreamAuthTime, 10))
 			}
 
-			_, userInfoSpan := c.traceStep("signin.provider.userinfo", attribute.String("casdoor.provider", provider.Name))
 			userInfo, err = idProvider.GetUserInfo(token)
-			tracing.End(userInfoSpan, err)
 			if err != nil {
 				c.ResponseError(fmt.Sprintf(c.T("auth:Failed to login in: %s"), err.Error()))
 				return
@@ -1816,9 +1802,7 @@ func (c *ApiController) Login() {
 				return
 			}
 
-			_, mfaSpan := c.traceStep("signin.mfa", attribute.String("casdoor.mfa_type", authForm.MfaType))
 			err = object.VerifyMfaWithLimit(user, func() error { return c.verifyMfaPasscode(user, mfaProps, authForm.Passcode) }, c.GetAcceptLanguage())
-			tracing.End(mfaSpan, err)
 			if err != nil {
 				c.responseSigninError(err, object.SigninReasonMfaFailed)
 				return

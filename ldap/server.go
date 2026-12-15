@@ -21,7 +21,6 @@ import (
 	"log"
 	"strings"
 
-	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/libtly/conf"
 	"github.com/casdoor/casdoor/libtly/object"
 	ldap "github.com/kumo-go/ldapserver"
@@ -94,7 +93,8 @@ func getTLSconfig(ldapsCertId string) (*tls.Config, error) {
 	if rawCert == nil {
 		return nil, fmt.Errorf("cert is empty")
 	}
-	cert, err := ee.GetCertTlsCertificate(rawCert)
+
+	keyPair, err := tls.X509KeyPair([]byte(rawCert.Certificate), []byte(rawCert.PrivateKey))
 	if err != nil {
 		return &tls.Config{}, err
 	}
@@ -102,7 +102,7 @@ func getTLSconfig(ldapsCertId string) (*tls.Config, error) {
 	return &tls.Config{
 		MinVersion:   tls.VersionTLS10,
 		MaxVersion:   tls.VersionTLS13,
-		Certificates: []tls.Certificate{cert},
+		Certificates: []tls.Certificate{keyPair},
 	}, nil
 }
 

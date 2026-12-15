@@ -87,9 +87,7 @@ func MigrateCert(cert *object.Cert, toAlgorithm string, dryRun bool, lang string
 	if cert.Type != "x509" {
 		return nil, fmt.Errorf(i18n.Translate(lang, "enterprise:Only the x509 certs that sign tokens can be migrated, the cert: %s is %s"), cert.GetId(), cert.Type)
 	}
-	if cert.IsHsmKey() {
-		return nil, fmt.Errorf(i18n.Translate(lang, "enterprise:The private key of the cert: %s is in the HSM and cannot be migrated"), cert.GetId())
-	}
+
 	if !isMigrationTarget(toAlgorithm) {
 		return nil, fmt.Errorf(i18n.Translate(lang, "enterprise:Unsupported algorithm: %s"), toAlgorithm)
 	}

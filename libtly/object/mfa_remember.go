@@ -36,12 +36,6 @@ func getMfaRememberSignature(userId string, deadline string) (string, error) {
 	}
 
 	seed := cert.PrivateKey
-	if cert.IsHsmKey() {
-		seed, err = getHsmSecret(cert, "mfa-remember")
-		if err != nil {
-			return "", err
-		}
-	}
 	if seed == "" {
 		return "", fmt.Errorf("the cert: admin/cert-built-in is not found")
 	}

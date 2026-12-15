@@ -21,10 +21,6 @@ import (
 	"github.com/casdoor/casdoor/libtly/stringutil"
 )
 
-func (p *Cert) IsHsmKey() bool {
-	return p.KeyStorage == CertKeyStorageHsm
-}
-
 // ProvisioningConfig pushes the accounts of an application's users to the system behind it: created when a user can
 // use the application, updated when the user changes, and disabled or deleted when the user leaves, is forbidden or no
 // longer belongs to the chosen groups. A downstream system with a SCIM 2.0 API is the target itself, a legacy one is
@@ -195,34 +191,6 @@ func (policy *EnterprisePolicy) GetProtectedUsers() map[string]bool {
 	return protected
 }
 
-// CertLoginPolicy lets the users of an organization sign in with a digital certificate, usually kept in a UKey: the
-// certificate must be issued by one of the trusted CAs, and one of its fields is matched against a user attribute
-type CertLoginPolicy struct {
-	Enabled bool `json:"enabled"`
-	// the PEM certificates of the trusted CAs, RSA or ECDSA
-	TrustedCas string `json:"trustedCas"`
-	// the certificate field that identifies the user, one of CertLoginFields
-	CertField string `json:"certField"`
-	// the user attribute it is matched against, one of CertLoginUserFields
-	UserField string `json:"userField"`
-	// optional, the CRLs that the certificate is checked against, separated by commas
-	CrlUrl string `json:"crlUrl"`
-	// the full URL of /api/login/cert on the port that asks for client certificates, the login page's button goes
-	// there, the same origin's /api/login/cert when empty (a reverse proxy passing the client certificate)
-	LoginUrl string `json:"loginUrl"`
-	// optional, an action of kind "cert" installed from the Marketplace that checks the certificates instead of
-	// Casdoor, for the algorithms Casdoor doesn't verify itself
-	Verifier string `json:"verifier"`
-}
-
-func (application *Application) IsCertLoginEnabled() bool {
-	return application.HasSigninMethod(SigninMethodCertificate)
-}
-
-func (policy *CertLoginPolicy) IsEnabled() bool {
-	return policy != nil && policy.Enabled
-}
-
 // FormFillProgram is a desktop (C/S) program whose sign-in window the desktop autofill client fills
 type FormFillProgram struct {
 	Name string `json:"name"`
@@ -268,7 +236,6 @@ type EnterprisePolicy struct {
 	RecordConsents bool `json:"recordConsents"`
 
 	DelegatedAdmins []*DelegatedAdmin `json:"delegatedAdmins"`
-	CertLogin       *CertLoginPolicy  `json:"certLogin"`
 
 	// which changes that agents make through Casdoor's own MCP server wait for an admin's approval: "" none,
 	// "Delete" the deletions, "Write" all of them
@@ -297,17 +264,8 @@ func (policy *EnterprisePolicy) isEmpty() bool {
 	}
 	return !policy.SeparationOfDuties && len(policy.SystemAdmins) == 0 && len(policy.SecurityAdmins) == 0 && len(policy.AuditAdmins) == 0 &&
 		!policy.TamperProofRecords && len(policy.EncryptedFields) == 0 && len(policy.SodRules) == 0 && !policy.RecordConsents &&
-		len(policy.DelegatedAdmins) == 0 && !policy.CertLogin.IsEnabled() && policy.McpApproval == "" &&
+		len(policy.DelegatedAdmins) == 0 && policy.McpApproval == "" &&
 		policy.CryptoPolicy == ""
-}
-
-// getPublic is the part of the policy that the sign-in pages need, the button of the certificate login, so that the
-// admin lists, separation-of-duty rules, delegated admins and trusted CAs aren't handed to anonymous visitors
-func (policy *EnterprisePolicy) getPublic() *EnterprisePolicy {
-	if policy == nil || policy.CertLogin == nil {
-		return nil
-	}
-	return &EnterprisePolicy{CertLogin: &CertLoginPolicy{Enabled: policy.CertLogin.Enabled, LoginUrl: policy.CertLogin.LoginUrl}}
 }
 
 // getAdminDuty tells which of the three admins the user is when the organization separates them: a listed security
@@ -405,8 +363,3 @@ const (
 	AdminDutySecurity = "security"
 	AdminDutyAudit    = "audit"
 )
-
-const SigninMethodCertificate = "Certificate"
-
-// CertKeyStorageHsm is the KeyStorage of a cert whose private key stays in the HSM
-const CertKeyStorageHsm = "HSM"

@@ -28,8 +28,6 @@ import (
 	"github.com/casdoor/casdoor/libtly/proxy"
 	"github.com/casdoor/casdoor/libtly/radius"
 	"github.com/casdoor/casdoor/libtly/service"
-	"github.com/casdoor/casdoor/libtly/tlsserver"
-	"github.com/casdoor/casdoor/libtly/tracing"
 	"github.com/casdoor/casdoor/libtly/upgrade"
 	"github.com/casdoor/casdoor/libtly/util"
 	"github.com/casdoor/casdoor/routers"
@@ -100,7 +98,6 @@ func runServer() {
 	ee.InitSecurityPolicyJobs()
 	ee.InitPrivilegedAccessJobs()
 	ee.InitAccessReviewJobs()
-	tracing.Init()
 
 	object.InitSiteMap()
 	if len(object.SiteMap) != 0 {
@@ -119,7 +116,6 @@ func runServer() {
 	}
 	web.SetStaticPath("/files", "files")
 	// https://studygolang.com/articles/2303
-	web.InsertFilter("*", web.BeforeStatic, routers.TracingFilter)
 	web.InsertFilter(service.ForwardAuthPath, web.BeforeStatic, routers.ForwardAuthFilter)
 	web.InsertFilter(service.ForwardAuthPath+"/*", web.BeforeStatic, routers.ForwardAuthFilter)
 	web.InsertFilter("*", web.BeforeStatic, routers.RequestBodyFilter)
@@ -136,7 +132,6 @@ func runServer() {
 	web.InsertFilter("*", web.BeforeRouter, routers.RecordMessage)
 	web.InsertFilter("*", web.BeforeRouter, routers.FieldValidationFilter)
 	web.InsertFilter("*", web.AfterExec, routers.AfterRecordMessage, web.WithReturnOnOutput(false))
-	web.InsertFilter("*", web.FinishRouter, routers.TracingEndFilter, web.WithReturnOnOutput(false))
 
 	var logAdapter string
 	logConfigMap := make(map[string]interface{})
@@ -178,8 +173,6 @@ func runServer() {
 	if len(object.SiteMap) != 0 {
 		service.Start()
 	}
-
-	tlsserver.Start(port, routers.RequestPathMiddleware)
 
 	web.RunWithMiddleWares(fmt.Sprintf(":%v", port), routers.RequestPathMiddleware)
 }

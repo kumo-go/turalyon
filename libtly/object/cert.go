@@ -251,12 +251,6 @@ func (p *Cert) GetId() string {
 }
 
 func (p *Cert) PopulateContent() error {
-	if p.IsHsmKey() {
-		if PopulateHsmContentHook == nil {
-			return fmt.Errorf("HSM keys need the enterprise features")
-		}
-		return PopulateHsmContentHook(p)
-	}
 
 	if p.Certificate != "" && p.PrivateKey != "" {
 		return nil

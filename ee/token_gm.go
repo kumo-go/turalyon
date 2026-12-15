@@ -16,9 +16,6 @@ import (
 // getJwtSigningKey returns the HSM signer of a cert whose key is in the HSM, which signJwtToken signs with, the SM2
 // private key for an SM2 token, or the standard private key
 func getJwtSigningKey(method jwt.SigningMethod, cert *object.Cert) (interface{}, error) {
-	if cert.IsHsmKey() {
-		return getCertSigner(cert)
-	}
 	if method == crypto.SigningMethodSM2 {
 		if err := edition.Require(edition.Enterprise, edition.FeatureGuomi); err != nil {
 			return nil, err
@@ -33,4 +30,12 @@ func getJwtVerifyKey(token *jwt.Token, certificate string) (interface{}, error) 
 		return crypto.ParsePublicKey(certificate)
 	}
 	return object.ParseJwtVerifyKey(token, certificate)
+}
+
+// signJwtToken signs the token with the key, the standard way when nothing extends it
+func signJwtToken(token *jwt.Token, key interface{}) (string, error) {
+	if object.SignJwtTokenHook != nil {
+		return object.SignJwtTokenHook(token, key)
+	}
+	return token.SignedString(key)
 }

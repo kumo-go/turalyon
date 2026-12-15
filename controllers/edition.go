@@ -80,8 +80,6 @@ func (c *ApiController) getEditionFeatureName(feature string) string {
 		return c.T("edition:Push notification MFA")
 	case edition.FeaturePaidIntegrations:
 		return c.T("edition:Paid integrations")
-	case edition.FeatureTracing:
-		return c.T("edition:OpenTelemetry tracing")
 	case edition.FeatureAbac:
 		return c.T("edition:Attribute-based access control (ABAC)")
 	case edition.FeatureGuomi:
@@ -110,10 +108,6 @@ func (c *ApiController) getEditionFeatureName(feature string) string {
 		return c.T("edition:Identity provider plugins")
 	case edition.FeatureFormFill:
 		return c.T("edition:Form autofill")
-	case edition.FeatureHsm:
-		return c.T("edition:Hardware security module")
-	case edition.FeatureCertLogin:
-		return c.T("edition:Certificate and UKey login")
 	case edition.FeaturePam:
 		return c.T("edition:Privileged account management")
 	case edition.FeatureAccessReview:

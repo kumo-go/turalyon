@@ -78,9 +78,6 @@ func ValidateEnterprisePolicy(policy *object.EnterprisePolicy, editor *object.Us
 	if len(policy.EncryptedFields) > 0 && !IsFieldEncryptionKeyConfigured() {
 		return errors.New(i18n.Translate(lang, "enterprise:Set the configuration fieldEncryptionKey before encrypting personal fields"))
 	}
-	if err := validateCertLoginPolicy(policy.CertLogin, lang); err != nil {
-		return err
-	}
 	if !stringutil.InSlice(CryptoPolicies, policy.CryptoPolicy) {
 		return fmt.Errorf(i18n.Translate(lang, "enterprise:Unknown crypto policy: %s"), policy.CryptoPolicy)
 	}

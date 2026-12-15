@@ -73,7 +73,7 @@ func applyCertCryptoPolicy(cert *object.Cert, isNew bool, lang string) error {
 	if policy == "" || isAllowedByCryptoPolicy(policy, cert.CryptoAlgorithm, cert.BitSize) {
 		return nil
 	}
-	if isNew && cert.Certificate == "" && !cert.IsHsmKey() {
+	if isNew && cert.Certificate == "" {
 		cert.CryptoAlgorithm = cnsa2PreferredAlgorithm
 		cert.BitSize = 0
 		return nil

@@ -20,7 +20,6 @@ func init() {
 		new(ProvisionedAccount),
 		new(ProvisioningTask),
 		new(ConsentLog),
-		new(CertLoginTicket),
 		new(PrivilegedAccount),
 		new(AccessReview),
 		new(PrivilegedRequest),
@@ -31,15 +30,11 @@ func init() {
 	object.EncryptUserFieldsHook = EncryptUserFields
 	object.DecryptUserFieldsHook = DecryptUserFields
 	object.KeepMaskedAccountSecretsHook = keepMaskedAccountSecrets
-	object.PopulateHsmContentHook = populateHsmContent
-	object.GetHsmSecretHook = getHsmSecret
 	object.ApplyCertCryptoPolicyHook = applyCertCryptoPolicy
 	object.CheckApplicationCryptoPolicyHook = checkApplicationCryptoPolicy
 	object.CheckCryptoAssetPolicyHook = checkCryptoAssetPolicy
 	object.GetJwtSigningKeyHook = getJwtSigningKey
 	object.GetJwtVerifyKeyHook = getJwtVerifyKey
-	object.SignJwtTokenHook = signJwtToken
-	object.NewCertXmlSigningContextHook = newCertXmlSigningContext
 	object.GetPreviousJsonWebKeyHook = getPreviousJsonWebKey
 	object.GetCachedSecurityPolicyHook = GetCachedSecurityPolicy
 	object.GetEnterprisePolicyHook = GetEnterprisePolicy

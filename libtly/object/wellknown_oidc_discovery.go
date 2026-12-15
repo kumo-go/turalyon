@@ -399,7 +399,7 @@ func getSigningCerts(certs []*Cert) ([]*Cert, error) {
 		if clientCerts[cert.Name] {
 			continue
 		}
-		if cert.Type == "x509" && cert.PrivateKey == "" && !cert.IsHsmKey() {
+		if cert.Type == "x509" && cert.PrivateKey == "" {
 			continue
 		}
 		res = append(res, cert)
