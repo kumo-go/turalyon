@@ -38,7 +38,7 @@ func (m *testModule) OnConfigChanged(*viper.Viper) error {
 func (m *testModule) ConfigPrefix() string            { return "" }
 func (m *testModule) IsPublic() bool                  { return true }
 func (m *testModule) Router() web.ControllerInterface { return nil }
-func (m *testModule) Methods() []ModuleMethod         { return nil }
+func (m *testModule) Controllers() []Controller       { return nil }
 func (m *testModule) Dependencies() []string          { return m.deps }
 
 func newTestModule(name string, deps ...string) *testModule {

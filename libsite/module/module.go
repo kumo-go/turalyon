@@ -20,10 +20,15 @@ import (
 	"github.com/spf13/viper"
 )
 
-// ModuleMethod router entity
-type ModuleMethod struct {
-	Path   string
-	Method string
+type Route struct {
+	Path    string
+	Mapping string
+	Public  bool
+}
+
+type Controller interface {
+	web.ControllerInterface
+	Routes() []Route
 }
 
 type Module interface {
@@ -41,9 +46,7 @@ type Module interface {
 
 	IsPublic() bool
 
-	Router() web.ControllerInterface
-
-	Methods() []ModuleMethod
+	Controllers() []Controller
 
 	// Dependencies names of depend modules
 	Dependencies() []string
