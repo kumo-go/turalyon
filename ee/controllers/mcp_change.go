@@ -31,7 +31,7 @@ import (
 // @router /get-mcp-changes [get]
 func (c *ApiController) GetMcpChanges() {
 	owner := c.Ctx.Input.Query("owner")
-	if !c.isAdminOfOwner(owner) {
+	if !c.IsAdminOfOrganization(owner) {
 		c.ResponseError(c.T("auth:Unauthorized operation"))
 		return
 	}
@@ -80,7 +80,7 @@ func (c *ApiController) RollbackMcpChange() {
 		return
 	}
 
-	if !c.isAdminOfOwner(owner) {
+	if !c.IsAdminOfOrganization(owner) {
 		c.ResponseError(c.T("auth:Unauthorized operation"))
 		return
 	}

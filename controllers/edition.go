@@ -108,8 +108,6 @@ func (c *ApiController) getEditionFeatureName(feature string) string {
 		return c.T("edition:Identity provider plugins")
 	case edition.FeaturePam:
 		return c.T("edition:Privileged account management")
-	case edition.FeatureAccessReview:
-		return c.T("edition:Access reviews")
 	case edition.FeatureDelegatedAdmin:
 		return c.T("edition:Delegated administration")
 	case edition.FeatureMcpApproval:

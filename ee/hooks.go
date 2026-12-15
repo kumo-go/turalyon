@@ -19,9 +19,7 @@ func init() {
 		new(McpApproval),
 		new(ConsentLog),
 		new(PrivilegedAccount),
-		new(AccessReview),
 		new(PrivilegedRequest),
-		new(AccessReviewItem),
 		new(SigninRiskEvent),
 	)
 

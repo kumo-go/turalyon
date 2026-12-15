@@ -31,7 +31,7 @@ export interface NavGroup {
   items: NavItem[];
 }
 
-const EnterpriseOnlyPages = ["/access-reviews", "/privileged-accounts", "/privileged-access", "/compliance", "/mcp-approvals"];
+const EnterpriseOnlyPages = ["/privileged-accounts", "/privileged-access", "/compliance", "/mcp-approvals"];
 
 /** The console navigation, mirroring the antd ManagementPage menu. */
 export function getNavGroups(account: Account | null | undefined): NavGroup[] {
@@ -53,7 +53,6 @@ export function getNavGroups(account: Account | null | undefined): NavGroup[] {
       ...(Setting.isLocalAdminUser(account) && !Conf.isUpgradeHidden("Commercial")
         ? [{key: "/editions", label: i18next.t("edition:Editions and features")}]
         : []),
-      ...(account.pendingAccessReviews > 0 ? [{key: "/my-access-reviews", label: i18next.t("enterprise:My access reviews")}] : []),
       ...(account.organization?.deviceTrust?.mode ? [{key: "/device-enroll", label: i18next.t("device:My devices")}] : []),
     ],
   });
@@ -122,7 +121,6 @@ export function getNavGroups(account: Account | null | undefined): NavGroup[] {
     items: [
       {key: "/roles", label: i18next.t("general:Roles")},
       {key: "/permissions", label: i18next.t("general:Permissions")},
-      {key: "/access-reviews", label: i18next.t("edition:Access reviews")},
       {key: "/models", label: i18next.t("general:Models")},
       {key: "/adapters", label: i18next.t("general:Adapters")},
       {key: "/enforcers", label: i18next.t("general:Enforcers")},
@@ -130,7 +128,7 @@ export function getNavGroups(account: Account | null | undefined): NavGroup[] {
       {key: "/privileged-access", label: i18next.t("pam:Privileged access")},
     ].filter(
       (item) =>
-        Setting.isLocalAdminUser(account) || !["/access-reviews", "/models", "/adapters", "/enforcers", "/privileged-accounts"].includes(item.key),
+        Setting.isLocalAdminUser(account) || !["/models", "/adapters", "/enforcers", "/privileged-accounts"].includes(item.key),
     ),
   });
 

@@ -123,8 +123,6 @@ p, *, *, POST, /api/reject-privileged-request, *, *
 p, *, *, POST, /api/cancel-privileged-request, *, *
 p, *, *, POST, /api/return-privileged-request, *, *
 p, *, *, POST, /api/reveal-privileged-password, *, *
-p, *, *, GET, /api/get-my-access-review-items, *, *
-p, *, *, POST, /api/decide-access-review-items, *, *
 p, *, *, POST, /api/device/enroll, *, *
 p, *, *, POST, /api/device/status, *, *
 p, *, *, POST, /api/device/report, *, *

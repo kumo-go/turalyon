@@ -64,7 +64,6 @@ const (
 	FeatureOtpTokenImport   = "Hardware OTP token import"
 	FeaturePluginIdp        = "Identity provider plugins"
 	FeaturePam              = "Privileged account management"
-	FeatureAccessReview     = "Access reviews"
 	FeatureDelegatedAdmin   = "Delegated administration"
 	FeatureMcpApproval      = "MCP tool call approval"
 	FeatureMcpManagement    = "MCP management tools"

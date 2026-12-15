@@ -927,11 +927,6 @@ func (c *ApiController) GetAccount() {
 		c.ResponseError(err.Error())
 		return
 	}
-	pendingAccessReviews, err := ee.GetPendingReviewItemCount(user.Owner, user.Name)
-	if err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
 
 	resp := Response{
 		Status: "ok",
@@ -939,7 +934,7 @@ func (c *ApiController) GetAccount() {
 		Name:   user.Name,
 		Data:   u,
 		Data2:  organization,
-		Data3:  map[string]interface{}{"delegatedAdmin": delegatedAdmin, "pendingAccessReviews": pendingAccessReviews},
+		Data3:  map[string]interface{}{"delegatedAdmin": delegatedAdmin},
 	}
 	c.Data["json"] = resp
 	c.ServeJSON()

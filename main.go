@@ -97,7 +97,6 @@ func runServer() {
 	object.InitUpdateSubscriptionStates()
 	ee.InitSecurityPolicyJobs()
 	ee.InitPrivilegedAccessJobs()
-	ee.InitAccessReviewJobs()
 
 	object.InitSiteMap()
 	if len(object.SiteMap) != 0 {

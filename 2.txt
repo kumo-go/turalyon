@@ -22,13 +22,6 @@ hook 依赖：ee/hooks.go 向 libtly/object 注册 30 个 hook，核心无条件
   前端：web/src/ee/pages 或 components 里 privileged 相关页面
   判定：大企业 PAM 治理（堡垒机式账号托管+审批+轮换）。自建 IAM 不用就删。
 
-模块 2：访问审查 access review（~1,375 行）
-  文件：ee/access_review.go (978) ee/controllers/access_review.go (397)
-  路由：router.go 里 access-review 相关（grep AccessReview）
-  前端：web/src/ee 里 AccessReview 相关
-  判定：定期权限复核流程（等保/审计驱动）。无合规要求就删。
-
-
 模块 5：MCP 网关/审批/保险库/工具过滤 + mcptools（~2,620 行）
   文件：ee/mcp_gateway.go (550) ee/mcp_approval.go (322) ee/mcp_vault.go (59)
         ee/mcp_tool_filter.go (100) ee/controllers/mcp_change.go (113)

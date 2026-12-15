@@ -147,8 +147,6 @@ export const EditionFeatures: EditionFeature[] = [
     stop: org("enterprise", "general:Compliance", undefined, "[data-tour='sod-rules']")},
   {id: "governance", edition: "Enterprise", category: "edition:Governance and compliance", name: "edition:Orphan account cleanup", description: "edition:Orphan account cleanup - Description",
     stop: compliance("governance", "enterprise:Account governance")},
-  {id: "access-review", edition: "Enterprise", category: "edition:Governance and compliance", name: "edition:Access reviews", description: "edition:Access reviews - Description",
-    stop: {path: "/access-reviews", target: "#add-button"}},
   {id: "mlps", edition: "Enterprise", category: "edition:Governance and compliance", name: "edition:MLPS self-check", description: "edition:MLPS self-check - Description",
     stop: compliance("report", "enterprise:MLPS checklist")},
   {id: "security-overview", edition: "Enterprise", category: "edition:Governance and compliance", name: "edition:Security overview and monthly report", description: "edition:Security overview and monthly report - Description",

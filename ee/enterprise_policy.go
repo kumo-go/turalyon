@@ -129,7 +129,7 @@ var securityApiObjects = []string{"permission", "permissions", "role", "roles", 
 var selfServiceApis = []string{
 	"/api/login", "/api/logout", "/api/signin", "/api/signout", "/api/sso-logout", "/api/set-password", "/api/mfa/",
 	"/api/send-verification-code", "/api/verify-code", "/api/set-preferred-mfa", "/api/delete-mfa", "/api/webauthn/",
-	"/api/upload-resource", "/api/get-account", "/api/userinfo", "/api/get-my-access-review-items", "/api/decide-access-review-items",
+	"/api/upload-resource", "/api/get-account", "/api/userinfo",
 	"/api/get-privileged-access", "/api/request-privileged-access", "/api/approve-privileged-request", "/api/reject-privileged-request",
 	"/api/cancel-privileged-request", "/api/return-privileged-request", "/api/reveal-privileged-password",
 }
@@ -144,7 +144,7 @@ func isAuditApi(urlPath string) bool {
 }
 
 func isSecurityApi(urlPath string) bool {
-	if strings.Contains(urlPath, "-polic") || urlPath == "/api/rotate-cert" || urlPath == "/api/migrate-cert" || urlPath == "/api/import-otp-devices" || urlPath == "/api/rotate-privileged-account" || strings.HasSuffix(urlPath, "-access-review") {
+	if strings.Contains(urlPath, "-polic") || urlPath == "/api/rotate-cert" || urlPath == "/api/migrate-cert" || urlPath == "/api/import-otp-devices" || urlPath == "/api/rotate-privileged-account" {
 		return true
 	}
 	for _, prefix := range []string{"/api/add-", "/api/update-", "/api/delete-"} {

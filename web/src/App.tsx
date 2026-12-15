@@ -378,9 +378,6 @@ export default function App() {
           <Route path="/sessions" element={<SessionListPage />} />
           <Route path="/records" element={<RecordListPage />} />
           <Route path="/compliance" element={<CompliancePage />} />
-          <Route path="/access-reviews" element={<AccessReviewListPage />} />
-          <Route path="/access-reviews/:organizationName/:reviewName" element={<AccessReviewEditPage />} />
-          <Route path="/my-access-reviews" element={<MyAccessReviewsPage />} />
           <Route path="/signin-risks" element={<SigninRiskListPage />} />
           <Route path="/flows" element={<FlowListPage />} />
           <Route path="/flows/:organizationName/:flowName" element={<FlowEditPage />} />
