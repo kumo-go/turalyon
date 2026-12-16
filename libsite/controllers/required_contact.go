@@ -14,7 +14,7 @@
 
 package controllers
 
-import "github.com/casdoor/casdoor/libsite/model"
+import "github.com/kumo-go/turalyon/libsite/model"
 
 // the APIs that a session still verifying the contact its sign-in requires can use, besides signinPendingApis
 var contactPendingApis = map[string]bool{

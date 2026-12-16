@@ -24,17 +24,17 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/casdoor/casdoor/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/conf"
 )
 
-// frontendCdnUrl is where the frontend build published as an npm package (casdoor-web) is served from, with "{name}"
+// frontendCdnUrl is where the frontend build published as an npm package (turalyon-web) is served from, with "{name}"
 // and "{version}" taken from the package.json in the build folder, e.g. "https://cdn.jsdelivr.net/npm/{name}@{version}".
 // Only a build installed from that package has the package.json, any other build is served from this server.
 var frontendCdnUrl = sync.OnceValue(func() string {
 	return conf.GetSystemConfig().FrontendCdnUrl
 })
 
-const frontendCdnOffCookie = "casdoor_cdn_off"
+const frontendCdnOffCookie = "turalyon_cdn_off"
 
 var reFrontendAsset = regexp.MustCompile(`(<script type="module" crossorigin src=|<link rel="stylesheet" crossorigin href=|<link rel="modulepreload" crossorigin href=)"(/assets/[^"]+)"`)
 
@@ -47,10 +47,10 @@ const frontendCdnScript = `<script>
           document.cookie = "` + frontendCdnOffCookie + `=1; path=/; SameSite=Lax";
         }
 
-        window.casdoorCdnFallback = function(el) {
+        window.turalyonCdnFallback = function(el) {
           disableCdn();
           el.onerror = null;
-          var local = el.getAttribute("data-casdoor-local");
+          var local = el.getAttribute("data-turalyon-local");
           if (el.tagName === "LINK") {
             el.href = local;
             return;
@@ -124,7 +124,7 @@ func useFrontendCdn(content string, htmlPath string, r *http.Request) (string, b
 		if strings.Contains(m[1], "modulepreload") {
 			return fmt.Sprintf(`%s"%s%s"`, m[1], cdn, m[2])
 		}
-		return fmt.Sprintf(`%s"%s%s" data-casdoor-local="%s" onerror="casdoorCdnFallback(this)"`, m[1], cdn, m[2], m[2])
+		return fmt.Sprintf(`%s"%s%s" data-turalyon-local="%s" onerror="turalyonCdnFallback(this)"`, m[1], cdn, m[2], m[2])
 	})
 	return content[:first[0]] + frontendCdnScript + assets, true
 }

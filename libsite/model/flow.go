@@ -23,8 +23,8 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -232,7 +232,7 @@ func checkFlowActionParams(step *FlowStep) string {
 			return message
 		}
 		if isReservedClaim(step.Params["name"]) {
-			return fmt.Sprintf("the claim: %s is set by Casdoor and can't be changed", step.Params["name"])
+			return fmt.Sprintf("the claim: %s is set by Turalyon and can't be changed", step.Params["name"])
 		}
 	case FlowActionSetUserField:
 		if message := need("field"); message != "" {

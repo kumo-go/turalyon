@@ -21,9 +21,9 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/server/web"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // SupportedProtocolVersions are the MCP revisions the server speaks, newest first
@@ -337,7 +337,7 @@ func (c *McpController) handleInitialize(req McpRequest) {
 			},
 		},
 		ServerInfo: McpImplementation{
-			Name:    "Casdoor MCP Server",
+			Name:    "Turalyon MCP Server",
 			Version: "1.0.0",
 		},
 	}

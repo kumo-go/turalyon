@@ -155,7 +155,7 @@ export function ApplicationStepUpMfaTab({application, updateField, mode}: Applic
   const saved = mode !== "add";
   const typeOptions = stepUpMfaTypes.map((t) => ({value: t, label: getStepUpMethodName(t)}));
 
-  const frontendExample = `# In the browser, with the user's access token (or the Casdoor session cookie and clientId)
+  const frontendExample = `# In the browser, with the user's access token (or the Turalyon session cookie and clientId)
 curl -X POST ${serverUrl}/api/mfa/step-up/verify \\
   -H "Authorization: Bearer <access_token>" \\
   -F mfaType=app -F passcode=123456 -F action=approve-payment-1024

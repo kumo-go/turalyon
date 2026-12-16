@@ -22,11 +22,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/i18n"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
 	"github.com/go-webauthn/webauthn/webauthn"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/i18n"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -148,7 +148,7 @@ func initBuiltInOrganization() bool {
 		CreatedTime:        util.GetCurrentTime(),
 		DisplayName:        "Built-in Organization",
 		WebsiteUrl:         "https://example.com",
-		Favicon:            fmt.Sprintf("%s/img/casbin/favicon.ico", conf.GetSystemConfig().StaticBaseURL),
+		Favicon:            "/brand/favicon.ico",
 		PasswordType:       "bcrypt",
 		PasswordOptions:    []string{"AtLeast6"},
 		CountryCodes:       []string{"US", "ES", "FR", "DE", "GB", "CN", "JP", "KR", "VN", "ID", "SG", "IN"},
@@ -215,7 +215,7 @@ func initBuiltInUser() {
 	}
 
 	if user.Password == "" {
-		fmt.Println("The password of built-in/admin is not set, open Casdoor in the browser to set it, or set initAdminPassword before the first start")
+		fmt.Println("The password of built-in/admin is not set, open Turalyon in the browser to set it, or set initAdminPassword before the first start")
 	}
 }
 
@@ -323,12 +323,12 @@ func initBuiltInApplication() {
 		Owner:          "admin",
 		Name:           "app-built-in",
 		CreatedTime:    util.GetCurrentTime(),
-		DisplayName:    "Casdoor",
+		DisplayName:    "Turalyon",
 		Category:       "Default",
 		Type:           "All",
 		Scopes:         []*ScopeItem{},
-		Logo:           fmt.Sprintf("%s/img/casdoor-logo_1185x256.png", conf.GetSystemConfig().StaticBaseURL),
-		HomepageUrl:    "https://casdoor.org",
+		Logo:           "/brand/kumo_logo_1185x256.png",
+		HomepageUrl:    "https://auth.kumose.cc",
 		Organization:   "built-in",
 		Cert:           "cert-built-in",
 		EnablePassword: true,
@@ -410,7 +410,7 @@ func warnPublicBuiltInCert() {
 	privateKey := strings.TrimSpace(strings.ReplaceAll(cert.PrivateKey, "\r", ""))
 	hash := sha256.Sum256([]byte(privateKey))
 	if hex.EncodeToString(hash[:]) == publicBuiltInPrivateKeySha256 {
-		fmt.Printf("WARNING: the cert: %s signs tokens with the private key published in the Casdoor repository, anyone can forge its tokens, please generate a new key pair for it\n", cert.GetId())
+		fmt.Printf("WARNING: the cert: %s signs tokens with the private key published in the Turalyon repository, anyone can forge its tokens, please generate a new key pair for it\n", cert.GetId())
 	}
 }
 

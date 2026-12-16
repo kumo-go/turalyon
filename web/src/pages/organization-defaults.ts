@@ -13,7 +13,7 @@ export function newOrganization(createdTime: string) {
     createdTime,
     displayName: `New Organization - ${randomName}`,
     websiteUrl: "",
-    favicon: `${Setting.StaticBaseUrl}/img/favicon.png`,
+    favicon: "/brand/favicon.png",
     passwordType: "bcrypt",
     passwordSalt: "",
     passwordOptions: ["AtLeast6"],

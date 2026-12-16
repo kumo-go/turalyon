@@ -28,9 +28,9 @@ import (
 	"time"
 
 	"github.com/beevik/etree"
-	"github.com/casdoor/casdoor/libsite/i18n"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/i18n"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 type CasServiceResponse struct {

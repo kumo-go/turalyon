@@ -20,7 +20,7 @@ import (
 	"html"
 	"strings"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 const webhookReceiverUser = "$user"
@@ -142,7 +142,7 @@ func sendProviderWebhook(webhook *Webhook, record *Record, user *User) (int, str
 	case "Email":
 		title := renderWebhookTemplate(webhook.Title, record, user, false)
 		content := renderWebhookTemplate(webhook.Content, record, user, true)
-		err = SendEmail(provider, title, content, receivers, "Casdoor")
+		err = SendEmail(provider, title, content, receivers, "Turalyon")
 	case "SMS":
 		err = SendSms(provider, renderWebhookTemplate(webhook.Content, record, user, false), receivers...)
 	case "Notification":

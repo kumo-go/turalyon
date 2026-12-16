@@ -18,8 +18,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/casdoor/casdoor/libsite/i18n"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/i18n"
+	"github.com/kumo-go/turalyon/libsite/util"
 )
 
 func checkPasswordExpired(user *User, lang string) error {

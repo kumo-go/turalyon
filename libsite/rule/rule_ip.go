@@ -20,9 +20,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libutil/geoip"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/geoip"
 )
 
 type IpRule struct{}

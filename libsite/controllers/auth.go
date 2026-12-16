@@ -29,16 +29,16 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/edition"
-	"github.com/casdoor/casdoor/libsite/form"
-	"github.com/casdoor/casdoor/libsite/i18n"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libsite/proxy"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libutil/idp"
-	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/edition"
+	"github.com/kumo-go/turalyon/libsite/form"
+	"github.com/kumo-go/turalyon/libsite/i18n"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/proxy"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/idp"
+	"github.com/kumo-go/turalyon/libutil/netutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"golang.org/x/oauth2"
 )
 
@@ -763,7 +763,7 @@ func getExistUserByBindingRule(providerItem *model.ProviderItem, provider *model
 		// Try to find existing user by username (case-insensitive)
 		// This allows OAuth providers (e.g., Wecom) to automatically associate with
 		// existing users when usernames match, particularly useful for enterprise
-		// scenarios where signup is disabled and users already exist in Casdoor
+		// scenarios where signup is disabled and users already exist in Turalyon
 		if rule == "Name" && (provider.Type != "DingTalk" || (userInfo.UnionId != "" && userInfo.Username == userInfo.UnionId)) {
 			user, err = model.GetUserByName(application.Organization, userInfo.Username)
 			if err != nil {
@@ -1785,7 +1785,7 @@ func (c *ApiController) Login() {
 		c.Ctx.Input.SetParam("recordUserId", user.GetId())
 	} else {
 		if c.GetSessionUsername() != "" {
-			// user already signed in to Casdoor, so let the user click the avatar button to do the quick sign-in
+			// user already signed in to Turalyon, so let the user click the avatar button to do the quick sign-in
 			var application *model.Application
 			application, err = getSigninApplication(fmt.Sprintf("admin/%s", authForm.Application), authForm.Organization)
 			if err != nil {
@@ -1798,7 +1798,7 @@ func (c *ApiController) Login() {
 				return
 			}
 
-			// the application's own idle timeout: an idle Casdoor session can't sign in to it without the password again
+			// the application's own idle timeout: an idle Turalyon session can't sign in to it without the password again
 			if application.InactiveTimeoutMinutes > 0 && edition.Has(edition.Commercial) {
 				if previousTime, ok := c.Ctx.Input.GetData("previousRequestTime").(time.Time); ok && time.Since(previousTime) > time.Duration(application.InactiveTimeoutMinutes)*time.Minute {
 					c.ClearUserSession()
@@ -1923,7 +1923,7 @@ func (c *ApiController) GetSamlLogin() {
 		return
 	}
 
-	// the redirect binding carries the login_hint the application gave Casdoor on to the IdP, which
+	// the redirect binding carries the login_hint the application gave Turalyon on to the IdP, which
 	// Microsoft Entra ID and others use to pick or prefill the account
 	if loginHint := c.Ctx.Input.Query("loginHint"); loginHint != "" && method == "GET" {
 		if parsed, err := url.Parse(authURL); err == nil {
@@ -1952,7 +1952,7 @@ func (c *ApiController) HandleSamlLogin() {
 	}
 	redirectTarget := slice[4]
 	if !model.IsValidSamlRedirectURL(redirectTarget, c.Ctx.Request.Host) {
-		c.ResponseError("invalid redirect URL in RelayState: must point to this Casdoor instance")
+		c.ResponseError("invalid redirect URL in RelayState: must point to this Turalyon instance")
 		return
 	}
 	relayState = url.QueryEscape(relayState)

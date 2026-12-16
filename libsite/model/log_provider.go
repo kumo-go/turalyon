@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/casdoor/casdoor/libutil/log"
+	"github.com/kumo-go/turalyon/libutil/log"
 )
 
 var (

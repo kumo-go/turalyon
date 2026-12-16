@@ -21,7 +21,7 @@ import (
 	"time"
 )
 
-const onlineServerListUrl = "https://mcp.casdoor.org/registry.json"
+const onlineServerListUrl = "https://mcp.kumose.cc/registry.json"
 
 // GetOnlineServers
 // @Title GetOnlineServers

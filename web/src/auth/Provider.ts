@@ -126,7 +126,7 @@ const authInfo = {
     scope: "basic",
     endpoint: "https://openauth.alipay.com/oauth2/publicAppAuthorize.htm",
   },
-  Casdoor: {
+  Turalyon: {
     scope: "openid%20profile%20email",
     endpoint: "http://example.com",
   },
@@ -412,7 +412,7 @@ function getWechatQrCssHref(withTitle: boolean) {
 }
 
 // the frame's name attribute tells /callback it is that frame, see AuthCallback and AuthCallbackHandler.js
-export const WECHAT_QR_FRAME_NAME = "casdoor-wechat-qr";
+export const WECHAT_QR_FRAME_NAME = "turalyon-wechat-qr";
 
 /**
  * The WeChat QR code (open platform website app) for a frame on the sign-in page. self_redirect keeps
@@ -434,13 +434,13 @@ const LOGIN_HINT_PARAMS: Record<string, string> = {
   "Okta": "login_hint",
   "Auth0": "login_hint",
   "ADFS": "login_hint",
-  "Casdoor": "login_hint",
+  "Turalyon": "login_hint",
   "Custom": "login_hint",
   "GitHub": "login",
 };
 
 /**
- * The login_hint that the application sent to Casdoor's own authorize page, so that the upstream
+ * The login_hint that the application sent to Turalyon's own authorize page, so that the upstream
  * identity provider can pick or prefill the same account
  */
 export function getLoginHint(): string {
@@ -455,13 +455,13 @@ const PROMPT_VALUES: Record<string, string[]> = {
   "Okta": ["login", "consent"],
   "Auth0": ["login", "consent"],
   "ADFS": ["login"],
-  "Casdoor": ["login"],
+  "Turalyon": ["login"],
   "Custom": ["login", "consent", "select_account"],
   "GitHub": ["select_account"],
 };
 
 /**
- * The prompt that the application sent to Casdoor's own authorize page, limited to the values the
+ * The prompt that the application sent to Turalyon's own authorize page, limited to the values the
  * upstream identity provider supports, so that the user can e.g. pick another Google account
  */
 export function getUpstreamPrompt(providerType: string): string {
@@ -474,10 +474,10 @@ export function getUpstreamPrompt(providerType: string): string {
 }
 
 // the identity providers whose authorize endpoint takes the OIDC max_age
-const MAX_AGE_PROVIDERS = ["Google", "AzureAD", "MicrosoftOnline", "Okta", "Auth0", "Casdoor", "Custom"];
+const MAX_AGE_PROVIDERS = ["Google", "AzureAD", "MicrosoftOnline", "Okta", "Auth0", "Turalyon", "Custom"];
 
 /**
- * The max_age that the application sent to Casdoor's own authorize page, so that the upstream
+ * The max_age that the application sent to Turalyon's own authorize page, so that the upstream
  * identity provider asks for credentials again instead of reusing an older session of its own
  */
 export function getUpstreamMaxAge(providerType: string): string {
@@ -624,12 +624,12 @@ function buildAuthUrl(application: any, provider: any, method: string, code?: st
     }
     return `${endpoint}?app_id=${provider.clientId}&redirect_uri=${redirectUri}&state=${state}`;
   } else if (provider.type === "ADFS") {
-    return `${provider.domain}/adfs/oauth2/authorize?client_id=${provider.clientId}&redirect_uri=${redirectUri}&state=${state}&response_type=code&nonce=casdoor&scope=openid`;
+    return `${provider.domain}/adfs/oauth2/authorize?client_id=${provider.clientId}&redirect_uri=${redirectUri}&state=${state}&response_type=code&nonce=turalyon&scope=openid`;
   } else if (provider.type === "Baidu") {
     return `${endpoint}?client_id=${provider.clientId}&redirect_uri=${redirectUri}&state=${state}&response_type=code&scope=${scope}&display=popup`;
   } else if (provider.type === "Alipay") {
     return `${endpoint}?app_id=${provider.clientId}&scope=auth_user&redirect_uri=${redirectUri}&state=${state}&response_type=code&scope=${scope}&display=popup`;
-  } else if (provider.type === "Casdoor") {
+  } else if (provider.type === "Turalyon") {
     return `${provider.domain}/login/oauth/authorize?client_id=${provider.clientId}&redirect_uri=${redirectUri}&state=${state}&response_type=code&scope=${scope}${pkceQuery}`;
   } else if (provider.type === "Infoflow") {
     return `${endpoint}?appid=${provider.clientId}&redirect_uri=${redirectUri}?state=${state}`;

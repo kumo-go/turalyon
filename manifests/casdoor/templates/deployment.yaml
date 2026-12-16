@@ -1,16 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "casdoor.fullname" . }}
+  name: {{ include "turalyon.fullname" . }}
   labels:
-    {{- include "casdoor.labels" . | nindent 4 }}
+    {{- include "turalyon.labels" . | nindent 4 }}
 spec:
   {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.replicaCount }}
   {{- end }}
   selector:
     matchLabels:
-      {{- include "casdoor.selectorLabels" . | nindent 6 }}
+      {{- include "turalyon.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       annotations:
@@ -22,13 +22,13 @@ spec:
         {{- toYaml . | nindent 8 }}
         {{- end }}
       labels:
-        {{- include "casdoor.selectorLabels" . | nindent 8 }}
+        {{- include "turalyon.selectorLabels" . | nindent 8 }}
     spec:
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      serviceAccountName: {{ include "casdoor.serviceAccountName" . }}
+      serviceAccountName: {{ include "turalyon.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
         {{ if .Values.initContainersEnabled }}
@@ -60,21 +60,21 @@ spec:
             {{- end }}
             {{- if .Values.initData.enabled }}
             - name: initDataFile
-              value: {{ printf "/init-data/%s" (include "casdoor.initDataKey" .) | quote }}
+              value: {{ printf "/init-data/%s" (include "turalyon.initDataKey" .) | quote }}
             - name: initDataMerge
               value: {{ .Values.initData.merge | quote }}
             - name: initDataWatchInterval
               value: {{ .Values.initData.watchInterval | quote }}
             {{- end }}
           {{- if .Values.envFromSecret }}
-            {{ include "casdoor.envFromSecret" .Values.envFromSecret | indent 12 | trim }}
+            {{ include "turalyon.envFromSecret" .Values.envFromSecret | indent 12 | trim }}
           {{- end -}}
           {{ if .Values.envFromConfigmap }}
-            {{ include "casdoor.envFromConfigmap" .Values.envFromConfigmap | indent 12 | trim }}
+            {{ include "turalyon.envFromConfigmap" .Values.envFromConfigmap | indent 12 | trim }}
           {{- end }}
           {{- if .Values.envFrom }}
           envFrom:
-            {{ include "casdoor.envFrom" .Values.envFrom | indent 12 | trim }}
+            {{ include "turalyon.envFrom" .Values.envFrom | indent 12 | trim }}
           {{- end }}
           ports:
             - name: http
@@ -131,7 +131,7 @@ spec:
                       path: app.conf
             {{- else }}
               - configMap:
-                  name: {{ printf "%s-config" (include "casdoor.fullname" .) }}
+                  name: {{ printf "%s-config" (include "turalyon.fullname" .) }}
                   items:
                     - key: app.conf
                       path: app.conf
@@ -140,10 +140,10 @@ spec:
         {{- if .Values.initData.enabled }}
         - name: init-data
           secret:
-            secretName: {{ include "casdoor.initDataSecretName" . }}
+            secretName: {{ include "turalyon.initDataSecretName" . }}
             items:
-              - key: {{ include "casdoor.initDataKey" . }}
-                path: {{ include "casdoor.initDataKey" . }}
+              - key: {{ include "turalyon.initDataKey" . }}
+                path: {{ include "turalyon.initDataKey" . }}
         {{- end }}
         {{- if .Values.extraVolumes }}
         {{- toYaml .Values.extraVolumes | nindent 8 }}

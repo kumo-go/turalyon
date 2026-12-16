@@ -21,8 +21,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/audit"
-	"github.com/casdoor/casdoor/libsite/edition"
+	"github.com/kumo-go/turalyon/libsite/edition"
+	"github.com/kumo-go/turalyon/libutil/audit"
 )
 
 var (

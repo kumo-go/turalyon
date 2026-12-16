@@ -42,7 +42,7 @@ function getCanvasSignature(): string {
     ctx.fillStyle = "#f60";
     ctx.fillRect(100, 1, 60, 20);
     ctx.fillStyle = "#069";
-    ctx.fillText("Casdoor, 登录 \u{1F512}", 2, 15);
+    ctx.fillText("Turalyon, 登录 \u{1F512}", 2, 15);
     return canvas.toDataURL();
   } catch {
     return "";

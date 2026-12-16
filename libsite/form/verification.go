@@ -17,7 +17,7 @@ package form
 import (
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/i18n"
+	"github.com/kumo-go/turalyon/libsite/i18n"
 )
 
 type VerificationForm struct {

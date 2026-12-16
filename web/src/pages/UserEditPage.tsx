@@ -268,7 +268,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
           reloadAccount();
         }
         if (exitAfterSave) {
-          // Casdoor can send a user here to complete their profile and hand them
+          // Turalyon can send a user here to complete their profile and hand them
           // back afterwards; without that the user list is admin-only, so a plain
           // user goes home instead.
           if (returnUrl) {
@@ -714,7 +714,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
                 <AlertDialogTitle>{i18next.t("user:Set up ID verification")}</AlertDialogTitle>
                 <AlertDialogDescription>
                   {idvSetup?.installed
-                    ? i18next.t("user:Casdoor installed the plugin %s from the Marketplace for ID verification, fill in its keys and users can verify").replace("%s", idvSetup.integrationId)
+                    ? i18next.t("user:Turalyon installed the plugin %s from the Marketplace for ID verification, fill in its keys and users can verify").replace("%s", idvSetup.integrationId)
                     : i18next.t("user:The ID verification provider %s does not work").replace("%s", idvSetup?.provider ?? "")}
                 </AlertDialogDescription>
                 {!idvSetup?.installed && idvSetup?.cause ? (
@@ -976,9 +976,9 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
     "MFA accounts": (
       <AccountItemRow name="MFA accounts" labelKey="user:MFA accounts" block>
         <div className="space-y-2">
-          {/* the Casdoor Authenticator app takes these over by scanning the QR / opening the link */}
+          {/* the Turalyon Authenticator app takes these over by scanning the QR / opening the link */}
           <p className="text-sm text-muted-foreground">
-            {i18next.t("user:Scan the QR code with Casdoor Authenticator to sync these MFA accounts to your phone")}
+            {i18next.t("user:Scan the QR code with Turalyon Authenticator to sync these MFA accounts to your phone")}
           </p>
           <CasdoorAuthenticatorLink />
           <div className="flex flex-wrap gap-2">
@@ -1323,7 +1323,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
           <AlertDescription>
             <p>
               {i18next.t(
-                "user:A user in the built-in organization can manage every organization, application and user of this Casdoor, so adding users to built-in is turned off. To let a colleague manage your own users and applications, create an organization and add them to it as an admin (turn on \"Is admin\").",
+                "user:A user in the built-in organization can manage every organization, application and user of this Turalyon, so adding users to built-in is turned off. To let a colleague manage your own users and applications, create an organization and add them to it as an admin (turn on \"Is admin\").",
               )}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -1336,14 +1336,14 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
                 destructive={false}
                 title={i18next.t("user:Allow adding global administrators?")}
                 description={i18next.t(
-                  "user:This turns on \"Has privilege consent\" for the built-in organization. Every user you add to built-in will be able to manage this whole Casdoor.",
+                  "user:This turns on \"Has privilege consent\" for the built-in organization. Every user you add to built-in will be able to manage this whole Turalyon.",
                 )}
                 onConfirm={allowBuiltInUsers}
               >
                 {i18next.t("user:Allow adding users to built-in")}
               </ConfirmButton>
               <Button size="sm" variant="ghost" asChild>
-                <a href="https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself" target="_blank" rel="noreferrer">
+                <a href="https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself" target="_blank" rel="noreferrer">
                   {i18next.t("general:Learn more")}
                 </a>
               </Button>

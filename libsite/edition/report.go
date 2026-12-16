@@ -30,12 +30,12 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/conf"
 )
 
-const defaultLicenseServer = "https://admin.casdoor.com"
+const defaultLicenseServer = "https://admin.kumose.com"
 
-// Reporter gives what a licensed Casdoor tells the license server about itself
+// Reporter gives what a licensed Turalyon tells the license server about itself
 type Reporter struct {
 	InstanceId   func() string
 	Version      func() string

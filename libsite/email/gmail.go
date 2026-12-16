@@ -22,8 +22,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/proxy"
 	"github.com/kumo-go/kmail"
+	"github.com/kumo-go/turalyon/libsite/proxy"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 )

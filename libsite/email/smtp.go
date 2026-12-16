@@ -17,8 +17,8 @@ package email
 import (
 	"crypto/tls"
 
-	"github.com/casdoor/casdoor/libsite/conf"
 	"github.com/kumo-go/kmail"
+	"github.com/kumo-go/turalyon/libsite/conf"
 )
 
 type SmtpEmailProvider struct {

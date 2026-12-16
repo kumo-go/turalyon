@@ -17,7 +17,7 @@ package controllers
 import (
 	"context"
 
-	"github.com/casdoor/casdoor/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/model"
 )
 
 // GetMySessions

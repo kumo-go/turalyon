@@ -19,10 +19,10 @@ package model
 import (
 	"testing"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libutil/certificate"
-	"github.com/casdoor/casdoor/libsite/proxy"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/proxy"
+	"github.com/kumo-go/turalyon/libutil/certificate"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/stretchr/testify/assert"
 )
 

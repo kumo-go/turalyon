@@ -10,7 +10,7 @@ COPY ./web .
 RUN NODE_OPTIONS="--max-old-space-size=4096" yarn run build
 
 FROM --platform=$BUILDPLATFORM golang:1.26.10 AS BACK
-WORKDIR /go/src/casdoor
+WORKDIR /go/src/turalyon
 # The release tag, read by build.sh; without it build.sh takes the nearest tag
 ARG VERSION
 
@@ -24,8 +24,8 @@ COPY . .
 RUN ./build.sh
 
 FROM alpine:latest AS STANDARD
-LABEL MAINTAINER="https://casdoor.org/"
-ARG USER=casdoor
+LABEL MAINTAINER="https://auth.kumose.cc/"
+ARG USER=turalyon
 ARG TARGETOS
 ARG TARGETARCH
 ENV BUILDX_ARCH="${TARGETOS:-linux}_${TARGETARCH:-amd64}"
@@ -44,12 +44,12 @@ RUN adduser -D $USER -u 1000 \
 
 USER 1000
 WORKDIR /
-COPY --from=BACK --chown=$USER:$USER /go/src/casdoor/server_${BUILDX_ARCH} ./server
-COPY --from=BACK --chown=$USER:$USER /go/src/casdoor/swagger ./swagger
-COPY --from=BACK --chown=$USER:$USER /go/src/casdoor/conf/app.conf ./conf/app.conf
+COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/server_${BUILDX_ARCH} ./server
+COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/swagger ./swagger
+COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/conf/app.conf ./conf/app.conf
 COPY --from=FRONT --chown=$USER:$USER /web/build ./web/build
-COPY --from=BACK --chown=$USER:$USER /go/src/casdoor/LICENSE ./LICENSE
-COPY --from=BACK --chown=$USER:$USER /go/src/casdoor/ee/LICENSE ./ee/LICENSE
+COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/LICENSE ./LICENSE
+COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/ee/LICENSE ./ee/LICENSE
 
 HEALTHCHECK --interval=10s --timeout=5s --start-period=60s --retries=3 \
     CMD curl -fsS "http://127.0.0.1:${httpport:-8000}/api/health" > /dev/null || exit 1
@@ -58,7 +58,7 @@ ENTRYPOINT ["/server"]
 
 
 FROM debian:latest AS ALLINONE
-LABEL MAINTAINER="https://casdoor.org/"
+LABEL MAINTAINER="https://auth.kumose.cc/"
 ARG TARGETOS
 ARG TARGETARCH
 ENV BUILDX_ARCH="${TARGETOS:-linux}_${TARGETARCH:-amd64}"
@@ -67,13 +67,13 @@ RUN apt update
 RUN apt install -y ca-certificates lsof curl && update-ca-certificates
 
 WORKDIR /
-COPY --from=BACK /go/src/casdoor/server_${BUILDX_ARCH} ./server
-COPY --from=BACK /go/src/casdoor/swagger ./swagger
-COPY --from=BACK /go/src/casdoor/docker-entrypoint.sh /docker-entrypoint.sh
-COPY --from=BACK /go/src/casdoor/conf/app.conf ./conf/app.conf
+COPY --from=BACK /go/src/turalyon/server_${BUILDX_ARCH} ./server
+COPY --from=BACK /go/src/turalyon/swagger ./swagger
+COPY --from=BACK /go/src/turalyon/docker-entrypoint.sh /docker-entrypoint.sh
+COPY --from=BACK /go/src/turalyon/conf/app.conf ./conf/app.conf
 COPY --from=FRONT /web/build ./web/build
-COPY --from=BACK /go/src/casdoor/LICENSE ./LICENSE
-COPY --from=BACK /go/src/casdoor/ee/LICENSE ./ee/LICENSE
+COPY --from=BACK /go/src/turalyon/LICENSE ./LICENSE
+COPY --from=BACK /go/src/turalyon/ee/LICENSE ./ee/LICENSE
 
 HEALTHCHECK --interval=10s --timeout=5s --start-period=60s --retries=3 \
     CMD curl -fsS "http://127.0.0.1:${httpport:-8000}/api/health" > /dev/null || exit 1

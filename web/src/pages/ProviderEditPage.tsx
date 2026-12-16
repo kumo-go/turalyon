@@ -739,7 +739,7 @@ export default function ProviderEditPage() {
       patch.host = "smtp.example.com";
       patch.port = 465;
       patch.sslMode = "Auto";
-      patch.title = "Casdoor Verification Code";
+      patch.title = "Turalyon Verification Code";
       patch.content = Setting.getDefaultHtmlEmailContent();
       patch.metadata = Setting.getDefaultInvitationHtmlEmailContent();
       patch.receiver = account?.email ?? "";
@@ -774,7 +774,7 @@ export default function ProviderEditPage() {
       patch.templateCode = "RFC 5424";
       patch.state = "Enabled";
     } else if (value === "Log") {
-      defaultType = "Casdoor Permission Log";
+      defaultType = "Turalyon Permission Log";
       patch.host = "";
       patch.port = 0;
       patch.title = "";
@@ -806,10 +806,10 @@ export default function ProviderEditPage() {
     } else if (value === "OIDC") {
       patch.scopes = "openid profile email";
     } else if (value.startsWith("Custom") && provider.category === "OAuth") {
-      patch.customAuthUrl = "https://door.casdoor.com/login/oauth/authorize";
+      patch.customAuthUrl = "https://door.turalyon.com/login/oauth/authorize";
       patch.scopes = "openid profile email";
-      patch.customTokenUrl = "https://door.casdoor.com/api/login/oauth/access_token";
-      patch.customUserInfoUrl = "https://door.casdoor.com/api/userinfo";
+      patch.customTokenUrl = "https://door.turalyon.com/api/login/oauth/access_token";
+      patch.customUserInfoUrl = "https://door.turalyon.com/api/userinfo";
     } else if (value === "Custom HTTP SMS") {
       patch.endpoint = "https://example.com/send-custom-http-sms";
       patch.method = "GET";
@@ -851,7 +851,7 @@ export default function ProviderEditPage() {
       // Popup stays opt-in: only Alibaba Cloud's traceless scenes require it
       patch.subType = "Embed";
     } else if (value === "ALTCHA" && !provider.clientSecret) {
-      // the HMAC key Casdoor signs its own challenges with
+      // the HMAC key Turalyon signs its own challenges with
       patch.clientSecret = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, "0")).join("");
     }
     if (nameNotUserEdited) {
@@ -1005,7 +1005,7 @@ export default function ProviderEditPage() {
           </FormRow>
         </React.Fragment>
       ) : null}
-      {["ADFS", "AzureAD", "AzureADB2C", "Okta", "Nextcloud"].includes(provider.type) || (provider.type === "Casdoor" || provider.category === "Storage") ? (
+      {["ADFS", "AzureAD", "AzureADB2C", "Okta", "Nextcloud"].includes(provider.type) || (provider.type === "Turalyon" || provider.category === "Storage") ? (
         <FormRow
           label={["AzureAD", "AzureADB2C"].includes(provider.type) ? i18next.t("provider:Tenant ID") : i18next.t("provider:Domain")}
           tooltip={["AzureAD", "AzureADB2C"].includes(provider.type) ? i18next.t("provider:Tenant ID - Tooltip") : i18next.t("provider:Domain - Tooltip")}
@@ -1013,7 +1013,7 @@ export default function ProviderEditPage() {
           <Input value={provider.domain ?? ""} onChange={(e) => updateProviderField("domain", e.target.value)} />
         </FormRow>
       ) : null}
-      {provider.category === "OAuth" && ["Okta", "Casdoor"].includes(provider.type) ? (
+      {provider.category === "OAuth" && ["Okta", "Turalyon"].includes(provider.type) ? (
         <FormRow labelKey="provider:Enable PKCE">
           <Switch checked={!!provider.enablePkce} onCheckedChange={(v) => updateProviderField("enablePkce", v)} />
         </FormRow>
@@ -1146,7 +1146,7 @@ export default function ProviderEditPage() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => updateProviderField("content", "You have requested a verification code at Casdoor. Here is your code: %s, please enter in 10 minutes. <reset-link>Or click %link to reset</reset-link>")}
+              onClick={() => updateProviderField("content", "You have requested a verification code at Turalyon. Here is your code: %s, please enter in 10 minutes. <reset-link>Or click %link to reset</reset-link>")}
             >
               {i18next.t("general:Reset to Default")} (Text)
             </Button>
@@ -1180,7 +1180,7 @@ export default function ProviderEditPage() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => updateProviderField("metadata", "You have invited to join Casdoor. Here is your invitation code: %s, please enter in 5 minutes. Or click %link to signup")}
+              onClick={() => updateProviderField("metadata", "You have invited to join Turalyon. Here is your invitation code: %s, please enter in 5 minutes. Or click %link to signup")}
             >
               {i18next.t("general:Reset to Default")} (Text)
             </Button>
@@ -1700,7 +1700,7 @@ export default function ProviderEditPage() {
 
   const renderPaymentFields = () => (
     <React.Fragment>
-      {["Alipay", "WeChat Pay", "Casdoor"].includes(provider.type) ? (
+      {["Alipay", "WeChat Pay", "Turalyon"].includes(provider.type) ? (
         <FormRow labelKey="general:Cert">
           <SearchableSelect value={provider.cert ?? ""} onChange={(v) => updateProviderField("cert", v)} options={certOptions} />
         </FormRow>
@@ -1726,7 +1726,7 @@ export default function ProviderEditPage() {
 
   const renderStorageFields = () => (
     <React.Fragment>
-      {!["Local File System", "MinIO", "Tencent Cloud COS", "Google Cloud Storage", "Qiniu Cloud Kodo", "Synology", "Casdoor"].includes(provider.type) ? (
+      {!["Local File System", "MinIO", "Tencent Cloud COS", "Google Cloud Storage", "Qiniu Cloud Kodo", "Synology", "Turalyon"].includes(provider.type) ? (
         <FormRow label={i18next.t("provider:Endpoint (Intranet)")} tooltip={i18next.t("provider:Region endpoint for Intranet")}>
           <Input value={provider.intranetEndpoint ?? ""} onChange={(e) => updateProviderField("intranetEndpoint", e.target.value)} />
         </FormRow>
@@ -1737,8 +1737,8 @@ export default function ProviderEditPage() {
             <Input value={provider.endpoint ?? ""} onChange={(e) => updateProviderField("endpoint", e.target.value)} />
           </FormRow>
           <FormRow
-            label={provider.type === "Casdoor" ? i18next.t("general:Provider") : i18next.t("provider:Bucket")}
-            tooltip={provider.type === "Casdoor" ? i18next.t("general:Provider - Tooltip") : i18next.t("provider:Bucket - Tooltip")}
+            label={provider.type === "Turalyon" ? i18next.t("general:Provider") : i18next.t("provider:Bucket")}
+            tooltip={provider.type === "Turalyon" ? i18next.t("general:Provider - Tooltip") : i18next.t("provider:Bucket - Tooltip")}
           >
             <Input value={provider.bucket ?? ""} onChange={(e) => updateProviderField("bucket", e.target.value)} />
           </FormRow>
@@ -1747,7 +1747,7 @@ export default function ProviderEditPage() {
       <FormRow labelKey="provider:Path prefix">
         <Input value={provider.pathPrefix ?? ""} onChange={(e) => updateProviderField("pathPrefix", e.target.value)} />
       </FormRow>
-      {!["Synology", "Casdoor"].includes(provider.type) ? (
+      {!["Synology", "Turalyon"].includes(provider.type) ? (
         <FormRow labelKey="provider:Domain">
           <Input
             value={provider.domain ?? ""}
@@ -1756,15 +1756,15 @@ export default function ProviderEditPage() {
           />
         </FormRow>
       ) : null}
-      {provider.type === "Casdoor" ? (
+      {provider.type === "Turalyon" ? (
         <FormRow labelKey="general:Organization">
           <Input value={provider.content ?? ""} onChange={(e) => updateProviderField("content", e.target.value)} />
         </FormRow>
       ) : null}
-      {["AWS S3", "Tencent Cloud COS", "Qiniu Cloud Kodo", "Casdoor", "CUCloud OSS", "MinIO"].includes(provider.type) ? (
+      {["AWS S3", "Tencent Cloud COS", "Qiniu Cloud Kodo", "Turalyon", "CUCloud OSS", "MinIO"].includes(provider.type) ? (
         <FormRow
-          label={provider.type === "Casdoor" ? i18next.t("general:Application") : i18next.t("provider:Region ID")}
-          tooltip={provider.type === "Casdoor" ? i18next.t("general:Application - Tooltip") : i18next.t("provider:Region ID - Tooltip")}
+          label={provider.type === "Turalyon" ? i18next.t("general:Application") : i18next.t("provider:Region ID")}
+          tooltip={provider.type === "Turalyon" ? i18next.t("general:Application - Tooltip") : i18next.t("provider:Region ID - Tooltip")}
         >
           <Input value={provider.regionId ?? ""} onChange={(e) => updateProviderField("regionId", e.target.value)} />
         </FormRow>

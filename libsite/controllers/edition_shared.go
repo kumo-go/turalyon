@@ -15,7 +15,7 @@
 package controllers
 
 import (
-	"github.com/casdoor/casdoor/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/model"
 )
 
 func (c *ApiController) checkEnterprisePolicyChange(oldOrganization *model.Organization, organization *model.Organization) error {

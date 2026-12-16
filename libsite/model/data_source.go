@@ -21,7 +21,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/conf"
 )
 
 const dataSourceFieldChars = "?#/()'\"\\=;& \t\r\n"

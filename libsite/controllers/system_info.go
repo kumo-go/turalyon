@@ -21,10 +21,10 @@ import (
 	"os"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/edition"
-	"github.com/casdoor/casdoor/libsite/upgrade"
-	"github.com/casdoor/casdoor/libsite/util"
 	"github.com/go-git/go-git/v5"
+	"github.com/kumo-go/turalyon/libsite/edition"
+	"github.com/kumo-go/turalyon/libsite/upgrade"
+	"github.com/kumo-go/turalyon/libsite/util"
 )
 
 // GetSystemInfo
@@ -50,7 +50,7 @@ func (c *ApiController) GetSystemInfo() {
 // GetVersionInfo
 // @Title GetVersionInfo
 // @Tag System API
-// @Description get version info like Casdoor release version and commit ID
+// @Description get version info like Turalyon release version and commit ID
 // @Success 200 {object} util.VersionInfo The Response object
 // @router /get-version-info [get]
 func (c *ApiController) GetVersionInfo() {
@@ -71,7 +71,7 @@ func (c *ApiController) GetVersionInfo() {
 // GetLicense
 // @Title GetLicense
 // @Tag System API
-// @Description get the edition that the license of this Casdoor gives, and for a global admin the license details
+// @Description get the edition that the license of this Turalyon gives, and for a global admin the license details
 // @Success 200 {object} edition.LicenseInfo The Response object
 // @router /get-license [get]
 func (c *ApiController) GetLicense() {
@@ -86,7 +86,7 @@ func (c *ApiController) GetLicense() {
 // GetUpgradeInfo
 // @Title GetUpgradeInfo
 // @Tag System API
-// @Description get the latest Casdoor release, how this Casdoor is deployed and the progress of an upgrade
+// @Description get the latest Turalyon release, how this Turalyon is deployed and the progress of an upgrade
 // @Success 200 {object} upgrade.UpgradeInfo The Response object
 // @router /get-upgrade-info [get]
 func (c *ApiController) GetUpgradeInfo() {
@@ -100,7 +100,7 @@ func (c *ApiController) GetUpgradeInfo() {
 // UpgradeSystem
 // @Title UpgradeSystem
 // @Tag System API
-// @Description upgrade an official release binary of Casdoor to the latest release and restart it
+// @Description upgrade an official release binary of Turalyon to the latest release and restart it
 // @Param   body    body   string  true        "The JSON {version}, the release to upgrade to, which must be the latest one"
 // @Success 200 {object} controllers.Response The Response object
 // @router /upgrade-system [post]
@@ -135,7 +135,7 @@ func (c *ApiController) UpgradeSystem() {
 // GetLicenseReport
 // @Title GetLicenseReport
 // @Tag System API
-// @Description get the report of this Casdoor's license, environment and upgrades, for an instance that cannot reach the license server to send to the vendor
+// @Description get the report of this Turalyon's license, environment and upgrades, for an instance that cannot reach the license server to send to the vendor
 // @Success 200 {string} The Response object
 // @router /get-license-report [get]
 func (c *ApiController) GetLicenseReport() {
@@ -155,9 +155,9 @@ func (c *ApiController) GetLicenseReport() {
 // UploadUpgradePackage
 // @Title UploadUpgradePackage
 // @Tag System API
-// @Description upgrade a Casdoor without Internet access from an uploaded official release package and the offline upgrade order from the vendor
+// @Description upgrade a Turalyon without Internet access from an uploaded official release package and the offline upgrade order from the vendor
 // @Param   order    formData   string  true        "The offline upgrade order"
-// @Param   file     formData   file    true        "The release package, e.g. casdoor_Linux_x86_64.tar.gz"
+// @Param   file     formData   file    true        "The release package, e.g. turalyon_Linux_x86_64.tar.gz"
 // @Success 200 {object} controllers.Response The Response object
 // @router /upload-upgrade-package [post]
 func (c *ApiController) UploadUpgradePackage() {
@@ -172,7 +172,7 @@ func (c *ApiController) UploadUpgradePackage() {
 	}
 	defer file.Close()
 
-	tempFile, err := os.CreateTemp("", "casdoor-upgrade-*")
+	tempFile, err := os.CreateTemp("", "turalyon-upgrade-*")
 	if err != nil {
 		c.ResponseError(err.Error())
 		return

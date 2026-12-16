@@ -24,8 +24,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libutil/netutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 const (

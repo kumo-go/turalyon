@@ -22,13 +22,13 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/casdoor/casdoor/libutil/cred"
-	"github.com/casdoor/casdoor/libsite/form"
-	"github.com/casdoor/casdoor/libsite/i18n"
-	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
 	goldap "github.com/go-ldap/ldap/v3"
+	"github.com/kumo-go/turalyon/libsite/form"
+	"github.com/kumo-go/turalyon/libsite/i18n"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/cred"
+	"github.com/kumo-go/turalyon/libutil/netutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 const (

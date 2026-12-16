@@ -26,7 +26,7 @@ builds:
       - amd64
       - arm64
     ldflags:
-      - -s -w -X github.com/casdoor/casdoor/util.BuildType=release -X github.com/casdoor/casdoor/util.Version={{ .Tag }} -X github.com/casdoor/casdoor/util.CommitId={{ .FullCommit }}
+      - -s -w -X github.com/kumo-go/turalyon/util.BuildType=release -X github.com/kumo-go/turalyon/util.Version={{ .Tag }} -X github.com/kumo-go/turalyon/util.CommitId={{ .FullCommit }}
 
 archives:
   - format: tar.gz

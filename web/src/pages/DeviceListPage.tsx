@@ -69,7 +69,7 @@ export function DevicePostureCell({device}: {device: any}) {
   );
 }
 
-/** The computers enrolled with the Casdoor device agent, which an admin trusts or blocks. */
+/** The computers enrolled with the Turalyon device agent, which an admin trusts or blocks. */
 export default function DeviceListPage() {
   const organizationName = useRequestOrganization();
 

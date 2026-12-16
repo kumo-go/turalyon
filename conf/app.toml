@@ -1,5 +1,5 @@
 # conf/app.toml
-# Casdoor configuration file in TOML format, loaded by conf.LoadConfig.
+# Turalyon configuration file in TOML format, loaded by conf.LoadConfig.
 # All keys under [system] are decoded into a strongly-typed struct. Keys under
 # [user] are reserved for user-defined fields and are isolated from [system].
 #
@@ -14,7 +14,7 @@
 # BConfig in code. Beego does not read a config file.
 
 [system]
-app_name = "casdoor"
+app_name = "turalyon"
 http_port = 8000
 run_mode = "dev"
 copy_request_body = true
@@ -27,7 +27,7 @@ redis_endpoint = ""
 default_storage_provider = ""
 is_cloud_intranet = false
 
-auth_state = "casdoor"
+auth_state = "turalyon"
 socks5_proxy = "127.0.0.1:10808"
 verification_code_timeout = 10
 init_score = 0
@@ -67,14 +67,14 @@ init_data_new_only = false
 init_data_merge = false
 init_data_watch_interval_minutes = 0
 
-# Password of built-in/admin when Casdoor creates the database.
+# Password of built-in/admin when Turalyon creates the database.
 init_admin_password = ""
 
 # Directory containing the built frontend assets.
 frontend_base_dir = "../cc_0"
 frontend_cdn_url = ""
 
-# Base path Casdoor is served under behind a reverse proxy, like "/casdoor".
+# Base path Turalyon is served under behind a reverse proxy, like "/turalyon".
 base_path = ""
 
 # Optional WebAuthn overrides, empty means derived from the origin.
@@ -124,7 +124,7 @@ host = "localhost"
 port = 3306
 user = "root"
 passwd = "123456"
-database = "casdoor"
+database = "turalyon"
 params = ""
 
 # Active when driver_name = "postgres".
@@ -133,13 +133,13 @@ host = "localhost"
 port = 5432
 user = "root"
 passwd = "123456"
-database = "casdoor"
+database = "turalyon"
 sslmode = "disable"
 params = ""
 
 # Active when driver_name = "sqlite".
 [system.sqlite]
-path = "./data/casdoor.db"
+path = "./data/turalyon.db"
 params = ""
 
 
@@ -153,7 +153,7 @@ provider = -1
 # Logging configuration.
 [system.log_config]
 adapter = "file"
-filename = "logs/casdoor.log"
+filename = "logs/turalyon.log"
 max_days = 99999
 perm = "0770"
 

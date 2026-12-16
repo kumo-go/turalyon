@@ -26,11 +26,11 @@ import * as Provider from "@/auth/Provider";
 import * as Setting from "@/lib/setting";
 
 // the connection the user started before going to the provider, finished when the user comes back
-const PendingKey = "casdoor_vault_connect";
+const PendingKey = "turalyon_vault_connect";
 
 /**
  * An agent needs the user's account at another service, e.g. GitHub or Google, and sent the user here: the user
- * connects the account, and lets the agent use it. Casdoor keeps the tokens and gives them only to the agents the
+ * connects the account, and lets the agent use it. Turalyon keeps the tokens and gives them only to the agents the
  * user allowed, through token exchange.
  */
 export default function VaultConnectPage() {
@@ -153,7 +153,7 @@ export default function VaultConnectPage() {
           ) : null}
         </dl>
         <p className="text-xs text-muted-foreground">
-          {i18next.t("agent:Casdoor keeps the tokens of your account and gives them only to the agents you allow. The agent never sees your password")}
+          {i18next.t("agent:Turalyon keeps the tokens of your account and gives them only to the agents you allow. The agent never sees your password")}
         </p>
         <div className="flex flex-col gap-2">
           {credential ? (

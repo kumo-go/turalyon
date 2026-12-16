@@ -21,8 +21,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 func (site *Site) populateCert() error {
@@ -185,7 +185,7 @@ func (site *Site) checkCerts() error {
 	}
 
 	for _, domain := range domains {
-		if site.Owner == "admin" || strings.HasSuffix(domain, ".casdoor.com") {
+		if site.Owner == "admin" || strings.HasSuffix(domain, ".turalyon.com") {
 			continue
 		}
 

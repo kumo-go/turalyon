@@ -30,10 +30,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/crypto"
-	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/emmansun/gmsm/sm3"
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/kumo-go/turalyon/libutil/crypto"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // OidcIdTokenClaims are the ID token claims that depend on how the user signed in and on the
@@ -42,7 +42,7 @@ type OidcIdTokenClaims struct {
 	AuthTime *jwt.NumericDate `json:"auth_time,omitempty"`
 	AtHash   string           `json:"at_hash,omitempty"`
 	CHash    string           `json:"c_hash,omitempty"`
-	// the hashed Casdoor session id, the same "sid" as in the Back-Channel Logout token
+	// the hashed Turalyon session id, the same "sid" as in the Back-Channel Logout token
 	Sid string `json:"sid,omitempty"`
 }
 
@@ -75,9 +75,9 @@ type Claims struct {
 	jwt.RegisteredClaims
 }
 
-// casdoorClaimNames are the claims Casdoor puts into tokens itself, a custom claim of another type under one of these names
+// turalyonClaimNames are the claims Turalyon puts into tokens itself, a custom claim of another type under one of these names
 // still makes the token invalid
-var casdoorClaimNames = map[string]bool{
+var turalyonClaimNames = map[string]bool{
 	"iss": true, "sub": true, "aud": true, "exp": true, "nbf": true, "iat": true, "jti": true,
 	"tokenType": true, "nonce": true, "tag": true, "scope": true, "azp": true, "provider": true, "act": true, "cnf": true, "authorization_details": true,
 	"signinMethod": true, "auth_time": true, "at_hash": true, "c_hash": true, "sid": true,
@@ -125,7 +125,7 @@ func (c *Claims) UnmarshalJSON(data []byte) error {
 		}
 
 		name, _, _ := strings.Cut(typeErr.Field, ".")
-		if casdoorClaimNames[name] || raw[name] == nil {
+		if turalyonClaimNames[name] || raw[name] == nil {
 			return err
 		}
 		delete(raw, name)
@@ -1086,7 +1086,7 @@ func parseEdPublicKeyFromPem(certificate string) (interface{}, error) {
 	return publicKey, nil
 }
 
-// mergeFlowClaims adds the claims of the pre-token flows to the claims of a token, the claims Casdoor sets win
+// mergeFlowClaims adds the claims of the pre-token flows to the claims of a token, the claims Turalyon sets win
 func mergeFlowClaims(claims jwt.Claims, extra map[string]interface{}) jwt.Claims {
 	data, err := json.Marshal(claims)
 	if err != nil {

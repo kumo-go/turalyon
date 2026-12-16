@@ -19,9 +19,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // Identity Assertion JWT Authorization Grant (ID-JAG), as used by MCP Enterprise-Managed Authorization.
@@ -48,7 +48,7 @@ type IdJagTokenWrapper struct {
 }
 
 // GetIdJagToken exchanges an ID token of the user for an ID-JAG, which the client then redeems at the
-// authorization server of an MCP server. The MCP server is a Casdoor server (or application), and only
+// authorization server of an MCP server. The MCP server is a Turalyon server (or application), and only
 // the users granted by an "Allow" permission on its application get one.
 func GetIdJagToken(application *Application, clientSecret string, subjectToken string, subjectTokenType string, audience string, resource string, scope string, host string) (*IdJagTokenWrapper, *TokenError, error) {
 	if !application.IsClientSecretValid(clientSecret) {

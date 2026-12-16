@@ -18,7 +18,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/casdoor/casdoor/libsite/action"
+	"github.com/kumo-go/turalyon/libsite/action"
 )
 
 // getInstalledAction loads an action installed in the organization, checking that it is of the kind the caller runs

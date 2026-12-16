@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Casdoor will expose its providers as services to SDK
+// Turalyon will expose its providers as services to SDK
 // We are going to implement those services as APIs here
 
 package controllers
@@ -20,8 +20,8 @@ package controllers
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // FaceIDSigninBegin

@@ -19,12 +19,12 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/elimity-com/scim"
 	"github.com/elimity-com/scim/errors"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/builder"
 )
 
@@ -401,7 +401,7 @@ func getGroupMember(groupId string, userId string) (*model.User, error) {
 	return user, nil
 }
 
-// addGroupMembers adds users (identified by SCIM/Casdoor user ID) to the group.
+// addGroupMembers adds users (identified by SCIM/Turalyon user ID) to the group.
 func addGroupMembers(groupId string, userIds []string) error {
 	for _, userId := range userIds {
 		user, err := getGroupMember(groupId, userId)

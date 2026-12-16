@@ -23,8 +23,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libsite/proxy"
+	"github.com/kumo-go/turalyon/libsite/proxy"
+	"github.com/kumo-go/turalyon/libutil/netutil"
 )
 
 func downloadImage(client *http.Client, url string) (*bytes.Buffer, string, error) {

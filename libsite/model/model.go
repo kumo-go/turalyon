@@ -19,7 +19,7 @@ import (
 
 	"github.com/casbin/casbin/v2/config"
 	"github.com/casbin/casbin/v2/model"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/core"
 )
 

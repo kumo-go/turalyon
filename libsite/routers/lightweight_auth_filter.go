@@ -24,7 +24,7 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/beego/beego/v2/server/web/context"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/util"
 )
 
 const (
@@ -173,7 +173,7 @@ func serveAuthCallbackPage(ctx *context.Context) bool {
 		return false
 	}
 
-	if ctx.Input.Query("__casdoor_callback_react") == "1" {
+	if ctx.Input.Query("__turalyon_callback_react") == "1" {
 		return false
 	}
 

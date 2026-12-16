@@ -27,13 +27,13 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/server/web/pagination"
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/edition"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libsite/mcpself"
-	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/edition"
+	"github.com/kumo-go/turalyon/libsite/mcpself"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/netutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // ProxyServer
@@ -177,8 +177,8 @@ func (c *ApiController) ProxyServer() {
 
 		// don't forward the caller's own credentials to the upstream MCP server
 		request.Header.Del("Cookie")
-		request.Header.Del("X-Casdoor-Access-Key")
-		request.Header.Del("X-Casdoor-Access-Secret")
+		request.Header.Del("X-Turalyon-Access-Key")
+		request.Header.Del("X-Turalyon-Access-Secret")
 		request.Header.Del("Authorization")
 		if server.Token != "" {
 			// some platforms take the key in their own header, e.g. "X-Api-Key"
@@ -223,7 +223,7 @@ func (c *ApiController) ProxyServer() {
 	c.recordMcpToolCall(call, recorder, time.Since(startTime))
 }
 
-const mcpTraceIdHeader = "X-Casdoor-Trace-Id"
+const mcpTraceIdHeader = "X-Turalyon-Trace-Id"
 
 // mcpCall is what the gateway knows about a request: the server, who calls and the trace, for the records
 type mcpCaller struct {
@@ -260,7 +260,7 @@ func newMcpTrace(traceparent string, header string) (string, string) {
 func (c *ApiController) getMcpCaller() (*mcpCaller, error) {
 	userId := c.GetSessionUsername()
 
-	accessKey := c.Ctx.Request.Header.Get("X-Casdoor-Access-Key")
+	accessKey := c.Ctx.Request.Header.Get("X-Turalyon-Access-Key")
 	accessToken := c.Ctx.Input.Query("accessToken")
 	if accessToken == "" {
 		accessToken = c.Ctx.Input.Query("access_token")

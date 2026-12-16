@@ -25,12 +25,12 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/server/web/context"
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/i18n"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libsite/mcpself"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/i18n"
+	"github.com/kumo-go/turalyon/libsite/mcpself"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 type Response struct {
@@ -41,7 +41,7 @@ type Response struct {
 }
 
 func isMcpRequest(urlPath string) bool {
-	// "/api/mcp" (or "/api/mcp/orgs/:organization") is Casdoor's own MCP server, "/api/server/:owner/:name" is the MCP server proxy
+	// "/api/mcp" (or "/api/mcp/orgs/:organization") is Turalyon's own MCP server, "/api/server/:owner/:name" is the MCP server proxy
 	return model.IsBuiltinMcpPath(urlPath) || strings.HasPrefix(urlPath, "/api/server/")
 }
 
@@ -106,7 +106,7 @@ func denyMcpRequest(ctx *context.Context, message string, isUnauthenticated bool
 	status := http.StatusForbidden
 	if isUnauthenticated {
 		status = http.StatusUnauthorized
-		challenge := fmt.Sprintf("Bearer realm=\"casdoor\", resource_metadata=\"%s\"", mcpself.GetResourceMetadataUrl(ctx.Request))
+		challenge := fmt.Sprintf("Bearer realm=\"turalyon\", resource_metadata=\"%s\"", mcpself.GetResourceMetadataUrl(ctx.Request))
 		if model.IsBuiltinMcpPath(ctx.Request.URL.Path) {
 			challenge += fmt.Sprintf(", scope=\"%s\"", strings.Join(model.McpScopesSupported, " "))
 		}
@@ -149,7 +149,7 @@ func getUsernameByClientIdSecret(ctx *context.Context) (string, error) {
 	}
 	if application == nil {
 		if fromBasicAuth {
-			// The Basic Auth credentials may come from a reverse proxy protecting Casdoor with
+			// The Basic Auth credentials may come from a reverse proxy protecting Turalyon with
 			// HTTP Basic Auth. In that case, the username is not an OAuth client ID, so we
 			// silently ignore it instead of returning an error that would break the whole system.
 			return "", nil
@@ -173,8 +173,8 @@ func getUsernameByAccessKey(ctx *context.Context) (string, error) {
 	accessSecret := ctx.Input.Query("accessSecret")
 	// the agent platforms that only send fixed headers to an MCP server, e.g. Alibaba Cloud Bailian, Baidu Qianfan and Coze
 	if accessKey == "" && accessSecret == "" && (strings.HasPrefix(ctx.Request.URL.Path, "/api/server/") || model.IsBuiltinMcpPath(ctx.Request.URL.Path)) {
-		accessKey = ctx.Request.Header.Get("X-Casdoor-Access-Key")
-		accessSecret = ctx.Request.Header.Get("X-Casdoor-Access-Secret")
+		accessKey = ctx.Request.Header.Get("X-Turalyon-Access-Key")
+		accessSecret = ctx.Request.Header.Get("X-Turalyon-Access-Secret")
 	}
 	return getUsernameByKeyPair(accessKey, accessSecret)
 }

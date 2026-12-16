@@ -21,14 +21,14 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/server/web/context"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // Apple sends the real name only in the "user" field of the first
 // authorization's form_post to /api/callback, so it waits in this cookie until
 // the separate /api/login request that consumes it.
 const (
-	appleUserNameCookie    = "casdoor_apple_user"
+	appleUserNameCookie    = "turalyon_apple_user"
 	appleUserNameCookieAge = 300
 )
 

@@ -17,10 +17,10 @@ package notification
 import (
 	"strconv"
 
-	"github.com/casdoor/casdoor/libsite/proxy"
 	api "github.com/go-telegram-bot-api/telegram-bot-api"
 	notify "github.com/kumo-go/notify"
 	"github.com/kumo-go/notify/service/telegram"
+	"github.com/kumo-go/turalyon/libsite/proxy"
 )
 
 func NewTelegramProvider(apiToken string, chatIdStr string) (notify.Notifier, error) {

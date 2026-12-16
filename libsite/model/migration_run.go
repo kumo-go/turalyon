@@ -22,10 +22,10 @@ import (
 	"sync"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/libsite/action"
-	"github.com/casdoor/casdoor/libutil/cred"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/action"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/cred"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -356,7 +356,7 @@ func (run *migrationRun) recordFailed(kind string, kindReport *MigrationKindRepo
 	run.addIssue(kind, name, reason)
 }
 
-// hasField tells whether the action set a field, so that a missing bool keeps Casdoor's default rather than false
+// hasField tells whether the action set a field, so that a missing bool keeps Turalyon's default rather than false
 func hasField(raw json.RawMessage, field string) bool {
 	fields := map[string]json.RawMessage{}
 	err := json.Unmarshal(raw, &fields)
@@ -561,7 +561,7 @@ func (run *migrationRun) importUsers(kindReport *MigrationKindReport, items []js
 
 		passwordType := user.PasswordType
 		if reason == "" && passwordType != "" && passwordType != "plugin" && cred.GetCredManager(passwordType) == nil {
-			reason = fmt.Sprintf("Casdoor doesn't know the password type: %s, the action should return it as \"plugin\"", passwordType)
+			reason = fmt.Sprintf("Turalyon doesn't know the password type: %s, the action should return it as \"plugin\"", passwordType)
 		}
 
 		existing, err := getUser(owner, user.Name)
@@ -809,7 +809,7 @@ func isPluginPasswordType(passwordType string) bool {
 }
 
 // isImportedPasswordCorrect asks the import action that brought the user in to check a password hash in a format
-// Casdoor doesn't know, such as one of Keycloak's
+// Turalyon doesn't know, such as one of Keycloak's
 func isImportedPasswordCorrect(user *User, passwordType string, password string) bool {
 	name := strings.TrimPrefix(passwordType, pluginPasswordTypePrefix)
 	m, _, err := GetInstalledAction(user.Owner, name, "import")

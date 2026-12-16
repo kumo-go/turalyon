@@ -17,7 +17,7 @@ package controllers
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/libsite/edition"
+	"github.com/kumo-go/turalyon/libsite/edition"
 )
 
 const editionRequiredCode = "edition-required"

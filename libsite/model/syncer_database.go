@@ -21,10 +21,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/go-sql-driver/mysql"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libutil/netutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -94,12 +94,12 @@ func CheckSyncerDatabaseTarget(syncer *Syncer) error {
 	}
 	_, _, dbName := conf.GetSystemConfig().OwnDataSource()
 	if strings.EqualFold(syncer.Database, dbName) {
-		return fmt.Errorf("the database: %s of the syncer is Casdoor's own database, which cannot be synced", syncer.Database)
+		return fmt.Errorf("the database: %s of the syncer is Turalyon's own database, which cannot be synced", syncer.Database)
 	}
 	if isTrustedDbHost(syncer.Organization, syncer.Host, syncer.Port) {
 		return nil
 	}
-	return fmt.Errorf("the host: %s:%d of the syncer is Casdoor's own database server, which cannot be synced", syncer.Host, syncer.Port)
+	return fmt.Errorf("the host: %s:%d of the syncer is Turalyon's own database server, which cannot be synced", syncer.Host, syncer.Port)
 }
 
 func isValidSyncerTable(table string) bool {
@@ -161,7 +161,7 @@ func (p *DatabaseSyncerProvider) InitAdapter() error {
 			if err != nil {
 				return err
 			}
-			// keep the certificate files of the Casdoor process out of the syncer's connection
+			// keep the certificate files of the Turalyon process out of the syncer's connection
 			sslCerts = " sslrootcert='' sslcert='' sslkey=''"
 		}
 		dataSourceName = fmt.Sprintf("user=%s password=%s host=%s port=%d sslmode=%s dbname=%s%s", p.Syncer.User, quotePostgresDataSourceValue(p.Syncer.Password), p.Syncer.Host, p.Syncer.Port, sslMode, p.Syncer.Database, sslCerts)
@@ -229,7 +229,7 @@ func (p *DatabaseSyncerProvider) GetOriginalUsers() ([]*OriginalUser, error) {
 	}
 
 	// Memory leak problem handling
-	// https://github.com/casdoor/casdoor/issues/1256
+	// https://github.com/kumo-go/turalyon/issues/1256
 	users := p.Syncer.getOriginalUsersFromMap(results)
 	// Clear map contents to help garbage collection
 	for i := range results {

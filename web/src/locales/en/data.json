@@ -126,7 +126,7 @@
     "Confirm it is you": "Confirm it is you",
     "Confirm the sign-in request": "Confirm the sign-in request",
     "Connected account providers": "Connected account providers",
-    "Connected account providers - Tooltip": "The providers whose accounts the users may let this application (agent) use. It gets their tokens with token exchange, requested_token_type urn:casdoor:params:oauth:token-type:federated-access-token",
+    "Connected account providers - Tooltip": "The providers whose accounts the users may let this application (agent) use. It gets their tokens with token exchange, requested_token_type urn:turalyon:params:oauth:token-type:federated-access-token",
     "Connected to the system": "Connected to the system",
     "Cookie expire": "Cookie expire",
     "Cookie expire - Tooltip": "Session cookie expiration time; determines how long the user's session remains valid after login",
@@ -1609,7 +1609,7 @@
     "Marketplace description": "App integrations, sign-in providers and themes from the Casdoor Marketplace, installed in one click.",
     "Name format error": "Start with a letter or digit, and use only letters, digits, - and _.",
     "Name help": "Also the name of the application or provider it creates. Letters, digits, - and _.",
-    "Not a bundle file": "Choose the bundle.json of an integration, written by the build of casdoor-integrations (dist/integrations/<id>/<version>/bundle.json).",
+    "Not a bundle file": "Choose the bundle.json of an integration, written by the build of turalyon-integrations (dist/integrations/<id>/<version>/bundle.json).",
     "Password check action install summary": "Password check action install summary",
     "Password check action installed description": "Password check action installed description",
     "Password migration action install summary": "Password migration action install summary",
@@ -1990,7 +1990,7 @@
     "Groups they administer, with subgroups": "Groups they administer, with subgroups",
     "Has privilege consent": "Has privilege consent",
     "Has privilege consent - Tooltip": "Prevent adding users for built-in organization if HasPrivilegeConsent is false",
-    "Has privilege consent warning": "Adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Casdoor. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.",
+    "Has privilege consent warning": "Adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Casdoor. Refer to the docs: https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.",
     "Impossible travel": "Impossible travel",
     "Impossible travel within hours": "Impossible travel within hours",
     "Impossible travel within hours - Tooltip": "A sign-in from another country than the last one within these hours counts as impossible travel",
@@ -2714,7 +2714,7 @@
     "Max open connections": "Max open connections",
     "Max open connections - Tooltip": "Maximum number of open connections to the database, 0 means unlimited",
     "Show Casdoor Cloud links and upgrade offers": "Show Casdoor Cloud links and upgrade offers",
-    "Show Casdoor Cloud links and upgrade offers - Tooltip": "Show the console's admins the links to Casdoor Cloud (www.casdoor.com) and the offers of higher editions. Off by default for self-hosted deployments"
+    "Show Casdoor Cloud links and upgrade offers - Tooltip": "Show the console's admins the links to Casdoor Cloud (www.turalyon.com) and the offers of higher editions. Off by default for self-hosted deployments"
   },
   "signup": {
     "Accept": "Accept",

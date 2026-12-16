@@ -15,7 +15,7 @@
 package model
 
 import (
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 func DumpToFile(filePath string) error {

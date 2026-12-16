@@ -15,8 +15,8 @@
 package storage
 
 import (
-	"github.com/casdoor/oss"
-	"github.com/casdoor/oss/qiniu"
+	"github.com/kumo-go/turalyon/oss"
+	"github.com/kumo-go/turalyon/oss/qiniu"
 )
 
 func NewQiniuCloudKodoStorageProvider(clientId string, clientSecret string, region string, bucket string, endpoint string) (oss.StorageInterface, error) {

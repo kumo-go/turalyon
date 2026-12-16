@@ -51,8 +51,8 @@ export default function SiteEditPage() {
       options: () => SSL_MODES.map((item) => ({value: item, label: item})),
     },
     {type: "select", name: "sslCert", labelKey: "application:SSL cert", options: () => certs},
-    {type: "select", name: "casdoorApplication", labelKey: "site:Casdoor app", options: () => applications},
-    {type: "tags", name: "publicPaths", labelKey: "site:Public paths", when: (ctx) => !!ctx.record.casdoorApplication},
+    {type: "select", name: "turalyonApplication", labelKey: "site:Turalyon app", options: () => applications},
+    {type: "tags", name: "publicPaths", labelKey: "site:Public paths", when: (ctx) => !!ctx.record.turalyonApplication},
     {
       type: "select",
       name: "status",

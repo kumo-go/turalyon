@@ -21,7 +21,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/crypto"
+	"github.com/kumo-go/turalyon/libutil/crypto"
 	"golang.org/x/net/publicsuffix"
 )
 

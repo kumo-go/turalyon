@@ -14,7 +14,7 @@
 
 package captcha
 
-import "github.com/casdoor/casdoor/libsite/model"
+import "github.com/kumo-go/turalyon/libsite/model"
 
 type DefaultCaptchaProvider struct{}
 

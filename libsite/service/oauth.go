@@ -21,30 +21,30 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/casdoor/casdoor-go-sdk/casdoorsdk"
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/turalyon/tlysdk"
 )
 
-func getSigninUrl(casdoorClient *casdoorsdk.Client, callbackUrl string, originalPath string) string {
+func getSigninUrl(turalyonClient *tlysdk.Client, callbackUrl string, originalPath string) string {
 	scope := "read"
 	return fmt.Sprintf("%s/login/oauth/authorize?client_id=%s&response_type=code&redirect_uri=%s&scope=%s&state=%s",
-		casdoorClient.Endpoint, casdoorClient.ClientId, url.QueryEscape(callbackUrl), scope, url.QueryEscape(originalPath))
+		turalyonClient.Endpoint, turalyonClient.ClientId, url.QueryEscape(callbackUrl), scope, url.QueryEscape(originalPath))
 }
 
-func getSiteSigninUrl(casdoorClient *casdoorsdk.Client, scheme string, host string, originalPath string) string {
+func getSiteSigninUrl(turalyonClient *tlysdk.Client, scheme string, host string, originalPath string) string {
 	callbackUrl := fmt.Sprintf("%s://%s/caswaf-handler", scheme, host)
-	return getSigninUrl(casdoorClient, callbackUrl, originalPath)
+	return getSigninUrl(turalyonClient, callbackUrl, originalPath)
 }
 
-func redirectToCasdoor(casdoorClient *casdoorsdk.Client, w http.ResponseWriter, r *http.Request) {
-	signinUrl := getSiteSigninUrl(casdoorClient, getScheme(r), r.Host, r.RequestURI)
+func redirectToCasdoor(turalyonClient *tlysdk.Client, w http.ResponseWriter, r *http.Request) {
+	signinUrl := getSiteSigninUrl(turalyonClient, getScheme(r), r.Host, r.RequestURI)
 	http.Redirect(w, r, signinUrl, http.StatusFound)
 }
 
-func checkSiteAccessToken(casdoorClient *casdoorsdk.Client, accessToken string) error {
-	claims, err := casdoorClient.ParseJwtToken(accessToken)
+func checkSiteAccessToken(turalyonClient *tlysdk.Client, accessToken string) error {
+	claims, err := turalyonClient.ParseJwtToken(accessToken)
 	if err != nil {
 		return err
 	}
@@ -52,8 +52,8 @@ func checkSiteAccessToken(casdoorClient *casdoorsdk.Client, accessToken string) 
 	if claims.IsRefreshToken() || claims.TokenType == "refresh-token" {
 		return fmt.Errorf("a refresh token cannot be used as the access token")
 	}
-	if !slices.Contains(claims.Audience, casdoorClient.ClientId) {
-		return fmt.Errorf("the access token is not issued to the application: %s", casdoorClient.ApplicationName)
+	if !slices.Contains(claims.Audience, turalyonClient.ClientId) {
+		return fmt.Errorf("the access token is not issued to the application: %s", turalyonClient.ApplicationName)
 	}
 	return nil
 }
@@ -68,7 +68,7 @@ func getSafeRedirectPath(state string) string {
 func handleAuthCallback(w http.ResponseWriter, r *http.Request) {
 	site := getSiteByDomainWithWww(r.Host)
 	if site == nil {
-		responseError(w, "Casdoor site error: site not found for host: %s", r.Host)
+		responseError(w, "Turalyon site error: site not found for host: %s", r.Host)
 		return
 	}
 
@@ -79,43 +79,43 @@ func handleSiteCallback(w http.ResponseWriter, r *http.Request, site *model.Site
 	code := query.Get("code")
 	state := query.Get("state")
 	if code == "" {
-		responseError(w, "Casdoor site error: the code should not be empty")
+		responseError(w, "Turalyon site error: the code should not be empty")
 		return
 	} else if state == "" {
-		responseError(w, "Casdoor site error: the state should not be empty")
+		responseError(w, "Turalyon site error: the state should not be empty")
 		return
 	}
 
 	// a site's owner is the organization that owns it, while applications are stored under the "admin" owner
 	application, err := model.GetApplicationByOrganizationAndName(site.Owner, site.CasdoorApplication)
 	if err != nil {
-		responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
+		responseError(w, "Turalyon site error: turalyonClient.GetOAuthToken() error: %s", err.Error())
 		return
 	}
 	if application == nil {
 		application, err = model.GetApplication(stringutil.GetId("admin", site.CasdoorApplication))
 		if err != nil {
-			responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
+			responseError(w, "Turalyon site error: turalyonClient.GetOAuthToken() error: %s", err.Error())
 			return
 		}
 	}
 	if application == nil {
-		responseError(w, "Casdoor site error: the application: %s does not exist", site.CasdoorApplication)
+		responseError(w, "Turalyon site error: the application: %s does not exist", site.CasdoorApplication)
 		return
 	}
 
 	token, tokenError, err := model.GetAuthorizationCodeToken(application, application.ClientSecret, code, "", "", conf.GetAcceptLanguage(r.Header.Get("Accept-Language")))
 	if tokenError != nil {
-		responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", tokenError.Error)
+		responseError(w, "Turalyon site error: turalyonClient.GetOAuthToken() error: %s", tokenError.Error)
 		return
 	}
 	if err != nil {
-		responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
+		responseError(w, "Turalyon site error: turalyonClient.GetOAuthToken() error: %s", err.Error())
 		return
 	}
 
 	http.SetCookie(w, &http.Cookie{
-		Name:     "casdoor_access_token",
+		Name:     "turalyon_access_token",
 		Value:    token.AccessToken,
 		Path:     "/",
 		MaxAge:   token.ExpiresIn,
@@ -124,6 +124,6 @@ func handleSiteCallback(w http.ResponseWriter, r *http.Request, site *model.Site
 		SameSite: http.SameSiteLaxMode,
 	})
 
-	// absolute, since Traefik resolves a relative Location of forward auth against the Casdoor address
+	// absolute, since Traefik resolves a relative Location of forward auth against the Turalyon address
 	http.Redirect(w, r, fmt.Sprintf("%s://%s%s", scheme, host, getSafeRedirectPath(state)), http.StatusFound)
 }

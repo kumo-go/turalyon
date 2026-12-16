@@ -49,10 +49,10 @@ func IsDemoMode() bool {
 }
 
 func IsDemoDatabase() bool {
-	return GetSystemConfig().MySQL.DataBase == "casdoor_demo"
+	return GetSystemConfig().MySQL.DataBase == "turalyon_demo"
 }
 
-// GetBasePath returns the path prefix Casdoor is served under behind a reverse proxy, like "/casdoor", or "" at the root
+// GetBasePath returns the path prefix Turalyon is served under behind a reverse proxy, like "/turalyon", or "" at the root
 // ReplaceDataSourceNameByDocker rewrites localhost in a DSN when the process runs in Docker.
 func ReplaceDataSourceNameByDocker(dataSourceName string) string {
 	if os.Getenv("RUNNING_IN_DOCKER") != "true" {

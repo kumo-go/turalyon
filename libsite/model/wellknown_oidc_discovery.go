@@ -23,11 +23,11 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libutil/crypto"
-	"github.com/casdoor/casdoor/libsite/edition"
-	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/go-jose/go-jose/v4"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/edition"
+	"github.com/kumo-go/turalyon/libutil/crypto"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 type OidcDiscovery struct {
@@ -106,7 +106,7 @@ func getOriginFromHostInternal(host string) (string, string) {
 	}
 
 	isDev := conf.GetSystemConfig().RunMode == "dev"
-	// "door.casdoor.com"
+	// "door.turalyon.com"
 	protocol := "https://"
 	if !strings.Contains(host, ".") {
 		// "localhost:8000" or "computer-name:80"
@@ -140,7 +140,7 @@ func GetOidcIssuer(host string) string {
 	return originBackend
 }
 
-// GetOrganizationIssuer returns the issuer of an organization that works as its own tenant, e.g. "https://door.casdoor.com/orgs/casbin"
+// GetOrganizationIssuer returns the issuer of an organization that works as its own tenant, e.g. "https://door.turalyon.com/orgs/casbin"
 func GetOrganizationIssuer(host string, organizationName string) string {
 	return fmt.Sprintf("%s/orgs/%s", GetOidcIssuer(host), url.PathEscape(organizationName))
 }
@@ -370,7 +370,7 @@ func getJsonWebKeySetCerts(applicationName string) ([]*Cert, error) {
 	return certs, nil
 }
 
-// getSigningCerts leaves out the certs that can't sign the tokens of Casdoor: a certificate without its private key, and
+// getSigningCerts leaves out the certs that can't sign the tokens of Turalyon: a certificate without its private key, and
 // the client certificate of private_key_jwt, whose key is the client's. A token signed by such a key would otherwise
 // pass a resource server that trusts the JWKS.
 func getSigningCerts(certs []*Cert) ([]*Cert, error) {

@@ -125,7 +125,7 @@ func GetIdProvider(idpInfo *ProviderInfo, redirectUrl string) (IdProvider, error
 		} else {
 			return nil, fmt.Errorf("Infoflow provider subType: %s is not supported", idpInfo.SubType)
 		}
-	case "Casdoor":
+	case "Turalyon":
 		provider := NewCasdoorIdProvider(idpInfo.ClientId, idpInfo.ClientSecret, redirectUrl, idpInfo.HostUrl)
 		if idpInfo.EnablePkce {
 			provider.CodeVerifier = idpInfo.CodeVerifier

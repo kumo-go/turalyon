@@ -19,7 +19,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // OauthProtectedResourceMetadata represents RFC 9728 OAuth 2.0 Protected Resource Metadata
@@ -32,7 +32,7 @@ type OauthProtectedResourceMetadata struct {
 	ResourceDocumentation  string   `json:"resource_documentation,omitempty"`
 }
 
-// McpScopesSupported are the scopes that Casdoor's MCP server advertises, "read" and "write" grant all its tools
+// McpScopesSupported are the scopes that Turalyon's MCP server advertises, "read" and "write" grant all its tools
 var McpScopesSupported = []string{"openid", "profile", "email", "read", "write"}
 
 // GetOauthProtectedResourceMetadata returns RFC 9728 Protected Resource Metadata for global discovery
@@ -104,7 +104,7 @@ func GetOauthProtectedResourceMetadataByApplication(host string, applicationName
 }
 
 // GetOauthProtectedResourceMetadataByServer returns RFC 9728 Protected Resource Metadata for an MCP server behind the proxy
-// of Casdoor. Its authorization server is the issuer of the server's organization, so that MCP clients register and sign
+// of Turalyon. Its authorization server is the issuer of the server's organization, so that MCP clients register and sign
 // in there. It returns nil when the server doesn't exist.
 func GetOauthProtectedResourceMetadataByServer(host string, owner string, name string) (*OauthProtectedResourceMetadata, error) {
 	server, err := GetServer(stringutil.GetId(owner, name))
@@ -138,7 +138,7 @@ func GetOauthProtectedResourceMetadataByServer(host string, owner string, name s
 	}, nil
 }
 
-// GetServerProxyUrl returns the URL MCP clients connect to for an MCP server behind the proxy of Casdoor
+// GetServerProxyUrl returns the URL MCP clients connect to for an MCP server behind the proxy of Turalyon
 func GetServerProxyUrl(host string, owner string, name string) string {
 	_, originBackend := GetOriginFromHost(host)
 	return fmt.Sprintf("%s/api/server/%s/%s", originBackend, url.PathEscape(owner), url.PathEscape(name))

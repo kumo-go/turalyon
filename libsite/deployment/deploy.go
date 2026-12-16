@@ -20,16 +20,16 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libutil/storage"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/oss"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/storage"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/turalyon/oss"
 )
 
 func deployStaticFiles(provider *model.Provider) {
 	certificate := ""
-	if provider.Category == "Storage" && provider.Type == "Casdoor" {
+	if provider.Category == "Storage" && provider.Type == "Turalyon" {
 		cert, err := model.GetCertEx(stringutil.GetId(provider.Owner, provider.Cert))
 		if err != nil {
 			panic(err)

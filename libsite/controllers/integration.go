@@ -20,14 +20,14 @@ import (
 	"path/filepath"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // GetMarketplaceIndex
 // @Title GetMarketplaceIndex
 // @Tag Integration API
-// @Description get the catalog of the Casdoor Marketplace
+// @Description get the catalog of the Turalyon Marketplace
 // @Param   owner     query    string  true        "The organization of the admin"
 // @Param   refresh   query    string  false       "1 to skip the cached copy"
 // @Success 200 {object} model.MarketplaceIndex The Response object
@@ -47,7 +47,7 @@ func (c *ApiController) GetMarketplaceIndex() {
 // GetMarketplaceBundle
 // @Title GetMarketplaceBundle
 // @Tag Integration API
-// @Description get the manifest and content files of an integration in the Casdoor Marketplace
+// @Description get the manifest and content files of an integration in the Turalyon Marketplace
 // @Param   owner     query    string  true        "The organization of the admin"
 // @Param   integrationId query string  true        "The id of the integration"
 // @Param   version   query    string  false       "The version, the latest one if empty"
@@ -171,7 +171,7 @@ func (c *ApiController) GetIntegration() {
 // InstallIntegration
 // @Title InstallIntegration
 // @Tag Integration API
-// @Description install an integration from the Casdoor Marketplace, or from its bundle.json (global admins only)
+// @Description install an integration from the Turalyon Marketplace, or from its bundle.json (global admins only)
 // @Param   body    body   model.IntegrationInstallRequest  true        "The integration, its variables and where to install it"
 // @Success 200 {object} controllers.Response The Response object
 // @router /install-integration [post]

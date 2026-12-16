@@ -18,15 +18,15 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // requireBrowserUser returns the user signed in with the browser. An application or agent holding the user's token or a
 // key may not use the user's grants, approvals and connected accounts for itself, and neither may an impersonating admin.
 func (c *ApiController) requireBrowserUser() (*model.User, bool) {
 	scheme, _, _ := strings.Cut(c.Ctx.Request.Header.Get("Authorization"), " ")
-	isDelegated := strings.EqualFold(scheme, "Bearer") || strings.EqualFold(scheme, "DPoP") || c.Ctx.Request.Header.Get("X-Casdoor-Access-Key") != "" ||
+	isDelegated := strings.EqualFold(scheme, "Bearer") || strings.EqualFold(scheme, "DPoP") || c.Ctx.Request.Header.Get("X-Turalyon-Access-Key") != "" ||
 		c.Ctx.Input.Query("accessToken") != "" || c.Ctx.Input.Query("access_token") != "" ||
 		c.Ctx.Input.Query("accessKey") != "" || c.Ctx.Input.Query("clientId") != ""
 	if impersonating, ok := c.Ctx.Input.GetData("impersonating").(bool); ok && impersonating {

@@ -22,14 +22,14 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/server/web/context"
-	"github.com/casdoor/casdoor/libsite/i18n"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libsite/action"
-	"github.com/casdoor/casdoor/libsite/pp"
-	"github.com/casdoor/casdoor/libutil/idp"
-	"github.com/casdoor/casdoor/libutil/idv"
-	"github.com/casdoor/casdoor/libutil/log"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/action"
+	"github.com/kumo-go/turalyon/libsite/i18n"
+	"github.com/kumo-go/turalyon/libsite/pp"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/idp"
+	"github.com/kumo-go/turalyon/libutil/idv"
+	"github.com/kumo-go/turalyon/libutil/log"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -771,7 +771,7 @@ func FromProviderToIdpInfo(ctx *context.Context, provider *Provider) (*idp.Provi
 			providerInfo.ClientId = provider.ClientId2
 			providerInfo.ClientSecret = provider.ClientSecret2
 		}
-	} else if provider.Type == "ADFS" || provider.Type == "AzureAD" || provider.Type == "AzureADB2C" || provider.Type == "Casdoor" || provider.Type == "Okta" || provider.Type == "OIDC" {
+	} else if provider.Type == "ADFS" || provider.Type == "AzureAD" || provider.Type == "AzureADB2C" || provider.Type == "Turalyon" || provider.Type == "Okta" || provider.Type == "OIDC" {
 		providerInfo.HostUrl = provider.Domain
 	} else if provider.Type == "Alipay" && provider.Cert != "" {
 		cert, err := GetCertEx(stringutil.GetId(provider.Owner, provider.Cert))
@@ -810,7 +810,7 @@ func GetLogProviderFromProvider(provider *Provider) (log.LogProvider, error) {
 		return nil, fmt.Errorf("provider %s category is not Log", provider.Name)
 	}
 
-	if provider.Type == "Casdoor Permission Log" {
+	if provider.Type == "Turalyon Permission Log" {
 		return log.NewPermissionLogProvider(provider.Name, func(owner, createdTime, providerName, message string) error {
 			name := log.GenerateEntryName()
 			entry := &Entry{

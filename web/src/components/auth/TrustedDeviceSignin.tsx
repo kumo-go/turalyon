@@ -19,7 +19,7 @@ import {Button} from "@/components/ui/button";
 import {probeDeviceAgent, type DeviceAgentAccount} from "@/lib/device-agent";
 
 /**
- * Offers to sign in without a password as the user that this computer is enrolled to, when the Casdoor device agent
+ * Offers to sign in without a password as the user that this computer is enrolled to, when the Turalyon device agent
  * runs here and the organization lets a trusted device sign in.
  */
 export function TrustedDeviceSignin({application, onSignin}: {application: any; onSignin: (account: DeviceAgentAccount) => void}) {

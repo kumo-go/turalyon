@@ -24,8 +24,8 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/server/web"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -410,7 +410,7 @@ func DeleteUserSessionId(owner string, name string, beegoSessionId string) error
 	return nil
 }
 
-// LogoutSession ends one Casdoor session of the user together with its tokens, and tells the OIDC
+// LogoutSession ends one Turalyon session of the user together with its tokens, and tells the OIDC
 // and SAML applications signed in with it and the notification providers, while the user's other
 // sessions are left alone
 func LogoutSession(owner string, name string, sessionId string, host string) error {

@@ -73,7 +73,7 @@ func parseAddr(address string) (netip.Addr, bool) {
 	return addr, true
 }
 
-// IsCredentialedOrigin reports whether the browser origin may act with the Casdoor session cookie,
+// IsCredentialedOrigin reports whether the browser origin may act with the Turalyon session cookie,
 // the same origins CorsFilter answers with "Access-Control-Allow-Credentials"
 func IsCredentialedOrigin(origin string, originConf string, host string) bool {
 	if origin == originConf {

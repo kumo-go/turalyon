@@ -15,7 +15,7 @@
 package model
 
 import (
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 const PermissionResourceTypeMcpTool = "MCP tool"
@@ -120,7 +120,7 @@ type EnterprisePolicy struct {
 
 	DelegatedAdmins []*DelegatedAdmin `json:"delegatedAdmins"`
 
-	// which changes that agents make through Casdoor's own MCP server wait for an admin's approval: "" none,
+	// which changes that agents make through Turalyon's own MCP server wait for an admin's approval: "" none,
 	// "Delete" the deletions, "Write" all of them
 	McpApproval string `json:"mcpApproval"`
 

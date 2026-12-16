@@ -19,10 +19,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/edition"
-	"github.com/casdoor/casdoor/libsite/mcp"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/edition"
+	"github.com/kumo-go/turalyon/libsite/mcp"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/xorm-io/core"
 )
@@ -284,9 +284,9 @@ func syncServerTools(server *Server) error {
 		message := strings.ToLower(err.Error())
 		if strings.Contains(message, "401") || strings.Contains(message, "403") || strings.Contains(message, "unauthorized") || strings.Contains(message, "forbidden") {
 			if server.Token == "" {
-				return fmt.Errorf("the MCP server %s requires a token: %v. Fill in the token of the server, Casdoor sends it as the header \"Authorization: Bearer <token>\"", server.Url, err)
+				return fmt.Errorf("the MCP server %s requires a token: %v. Fill in the token of the server, Turalyon sends it as the header \"Authorization: Bearer <token>\"", server.Url, err)
 			}
-			return fmt.Errorf("the MCP server %s refused the token: %v. Casdoor sends the token as the header \"Authorization: Bearer <token>\" when listing the tools, check that the token is valid for this server", server.Url, err)
+			return fmt.Errorf("the MCP server %s refused the token: %v. Turalyon sends the token as the header \"Authorization: Bearer <token>\" when listing the tools, check that the token is valid for this server", server.Url, err)
 		}
 		return fmt.Errorf("failed to list the tools of the MCP server %s: %v", server.Url, err)
 	}

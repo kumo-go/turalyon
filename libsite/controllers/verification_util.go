@@ -17,10 +17,10 @@ package controllers
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/libsite/form"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/casdoor/libsite/captcha"
+	"github.com/kumo-go/turalyon/libsite/captcha"
+	"github.com/kumo-go/turalyon/libsite/form"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/util"
 )
 
 // verifyAuthFormCaptcha verifies the captcha with the type of the application's provider, a

@@ -20,8 +20,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/casdoor/casdoor/libsite/i18n"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/i18n"
+	"github.com/kumo-go/turalyon/libsite/util"
 )
 
 var reRealName *regexp.Regexp
@@ -54,8 +54,8 @@ func ResetUserSigninErrorTimes(user *User) error {
 // "last_signin_time" / "last_signin_ip" claims in the token still hold the
 // previous signin rather than the current one (the current signin time is
 // always available in the token's "iat" claim).
-// See https://github.com/casdoor/casdoor/issues/5646 and
-// https://github.com/casdoor/casdoor/issues/5651
+// See https://github.com/kumo-go/turalyon/issues/5646 and
+// https://github.com/kumo-go/turalyon/issues/5651
 func RecordUserSignin(user *User, clientIp string) error {
 	user.LastSigninTime = util.GetCurrentTime()
 	if clientIp != "" {

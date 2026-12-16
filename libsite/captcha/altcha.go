@@ -34,7 +34,7 @@ import (
 const altchaChallengeTtl = 10 * time.Minute
 
 // AltchaProvider verifies ALTCHA proof-of-work payloads. Without an endpoint,
-// Casdoor issues the challenges itself and the secret key is the HMAC key;
+// Turalyon issues the challenges itself and the secret key is the HMAC key;
 // with one, the endpoint is a GateCHA-compatible server (".../api/v1") and the
 // site key is its API key.
 type AltchaProvider struct {

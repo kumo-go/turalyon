@@ -17,7 +17,7 @@ package model
 import (
 	"regexp"
 
-	"github.com/casdoor/casdoor/libsite/edition"
+	"github.com/kumo-go/turalyon/libsite/edition"
 )
 
 // Casbin escapes "r.sub" in matchers to "r_sub", so both forms are matched

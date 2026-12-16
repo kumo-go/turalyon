@@ -309,12 +309,12 @@ export default function ServerEditPage() {
       </FormRow>
       <FormRow labelKey="server:Identity header">
         <Input
-          placeholder="X-Casdoor-Identity"
+          placeholder="X-Turalyon-Identity"
           value={server.identityHeader ?? ""}
           onChange={(e) => updateServerField("identityHeader", e.target.value)}
         />
         <p className="mt-1.5 text-xs text-muted-foreground">
-          {i18next.t("server:The gateway signs a 5-minute JWT with the certificate of the application, with the user, their groups and roles, the agent acting for them and the trace ID, and sends it to the MCP server in this header. The MCP server verifies it with the JWKS of Casdoor and can pass it on to the business systems. Leave it empty to send no identity")}
+          {i18next.t("server:The gateway signs a 5-minute JWT with the certificate of the application, with the user, their groups and roles, the agent acting for them and the trace ID, and sends it to the MCP server in this header. The MCP server verifies it with the JWKS of Turalyon and can pass it on to the business systems. Leave it empty to send no identity")}
         </p>
       </FormRow>
       <FormRow labelKey="server:Vault provider">
@@ -383,7 +383,7 @@ export default function ServerEditPage() {
           {i18next.t("server:Agent platforms that only send fixed headers, such as Alibaba Cloud Bailian, Baidu Qianfan and Coze, can use a key of the Keys page: Authorization: Bearer <access key>:<access secret>")}
         </p>
         <p className="mt-1.5 text-xs text-muted-foreground">
-          {i18next.t("server:Each call has a trace ID. The gateway takes it from the traceparent or X-Casdoor-Trace-Id header of the agent, or makes one, passes traceparent and X-Casdoor-Trace-Id to the MCP server and returns X-Casdoor-Trace-Id in the response")}
+          {i18next.t("server:Each call has a trace ID. The gateway takes it from the traceparent or X-Turalyon-Trace-Id header of the agent, or makes one, passes traceparent and X-Turalyon-Trace-Id to the MCP server and returns X-Turalyon-Trace-Id in the response")}
         </p>
       </FormRow>
       {mode !== "add" ? (

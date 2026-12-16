@@ -19,7 +19,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/casdoor/casdoor/libsite/model"
+	"github.com/kumo-go/turalyon/libsite/model"
 )
 
 func (c *ApiController) serveRawJson(status int, value interface{}) {
@@ -31,7 +31,7 @@ func (c *ApiController) serveRawJson(status int, value interface{}) {
 // GetAgentCard
 // @Title GetAgentCard
 // @Tag Agent API
-// @Description the A2A agent card of an agent, signed by Casdoor. Anyone can get a published card, an administrator of the organization can preview the others.
+// @Description the A2A agent card of an agent, signed by Turalyon. Anyone can get a published card, an administrator of the organization can preview the others.
 // @Param   id     query    string  true        "The id ( owner/name ) of the agent"
 // @Success 200 {object} model.Agent The agent card
 // @router /get-agent-card [get]

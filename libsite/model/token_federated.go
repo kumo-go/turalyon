@@ -25,13 +25,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libsite/proxy"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
 	"github.com/go-jose/go-jose/v4"
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/proxy"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/netutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // FederatedCredential trusts the tokens of an external OIDC issuer (GitHub Actions, Kubernetes,
@@ -484,7 +484,7 @@ func addFederatedUser(application *Application, username string, claims jwt.MapC
 	return user, nil, nil
 }
 
-// FederatedTokenTest is what Casdoor would do with an external token, for an administrator checking the federated
+// FederatedTokenTest is what Turalyon would do with an external token, for an administrator checking the federated
 // credentials of an application without signing anyone in
 type FederatedTokenTest struct {
 	Issuer   string                 `json:"issuer"`

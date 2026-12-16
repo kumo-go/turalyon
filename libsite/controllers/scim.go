@@ -17,7 +17,7 @@ package controllers
 import (
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/scim"
+	"github.com/kumo-go/turalyon/libsite/scim"
 )
 
 func (c *RootController) HandleScim() {

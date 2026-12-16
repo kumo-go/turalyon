@@ -22,8 +22,8 @@ import (
 	"github.com/casbin/casbin/v2/config"
 	"github.com/casbin/casbin/v2/log"
 	"github.com/casbin/casbin/v2/model"
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	xormadapter "github.com/kumo-go/xorm-adapter"
 )
 
@@ -160,7 +160,7 @@ func (p *Permission) setEnforcerAdapter(enforcer *casbin.Enforcer) error {
 
 		if adapterObj != nil && adapterObj.Table != "" {
 			if !adapterObj.UseSameDb && adapterObj.Owner != "built-in" {
-				return fmt.Errorf("the adapter: %s of permission: %s must use the same DB as Casdoor", adapterObj.GetId(), p.GetId())
+				return fmt.Errorf("the adapter: %s of permission: %s must use the same DB as Turalyon", adapterObj.GetId(), p.GetId())
 			}
 			tableName = adapterObj.Table
 		}

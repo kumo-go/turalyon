@@ -18,10 +18,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/casdoor/casdoor/libsite/email"
-	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libsite/notification"
 	notify "github.com/kumo-go/notify"
+	"github.com/kumo-go/turalyon/libsite/email"
+	"github.com/kumo-go/turalyon/libsite/notification"
+	"github.com/kumo-go/turalyon/libutil/netutil"
 )
 
 // IsTenantOwner reports an organization whose providers an organization admin manages, as opposed to

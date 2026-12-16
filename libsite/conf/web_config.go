@@ -143,14 +143,14 @@ func GetWebConfig() *WebConfig {
 		config.Edition = getEdition()
 	}
 
-	// a licensed deployment has already bought Casdoor, so it is not shown the hosted offering,
+	// a licensed deployment has already bought Turalyon, so it is not shown the hosted offering,
 	// while the demo sites keep it in every edition
 	// an on-premise license was sold by contract, its console does not offer the higher editions; the demo sites always do
 	// and a self-hosted community edition does not offer them until a global admin turns on the promotion
 	config.HideUpgrades = !config.ThemeShowcase &&
 		((getHideUpgrades != nil && getHideUpgrades()) || (config.Edition == "Community" && !showCloudPromotion.Load()))
 
-	// a hosted instance changes its plan in the console of Casdoor Cloud, the demo sites show the editions' prices
+	// a hosted instance changes its plan in the console of Turalyon Cloud, the demo sites show the editions' prices
 	if !config.ThemeShowcase && getUpgradeUrl != nil {
 		config.UpgradeUrl = getUpgradeUrl()
 	}

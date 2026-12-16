@@ -21,10 +21,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/libsite/notification"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
 	notify "github.com/kumo-go/notify"
+	"github.com/kumo-go/turalyon/libsite/notification"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 func getNotificationClient(provider *Provider) (notify.Notifier, error) {

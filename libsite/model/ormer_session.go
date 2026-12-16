@@ -17,8 +17,8 @@ package model
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/xorm"
 )
 

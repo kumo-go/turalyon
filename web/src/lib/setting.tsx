@@ -14,7 +14,7 @@
 
 // Framework-agnostic helpers shared by the whole app. This is the shadcn port of
 // the legacy web/src/Setting.js: the pure logic is kept identical so that the new
-// UI talks to the Casdoor backend exactly like the antd frontend did, while every
+// UI talks to the Turalyon backend exactly like the antd frontend did, while every
 // antd-specific renderer has been replaced by a shadcn/Tailwind equivalent.
 
 import React from "react";
@@ -49,9 +49,9 @@ export const StaticBaseUrl = Conf.StaticBaseUrl;
 export const MAX_PAGE_SIZE = 25;
 export const SEARCH_DEBOUNCE_MS = 300;
 
-export const PricingUrl = "https://www.casdoor.com/pricing/self-hosted";
+export const PricingUrl = "https://www.turalyon.com/pricing/self-hosted";
 
-// The pricing page tagged with the place the link sits in, for the analytics of www.casdoor.com. It carries only
+// The pricing page tagged with the place the link sits in, for the analytics of www.turalyon.com. It carries only
 // that place and the edition, never this deployment's address. A hosted instance goes to the change of its plan instead.
 export function getPricingUrl(placement: string, edition?: string): string {
   if (Conf.UpgradeUrl) {
@@ -61,7 +61,7 @@ export function getPricingUrl(placement: string, edition?: string): string {
     }
     return `${Conf.UpgradeUrl}?${params}`;
   }
-  const params = new URLSearchParams({utm_source: "casdoor", utm_medium: "product", utm_campaign: placement});
+  const params = new URLSearchParams({utm_source: "turalyon", utm_medium: "product", utm_campaign: placement});
   if (edition && edition !== "Community") {
     params.set("edition", edition.toLowerCase());
   }
@@ -120,7 +120,7 @@ export function getFullServerUrl() {
   return `${fullServerUrl}${BasePath}`;
 }
 
-// An OAuth redirect URI on Casdoor's own origin (under its base path) belongs to Casdoor
+// An OAuth redirect URI on Turalyon's own origin (under its base path) belongs to Turalyon
 // itself: that whole path serves the frontend, so no client application can live there.
 // Such a request is signed in directly instead of being answered with a code nobody can collect.
 export function isSelfRedirectUri(redirectUri) {
@@ -140,7 +140,7 @@ export function isSelfRedirectUri(redirectUri) {
 }
 
 export function getOAuthIssuer() {
-  return document.querySelector("meta[name=\"casdoor-issuer\"]")?.getAttribute("content") || getFullServerUrl();
+  return document.querySelector("meta[name=\"turalyon-issuer\"]")?.getAttribute("content") || getFullServerUrl();
 }
 
 export function getOAuthIssuerParam() {
@@ -248,7 +248,7 @@ export function getClickable(text, label: React.ReactNode = text) {
   );
 }
 
-// Sort order coming from the data table, translated to what the Casdoor API expects.
+// Sort order coming from the data table, translated to what the Turalyon API expects.
 export function toApiSortOrder(order?: "asc" | "desc" | null) {
   if (order === "asc") {
     return "ascend";
@@ -281,24 +281,24 @@ export function getAlgorithmNames(themeData) {
 
 export function getLogo(themes) {
   if (themes.includes("dark")) {
-    return `${StaticBaseUrl}/img/casdoor-logo_1185x256_dark.png`;
+    return "/brand/kumo_logo_d1185x256.png";
   } else {
-    return `${StaticBaseUrl}/img/casdoor-logo_1185x256.png`;
+    return "/brand/kumo_logo_1185x256.png";
   }
 }
 
 /**
- * Casdoor's own wordmark, which `object/init.go` stores as the built-in
+ * Turalyon's own wordmark, which `object/init.go` stores as the built-in
  * organization's and application's logo. It is nearly black, so it disappears on
  * a dark sidebar — but it has a `_dark` twin, which `getLogo` returns.
  */
 function isDefaultCasdoorLogo(logo: string | undefined | null) {
-  return typeof logo === "string" && logo.endsWith("/img/casdoor-logo_1185x256.png");
+  return typeof logo === "string" && logo.endsWith("/brand/kumo_logo_1185x256.png");
 }
 
 /**
  * The logo to paint for the current theme: an explicit `logoDark` wins in dark
- * mode, an organization that never replaced Casdoor's default gets the dark
+ * mode, an organization that never replaced Turalyon's default gets the dark
  * twin of it, and a real custom logo is left alone — the deployment chose it.
  */
 export function getThemedLogo(
@@ -400,7 +400,7 @@ export const OtherProviderInfo = {
     },
     "Custom HTTP SMS": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
-      url: "https://casdoor.ai/docs/provider/sms/overview",
+      url: "https://turalyon.ai/docs/provider/sms/overview",
     },
     "Mock SMS": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
@@ -430,7 +430,7 @@ export const OtherProviderInfo = {
     },
     "Custom HTTP Email": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
-      url: "https://casdoor.ai/docs/provider/email/overview",
+      url: "https://turalyon.ai/docs/provider/email/overview",
     },
     "Resend": {
       logo: `${StaticBaseUrl}/img/email_resend.png`,
@@ -486,9 +486,9 @@ export const OtherProviderInfo = {
       logo: `${StaticBaseUrl}/img/social_synology.png`,
       url: "https://www.synology.com/en-global/dsm/feature/file_sharing",
     },
-    "Casdoor": {
-      logo: `${StaticBaseUrl}/img/casdoor.png`,
-      url: "https://casdoor.ai/docs/provider/storage/overview",
+    "Turalyon": {
+      logo: `${StaticBaseUrl}/img/turalyon.png`,
+      url: "https://turalyon.ai/docs/provider/storage/overview",
     },
     "CUCloud OSS": {
       logo: `${StaticBaseUrl}/img/social_cucloud.png`,
@@ -506,11 +506,11 @@ export const OtherProviderInfo = {
     },
     "Custom": {
       logo: `${StaticBaseUrl}/img/social_custom.png`,
-      url: "https://door.casdoor.com/",
+      url: "https://door.turalyon.com/",
     },
     "Custom Flexible": {
       logo: `${StaticBaseUrl}/img/social_custom.png`,
-      url: "https://door.casdoor.com/",
+      url: "https://door.turalyon.com/",
     },
   },
   Payment: {
@@ -626,7 +626,7 @@ export const OtherProviderInfo = {
     },
     "Custom HTTP": {
       logo: `${StaticBaseUrl}/img/email_default.png`,
-      url: "https://casdoor.ai/docs/provider/notification/overview",
+      url: "https://turalyon.ai/docs/provider/notification/overview",
     },
     "DingTalk": {
       logo: `${StaticBaseUrl}/img/social_dingtalk.png`,
@@ -738,9 +738,9 @@ export const OtherProviderInfo = {
     },
   },
   Log: {
-    "Casdoor Permission Log": {
+    "Turalyon Permission Log": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
-      url: "https://casdoor.org",
+      url: "https://auth.kumose.cc",
     },
     "System Log": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
@@ -774,7 +774,7 @@ export const UserFields = ["owner", "name", "password", "display_name", "id", "t
   "education", "score", "karma", "ranking", "balance", "balance_credit", "balance_currency", "currency", "is_default_avatar", "is_online",
   "is_forbidden", "is_deleted", "signup_application", "register_type", "register_source", "hash", "pre_hash", "access_token",
   "created_ip", "last_signin_time", "last_signin_ip", "github", "google", "qq", "wechat", "facebook", "dingtalk",
-  "weibo", "gitee", "linkedin", "wecom", "lark", "gitlab", "adfs", "baidu", "alipay", "casdoor", "infoflow", "apple",
+  "weibo", "gitee", "linkedin", "wecom", "lark", "gitlab", "adfs", "baidu", "alipay", "turalyon", "infoflow", "apple",
   "azuread", "azureadb2c", "slack", "steam", "bilibili", "okta", "douyin", "kwai", "line", "amazon", "auth0",
   "battlenet", "bitbucket", "box", "cloudfoundry", "dailymotion", "deezer", "digitalocean", "discord", "dropbox",
   "eveonline", "fitbit", "gitea", "heroku", "influxcloud", "instagram", "intercom", "kakao", "lastfm", "mailru",
@@ -1625,7 +1625,7 @@ export function getProviderTypeOptions(category) {
         {id: "ADFS", name: "ADFS"},
         {id: "Baidu", name: "Baidu"},
         {id: "Alipay", name: "Alipay"},
-        {id: "Casdoor", name: "Casdoor"},
+        {id: "Turalyon", name: "Turalyon"},
         {id: "Infoflow", name: "Infoflow"},
         {id: "Apple", name: "Apple"},
         {id: "AzureAD", name: "Azure AD"},
@@ -1752,7 +1752,7 @@ export function getProviderTypeOptions(category) {
         {id: "Qiniu Cloud Kodo", name: "Qiniu Cloud Kodo"},
         {id: "Google Cloud Storage", name: "Google Cloud Storage"},
         {id: "Synology", name: "Synology"},
-        {id: "Casdoor", name: "Casdoor"},
+        {id: "Turalyon", name: "Turalyon"},
         {id: "CUCloud OSS", name: "CUCloud OSS"},
       ]
     );
@@ -1836,7 +1836,7 @@ export function getProviderTypeOptions(category) {
     ]);
   } else if (category === "Log") {
     return ([
-      {id: "Casdoor Permission Log", name: "Casdoor Permission Log"},
+      {id: "Turalyon Permission Log", name: "Turalyon Permission Log"},
       {id: "System Log", name: "System Log"},
       {id: "Agent", name: "Agent"},
       {id: "SELinux Log", name: "SELinux Log"},
@@ -2300,7 +2300,7 @@ export function getUserCommonFields() {
 export function getDefaultFooterContent() {
   // the height is inline rather than an attribute: this HTML is injected into the
   // page, where Tailwind's preflight would otherwise reset it to `height: auto`
-  return `Powered by <a target="_blank" href="https://casdoor.org" rel="noreferrer"><img style="display: inline-block; height: 20px; width: auto; padding-bottom: 3px" alt="Casdoor" src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png"/></a>`;
+  return `Powered by <a target="_blank" href="https://auth.kumose.cc" rel="noreferrer"><img style="display: inline-block; height: 20px; width: auto; padding-bottom: 3px" alt="Turalyon" src="/brand/kumo_logo_1185x256.png"/></a>`;
 }
 
 export function getEmptyFooterContent() {
@@ -2332,7 +2332,7 @@ export function getDefaultHtmlEmailContent() {
 <div class="email-container">
   <div class="header">
         <h3>Casbin Organization</h3>
-        <img src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png" alt="Casdoor Logo" width="300">
+        <img src="/brand/kumo_logo_1185x256.png"" alt="Turalyon Logo" width="300">
     </div>
     <p><strong>%{user.friendlyName}</strong>, here is your verification code</p>
     <p>Use this code for your transaction. It's valid for 10 minutes</p>
@@ -2348,7 +2348,7 @@ export function getDefaultHtmlEmailContent() {
     <p>Casbin Team</p>
     <hr>
     <div class="footer">
-        <p>Casdoor is a brand operated by Casbin organization. For more info please refer to <a href="https://casdoor.org">https://casdoor.org</a></p>
+        <p>Turalyon is a brand operated by Casbin organization. For more info please refer to <a href="https://auth.kumose.cc">https://auth.kumose.cc</a></p>
     </div>
 </div>
 </body>
@@ -2375,9 +2375,9 @@ export function getDefaultInvitationHtmlEmailContent() {
 <div class="email-container">
   <div class="header">
         <h3>Casbin Organization</h3>
-        <img src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png" alt="Casdoor Logo" width="300">
+        <img src="/brand/kumo_logo_1185x256.png" alt="Turalyon Logo" width="300">
     </div>
-    <p>You have been invited into Casdoor</p>
+    <p>You have been invited into Turalyon</p>
     <div class="code">
         %code
     </div>
@@ -2390,7 +2390,7 @@ export function getDefaultInvitationHtmlEmailContent() {
     <p>Casbin Team</p>
     <hr>
     <div class="footer">
-        <p>Casdoor is a brand operated by Casbin organization. For more info please refer to <a href="https://casdoor.org">https://casdoor.org</a></p>
+        <p>Turalyon is a brand operated by Casbin organization. For more info please refer to <a href="https://auth.kumose.cc">https://auth.kumose.cc</a></p>
     </div>
 </div>
 </body>
@@ -2678,8 +2678,8 @@ function getOriginalName(name) {
 
 export function getRepoUrl(name) {
   name = getOriginalName(name);
-  if (name === "casdoor") {
-    return "https://github.com/casdoor/casdoor";
+  if (name === "turalyon") {
+    return "https://github.com/kumo-go/turalyon";
   } else {
     return `https://github.com/casbin/${name}`;
   }

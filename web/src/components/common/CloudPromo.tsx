@@ -12,7 +12,7 @@ import {cn} from "@/lib/utils";
  * The entries that point a deployment's admins at the hosted offering, when a
  * global admin turned them on in the global settings of a community edition
  * (off by default), and on the demo sites in every edition.
- * Each one tags its link with the place it sits in, so www.casdoor.com's
+ * Each one tags its link with the place it sits in, so www.turalyon.com's
  * analytics can tell them apart.
  */
 function cloudPromotionOn(): boolean {
@@ -26,7 +26,7 @@ export function showCloudPromo(account: any): boolean {
 
 /**
  * The sign-in page belongs to the deployment's own users rather than its admins,
- * so only the demo deployment (door and demo.casdoor.com) advertises there.
+ * so only the demo deployment (door and demo.turalyon.com) advertises there.
  */
 export function showCloudLoginLink(): boolean {
   return cloudPromotionOn() && Conf.ShowGithubCorner;
@@ -43,7 +43,7 @@ export function getCloudUrl(placement: string, path = "/"): string {
     utm_medium: "referral",
     utm_campaign: placement,
   });
-  return `https://www.casdoor.com${path}?${params}`;
+  return `https://www.turalyon.com${path}?${params}`;
 }
 
 function CloudIcon({className}: {className?: string}) {
@@ -73,7 +73,7 @@ export function CloudHeaderButton() {
       className="group mr-1 inline-flex h-8 items-center gap-1.5 rounded-full border border-sky-500/30 bg-gradient-to-r from-sky-500/10 to-indigo-500/10 pl-1 pr-2.5 text-sm font-medium text-foreground transition-colors hover:border-sky-500/60 hover:from-sky-500/20 hover:to-indigo-500/20"
     >
       <CloudIcon className="h-6 w-6 rounded-full" />
-      <span className="hidden whitespace-nowrap sm:inline">Casdoor Cloud</span>
+      <span className="hidden whitespace-nowrap sm:inline">Turalyon Cloud</span>
       <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </a>
   );
@@ -89,10 +89,10 @@ export function CloudSidebarCard({collapsed}: {collapsed: boolean}) {
     return (
       <SidebarMenu>
         <SidebarMenuItem>
-          <SidebarMenuButton asChild tooltip="Casdoor Cloud">
+          <SidebarMenuButton asChild tooltip="Turalyon Cloud">
             <a href={getCloudUrl("sidebar")} target="_blank" rel="noreferrer">
               <CloudIcon className="h-4 w-4 rounded" />
-              <span>Casdoor Cloud</span>
+              <span>Turalyon Cloud</span>
             </a>
           </SidebarMenuButton>
         </SidebarMenuItem>
@@ -104,10 +104,10 @@ export function CloudSidebarCard({collapsed}: {collapsed: boolean}) {
     <div className="rounded-lg border border-sky-500/20 bg-gradient-to-br from-sky-500/10 via-transparent to-indigo-500/10 p-3">
       <div className="flex items-center gap-2">
         <CloudIcon className="h-6 w-6" />
-        <span className="text-sm font-semibold">Casdoor Cloud</span>
+        <span className="text-sm font-semibold">Turalyon Cloud</span>
       </div>
       <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-        {i18next.t("general:Hosted Casdoor, kept up to date for you")}
+        {i18next.t("general:Hosted Turalyon, kept up to date for you")}
       </p>
       <Button asChild size="sm" className="mt-3 w-full">
         <a href={getCloudUrl("sidebar", "/pricing")} target="_blank" rel="noreferrer">
@@ -129,9 +129,9 @@ export function CloudDashboardBanner() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <CloudIcon className="h-10 w-10 rounded-lg" />
         <div className="min-w-0 flex-1">
-          <div className="font-semibold">{i18next.t("general:Get your own Casdoor in minutes")}</div>
+          <div className="font-semibold">{i18next.t("general:Get your own Turalyon in minutes")}</div>
           <p className="mt-1 text-sm text-muted-foreground">
-            {i18next.t("general:Casdoor Cloud runs a dedicated Casdoor instance for you, with no servers to set up. Upgrades and security patches are handled for you.")}
+            {i18next.t("general:Turalyon Cloud runs a dedicated Turalyon instance for you, with no servers to set up. Upgrades and security patches are handled for you.")}
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
@@ -162,7 +162,7 @@ export function CloudMenuItem() {
     <DropdownMenuItem asChild>
       <a href={getCloudUrl("account-menu")} target="_blank" rel="noreferrer">
         <Cloud />
-        Casdoor Cloud
+        Turalyon Cloud
         <ArrowUpRight className="ml-auto opacity-60" />
       </a>
     </DropdownMenuItem>
@@ -182,8 +182,8 @@ export function CloudLoginLink() {
       className="group inline-flex items-center gap-2 rounded-full border bg-background/80 py-1 pl-1 pr-3 text-sm text-muted-foreground shadow-sm backdrop-blur transition-colors hover:border-sky-500/50 hover:text-foreground"
     >
       <CloudIcon className="h-6 w-6 rounded-full" />
-      {i18next.t("general:Want your own Casdoor?")}
-      <span className="font-medium text-foreground">Casdoor Cloud</span>
+      {i18next.t("general:Want your own Turalyon?")}
+      <span className="font-medium text-foreground">Turalyon Cloud</span>
       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </a>
   );

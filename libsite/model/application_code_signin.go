@@ -15,7 +15,7 @@
 package model
 
 import (
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // IsCodeSigninAllowedForUser checks the groups that an application limits the sign-in with a verification

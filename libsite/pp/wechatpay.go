@@ -22,9 +22,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/go-pay/gopay"
 	"github.com/go-pay/gopay/wechat/v3"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 type WechatPayNotifyResponse struct {

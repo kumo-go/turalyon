@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -63,7 +63,7 @@ type Site struct {
 	Nodes          []*NodeItem `xorm:"mediumtext" json:"nodes"`
 	PublicPaths    []string    `xorm:"mediumtext" json:"publicPaths"`
 
-	CasdoorApplication string       `xorm:"varchar(100)" json:"casdoorApplication"`
+	CasdoorApplication string       `xorm:"varchar(100)" json:"turalyonApplication"`
 	ApplicationObj     *Application `xorm:"-" json:"applicationObj"`
 }
 

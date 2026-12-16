@@ -17,13 +17,13 @@ package model
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // MobileOneClickGrantType lets a native app sign a user in with the token that the carrier
 // one-click login SDK of Alibaba Cloud PNVS got on the phone, and sign the number up first
 // when the application allows it
-const MobileOneClickGrantType = "urn:casdoor:params:oauth:grant-type:mobile-one-click"
+const MobileOneClickGrantType = "urn:turalyon:params:oauth:grant-type:mobile-one-click"
 
 const pnvsProviderType = "Alibaba Cloud PNVS SMS"
 

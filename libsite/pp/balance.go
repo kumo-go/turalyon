@@ -17,7 +17,7 @@ package pp
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 type BalancePaymentProvider struct{}

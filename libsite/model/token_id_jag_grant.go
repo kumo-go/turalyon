@@ -21,8 +21,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/libutil/stringutil"
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 var (
@@ -40,7 +40,7 @@ func IsIdJag(assertion string) bool {
 	return strings.EqualFold(typ, "oauth-id-jag+jwt")
 }
 
-// GetIdJagGrantToken redeems an ID-JAG at the JWT bearer grant (RFC 7523): Casdoor is the authorization server
+// GetIdJagGrantToken redeems an ID-JAG at the JWT bearer grant (RFC 7523): Turalyon is the authorization server
 // of an MCP server, and the ID-JAG is issued by an enterprise IdP that the organization of its audience trusts
 func GetIdJagGrantToken(application *Application, clientSecret string, assertion string, scope string, host string, clientIp string, lang string) (*Token, *TokenError, error) {
 	// a public client of a client ID metadata document (Claude) has nothing to authenticate with, its ID-JAG is

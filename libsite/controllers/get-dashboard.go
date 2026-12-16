@@ -14,7 +14,7 @@
 
 package controllers
 
-import "github.com/casdoor/casdoor/libsite/model"
+import "github.com/kumo-go/turalyon/libsite/model"
 
 // GetDashboard
 // @Title GetDashboard

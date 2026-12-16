@@ -101,7 +101,7 @@ export default function DeviceEnrollPage() {
               </div>
             </div>
           ) : null}
-          <p className="text-sm text-muted-foreground">{i18next.t("device:Type the code that the Casdoor device agent shows on your computer")}</p>
+          <p className="text-sm text-muted-foreground">{i18next.t("device:Type the code that the Turalyon device agent shows on your computer")}</p>
           <div className="flex gap-2">
             <Input
               className="font-mono uppercase tracking-widest"

@@ -19,9 +19,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libutil/netutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	xormadapter "github.com/kumo-go/xorm-adapter"
 	"github.com/xorm-io/core"
 	"github.com/xorm-io/xorm"
@@ -348,7 +348,7 @@ func CheckSameDbAdapterTable(adapter *Adapter) error {
 		}
 	}
 
-	return fmt.Errorf("the table: %s is already used by Casdoor or another organization", table)
+	return fmt.Errorf("the table: %s is already used by Turalyon or another organization", table)
 }
 
 func CheckAdapterHost(adapter *Adapter) error {

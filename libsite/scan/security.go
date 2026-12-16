@@ -24,11 +24,11 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libutil/netutil"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libutil/netutil"
 )
 
-const dataSourceUrl = "https://casdoor.ai/casdoor-data/data.json"
+const dataSourceUrl = "https://turalyon.ai/turalyon-data/data.json"
 
 type CVE struct {
 	Name        string   `json:"name"`

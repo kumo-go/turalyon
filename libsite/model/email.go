@@ -16,7 +16,7 @@
 
 package model
 
-import "github.com/casdoor/casdoor/libsite/email"
+import "github.com/kumo-go/turalyon/libsite/email"
 
 // TestSmtpServer Test the SMTP server
 func TestSmtpServer(provider *Provider) error {

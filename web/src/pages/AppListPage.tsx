@@ -59,7 +59,7 @@ export default function AppListPage() {
       );
 
   const toCard = (application: any): GridCardItem => ({
-    // the card opens the application itself, not Casdoor's sign-in page
+    // the card opens the application itself, not Turalyon's sign-in page
     link: application.homepageUrl === "<custom-url>" ? account?.homepage ?? "" : application.homepageUrl,
     name: application.displayName || application.name,
     description: application.description,

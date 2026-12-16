@@ -23,12 +23,12 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/i18n"
-	"github.com/casdoor/casdoor/libutil/storage"
-	"github.com/casdoor/casdoor/libutil/stringutil"
-	"github.com/casdoor/casdoor/libsite/util"
-	"github.com/casdoor/oss"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/i18n"
+	"github.com/kumo-go/turalyon/libsite/util"
+	"github.com/kumo-go/turalyon/libutil/storage"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/turalyon/oss"
 )
 
 var isCloudIntranet = sync.OnceValue(func() bool {
@@ -100,10 +100,10 @@ func GetUploadFileUrl(provider *Provider, fullFilePath string, hasTimestamp bool
 
 	host := ""
 	if provider.Type != ProviderTypeLocalFileSystem {
-		// provider.Domain = "https://cdn.casbin.com/casdoor/"
+		// provider.Domain = "https://cdn.casbin.com/turalyon/"
 		host = util.GetUrlHost(provider.Domain)
 	} else {
-		// provider.Domain = "http://localhost:8000" or "https://door.casdoor.com"
+		// provider.Domain = "http://localhost:8000" or "https://door.turalyon.com"
 		host = util.UrlJoin(provider.Domain, "/files")
 	}
 	if provider.Type == ProviderTypeAzureBlob || provider.Type == ProviderTypeGoogleCloudStorage {
@@ -134,7 +134,7 @@ func getStorageProvider(provider *Provider, lang string) (oss.StorageInterface, 
 	}
 
 	certificate := ""
-	if provider.Category == "Storage" && provider.Type == "Casdoor" {
+	if provider.Category == "Storage" && provider.Type == "Turalyon" {
 		cert, err := GetCertEx(stringutil.GetId(provider.Owner, provider.Cert))
 		if err != nil {
 			return nil, err
@@ -171,8 +171,8 @@ func uploadFile(provider *Provider, fullFilePath string, fileBuffer *bytes.Buffe
 
 	fileUrl, objectKey := GetUploadFileUrl(provider, fullFilePath, true)
 	objectKeyRefined := refineObjectKey(provider, objectKey)
-	if provider.Type == "Casdoor" {
-		// the Casdoor SDK puts the path into the query string as it is
+	if provider.Type == "Turalyon" {
+		// the Turalyon SDK puts the path into the query string as it is
 		objectKeyRefined = url.QueryEscape(objectKeyRefined)
 	}
 
@@ -182,7 +182,7 @@ func uploadFile(provider *Provider, fullFilePath string, fileBuffer *bytes.Buffe
 		return "", "", err
 	}
 
-	if provider.Type == "Casdoor" {
+	if provider.Type == "Turalyon" {
 		fileUrl = object.Path
 	}
 

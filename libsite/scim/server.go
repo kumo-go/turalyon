@@ -54,7 +54,7 @@ Example JSON user resource
             "value": "cbvdho@example.com"
         }
     ],
-    "profileUrl": "https://door.casdoor.com/users/build-in/scim_test_user2",
+    "profileUrl": "https://door.turalyon.com/users/build-in/scim_test_user2",
     "userName": "scim_test_user2",
     "userType": "normal-user",
     "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
@@ -174,7 +174,7 @@ func GetScimServer() scim.Server {
 			ID:          optional.NewString("User"),
 			Name:        "User",
 			Endpoint:    "/Users",
-			Description: optional.NewString("User Account in Casdoor"),
+			Description: optional.NewString("User Account in Turalyon"),
 			Schema:      userSchema,
 			SchemaExtensions: []scim.SchemaExtension{
 				{Schema: userExtension},
@@ -185,7 +185,7 @@ func GetScimServer() scim.Server {
 			ID:          optional.NewString("Group"),
 			Name:        "Group",
 			Endpoint:    "/Groups",
-			Description: optional.NewString("Group in Casdoor"),
+			Description: optional.NewString("Group in Turalyon"),
 			Schema:      groupSchema,
 			SchemaExtensions: []scim.SchemaExtension{
 				{Schema: groupExtension},

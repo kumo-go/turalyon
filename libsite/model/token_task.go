@@ -288,7 +288,7 @@ func (token *Token) IsTokenUsedUp() bool {
 	return token != nil && token.MaxUses > 0 && token.UseCount >= token.MaxUses
 }
 
-// getSubjectTokenRecord finds the token record of a Casdoor subject token
+// getSubjectTokenRecord finds the token record of a Turalyon subject token
 func getSubjectTokenRecord(subjectToken string, subjectTokenType string) (*Token, error) {
 	if subjectTokenType == "urn:ietf:params:oauth:token-type:id_token" {
 		return GetTokenByIdToken(subjectToken)

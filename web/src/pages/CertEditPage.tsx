@@ -48,7 +48,7 @@ const isFixedKeySize = (algorithm: string) => algorithm.startsWith("ES") || algo
 /** the key storage of a token signing cert: the database, or the hardware security module set in app.conf */
 const KEY_STORAGE_HSM = "HSM";
 
-/** the DNS providers Casdoor can solve the ACME challenge with */
+/** the DNS providers Turalyon can solve the ACME challenge with */
 const SSL_PROVIDERS = ["GoDaddy", "Aliyun"];
 
 export default function CertEditPage() {

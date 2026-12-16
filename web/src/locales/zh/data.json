@@ -126,7 +126,7 @@
     "Confirm it is you": "确认是你本人",
     "Confirm the sign-in request": "Confirm the sign-in request",
     "Connected account providers": "可用的已连接账号提供商",
-    "Connected account providers - Tooltip": "用户可以允许该应用（智能体）使用哪些提供商的账号。应用通过令牌交换拿到对应令牌，requested_token_type 为 urn:casdoor:params:oauth:token-type:federated-access-token",
+    "Connected account providers - Tooltip": "用户可以允许该应用（智能体）使用哪些提供商的账号。应用通过令牌交换拿到对应令牌，requested_token_type 为 urn:turalyon:params:oauth:token-type:federated-access-token",
     "Connected to the system": "已连通该系统",
     "Cookie expire": "Cookie过期时间",
     "Cookie expire - Tooltip": "Cookie的过期时间设置",
@@ -1609,7 +1609,7 @@
     "Marketplace description": "来自 Casdoor 集成市场的应用集成、登录身份源和主题，一键安装。",
     "Name format error": "以字母或数字开头，只能用字母、数字、- 和 _。",
     "Name help": "也是它创建的应用或身份源的名称，只能用字母、数字、- 和 _。",
-    "Not a bundle file": "请选择集成的 bundle.json，由 casdoor-integrations 的构建生成（dist/integrations/<id>/<版本>/bundle.json）。",
+    "Not a bundle file": "请选择集成的 bundle.json，由 turalyon-integrations 的构建生成（dist/integrations/<id>/<版本>/bundle.json）。",
     "Password check action install summary": "安装 {name}，作为组织“安全”设置里可以启用的密码检查。它的代码在 Casdoor 的沙箱里运行，只能访问允许的主机。",
     "Password check action installed description": "在组织的“安全”标签页里，把它加进“密码检查插件”就会生效。",
     "Password migration action install summary": "安装 {name}，作为组织“安全”设置里可选的密码迁移方式。它的代码在 Casdoor 的沙箱里运行，只能访问允许的主机。",
@@ -1990,7 +1990,7 @@
     "Groups they administer, with subgroups": "管理的组（含子组）",
     "Has privilege consent": "特权同意",
     "Has privilege consent - Tooltip": "如果为假，则禁止为built-in组织新增用户",
-    "Has privilege consent warning": "目前，向'built-in'组织添加新用户的功能已禁用。请注意：'built-in'组织中的所有用户均为Casdoor的全局管理员。请参阅文档：https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself。如果您仍希望为'built-in'组织创建用户，请转到该组织的设置页面并启用“特权同意”选项。",
+    "Has privilege consent warning": "目前，向'built-in'组织添加新用户的功能已禁用。请注意：'built-in'组织中的所有用户均为Casdoor的全局管理员。请参阅文档：https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself。如果您仍希望为'built-in'组织创建用户，请转到该组织的设置页面并启用“特权同意”选项。",
     "Impossible travel": "Impossible travel",
     "Impossible travel within hours": "Impossible travel within hours",
     "Impossible travel within hours - Tooltip": "Impossible travel within hours - Tooltip",
@@ -2714,7 +2714,7 @@
     "Max open connections": "最大打开连接数",
     "Max open connections - Tooltip": "数据库最多同时打开的连接数，0表示不限",
     "Show Casdoor Cloud links and upgrade offers": "显示Casdoor Cloud入口和升级提示",
-    "Show Casdoor Cloud links and upgrade offers - Tooltip": "在控制台里向管理员显示指向Casdoor Cloud（www.casdoor.com）的链接和升级到更高版本的提示，自行部署时默认关闭"
+    "Show Casdoor Cloud links and upgrade offers - Tooltip": "在控制台里向管理员显示指向Casdoor Cloud（www.turalyon.com）的链接和升级到更高版本的提示，自行部署时默认关闭"
   },
   "signup": {
     "Accept": "阅读并接受",

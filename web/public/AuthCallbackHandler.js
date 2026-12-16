@@ -15,18 +15,18 @@
 (function() {
   "use strict";
 
-  // the path Casdoor is served under, like "/casdoor", which the server writes into the page (routers/base_path.go)
+  // the path Turalyon is served under, like "/turalyon", which the server writes into the page (routers/base_path.go)
   var basePath = (function() {
-    var meta = document.querySelector("meta[name=\"casdoor-base-path\"]");
+    var meta = document.querySelector("meta[name=\"turalyon-base-path\"]");
     var value = meta ? (meta.getAttribute("content") || "").replace(/^\/+|\/+$/g, "") : "";
     return value ? "/" + value : "";
   })();
 
-  var reactFallbackKey = "__casdoor_callback_react";
-  var reactFallbackPayloadKey = "casdoor_callback_react_fallback";
+  var reactFallbackKey = "__turalyon_callback_react";
+  var reactFallbackPayloadKey = "turalyon_callback_react_fallback";
 
   function getIssuer() {
-    var meta = document.querySelector("meta[name=\"casdoor-issuer\"]");
+    var meta = document.querySelector("meta[name=\"turalyon-issuer\"]");
     return (meta && meta.getAttribute("content")) || window.location.origin + basePath;
   }
 
@@ -76,8 +76,8 @@
 
   // Keep in sync with consumeLinkNonce() in src/auth/Util.ts
   function consumeLinkNonce(nonce) {
-    var expected = sessionStorage.getItem("casdoor_link_nonce");
-    sessionStorage.removeItem("casdoor_link_nonce");
+    var expected = sessionStorage.getItem("turalyon_link_nonce");
+    sessionStorage.removeItem("turalyon_link_nonce");
     return !!nonce && nonce === expected;
   }
 
@@ -360,7 +360,7 @@
     } catch (e) {
       frame = null;
     }
-    if (!frame || frame.getAttribute("name") !== "casdoor-wechat-qr") {
+    if (!frame || frame.getAttribute("name") !== "turalyon-wechat-qr") {
       return false;
     }
     window.parent.location.replace(window.location.href);
@@ -432,7 +432,7 @@
       }
 
       if (casService === "") {
-        setStatus("Logged in successfully. Now you can visit apps protected by Casdoor.", false);
+        setStatus("Logged in successfully. Now you can visit apps protected by Turalyon.", false);
         return;
       }
 

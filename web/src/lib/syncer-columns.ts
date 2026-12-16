@@ -1,19 +1,19 @@
-// The default `tableColumns` Casdoor fills in when the syncer type changes, a
+// The default `tableColumns` Turalyon fills in when the syncer type changes, a
 // port of `getSyncerTableColumns()` in web/src/SyncerEditPage.js. "Database"
 // has no default mapping — the columns come from the user's own table.
 
 export interface SyncerTableColumn {
   name: string;
   type: string;
-  casdoorName: string;
+  turalyonName: string;
   isHashed: boolean;
   values: string[];
 }
 
-const column = (name: string, casdoorName: string, type = "string"): SyncerTableColumn => ({
+const column = (name: string, turalyonName: string, type = "string"): SyncerTableColumn => ({
   name,
   type,
-  casdoorName,
+  turalyonName,
   isHashed: true,
   values: [],
 });

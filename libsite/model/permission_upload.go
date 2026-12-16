@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/libutil/xlsx"
+	"github.com/kumo-go/turalyon/libutil/xlsx"
 )
 
 func getPermissionMap(permissions []*Permission) (map[string]*Permission, error) {

@@ -21,7 +21,7 @@ import (
 	"github.com/adyen/adyen-go-api-library/v11/src/adyen"
 	"github.com/adyen/adyen-go-api-library/v11/src/checkout"
 	"github.com/adyen/adyen-go-api-library/v11/src/common"
-	"github.com/casdoor/casdoor/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/conf"
 )
 
 type AdyenPaymentProvider struct {

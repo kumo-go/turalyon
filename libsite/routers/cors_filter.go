@@ -18,10 +18,10 @@ import (
 	"net/http"
 
 	"github.com/beego/beego/v2/server/web/context"
-	"github.com/casdoor/casdoor/libsite/conf"
-	"github.com/casdoor/casdoor/libsite/model"
-	"github.com/casdoor/casdoor/libutil/netutil"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/conf"
+	"github.com/kumo-go/turalyon/libsite/model"
+	"github.com/kumo-go/turalyon/libutil/netutil"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 const (
@@ -41,7 +41,7 @@ func setCorsHeadersWithCredentials(ctx *context.Context, origin string, allowCre
 	if origin != "" {
 		ctx.Output.Header(headerAllowOrigin, origin)
 		ctx.Output.Header(headerAllowMethods, "POST, GET, OPTIONS, DELETE")
-		ctx.Output.Header(headerAllowHeaders, "Content-Type, Authorization, X-Requested-With, X-Casdoor-Device, Mcp-Protocol-Version")
+		ctx.Output.Header(headerAllowHeaders, "Content-Type, Authorization, X-Requested-With, X-Turalyon-Device, Mcp-Protocol-Version")
 		if allowCredentials {
 			ctx.Output.Header(headerAllowCredentials, "true")
 		}
@@ -53,7 +53,7 @@ func setCorsHeadersWithCredentials(ctx *context.Context, origin string, allowCre
 }
 
 func CorsFilter(ctx *context.Context) {
-	// The CORS headers vary by Origin, so caches in front of Casdoor must key on it.
+	// The CORS headers vary by Origin, so caches in front of Turalyon must key on it.
 	ctx.ResponseWriter.Header().Add(headerVary, headerOrigin)
 
 	origin := ctx.Input.Header(headerOrigin)

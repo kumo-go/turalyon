@@ -100,7 +100,7 @@ const FlowTemplates: FlowTemplate[] = [
     nameKey: "flow:Ask your own service before each sign-in",
     trigger: "pre-signin",
     steps: () => [
-      step("action", "pre-signin", {action: "http", params: {method: "POST", url: "https://api.example.com/casdoor/pre-signin", onError: "continue"}}),
+      step("action", "pre-signin", {action: "http", params: {method: "POST", url: "https://api.example.com/turalyon/pre-signin", onError: "continue"}}),
     ],
   },
 ];

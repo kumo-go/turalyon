@@ -23,8 +23,8 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/libsite/action"
-	"github.com/casdoor/casdoor/libutil/stringutil"
+	"github.com/kumo-go/turalyon/libsite/action"
+	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/core"
 )
 
@@ -252,7 +252,7 @@ func NotifyIdvAdmins(organizationName string, user *User, e *IdvUnavailableError
 		if strings.HasPrefix(lang, "zh") {
 			title = "实名核验需要您处理"
 			if e.Installed {
-				content = fmt.Sprintf("<p>用户 %s 刚才做实名核验时，组织 %s 还没有身份核验提供商。Casdoor 已从商店装上插件 %s 并加到用户的应用里，填好它的密钥后用户就能完成核验。</p>", userId, html.EscapeString(organizationName), html.EscapeString(e.IntegrationId))
+				content = fmt.Sprintf("<p>用户 %s 刚才做实名核验时，组织 %s 还没有身份核验提供商。Turalyon 已从商店装上插件 %s 并加到用户的应用里，填好它的密钥后用户就能完成核验。</p>", userId, html.EscapeString(organizationName), html.EscapeString(e.IntegrationId))
 			} else {
 				content = fmt.Sprintf("<p>用户 %s 刚才做实名核验时失败了：%s</p>", userId, cause)
 			}
@@ -260,11 +260,11 @@ func NotifyIdvAdmins(organizationName string, user *User, e *IdvUnavailableError
 		} else {
 			title = "ID verification needs your attention"
 			if e.Installed {
-				content = fmt.Sprintf("<p>The user %s just tried to verify their identity, but the organization %s had no ID verification provider. Casdoor installed the plugin %s from the Marketplace and added it to the user's application; fill in its keys and users can verify.</p>", userId, html.EscapeString(organizationName), html.EscapeString(e.IntegrationId))
+				content = fmt.Sprintf("<p>The user %s just tried to verify their identity, but the organization %s had no ID verification provider. Turalyon installed the plugin %s from the Marketplace and added it to the user's application; fill in its keys and users can verify.</p>", userId, html.EscapeString(organizationName), html.EscapeString(e.IntegrationId))
 			} else {
 				content = fmt.Sprintf("<p>The user %s just failed to verify their identity: %s</p>", userId, cause)
 			}
-			content += fmt.Sprintf(`<p><a href="%s">Open the ID verification provider</a></p><p>Casdoor sends this at most once a day for an organization.</p>`, html.EscapeString(link))
+			content += fmt.Sprintf(`<p><a href="%s">Open the ID verification provider</a></p><p>Turalyon sends this at most once a day for an organization.</p>`, html.EscapeString(link))
 		}
 
 		err = SendOrganizationEmail(organization, title, content, emails)

@@ -29,7 +29,7 @@ import (
 	"github.com/beego/beego/v2/server/web/session"
 	_ "github.com/beego/beego/v2/server/web/session/redis"
 	_ "github.com/beego/beego/v2/server/web/session/redis_cluster"
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/util"
 )
 
 const fileSessionGcInterval = time.Hour
@@ -74,7 +74,7 @@ func registerLazySessionProvider(name string, gcInterval time.Duration) {
 
 // GetLazySessionProvider returns the name of the lazy wrapper registered for a beego session provider
 func GetLazySessionProvider(name string) string {
-	return "casdoor_" + name
+	return "turalyon_" + name
 }
 
 func (p *lazySessionProvider) SessionInit(ctx stdcontext.Context, maxLifetime int64, savePath string) error {

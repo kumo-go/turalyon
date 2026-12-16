@@ -2,14 +2,14 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: {{ include "casdoor.fullname" . }}
+  name: {{ include "turalyon.fullname" . }}
   labels:
-    {{- include "casdoor.labels" . | nindent 4 }}
+    {{- include "turalyon.labels" . | nindent 4 }}
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: {{ include "casdoor.fullname" . }}
+    name: {{ include "turalyon.fullname" . }}
   minReplicas: {{ .Values.autoscaling.minReplicas }}
   maxReplicas: {{ .Values.autoscaling.maxReplicas }}
   metrics:

@@ -20,7 +20,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/casdoor/casdoor/libsite/util"
+	"github.com/kumo-go/turalyon/libsite/util"
 	"golang.org/x/net/html"
 )
 
@@ -248,7 +248,7 @@ func getFaviconFileBuffer(client *http.Client, email string) (*bytes.Buffer, str
 	}
 
 	if faviconUrl == "" {
-		faviconUrl = fmt.Sprintf("https://%s/favicon.ico", domain)
+		faviconUrl = "/brand/favicon.ico"
 	}
 	return downloadImage(client, faviconUrl)
 }

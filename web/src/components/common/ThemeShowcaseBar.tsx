@@ -7,8 +7,8 @@ import {getLocalized} from "@/lib/integration";
 import {ROTATE_MS, getThemeIds, isFramedShowcase, showcaseActions, useThemeShowcase} from "@/lib/theme-showcase";
 import {cn} from "@/lib/utils";
 
-const KEYFRAMES = "@keyframes casdoor-theme-showcase-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}" +
-  "@keyframes casdoor-theme-showcase-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}";
+const KEYFRAMES = "@keyframes turalyon-theme-showcase-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}" +
+  "@keyframes turalyon-theme-showcase-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}";
 
 /**
  * The demo site's theme switcher, a sidebar on the edge of the page: collapsed it steps through
@@ -87,7 +87,7 @@ export function ThemeShowcaseBar({side = "left"}: {side?: "left" | "right"}) {
           <span
             key={progressKey}
             className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary"
-            style={{animation: `casdoor-theme-showcase-x ${ROTATE_MS}ms linear`}}
+            style={{animation: `turalyon-theme-showcase-x ${ROTATE_MS}ms linear`}}
           />
         ) : null}
       </div>
@@ -186,7 +186,7 @@ export function ThemeShowcaseBar({side = "left"}: {side?: "left" | "right"}) {
           <span
             key={progressKey}
             className={cn("pointer-events-none absolute inset-y-4 w-0.5 origin-top bg-primary", isLeft ? "right-0" : "left-0")}
-            style={{animation: `casdoor-theme-showcase-y ${ROTATE_MS}ms linear`}}
+            style={{animation: `turalyon-theme-showcase-y ${ROTATE_MS}ms linear`}}
           />
         ) : null}
       </div>
