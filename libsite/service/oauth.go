@@ -27,24 +27,24 @@ import (
 	"github.com/kumo-go/turalyon/tlysdk"
 )
 
-func getSigninUrl(casdoorClient *tlysdk.Client, callbackUrl string, originalPath string) string {
+func getSigninUrl(turalyonClient *tlysdk.Client, callbackUrl string, originalPath string) string {
 	scope := "read"
 	return fmt.Sprintf("%s/login/oauth/authorize?client_id=%s&response_type=code&redirect_uri=%s&scope=%s&state=%s",
-		casdoorClient.Endpoint, casdoorClient.ClientId, url.QueryEscape(callbackUrl), scope, url.QueryEscape(originalPath))
+		turalyonClient.Endpoint, turalyonClient.ClientId, url.QueryEscape(callbackUrl), scope, url.QueryEscape(originalPath))
 }
 
-func getSiteSigninUrl(casdoorClient *tlysdk.Client, scheme string, host string, originalPath string) string {
+func getSiteSigninUrl(turalyonClient *tlysdk.Client, scheme string, host string, originalPath string) string {
 	callbackUrl := fmt.Sprintf("%s://%s/caswaf-handler", scheme, host)
-	return getSigninUrl(casdoorClient, callbackUrl, originalPath)
+	return getSigninUrl(turalyonClient, callbackUrl, originalPath)
 }
 
-func redirectToCasdoor(casdoorClient *tlysdk.Client, w http.ResponseWriter, r *http.Request) {
-	signinUrl := getSiteSigninUrl(casdoorClient, getScheme(r), r.Host, r.RequestURI)
+func redirectToCasdoor(turalyonClient *tlysdk.Client, w http.ResponseWriter, r *http.Request) {
+	signinUrl := getSiteSigninUrl(turalyonClient, getScheme(r), r.Host, r.RequestURI)
 	http.Redirect(w, r, signinUrl, http.StatusFound)
 }
 
-func checkSiteAccessToken(casdoorClient *tlysdk.Client, accessToken string) error {
-	claims, err := casdoorClient.ParseJwtToken(accessToken)
+func checkSiteAccessToken(turalyonClient *tlysdk.Client, accessToken string) error {
+	claims, err := turalyonClient.ParseJwtToken(accessToken)
 	if err != nil {
 		return err
 	}
@@ -52,8 +52,8 @@ func checkSiteAccessToken(casdoorClient *tlysdk.Client, accessToken string) erro
 	if claims.IsRefreshToken() || claims.TokenType == "refresh-token" {
 		return fmt.Errorf("a refresh token cannot be used as the access token")
 	}
-	if !slices.Contains(claims.Audience, casdoorClient.ClientId) {
-		return fmt.Errorf("the access token is not issued to the application: %s", casdoorClient.ApplicationName)
+	if !slices.Contains(claims.Audience, turalyonClient.ClientId) {
+		return fmt.Errorf("the access token is not issued to the application: %s", turalyonClient.ApplicationName)
 	}
 	return nil
 }
@@ -89,13 +89,13 @@ func handleSiteCallback(w http.ResponseWriter, r *http.Request, site *model.Site
 	// a site's owner is the organization that owns it, while applications are stored under the "admin" owner
 	application, err := model.GetApplicationByOrganizationAndName(site.Owner, site.CasdoorApplication)
 	if err != nil {
-		responseError(w, "Turalyon site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
+		responseError(w, "Turalyon site error: turalyonClient.GetOAuthToken() error: %s", err.Error())
 		return
 	}
 	if application == nil {
 		application, err = model.GetApplication(stringutil.GetId("admin", site.CasdoorApplication))
 		if err != nil {
-			responseError(w, "Turalyon site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
+			responseError(w, "Turalyon site error: turalyonClient.GetOAuthToken() error: %s", err.Error())
 			return
 		}
 	}
@@ -106,16 +106,16 @@ func handleSiteCallback(w http.ResponseWriter, r *http.Request, site *model.Site
 
 	token, tokenError, err := model.GetAuthorizationCodeToken(application, application.ClientSecret, code, "", "", conf.GetAcceptLanguage(r.Header.Get("Accept-Language")))
 	if tokenError != nil {
-		responseError(w, "Turalyon site error: casdoorClient.GetOAuthToken() error: %s", tokenError.Error)
+		responseError(w, "Turalyon site error: turalyonClient.GetOAuthToken() error: %s", tokenError.Error)
 		return
 	}
 	if err != nil {
-		responseError(w, "Turalyon site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
+		responseError(w, "Turalyon site error: turalyonClient.GetOAuthToken() error: %s", err.Error())
 		return
 	}
 
 	http.SetCookie(w, &http.Cookie{
-		Name:     "casdoor_access_token",
+		Name:     "turalyon_access_token",
 		Value:    token.AccessToken,
 		Path:     "/",
 		MaxAge:   token.ExpiresIn,

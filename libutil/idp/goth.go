@@ -136,7 +136,7 @@ func NewGothIdProvider(providerType string, subType string, clientId string, cli
 		}
 	case "Auth0":
 		idp = GothIdProvider{
-			Provider: auth0.New(clientId, clientSecret, redirectUrl, "casdoor.auth0.com"),
+			Provider: auth0.New(clientId, clientSecret, redirectUrl, "turalyon.auth0.com"),
 			Session:  &auth0.Session{},
 		}
 	case "BattleNet":
@@ -456,7 +456,7 @@ func (idp *GothIdProvider) GetToken(code string) (*oauth2.Token, error) {
 			// Use dynamic code verifier if provided, otherwise fall back to static one
 			verifier := idp.CodeVerifier
 			if verifier == "" {
-				verifier = "casdoor-verifier"
+				verifier = "turalyon-verifier"
 			}
 			// RFC 7636 PKCE uses 'code_verifier' parameter
 			value.Add("code_verifier", verifier)

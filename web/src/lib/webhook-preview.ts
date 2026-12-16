@@ -46,7 +46,7 @@ const userTemplate = {
   "passwordSalt": "",
   "displayName": "Admin",
   "avatar": "https://cdn.casbin.com/usercontent/admin/avatar/1596241359.png",
-  "permanentAvatar": "https://cdn.casbin.com/casdoor/avatar/casbin/admin.png",
+  "permanentAvatar": "https://cdn.casbin.com/turalyon/avatar/casbin/admin.png",
   "email": "admin@example.com",
   "phone": "",
   "location": "",

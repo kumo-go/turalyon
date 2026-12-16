@@ -5,7 +5,7 @@ import {Alert, AlertDescription} from "@/components/ui/alert";
 import {Button} from "@/components/ui/button";
 import * as Setting from "@/lib/setting";
 
-export const CasdoorAuthenticatorUrl = "https://app.casdoor.ai";
+export const CasdoorAuthenticatorUrl = "https://app.turalyon.ai";
 
 export function CasdoorAuthenticatorLink({className}: {className?: string}) {
   return (
@@ -26,7 +26,7 @@ export function generateCasdoorAppUrl(accessToken: string | undefined, forQrCode
     return {qrUrl: "", error: i18next.t("general:Access token is empty")};
   }
 
-  const qrUrl = `casdoor-authenticator://login?serverUrl=${Setting.getOriginUrl()}&accessToken=${accessToken}`;
+  const qrUrl = `turalyon-authenticator://login?serverUrl=${Setting.getOriginUrl()}&accessToken=${accessToken}`;
   // a QR code that large stops being scannable, so the URL is offered instead
   if (forQrCode && qrUrl.length >= 2000) {
     return {qrUrl: "", error: i18next.t("general:QR code is too large")};

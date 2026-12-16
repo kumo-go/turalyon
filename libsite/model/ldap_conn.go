@@ -497,8 +497,8 @@ func SyncLdapUsers(owner string, syncUsers []LdapUser, ldapId string, lang strin
 	// (e.g. a CJK group like "项目部" that was not synced) are skipped, so the
 	// user won't end up referencing an empty/non-existent group.
 	existingGroupNameSet := make(map[string]struct{})
-	if casdoorGroups, gErr := GetGroups(owner); gErr == nil {
-		for _, g := range casdoorGroups {
+	if turalyonGroups, gErr := GetGroups(owner); gErr == nil {
+		for _, g := range turalyonGroups {
 			existingGroupNameSet[g.Name] = struct{}{}
 		}
 	}

@@ -412,7 +412,7 @@ function getWechatQrCssHref(withTitle: boolean) {
 }
 
 // the frame's name attribute tells /callback it is that frame, see AuthCallback and AuthCallbackHandler.js
-export const WECHAT_QR_FRAME_NAME = "casdoor-wechat-qr";
+export const WECHAT_QR_FRAME_NAME = "turalyon-wechat-qr";
 
 /**
  * The WeChat QR code (open platform website app) for a frame on the sign-in page. self_redirect keeps
@@ -624,7 +624,7 @@ function buildAuthUrl(application: any, provider: any, method: string, code?: st
     }
     return `${endpoint}?app_id=${provider.clientId}&redirect_uri=${redirectUri}&state=${state}`;
   } else if (provider.type === "ADFS") {
-    return `${provider.domain}/adfs/oauth2/authorize?client_id=${provider.clientId}&redirect_uri=${redirectUri}&state=${state}&response_type=code&nonce=casdoor&scope=openid`;
+    return `${provider.domain}/adfs/oauth2/authorize?client_id=${provider.clientId}&redirect_uri=${redirectUri}&state=${state}&response_type=code&nonce=turalyon&scope=openid`;
   } else if (provider.type === "Baidu") {
     return `${endpoint}?client_id=${provider.clientId}&redirect_uri=${redirectUri}&state=${state}&response_type=code&scope=${scope}&display=popup`;
   } else if (provider.type === "Alipay") {

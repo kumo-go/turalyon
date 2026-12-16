@@ -95,7 +95,7 @@ func TestLoadShippedConfig(t *testing.T) {
 	assertString(t, "RedisEndpoint", got.RedisEndpoint, "")
 	assertString(t, "DefaultStorageProvider", got.DefaultStorageProvider, "")
 	assertBool(t, "IsCloudIntranet", got.IsCloudIntranet, false)
-	assertString(t, "AuthState", got.AuthState, "casdoor")
+	assertString(t, "AuthState", got.AuthState, "turalyon")
 	assertString(t, "Socks5Proxy", got.Socks5Proxy, "127.0.0.1:10808")
 	assertInt(t, "VerificationCodeTimeout", got.VerificationCodeTimeout, 10)
 	assertInt(t, "InitScore", got.InitScore, 0)
@@ -154,7 +154,7 @@ func TestLoadShippedConfig(t *testing.T) {
 
 	// Log config block.
 	assertString(t, "LogConfig.Adapter", got.LogConfig.Adapter, "file")
-	assertString(t, "LogConfig.Filename", got.LogConfig.Filename, "logs/casdoor.log")
+	assertString(t, "LogConfig.Filename", got.LogConfig.Filename, "logs/turalyon.log")
 	assertInt(t, "LogConfig.MaxDays", got.LogConfig.MaxDays, 99999)
 	assertString(t, "LogConfig.Perm", got.LogConfig.Perm, "0770")
 }

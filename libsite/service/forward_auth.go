@@ -124,16 +124,16 @@ func HandleForwardAuth(w http.ResponseWriter, r *http.Request) {
 	identity, result, msg := authenticateSiteRequest(site, r)
 	switch result {
 	case siteAuthNeedLogin:
-		casdoorClient, err := getCasdoorClientFromSite(site)
+		turalyonClient, err := getCasdoorClientFromSite(site)
 		if err != nil {
 			responseError(w, "Turalyon forward auth error: getCasdoorClientFromSite() error: %s", err.Error())
 			return
 		}
-		if _, err = r.Cookie("casdoor_access_token"); err == nil {
+		if _, err = r.Cookie("turalyon_access_token"); err == nil {
 			clearAccessTokenCookie(w)
 		}
 
-		signinUrl := getSiteSigninUrl(casdoorClient, scheme, host, uri)
+		signinUrl := getSiteSigninUrl(turalyonClient, scheme, host, uri)
 		if isAuthRequest {
 			w.Header().Set("Location", signinUrl)
 			w.WriteHeader(http.StatusUnauthorized)

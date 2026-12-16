@@ -39,7 +39,7 @@ if (Conf.IsDemoMode) {
                 label: i18next.t("general:OK"),
                 onClick: () => {
                   window.open(
-                    `https://demo.casdoor.com${location.pathname}${location.search}?username=built-in/admin&password=123`,
+                    `https://demo.turalyon.com${location.pathname}${location.search}?username=built-in/admin&password=123`,
                     "_blank",
                     "noopener,noreferrer",
                   );

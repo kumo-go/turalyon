@@ -303,7 +303,7 @@ function ActionParams({step, onChange, options, disabled}: {step: any; onChange:
               onChange={(v) => set("method", v)}
               options={["POST", "PUT", "GET"].map((item) => ({id: item, name: item}))}
             />
-            <Input disabled={disabled} className="flex-1" placeholder="https://api.example.com/casdoor-hook" value={params.url ?? ""} onChange={(e) => set("url", e.target.value)} />
+            <Input disabled={disabled} className="flex-1" placeholder="https://api.example.com/turalyon-hook" value={params.url ?? ""} onChange={(e) => set("url", e.target.value)} />
           </div>
         </ParamRow>
         <ParamRow label={i18next.t("flow:Signing secret")} hint={i18next.t("flow:The body is signed with HMAC-SHA256 in the header X-Turalyon-Signature")}>

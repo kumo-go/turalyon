@@ -22,8 +22,8 @@ import (
 
 var (
 	TestCasdoorEndpoint     = getEnv("TURALYON_TEST_ENDPOINT", "http://localhost:8000")
-	TestClientId            = getEnv("TURALYON_TEST_CLIENT_ID", "casdoor-go-sdk-ci-client")
-	TestClientSecret        = getEnv("TURALYON_TEST_CLIENT_SECRET", "casdoor-go-sdk-ci-secret")
+	TestClientId            = getEnv("TURALYON_TEST_CLIENT_ID", "turalyon-go-sdk-ci-client")
+	TestClientSecret        = getEnv("TURALYON_TEST_CLIENT_SECRET", "turalyon-go-sdk-ci-secret")
 	TestCasdoorOrganization = getEnv("TURALYON_TEST_ORGANIZATION", "casbin")
 	TestCasdoorApplication  = getEnv("TURALYON_TEST_APPLICATION", "app-casibase")
 )

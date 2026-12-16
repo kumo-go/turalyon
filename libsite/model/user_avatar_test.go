@@ -51,7 +51,7 @@ func TestUpdateAvatars(t *testing.T) {
 	InitDefaultStorageProvider()
 	proxy.InitHttpClient()
 
-	users, err := GetUsers("casdoor")
+	users, err := GetUsers("turalyon")
 	if err != nil {
 		panic(err)
 	}

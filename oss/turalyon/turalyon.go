@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package casdoor
+package turalyon
 
 import (
 	"fmt"
@@ -47,9 +47,9 @@ type Config struct {
 }
 
 func New(config *Config) *Client {
-	casdoorClient := tlysdk.NewClient(config.Endpoint, config.AccessID, config.AccessKey, config.Certificate, config.OrganizationName, config.ApplicationName)
+	turalyonClient := tlysdk.NewClient(config.Endpoint, config.AccessID, config.AccessKey, config.Certificate, config.OrganizationName, config.ApplicationName)
 	client := &Client{
-		casdoorClient,
+		turalyonClient,
 		config,
 		"",
 		"",
@@ -80,7 +80,7 @@ func (client Client) Get(path string) (file *os.File, err error) {
 		}
 	}(readCloser)
 
-	if file, err = os.CreateTemp(os.TempDir(), "casdoor"); err != nil {
+	if file, err = os.CreateTemp(os.TempDir(), "turalyon"); err != nil {
 		defer readCloser.Close()
 		_, err = io.Copy(file, readCloser)
 		file.Seek(0, 0)
@@ -133,7 +133,7 @@ func (client Client) Put(urlPath string, reader io.Reader) (r *oss.Object, err e
 
 	//urlPath = client.transUrl(urlPath)
 
-	fileUrl, name, err := client.UploadResource("casdoor-oss", "", "", client.transUrl(urlPath), buffer)
+	fileUrl, name, err := client.UploadResource("turalyon-oss", "", "", client.transUrl(urlPath), buffer)
 
 	now := time.Now()
 	return &oss.Object{
@@ -164,7 +164,7 @@ func (client Client) List(rawPath string) ([]*oss.Object, error) {
 		rawPath = rawPath[1:]
 	}
 
-	resourceList, err := client.GetResources(client.Config.OrganizationName, "casdoor-oss", "provider", client.Config.Provider, "Direct", rawPath)
+	resourceList, err := client.GetResources(client.Config.OrganizationName, "turalyon-oss", "provider", client.Config.Provider, "Direct", rawPath)
 	if err != nil {
 		return nil, err
 	}

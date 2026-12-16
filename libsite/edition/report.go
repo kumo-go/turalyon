@@ -33,7 +33,7 @@ import (
 	"github.com/kumo-go/turalyon/libsite/conf"
 )
 
-const defaultLicenseServer = "https://admin.casdoor.com"
+const defaultLicenseServer = "https://admin.kumose.com"
 
 // Reporter gives what a licensed Turalyon tells the license server about itself
 type Reporter struct {

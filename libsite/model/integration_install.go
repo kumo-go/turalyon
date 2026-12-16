@@ -38,14 +38,14 @@ import (
 )
 
 const (
-	defaultMarketplaceUrl = "https://cdn.jsdelivr.net/gh/casdoor/casdoor-integrations@dist"
+	defaultMarketplaceUrl = "https://cdn.jsdelivr.net/gh/turalyon/turalyon-integrations@dist"
 	// the same catalog served from mainland China, where jsDelivr is often unreachable
-	fallbackMarketplaceUrl = "https://marketplace.casdoor.cn/data"
+	fallbackMarketplaceUrl = "https://marketplace.turalyon.cn/data"
 )
 
 type MarketplaceVersion struct {
 	Version        string `json:"version"`
-	CasdoorVersion string `json:"casdoorVersion"`
+	CasdoorVersion string `json:"turalyonVersion"`
 	Url            string `json:"url"`
 	Sha256         string `json:"sha256"`
 	PublishedAt    string `json:"publishedAt"`
@@ -1114,7 +1114,7 @@ func InstallIntegration(req *IntegrationInstallRequest, isGlobalAdmin bool, host
 		return fail(installStageVariables, err)
 	}
 	_, originBackend := GetOriginFromHost(host)
-	variables["casdoorUrl"] = originBackend
+	variables["turalyonUrl"] = originBackend
 
 	displayName := bundle.Manifest.Name["en"]
 	if displayName == "" {

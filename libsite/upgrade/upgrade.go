@@ -35,8 +35,8 @@ import (
 )
 
 const (
-	latestReleaseUrl   = "https://api.github.com/repos/casdoor/casdoor/releases/latest"
-	releaseByTagUrl    = "https://api.github.com/repos/casdoor/casdoor/releases/tags/"
+	latestReleaseUrl   = "https://api.github.com/repos/turalyon/turalyon/releases/latest"
+	releaseByTagUrl    = "https://api.github.com/repos/turalyon/turalyon/releases/tags/"
 	releaseDownloadUrl = "https://github.com/kumo-go/turalyon/releases/download"
 	checkCacheTtl      = time.Hour
 	checkErrorCacheTtl = 10 * time.Minute
@@ -204,7 +204,7 @@ func newRequest(url string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", fmt.Sprintf("casdoor/%s", util.Version))
+	req.Header.Set("User-Agent", fmt.Sprintf("turalyon/%s", util.Version))
 	return req, nil
 }
 
@@ -268,13 +268,13 @@ func getAssetName() string {
 	}
 
 	if runtime.GOOS == "windows" {
-		return fmt.Sprintf("casdoor_%s_%s.zip", osName, arch)
+		return fmt.Sprintf("turalyon_%s_%s.zip", osName, arch)
 	}
-	return fmt.Sprintf("casdoor_%s_%s.tar.gz", osName, arch)
+	return fmt.Sprintf("turalyon_%s_%s.tar.gz", osName, arch)
 }
 
 func getChecksumsName(tag string) string {
-	return fmt.Sprintf("casdoor_%s_checksums.txt", strings.TrimPrefix(tag, "v"))
+	return fmt.Sprintf("turalyon_%s_checksums.txt", strings.TrimPrefix(tag, "v"))
 }
 
 func (release *Release) getAsset(name string) *ReleaseAsset {

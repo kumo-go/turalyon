@@ -136,9 +136,9 @@ func downloadArchive(tag string, assetName string, filePath string, expectedChec
 
 func getBinaryName() string {
 	if runtime.GOOS == "windows" {
-		return "casdoor.exe"
+		return "turalyon.exe"
 	}
-	return "casdoor"
+	return "turalyon"
 }
 
 // getArchiveTarget maps an archive entry to the file it is extracted to, only the binary and web/build are wanted,

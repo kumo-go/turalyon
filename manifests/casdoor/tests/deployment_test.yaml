@@ -42,21 +42,21 @@ tests:
           content:
             name: init-data
             secret:
-              secretName: RELEASE-NAME-casdoor-init-data
+              secretName: RELEASE-NAME-turalyon-init-data
               items:
                 - key: init_data.json
                   path: init_data.json
   - it: reads the init data from an existing secret
     set:
       initData.enabled: true
-      initData.existingSecret: casdoor-init-data
+      initData.existingSecret: turalyon-init-data
     asserts:
       - contains:
           path: spec.template.spec.volumes
           content:
             name: init-data
             secret:
-              secretName: casdoor-init-data
+              secretName: turalyon-init-data
               items:
                 - key: init_data.yaml
                   path: init_data.yaml
@@ -71,7 +71,7 @@ tests:
             value: admin-password
   - it: reads the initial admin password from an existing secret
     set:
-      initAdminPassword.existingSecret: casdoor-admin
+      initAdminPassword.existingSecret: turalyon-admin
     asserts:
       - contains:
           path: spec.template.spec.containers[0].env
@@ -79,12 +79,12 @@ tests:
             name: initAdminPassword
             valueFrom:
               secretKeyRef:
-                name: casdoor-admin
+                name: turalyon-admin
                 key: initAdminPassword
   - it: prefers the existing secret over the value
     set:
       initAdminPassword.value: admin-password
-      initAdminPassword.existingSecret: casdoor-admin
+      initAdminPassword.existingSecret: turalyon-admin
     asserts:
       - contains:
           path: spec.template.spec.containers[0].env
@@ -92,7 +92,7 @@ tests:
             name: initAdminPassword
             valueFrom:
               secretKeyRef:
-                name: casdoor-admin
+                name: turalyon-admin
                 key: initAdminPassword
   - it: lets the probes be tuned or turned off
     set:

@@ -222,7 +222,7 @@ function UpgradeCard() {
           <p className="text-muted-foreground">
             {i18next.t("system:Turalyon runs in a container, pull the new image and recreate the container")}:
           </p>
-          <CommandBlock command={`docker pull casbin/casdoor:${targetVersion.replace(/^v/, "")}`} />
+          <CommandBlock command={`docker pull casbin/turalyon:${targetVersion.replace(/^v/, "")}`} />
         </div>
       );
     }

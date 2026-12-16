@@ -40,7 +40,7 @@ default_storage_provider = ""
 is_cloud_intranet = false
 
 # OAuth state parameter value used during authentication.
-auth_state = "casdoor"
+auth_state = "turalyon"
 
 # SOCKS5 proxy address used for outbound requests, e.g. "127.0.0.1:10808"; empty disables proxy.
 socks5_proxy = "127.0.0.1:10808"
@@ -194,7 +194,7 @@ provider = -1
 # Log adapter, e.g. "file", "console".
 adapter = "file"
 # Log file path.
-filename = "logs/casdoor.log"
+filename = "logs/turalyon.log"
 # Number of days to retain log files.
 max_days = 99999
 # File permission bits for the log file, kept as a string to preserve leading zero.

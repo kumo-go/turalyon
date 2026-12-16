@@ -29,18 +29,18 @@ func getClient() *googlecloud.Client {
   "project_id": "casbin",
   "private_key_id": "xxx",
   "private_key": "-----BEGIN PRIVATE KEY-----\nxxx\n-----END PRIVATE KEY-----\n",
-  "client_email": "casdoor-service-account@casbin.iam.gserviceaccount.com",
+  "client_email": "turalyon-service-account@casbin.iam.gserviceaccount.com",
   "client_id": "10336152244758146xxx",
   "auth_uri": "https://accounts.google.com/o/oauth2/auth",
   "token_uri": "https://oauth2.googleapis.com/token",
   "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
-  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/casdoor-service-account%40casbin.iam.gserviceaccount.com",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/turalyon-service-account%40casbin.iam.gserviceaccount.com",
   "universe_domain": "googleapis.com"
 }`
 
 	config := &googlecloud.Config{
 		ServiceAccountJson: serviceAccountJson,
-		Bucket:             "casdoor",
+		Bucket:             "turalyon",
 		Endpoint:           "",
 	}
 

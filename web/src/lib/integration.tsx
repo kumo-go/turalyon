@@ -3,7 +3,7 @@ import i18next from "i18next";
 
 /** The public Marketplace site, where every integration has a page with its full guide: Chinese pages on the .cn host, English ones on the .com host. */
 export function getMarketplaceSiteUrl(): string {
-  return i18next.language?.startsWith("zh") ? "https://marketplace.casdoor.cn/zh" : "https://marketplace.casdoor.com";
+  return i18next.language?.startsWith("zh") ? "https://marketplace.turalyon.cn/zh" : "https://marketplace.turalyon.com";
 }
 
 export const IntegrationTypes = ["app", "provider", "theme", "action"] as const;
@@ -68,7 +68,7 @@ export function applyTheme(application: any, theme: any, values: Record<string, 
   };
 }
 
-export const ThemePreviewMessage = "casdoor-theme-preview";
+export const ThemePreviewMessage = "turalyon-theme-preview";
 
 /** Guide texts use `code` and **bold**. */
 export function renderInlineText(text: string): React.ReactNode[] {

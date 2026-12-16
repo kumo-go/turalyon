@@ -34,7 +34,7 @@ import {useAccount} from "@/hooks/use-account";
 import {useIsDark} from "@/hooks/use-theme";
 import {cn} from "@/lib/utils";
 
-const OPEN_GROUPS_KEY = "casdoor.openNavGroups";
+const OPEN_GROUPS_KEY = "turalyon.openNavGroups";
 
 function readOpenGroups(): string[] | null {
   try {

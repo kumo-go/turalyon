@@ -45,7 +45,7 @@ func GetCibaActionDigest(request *CibaRequest) string {
 // GetCibaPasskeyChallenge is the WebAuthn challenge of an approval: it binds the passkey's signature to the action and a
 // fresh nonce, so the signature proves that the user approved this action and can't be replayed for another one
 func GetCibaPasskeyChallenge(request *CibaRequest, nonce string) []byte {
-	hash := sha256.Sum256([]byte("casdoor-ciba-approval:" + GetCibaActionDigest(request) + ":" + nonce))
+	hash := sha256.Sum256([]byte("turalyon-ciba-approval:" + GetCibaActionDigest(request) + ":" + nonce))
 	return hash[:]
 }
 

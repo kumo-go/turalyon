@@ -157,7 +157,7 @@ func handleRequest(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		if strings.HasSuffix(r.Host, ".casdoor.com") && r.RequestURI == "/health-ping" {
+		if strings.HasSuffix(r.Host, ".turalyon.com") && r.RequestURI == "/health-ping" {
 			w.WriteHeader(http.StatusOK)
 			_, err := fmt.Fprintf(w, "OK")
 			if err != nil {
@@ -224,15 +224,15 @@ func handleRequest(w http.ResponseWriter, r *http.Request) {
 			identity, result, msg := authenticateSiteRequest(site, r)
 			switch result {
 			case siteAuthNeedLogin:
-				casdoorClient, err := getCasdoorClientFromSite(site)
+				turalyonClient, err := getCasdoorClientFromSite(site)
 				if err != nil {
 					responseError(w, "Turalyon site error: getCasdoorClientFromSite() error: %s", err.Error())
 					return
 				}
-				if _, err = r.Cookie("casdoor_access_token"); err == nil {
+				if _, err = r.Cookie("turalyon_access_token"); err == nil {
 					clearAccessTokenCookie(w)
 				}
-				redirectToCasdoor(casdoorClient, w, r)
+				redirectToCasdoor(turalyonClient, w, r)
 				return
 			case siteAuthForbidden:
 				responseForbidden(w, "Forbidden: %s", msg)

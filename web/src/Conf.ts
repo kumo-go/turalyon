@@ -62,7 +62,7 @@ export let MaxItemsForFlatMenu = 7;
 
 // The demo sites rotate the Marketplace themes on their pages and let visitors pick one
 export let ThemeShowcase = false;
-export let MarketplaceUrl = "https://cdn.jsdelivr.net/gh/casdoor/casdoor-integrations@dist";
+export let MarketplaceUrl = "https://cdn.jsdelivr.net/gh/turalyon/turalyon-integrations@dist";
 
 // An on-premise license was sold by contract: its console does not offer the higher editions
 export let HideUpgrades = false;
@@ -165,7 +165,7 @@ function setEdition(edition: string) {
   document.documentElement.dataset.edition = Edition.toLowerCase();
 }
 
-const DEMO_EDITION_KEY = "casdoorDemoEdition";
+const DEMO_EDITION_KEY = "turalyonDemoEdition";
 
 function findEdition(value: string | null | undefined): string | undefined {
   return Editions.find((edition) => edition.toLowerCase() === value?.toLowerCase());
@@ -260,7 +260,7 @@ export function initConfigFromCookie() {
   try {
     const curCookie = Cookie.parse(document.cookie);
     // a page embedded in another site gets no cookie, the server also puts the config into the page
-    const raw = curCookie["jsonWebConfig"] ?? document.querySelector<HTMLMetaElement>("meta[name='casdoor-web-config']")?.content;
+    const raw = curCookie["jsonWebConfig"] ?? document.querySelector<HTMLMetaElement>("meta[name='turalyon-web-config']")?.content;
     if (!raw || raw === "null") {
       return;
     }

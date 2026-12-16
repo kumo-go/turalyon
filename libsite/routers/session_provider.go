@@ -74,7 +74,7 @@ func registerLazySessionProvider(name string, gcInterval time.Duration) {
 
 // GetLazySessionProvider returns the name of the lazy wrapper registered for a beego session provider
 func GetLazySessionProvider(name string) string {
-	return "casdoor_" + name
+	return "turalyon_" + name
 }
 
 func (p *lazySessionProvider) SessionInit(ctx stdcontext.Context, maxLifetime int64, savePath string) error {

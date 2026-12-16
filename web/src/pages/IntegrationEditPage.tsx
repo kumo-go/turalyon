@@ -151,7 +151,7 @@ export default function IntegrationEditPage() {
       ),
     },
     ...Object.entries(integration.variables ?? {})
-      .filter(([name]) => name !== "casdoorUrl")
+      .filter(([name]) => name !== "turalyonUrl")
       .map(([name, value]) => {
         const variable = bundle?.manifest?.variables?.find((v: any) => v.name === name);
         return {key: name, label: getLocalized(variable?.label) || name, children: String(value) || "-"};

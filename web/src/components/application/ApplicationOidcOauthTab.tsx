@@ -127,8 +127,8 @@ const GRANT_TYPES = [
   {value: "urn:ietf:params:oauth:grant-type:jwt-bearer", label: "JWT Bearer"},
   {value: "urn:ietf:params:oauth:grant-type:token-exchange", label: "Token Exchange"},
   {value: "urn:openid:params:grant-type:ciba", label: "CIBA"},
-  {value: "urn:casdoor:params:oauth:grant-type:verification-code", label: "Verification Code"},
-  {value: "urn:casdoor:params:oauth:grant-type:mobile-one-click", label: "Mobile One-Click"},
+  {value: "urn:turalyon:params:oauth:grant-type:verification-code", label: "Verification Code"},
+  {value: "urn:turalyon:params:oauth:grant-type:mobile-one-click", label: "Mobile One-Click"},
 ];
 const TOKEN_FORMATS = ["JWT", "JWT-Empty", "JWT-Custom", "JWT-Standard"];
 const TOKEN_SIGNING_METHODS = ["RS256", "RS512", "ES256", "ES512", "ES384", "HS256", "HS384", "HS512", "SM2",
@@ -198,7 +198,7 @@ export function ApplicationOidcOauthTab({application, updateField}: ApplicationT
           onChange={(v) => updateField("grantTypes", v)}
           options={GRANT_TYPES}
         />
-        {(application.grantTypes ?? []).includes("urn:casdoor:params:oauth:grant-type:mobile-one-click") ? <EditionNotice /> : null}
+        {(application.grantTypes ?? []).includes("urn:turalyon:params:oauth:grant-type:mobile-one-click") ? <EditionNotice /> : null}
       </FormRow>
       {/* scopes are ScopeItem objects (name / displayName / description), the
           same three columns antd's ScopeTable edits */}

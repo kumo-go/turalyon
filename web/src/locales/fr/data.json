@@ -126,7 +126,7 @@
     "Confirm it is you": "Confirmez qu'il s'agit bien de vous",
     "Confirm the sign-in request": "Confirm the sign-in request",
     "Connected account providers": "Fournisseurs de comptes connectés",
-    "Connected account providers - Tooltip": "Les fournisseurs dont les utilisateurs peuvent laisser cette application (agent) utiliser les comptes. Elle obtient leurs jetons par échange de jetons, requested_token_type urn:casdoor:params:oauth:token-type:federated-access-token",
+    "Connected account providers - Tooltip": "Les fournisseurs dont les utilisateurs peuvent laisser cette application (agent) utiliser les comptes. Elle obtient leurs jetons par échange de jetons, requested_token_type urn:turalyon:params:oauth:token-type:federated-access-token",
     "Connected to the system": "Connecté au système",
     "Cookie expire": "Expiration du cookie",
     "Cookie expire - Tooltip": "Durée de validité du cookie - Info-bulle",
@@ -1609,7 +1609,7 @@
     "Marketplace description": "Intégrations d'applications, fournisseurs de connexion et thèmes du Turalyon Marketplace, installés en un clic.",
     "Name format error": "Commencez par une lettre ou un chiffre et n'utilisez que des lettres, des chiffres, - et _.",
     "Name help": "C'est aussi le nom de l'application ou du fournisseur créé. Lettres, chiffres, - et _.",
-    "Not a bundle file": "Choisissez le bundle.json d'une intégration, produit par le build de casdoor-integrations (dist/integrations/<id>/<version>/bundle.json).",
+    "Not a bundle file": "Choisissez le bundle.json d'une intégration, produit par le build de turalyon-integrations (dist/integrations/<id>/<version>/bundle.json).",
     "Password check action install summary": "Installe {name} comme vérification de mot de passe activable dans la sécurité de l'organisation. Son code s'exécute dans un bac à sable de Turalyon et n'accède qu'aux hôtes autorisés.",
     "Password check action installed description": "Ajoutez-la aux plugins de vérification de mot de passe dans l'onglet Sécurité de l'organisation.",
     "Password migration action install summary": "Installe {name} comme migration de mots de passe à choisir dans la sécurité de l'organisation. Son code s'exécute dans un bac à sable de Turalyon et n'accède qu'aux hôtes autorisés.",
@@ -1990,7 +1990,7 @@
     "Groups they administer, with subgroups": "Groupes administrés, avec sous-groupes",
     "Has privilege consent": "A le consentement des privilèges",
     "Has privilege consent - Tooltip": "Empêcher l'ajout d'utilisateurs pour l'organisation intégrée si HasPrivilegeConsent est faux",
-    "Has privilege consent warning": "L'ajout d'un nouvel utilisateur à l'organisation « built-in » (intégrée) est actuellement désactivé. Veuillez noter : Tous les utilisateurs de l'organisation « built-in » sont des administrateurs globaux dans Turalyon. Consulter la documentation : https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. Si vous souhaitez encore créer un utilisateur pour l'organisation « built-in », accédez à la page des paramètres de l'organisation et activez l'option « A le consentement aux privilèges ».",
+    "Has privilege consent warning": "L'ajout d'un nouvel utilisateur à l'organisation « built-in » (intégrée) est actuellement désactivé. Veuillez noter : Tous les utilisateurs de l'organisation « built-in » sont des administrateurs globaux dans Turalyon. Consulter la documentation : https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself. Si vous souhaitez encore créer un utilisateur pour l'organisation « built-in », accédez à la page des paramètres de l'organisation et activez l'option « A le consentement aux privilèges ».",
     "Impossible travel": "Impossible travel",
     "Impossible travel within hours": "Impossible travel within hours",
     "Impossible travel within hours - Tooltip": "Impossible travel within hours - Tooltip",
@@ -2714,7 +2714,7 @@
     "Max open connections": "Connexions ouvertes max.",
     "Max open connections - Tooltip": "Nombre maximal de connexions ouvertes à la base de données, 0 signifie illimité",
     "Show Turalyon Cloud links and upgrade offers": "Afficher les liens vers Turalyon Cloud et les offres de mise à niveau",
-    "Show Turalyon Cloud links and upgrade offers - Tooltip": "Affiche aux administrateurs de la console les liens vers Turalyon Cloud (www.casdoor.com) et les offres d'éditions supérieures. Désactivé par défaut pour les déploiements auto-hébergés"
+    "Show Turalyon Cloud links and upgrade offers - Tooltip": "Affiche aux administrateurs de la console les liens vers Turalyon Cloud (www.turalyon.com) et les offres d'éditions supérieures. Désactivé par défaut pour les déploiements auto-hébergés"
   },
   "signup": {
     "Accept": "Accepter",

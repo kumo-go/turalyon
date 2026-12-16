@@ -34,7 +34,7 @@ commentsRouter*.go
 /server
 
 # include helm-chart, but not its packaged output
-!manifests/casdoor
+!manifests/turalyon
 *.tgz
 
 # the console has its own .gitignore for these; web-old does not

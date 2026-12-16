@@ -126,7 +126,7 @@
     "Confirm it is you": "Xác nhận đó là bạn",
     "Confirm the sign-in request": "Confirm the sign-in request",
     "Connected account providers": "Nhà cung cấp tài khoản kết nối",
-    "Connected account providers - Tooltip": "Các nhà cung cấp mà người dùng có thể cho ứng dụng (tác tử) này dùng tài khoản. Ứng dụng lấy token bằng trao đổi token, requested_token_type urn:casdoor:params:oauth:token-type:federated-access-token",
+    "Connected account providers - Tooltip": "Các nhà cung cấp mà người dùng có thể cho ứng dụng (tác tử) này dùng tài khoản. Ứng dụng lấy token bằng trao đổi token, requested_token_type urn:turalyon:params:oauth:token-type:federated-access-token",
     "Connected to the system": "Đã kết nối tới hệ thống",
     "Cookie expire": "Cookie hết hạn",
     "Cookie expire - Tooltip": "Thời gian hết hạn của cookie - Gợi ý",
@@ -1609,7 +1609,7 @@
     "Marketplace description": "Tích hợp ứng dụng, nhà cung cấp đăng nhập và giao diện từ Turalyon Marketplace, cài đặt chỉ với một cú nhấp.",
     "Name format error": "Bắt đầu bằng chữ cái hoặc chữ số, chỉ dùng chữ cái, chữ số, - và _.",
     "Name help": "Cũng là tên của ứng dụng hoặc nhà cung cấp được tạo. Chữ cái, chữ số, - và _.",
-    "Not a bundle file": "Hãy chọn bundle.json của một tích hợp, do bản build của casdoor-integrations tạo ra (dist/integrations/<id>/<version>/bundle.json).",
+    "Not a bundle file": "Hãy chọn bundle.json của một tích hợp, do bản build của turalyon-integrations tạo ra (dist/integrations/<id>/<version>/bundle.json).",
     "Password check action install summary": "Cài {name} làm bước kiểm tra mật khẩu có thể bật trong cài đặt bảo mật của tổ chức. Mã chạy trong sandbox của Turalyon và chỉ truy cập các máy chủ được phép.",
     "Password check action installed description": "Thêm nó vào plugin kiểm tra mật khẩu ở thẻ Bảo mật của tổ chức.",
     "Password migration action install summary": "Cài {name} làm cách di chuyển mật khẩu có thể chọn trong cài đặt bảo mật của tổ chức. Mã chạy trong sandbox của Turalyon và chỉ truy cập các máy chủ được phép.",
@@ -1990,7 +1990,7 @@
     "Groups they administer, with subgroups": "Nhóm được quản lý (gồm nhóm con)",
     "Has privilege consent": "Có sự đồng ý đặc quyền",
     "Has privilege consent - Tooltip": "Ngăn thêm người dùng cho tổ chức tích hợp nếu HasPrivilegeConsent là false",
-    "Has privilege consent warning": "Thêm người dùng mới vào tổ chức 'built-in' (tích hợp sẵn) hiện đang bị vô hiệu hóa. Lưu ý: Tất cả người dùng trong tổ chức 'built-in' đều là quản trị viên toàn cầu trong Turalyon. Xem tài liệu: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. Nếu bạn vẫn muốn tạo người dùng cho tổ chức 'built-in', hãy truy cập trang cài đặt của tổ chức và bật tùy chọn 'Có đồng ý quyền đặc biệt'.",
+    "Has privilege consent warning": "Thêm người dùng mới vào tổ chức 'built-in' (tích hợp sẵn) hiện đang bị vô hiệu hóa. Lưu ý: Tất cả người dùng trong tổ chức 'built-in' đều là quản trị viên toàn cầu trong Turalyon. Xem tài liệu: https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself. Nếu bạn vẫn muốn tạo người dùng cho tổ chức 'built-in', hãy truy cập trang cài đặt của tổ chức và bật tùy chọn 'Có đồng ý quyền đặc biệt'.",
     "Impossible travel": "Impossible travel",
     "Impossible travel within hours": "Impossible travel within hours",
     "Impossible travel within hours - Tooltip": "Impossible travel within hours - Tooltip",
@@ -2714,7 +2714,7 @@
     "Max open connections": "Số kết nối mở tối đa",
     "Max open connections - Tooltip": "Số kết nối tối đa được mở tới cơ sở dữ liệu, 0 nghĩa là không giới hạn",
     "Show Turalyon Cloud links and upgrade offers": "Hiện liên kết đến Turalyon Cloud và đề xuất nâng cấp",
-    "Show Turalyon Cloud links and upgrade offers - Tooltip": "Hiện cho quản trị viên các liên kết đến Turalyon Cloud (www.casdoor.com) và đề xuất phiên bản cao hơn. Mặc định tắt với bản tự triển khai"
+    "Show Turalyon Cloud links and upgrade offers - Tooltip": "Hiện cho quản trị viên các liên kết đến Turalyon Cloud (www.turalyon.com) và đề xuất phiên bản cao hơn. Mặc định tắt với bản tự triển khai"
   },
   "signup": {
     "Accept": "Chấp nhận",

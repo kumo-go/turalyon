@@ -48,7 +48,7 @@ func getCasdoorCertMap() (map[string]*Cert, error) {
 }
 
 func getCasdoorApplicationMap() (map[string]*Application, error) {
-	casdoorCertMap, err := getCasdoorCertMap()
+	turalyonCertMap, err := getCasdoorCertMap()
 	if err != nil {
 		return nil, err
 	}
@@ -61,7 +61,7 @@ func getCasdoorApplicationMap() (map[string]*Application, error) {
 	res := map[string]*Application{}
 	for _, application := range applications {
 		if application.Cert != "" {
-			if cert, ok := casdoorCertMap[application.Cert]; ok {
+			if cert, ok := turalyonCertMap[application.Cert]; ok {
 				application.CertObj = cert
 			}
 		}

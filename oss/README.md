@@ -3,7 +3,7 @@
 [![Go Report Card](https://goreportcard.com/badge/github.com/kumo-go/turalyon/oss)](https://goreportcard.com/report/github.com/kumo-go/turalyon/oss)
 [![Go](https://github.com/kumo-go/turalyon/oss/actions/workflows/ci.yml/badge.svg)](https://github.com/kumo-go/turalyon/oss/actions/workflows/ci.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/kumo-go/turalyon/oss.svg)](https://pkg.go.dev/github.com/kumo-go/turalyon/oss)
-![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/casdoor/oss)
+![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/turalyon/oss)
 
 Turalyon OSS aims to provide a common interface to operate files with any kinds of storages, like cloud storages, FTP, file system etc
 

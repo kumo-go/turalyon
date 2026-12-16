@@ -451,7 +451,7 @@ func defaultSystemConfig() *SystemConfig {
 			Adapter:  "file",
 			MaxDays:  99999,
 			Perm:     "0770",
-			Filename: "logs/casdoor.log",
+			Filename: "logs/turalyon.log",
 		},
 		Quota: Quota{Organization: -1, User: -1, Application: -1, Provider: -1},
 	}

@@ -49,9 +49,9 @@ export const StaticBaseUrl = Conf.StaticBaseUrl;
 export const MAX_PAGE_SIZE = 25;
 export const SEARCH_DEBOUNCE_MS = 300;
 
-export const PricingUrl = "https://www.casdoor.com/pricing/self-hosted";
+export const PricingUrl = "https://www.turalyon.com/pricing/self-hosted";
 
-// The pricing page tagged with the place the link sits in, for the analytics of www.casdoor.com. It carries only
+// The pricing page tagged with the place the link sits in, for the analytics of www.turalyon.com. It carries only
 // that place and the edition, never this deployment's address. A hosted instance goes to the change of its plan instead.
 export function getPricingUrl(placement: string, edition?: string): string {
   if (Conf.UpgradeUrl) {
@@ -61,7 +61,7 @@ export function getPricingUrl(placement: string, edition?: string): string {
     }
     return `${Conf.UpgradeUrl}?${params}`;
   }
-  const params = new URLSearchParams({utm_source: "casdoor", utm_medium: "product", utm_campaign: placement});
+  const params = new URLSearchParams({utm_source: "turalyon", utm_medium: "product", utm_campaign: placement});
   if (edition && edition !== "Community") {
     params.set("edition", edition.toLowerCase());
   }
@@ -140,7 +140,7 @@ export function isSelfRedirectUri(redirectUri) {
 }
 
 export function getOAuthIssuer() {
-  return document.querySelector("meta[name=\"casdoor-issuer\"]")?.getAttribute("content") || getFullServerUrl();
+  return document.querySelector("meta[name=\"turalyon-issuer\"]")?.getAttribute("content") || getFullServerUrl();
 }
 
 export function getOAuthIssuerParam() {
@@ -400,7 +400,7 @@ export const OtherProviderInfo = {
     },
     "Custom HTTP SMS": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
-      url: "https://casdoor.ai/docs/provider/sms/overview",
+      url: "https://turalyon.ai/docs/provider/sms/overview",
     },
     "Mock SMS": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
@@ -430,7 +430,7 @@ export const OtherProviderInfo = {
     },
     "Custom HTTP Email": {
       logo: `${StaticBaseUrl}/img/social_default.png`,
-      url: "https://casdoor.ai/docs/provider/email/overview",
+      url: "https://turalyon.ai/docs/provider/email/overview",
     },
     "Resend": {
       logo: `${StaticBaseUrl}/img/email_resend.png`,
@@ -487,8 +487,8 @@ export const OtherProviderInfo = {
       url: "https://www.synology.com/en-global/dsm/feature/file_sharing",
     },
     "Turalyon": {
-      logo: `${StaticBaseUrl}/img/casdoor.png`,
-      url: "https://casdoor.ai/docs/provider/storage/overview",
+      logo: `${StaticBaseUrl}/img/turalyon.png`,
+      url: "https://turalyon.ai/docs/provider/storage/overview",
     },
     "CUCloud OSS": {
       logo: `${StaticBaseUrl}/img/social_cucloud.png`,
@@ -506,11 +506,11 @@ export const OtherProviderInfo = {
     },
     "Custom": {
       logo: `${StaticBaseUrl}/img/social_custom.png`,
-      url: "https://door.casdoor.com/",
+      url: "https://door.turalyon.com/",
     },
     "Custom Flexible": {
       logo: `${StaticBaseUrl}/img/social_custom.png`,
-      url: "https://door.casdoor.com/",
+      url: "https://door.turalyon.com/",
     },
   },
   Payment: {
@@ -626,7 +626,7 @@ export const OtherProviderInfo = {
     },
     "Custom HTTP": {
       logo: `${StaticBaseUrl}/img/email_default.png`,
-      url: "https://casdoor.ai/docs/provider/notification/overview",
+      url: "https://turalyon.ai/docs/provider/notification/overview",
     },
     "DingTalk": {
       logo: `${StaticBaseUrl}/img/social_dingtalk.png`,
@@ -774,7 +774,7 @@ export const UserFields = ["owner", "name", "password", "display_name", "id", "t
   "education", "score", "karma", "ranking", "balance", "balance_credit", "balance_currency", "currency", "is_default_avatar", "is_online",
   "is_forbidden", "is_deleted", "signup_application", "register_type", "register_source", "hash", "pre_hash", "access_token",
   "created_ip", "last_signin_time", "last_signin_ip", "github", "google", "qq", "wechat", "facebook", "dingtalk",
-  "weibo", "gitee", "linkedin", "wecom", "lark", "gitlab", "adfs", "baidu", "alipay", "casdoor", "infoflow", "apple",
+  "weibo", "gitee", "linkedin", "wecom", "lark", "gitlab", "adfs", "baidu", "alipay", "turalyon", "infoflow", "apple",
   "azuread", "azureadb2c", "slack", "steam", "bilibili", "okta", "douyin", "kwai", "line", "amazon", "auth0",
   "battlenet", "bitbucket", "box", "cloudfoundry", "dailymotion", "deezer", "digitalocean", "discord", "dropbox",
   "eveonline", "fitbit", "gitea", "heroku", "influxcloud", "instagram", "intercom", "kakao", "lastfm", "mailru",
@@ -2678,7 +2678,7 @@ function getOriginalName(name) {
 
 export function getRepoUrl(name) {
   name = getOriginalName(name);
-  if (name === "casdoor") {
+  if (name === "turalyon") {
     return "https://github.com/kumo-go/turalyon";
   } else {
     return `https://github.com/casbin/${name}`;

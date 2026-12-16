@@ -10,7 +10,7 @@ import {type EditionFeature, getEditionFeature, getObjectListPath, isEditionCove
 import * as Setting from "@/lib/setting";
 import {cn} from "@/lib/utils";
 
-const STORAGE_KEY = "casdoorEditionTour";
+const STORAGE_KEY = "turalyonEditionTour";
 const CHANGE_EVENT = "editionTourChanged";
 const PADDING = 6;
 const GAP = 12;

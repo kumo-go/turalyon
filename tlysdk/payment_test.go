@@ -66,7 +66,7 @@ func TestPayment(t *testing.T) {
 	}
 
 	// Update the object
-	updatedProducts := []string{"casbin", "casdoor"}
+	updatedProducts := []string{"casbin", "turalyon"}
 	payment.Products = updatedProducts
 	_, err = UpdatePayment(payment)
 	if err != nil {

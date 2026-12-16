@@ -1,10 +1,10 @@
 # Turalyon
 
-[Turalyon](https://casdoor.ai) is an open-source Identity and Access Management (IAM) / single sign-on platform with a web UI, supporting OAuth 2.0, OIDC, SAML, CAS, LDAP, SCIM, WebAuthn, TOTP and MFA. This is the official Helm chart, published with every Turalyon release.
+[Turalyon](https://turalyon.ai) is an open-source Identity and Access Management (IAM) / single sign-on platform with a web UI, supporting OAuth 2.0, OIDC, SAML, CAS, LDAP, SCIM, WebAuthn, TOTP and MFA. This is the official Helm chart, published with every Turalyon release.
 
-- Documentation: <https://casdoor.ai/docs/basic/try-with-helm>
-- Source: <https://github.com/kumo-go/turalyon/tree/master/manifests/casdoor>
-- Demo: <https://door.casdoor.com>
+- Documentation: <https://turalyon.ai/docs/basic/try-with-helm>
+- Source: <https://github.com/kumo-go/turalyon/tree/master/manifests/turalyon>
+- Demo: <https://door.turalyon.com>
 
 ## Prerequisites
 
@@ -14,13 +14,13 @@
 ## Installation
 
 ```shell
-helm install casdoor oci://ghcr.io/casdoor/helm-charts/casdoor --version <version>
+helm install turalyon oci://ghcr.io/turalyon/helm-charts/turalyon --version <version>
 ```
 
 To install with a custom values file:
 
 ```shell
-helm install casdoor oci://ghcr.io/casdoor/helm-charts/casdoor \
+helm install turalyon oci://ghcr.io/turalyon/helm-charts/turalyon \
   --version <version> \
   -f my-values.yaml
 ```
@@ -30,20 +30,20 @@ The chart does not expose Turalyon outside the cluster by default. Use `kubectl 
 ## Upgrading
 
 ```shell
-helm upgrade casdoor oci://ghcr.io/casdoor/helm-charts/casdoor --version <version>
+helm upgrade turalyon oci://ghcr.io/turalyon/helm-charts/turalyon --version <version>
 ```
 
-Charts up to 4.15.0 were published as `oci://registry-1.docker.io/casbin/casdoor-helm-charts`, which still receives every release. Running the `helm upgrade` command above moves an existing release to this chart; resource names stay the same.
+Charts up to 4.15.0 were published as `oci://registry-1.docker.io/casbin/turalyon-helm-charts`, which still receives every release. Running the `helm upgrade` command above moves an existing release to this chart; resource names stay the same.
 
 ## Uninstalling
 
 ```shell
-helm uninstall casdoor
+helm uninstall turalyon
 ```
 
 ## Configuration
 
-Override any value from [values.yaml](https://github.com/kumo-go/turalyon/blob/master/manifests/casdoor/values.yaml) using `--set` or a custom values file.
+Override any value from [values.yaml](https://github.com/kumo-go/turalyon/blob/master/manifests/turalyon/values.yaml) using `--set` or a custom values file.
 
 ### Core parameters
 
@@ -51,7 +51,7 @@ Override any value from [values.yaml](https://github.com/kumo-go/turalyon/blob/m
 |---|---|---|
 | `replicaCount` | Number of Turalyon pods | `1` |
 | `image.repository` | Docker image repository | `casbin` |
-| `image.name` | Docker image name | `casdoor` |
+| `image.name` | Docker image name | `turalyon` |
 | `image.pullPolicy` | Image pull policy | `IfNotPresent` |
 | `image.tag` | Image tag (defaults to chart appVersion) | `""` |
 | `config` | Turalyon `app.conf` content (Go template) | See values.yaml |
@@ -64,11 +64,11 @@ The initial admin password is used only when Turalyon creates the database, and 
 
 ```yaml
 initAdminPassword:
-  existingSecret: casdoor-admin
+  existingSecret: turalyon-admin
 ```
 
 ```bash
-kubectl create secret generic casdoor-admin --from-literal=initAdminPassword='<admin-password>'
+kubectl create secret generic turalyon-admin --from-literal=initAdminPassword='<admin-password>'
 ```
 
 ### Database
@@ -80,7 +80,7 @@ kubectl create secret generic casdoor-admin --from-literal=initAdminPassword='<a
 | `database.password` | Database password | `""` |
 | `database.host` | Database host | `""` |
 | `database.port` | Database port (empty = driver default) | `""` |
-| `database.databaseName` | Database name | `casdoor` |
+| `database.databaseName` | Database name | `turalyon` |
 | `database.sslMode` | SSL mode for the connection | `disable` |
 
 ### LDAP
@@ -92,7 +92,7 @@ kubectl create secret generic casdoor-admin --from-literal=initAdminPassword='<a
 
 ### Declarative configuration (init data)
 
-Organizations, applications, users, providers, roles, permissions and the other Turalyon objects can be kept in the values file, in the [init data](https://casdoor.ai/docs/deployment/data-initialization) format. The chart stores them in a Secret, Turalyon applies them at startup and checks them for changes every `initData.watchInterval` seconds, so a `helm upgrade` that changes them takes effect without restarting the pods.
+Organizations, applications, users, providers, roles, permissions and the other Turalyon objects can be kept in the values file, in the [init data](https://turalyon.ai/docs/deployment/data-initialization) format. The chart stores them in a Secret, Turalyon applies them at startup and checks them for changes every `initData.watchInterval` seconds, so a `helm upgrade` that changes them takes effect without restarting the pods.
 
 ```yaml
 initData:
@@ -158,14 +158,14 @@ ingress:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
   hosts:
-    - host: casdoor.example.com
+    - host: turalyon.example.com
       paths:
         - path: /
           pathType: Prefix
   tls:
-    - secretName: casdoor-tls
+    - secretName: turalyon-tls
       hosts:
-        - casdoor.example.com
+        - turalyon.example.com
 ```
 
 ### Gateway API
@@ -221,7 +221,7 @@ gatewayApi:
       namespace: gateway-system
       sectionName: https
   hostnames:
-    - casdoor.example.com
+    - turalyon.example.com
 ```
 
 #### Example: create a new Gateway (Istio) with HTTP→HTTPS redirect
@@ -231,7 +231,7 @@ gatewayApi:
   enabled: true
   createGateway: true
   hostnames:
-    - casdoor.example.com
+    - turalyon.example.com
   gateway:
     gatewayClassName: istio
     listeners:
@@ -246,7 +246,7 @@ gatewayApi:
         port: 443
         tls:
           certificateRefs:
-            - name: casdoor-tls
+            - name: turalyon-tls
               kind: Secret
         allowedRoutes:
           namespaces:

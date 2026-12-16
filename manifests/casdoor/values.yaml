@@ -1,4 +1,4 @@
-# Default values for casdoor.
+# Default values for turalyon.
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
@@ -6,25 +6,25 @@ replicaCount: 1
 
 image:
   repository: casbin
-  name: casdoor
+  name: turalyon
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
   tag: ""
 
 # ref: https://auth.kumose.cc/docs/basic/server-installation#via-ini-file
 config: |
-  appname = casdoor
+  appname = turalyon
   httpport = {{ .Values.service.port }}
   runmode = dev
   SessionOn = true
   copyrequestbody = true
   driverName = {{ .Values.database.driver }}
-  dataSourceName = {{ include "casdoor.dataSourceName" . }}
-  dbName = {{ include "casdoor.dbName" . }}
+  dataSourceName = {{ include "turalyon.dataSourceName" . }}
+  dbName = {{ include "turalyon.dbName" . }}
   redisEndpoint =
   defaultStorageProvider =
   isCloudIntranet = false
-  authState = "casdoor"
+  authState = "turalyon"
   socks5Proxy = ""
   verificationCodeTimeout = 10
   initScore = 0
@@ -36,7 +36,7 @@ config: |
 # Use secret to mount app.conf file for who don't want user,pass on git  
 # encode base64 on Value.config or create your own secret with anything you prefer
 # if you use your own secret, leave Value.config: ""
-# configFromSecret: casdoor
+# configFromSecret: turalyon
 
 # -- Password of the built-in `admin` user when Turalyon creates the database. It applies only
 # to a new database; an existing installation keeps its password. Leave it empty to set the
@@ -46,7 +46,7 @@ config: |
 # values file and the Helm release:
 #
 #   initAdminPassword:
-#     existingSecret: casdoor-admin
+#     existingSecret: turalyon-admin
 #     existingSecretKey: initAdminPassword
 #
 # `value` is for local tests only.
@@ -59,7 +59,7 @@ initAdminPassword:
   existingSecretKey: initAdminPassword
 
 # -- Declarative configuration: organizations, applications, users, providers, roles, permissions, ... in the
-# init data format (https://casdoor.ai/docs/deployment/data-initialization). It is stored in a Secret and applied
+# init data format (https://turalyon.ai/docs/deployment/data-initialization). It is stored in a Secret and applied
 # by Turalyon at startup, and with watchInterval set, a change rolled out by `helm upgrade` is applied again
 # without restarting the pods.
 initData:
@@ -97,7 +97,7 @@ database:
   # If port is empty, default port will be used.
   # mysql: 3306, postgres: 5432, cockroachdb: 26257
   port: ""
-  databaseName: casdoor
+  databaseName: turalyon
 
   sslMode: disable
 
@@ -107,7 +107,7 @@ ldap:
     port: 389
 
 imagePullSecrets: []
-nameOverride: casdoor
+nameOverride: turalyon
 fullnameOverride: ""
 
 serviceAccount:
@@ -205,18 +205,18 @@ gatewayApi:
       - name: http
         protocol: HTTP
         port: 80
-        # hostname: casdoor.example.com
+        # hostname: turalyon.example.com
         allowedRoutes:
           namespaces:
             from: Same
       # - name: https
       #   protocol: HTTPS
       #   port: 443
-      #   hostname: casdoor.example.com
+      #   hostname: turalyon.example.com
       #   tls:
       #     certificateRef:
       #       group: ''
-      #       name: casdoor-tls
+      #       name: turalyon-tls
       #       kind: Secret
       #   allowedRoutes:
       #     namespaces:
@@ -230,7 +230,7 @@ gatewayApi:
   # -- Optional: list of hostnames to match (Host header).
   # If omitted, matches all hostnames accepted by the parent Gateway listener.
   hostnames: []
-    # - casdoor.example.com
+    # - turalyon.example.com
   # -- Routing rules. Each rule can have matches, filters, and backendRefs.
   # If backendRefs is omitted in a rule, traffic is forwarded to the chart's own Service.
   # -- Routing rules. Each entry supports matches, filters, and backendRefs.
@@ -243,7 +243,7 @@ gatewayApi:
             value: /
       # Uncomment to override the default backend (chart's own Service):
       # backendRefs:
-      #   - name: casdoor
+      #   - name: turalyon
       #     port: 8000
       #     weight: 1
       # Uncomment to add request/response filters (e.g. header rewrites):

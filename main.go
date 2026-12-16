@@ -57,7 +57,7 @@ func runServer() {
 	upgrade.CheckPendingUpgrade()
 
 	web.BConfig.WebConfig.Session.SessionOn = true
-	web.BConfig.WebConfig.Session.SessionName = "casdoor_session_id"
+	web.BConfig.WebConfig.Session.SessionName = "turalyon_session_id"
 	if redisConfig := conf.GetRedisConfig(); redisConfig == nil {
 		web.BConfig.WebConfig.Session.SessionProvider = routers.GetLazySessionProvider("file")
 		web.BConfig.WebConfig.Session.SessionProviderConfig = "./tmp"

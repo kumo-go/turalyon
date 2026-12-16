@@ -157,7 +157,7 @@ func (c *ApiController) GetLicenseReport() {
 // @Tag System API
 // @Description upgrade a Turalyon without Internet access from an uploaded official release package and the offline upgrade order from the vendor
 // @Param   order    formData   string  true        "The offline upgrade order"
-// @Param   file     formData   file    true        "The release package, e.g. casdoor_Linux_x86_64.tar.gz"
+// @Param   file     formData   file    true        "The release package, e.g. turalyon_Linux_x86_64.tar.gz"
 // @Success 200 {object} controllers.Response The Response object
 // @router /upload-upgrade-package [post]
 func (c *ApiController) UploadUpgradePackage() {
@@ -172,7 +172,7 @@ func (c *ApiController) UploadUpgradePackage() {
 	}
 	defer file.Close()
 
-	tempFile, err := os.CreateTemp("", "casdoor-upgrade-*")
+	tempFile, err := os.CreateTemp("", "turalyon-upgrade-*")
 	if err != nil {
 		c.ResponseError(err.Error())
 		return

@@ -1,16 +1,16 @@
-package casdoor_test
+package turalyon_test
 
 import (
 	"testing"
 
-	"github.com/kumo-go/turalyon/oss/casdoor"
 	"github.com/kumo-go/turalyon/oss/tests"
+	"github.com/kumo-go/turalyon/oss/turalyon"
 )
 
-var client *casdoor.Client
+var client *turalyon.Client
 
 var (
-	TestCasdoorEndpoint     = "https://demo.casdoor.com"
+	TestCasdoorEndpoint     = "https://demo.turalyon.com"
 	TestClientId            = "294b09fbc17f95daf2fe"
 	TestClientSecret        = "dd8982f7046ccba1bbd7851d5c1ece4e52bf039d"
 	TestCasdoorOrganization = "casbin"
@@ -49,7 +49,7 @@ nCCJHBcAyFnm1hdvdwEdH33jDBjNB6ciotJZrf/3VYaIWSalADosHAgMWfXuWP+h
 -----END CERTIFICATE-----`
 
 func init() {
-	config := &casdoor.Config{
+	config := &turalyon.Config{
 		AccessID:         TestClientId,
 		AccessKey:        TestClientSecret,
 		Endpoint:         TestCasdoorEndpoint,
@@ -58,7 +58,7 @@ func init() {
 		OrganizationName: TestCasdoorOrganization,
 		Provider:         TestCasdoorProvider,
 	}
-	client = casdoor.New(config)
+	client = turalyon.New(config)
 }
 
 func TestAll(t *testing.T) {

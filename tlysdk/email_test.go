@@ -24,7 +24,7 @@ func TestEmail(t *testing.T) {
 
 	email := &emailForm{
 		Title:     "casbin",
-		Content:   "casdoor-go-sdk website test",
+		Content:   "turalyon-go-sdk website test",
 		Sender:    "admin",
 		Receivers: []string{"TestSmtpServer"},
 	}

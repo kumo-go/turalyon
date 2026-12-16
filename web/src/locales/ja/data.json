@@ -126,7 +126,7 @@
     "Confirm it is you": "本人確認",
     "Confirm the sign-in request": "Confirm the sign-in request",
     "Connected account providers": "接続アカウントのプロバイダー",
-    "Connected account providers - Tooltip": "ユーザーがこのアプリケーション（エージェント）に利用を許可できるアカウントのプロバイダーです。トークン交換でトークンを取得します（requested_token_type は urn:casdoor:params:oauth:token-type:federated-access-token）",
+    "Connected account providers - Tooltip": "ユーザーがこのアプリケーション（エージェント）に利用を許可できるアカウントのプロバイダーです。トークン交換でトークンを取得します（requested_token_type は urn:turalyon:params:oauth:token-type:federated-access-token）",
     "Connected to the system": "システムに接続できました",
     "Cookie expire": "Cookieの有効期限",
     "Cookie expire - Tooltip": "Cookieの有効期限 - ヒント",
@@ -1609,7 +1609,7 @@
     "Marketplace description": "Turalyon Marketplace のアプリ連携、サインインプロバイダー、テーマをワンクリックでインストールできます。",
     "Name format error": "英字か数字で始め、英字、数字、- と _ だけを使ってください。",
     "Name help": "作成されるアプリケーションまたはプロバイダーの名前にもなります。英数字、- と _ が使えます。",
-    "Not a bundle file": "連携の bundle.json を選択してください。casdoor-integrations のビルドで生成されます（dist/integrations/<id>/<version>/bundle.json）。",
+    "Not a bundle file": "連携の bundle.json を選択してください。turalyon-integrations のビルドで生成されます（dist/integrations/<id>/<version>/bundle.json）。",
     "Password check action install summary": "{name} を、組織のセキュリティ設定で有効にできるパスワードチェックとしてインストールします。コードは Turalyon のサンドボックスで実行され、許可されたホストにのみアクセスできます。",
     "Password check action installed description": "組織の「セキュリティ」タブで「パスワードチェックプラグイン」に追加すると有効になります。",
     "Password migration action install summary": "{name} を、組織のセキュリティ設定で選べるパスワード移行としてインストールします。コードは Turalyon のサンドボックスで実行され、許可されたホストにのみアクセスできます。",
@@ -1990,7 +1990,7 @@
     "Groups they administer, with subgroups": "管理するグループ（サブグループを含む）",
     "Has privilege consent": "権限同意あり",
     "Has privilege consent - Tooltip": "HasPrivilegeConsentがfalseの場合、組み込み組織にユーザーを追加できません",
-    "Has privilege consent warning": "「built-in」（組み込み）組織への新しいユーザーの追加は現在無効になっています。注意：「built-in」組織のすべてのユーザーは、Turalyon のグローバル管理者です。ドキュメントを参照してください：https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself。「built-in」組織のユーザーを作成したい場合は、組織の設定ページに移動し、「特権同意を持つ」オプションを有効にしてください。",
+    "Has privilege consent warning": "「built-in」（組み込み）組織への新しいユーザーの追加は現在無効になっています。注意：「built-in」組織のすべてのユーザーは、Turalyon のグローバル管理者です。ドキュメントを参照してください：https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself。「built-in」組織のユーザーを作成したい場合は、組織の設定ページに移動し、「特権同意を持つ」オプションを有効にしてください。",
     "Impossible travel": "Impossible travel",
     "Impossible travel within hours": "Impossible travel within hours",
     "Impossible travel within hours - Tooltip": "Impossible travel within hours - Tooltip",
@@ -2714,7 +2714,7 @@
     "Max open connections": "最大オープン接続数",
     "Max open connections - Tooltip": "データベースへの最大同時接続数。0は無制限",
     "Show Turalyon Cloud links and upgrade offers": "Turalyon Cloud へのリンクとアップグレードの案内を表示",
-    "Show Turalyon Cloud links and upgrade offers - Tooltip": "コンソールの管理者に Turalyon Cloud（www.casdoor.com）へのリンクと上位エディションの案内を表示します。セルフホストではデフォルトでオフです"
+    "Show Turalyon Cloud links and upgrade offers - Tooltip": "コンソールの管理者に Turalyon Cloud（www.turalyon.com）へのリンクと上位エディションの案内を表示します。セルフホストではデフォルトでオフです"
   },
   "signup": {
     "Accept": "受け入れる",

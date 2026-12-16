@@ -56,7 +56,7 @@ export function FaceRecognitionModal({visible, withImage, captureImage, onOk, on
     if (!visible || modelsLoaded) {
       return;
     }
-    const modelUrl = `${Setting.StaticBaseUrl}/casdoor/models`;
+    const modelUrl = `${Setting.StaticBaseUrl}/turalyon/models`;
     Promise.all([
       faceapi.nets.tinyFaceDetector.loadFromUri(modelUrl),
       faceapi.nets.faceLandmark68Net.loadFromUri(modelUrl),

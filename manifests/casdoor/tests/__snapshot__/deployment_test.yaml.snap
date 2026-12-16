@@ -6,29 +6,29 @@ has extraVolume and extraVolumeMounts:
       labels:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: casdoor
+        app.kubernetes.io/name: turalyon
         app.kubernetes.io/version: 1.2.3
-        helm.sh/chart: casdoor-1.0.0
-      name: RELEASE-NAME-casdoor
+        helm.sh/chart: turalyon-1.0.0
+      name: RELEASE-NAME-turalyon
     spec:
       replicas: 1
       selector:
         matchLabels:
           app.kubernetes.io/instance: RELEASE-NAME
-          app.kubernetes.io/name: casdoor
+          app.kubernetes.io/name: turalyon
       template:
         metadata:
           annotations:
             checksum/config: 30da232af74c6bcdbfb47b671168ed266d93e4e70fefc069867b171d5bc88a87
           labels:
             app.kubernetes.io/instance: RELEASE-NAME
-            app.kubernetes.io/name: casdoor
+            app.kubernetes.io/name: turalyon
         spec:
           containers:
             - env:
                 - name: RUNNING_IN_DOCKER
                   value: "true"
-              image: casbin/casdoor:1.2.3
+              image: casbin/turalyon:1.2.3
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 failureThreshold: 3
@@ -38,7 +38,7 @@ has extraVolume and extraVolumeMounts:
                 initialDelaySeconds: 0
                 periodSeconds: 10
                 timeoutSeconds: 5
-              name: casdoor
+              name: turalyon
               ports:
                 - containerPort: 8000
                   name: http
@@ -67,7 +67,7 @@ has extraVolume and extraVolumeMounts:
                 - mountPath: /extra-volume
                   name: extra-volume
           securityContext: {}
-          serviceAccountName: RELEASE-NAME-casdoor
+          serviceAccountName: RELEASE-NAME-turalyon
           volumes:
             - name: config-volume
               projected:
@@ -77,7 +77,7 @@ has extraVolume and extraVolumeMounts:
                       items:
                         - key: app.conf
                           path: app.conf
-                      name: RELEASE-NAME-casdoor-config
+                      name: RELEASE-NAME-turalyon-config
             - emptyDir: {}
               name: extra-volume
 manifest should match snapshot:
@@ -88,29 +88,29 @@ manifest should match snapshot:
       labels:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: casdoor
+        app.kubernetes.io/name: turalyon
         app.kubernetes.io/version: 1.2.3
-        helm.sh/chart: casdoor-1.0.0
-      name: RELEASE-NAME-casdoor
+        helm.sh/chart: turalyon-1.0.0
+      name: RELEASE-NAME-turalyon
     spec:
       replicas: 1
       selector:
         matchLabels:
           app.kubernetes.io/instance: RELEASE-NAME
-          app.kubernetes.io/name: casdoor
+          app.kubernetes.io/name: turalyon
       template:
         metadata:
           annotations:
             checksum/config: 30da232af74c6bcdbfb47b671168ed266d93e4e70fefc069867b171d5bc88a87
           labels:
             app.kubernetes.io/instance: RELEASE-NAME
-            app.kubernetes.io/name: casdoor
+            app.kubernetes.io/name: turalyon
         spec:
           containers:
             - env:
                 - name: RUNNING_IN_DOCKER
                   value: "true"
-              image: casbin/casdoor:1.2.3
+              image: casbin/turalyon:1.2.3
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 failureThreshold: 3
@@ -120,7 +120,7 @@ manifest should match snapshot:
                 initialDelaySeconds: 0
                 periodSeconds: 10
                 timeoutSeconds: 5
-              name: casdoor
+              name: turalyon
               ports:
                 - containerPort: 8000
                   name: http
@@ -147,7 +147,7 @@ manifest should match snapshot:
                 - mountPath: /conf
                   name: config-volume
           securityContext: {}
-          serviceAccountName: RELEASE-NAME-casdoor
+          serviceAccountName: RELEASE-NAME-turalyon
           volumes:
             - name: config-volume
               projected:
@@ -157,4 +157,4 @@ manifest should match snapshot:
                       items:
                         - key: app.conf
                           path: app.conf
-                      name: RELEASE-NAME-casdoor-config
+                      name: RELEASE-NAME-turalyon-config

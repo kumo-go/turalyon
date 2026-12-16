@@ -352,7 +352,7 @@ func ApproveDeviceEnrollment(user *User, code string) (*Device, error) {
 }
 
 func getDeviceSignedMessage(parts ...string) []byte {
-	return []byte("casdoor-device|" + strings.Join(parts, "|"))
+	return []byte("turalyon-device|" + strings.Join(parts, "|"))
 }
 
 func sha256Hex(data []byte) string {
@@ -385,7 +385,7 @@ func checkDeviceTimestamp(timestamp string) error {
 
 // AuthenticateDeviceRequest checks a request that the device agent signed with its key: the headers
 // X-Turalyon-Device-Id ("owner/name"), X-Turalyon-Device-Timestamp and X-Turalyon-Device-Signature, which signs
-// "casdoor-device|<id>|<timestamp>|<sha256 of the body>"
+// "turalyon-device|<id>|<timestamp>|<sha256 of the body>"
 func AuthenticateDeviceRequest(request *http.Request, body []byte) (*Device, error) {
 	id := request.Header.Get("X-Turalyon-Device-Id")
 	timestamp := request.Header.Get("X-Turalyon-Device-Timestamp")
@@ -453,7 +453,7 @@ func consumeDeviceChallenge(nonce string) bool {
 }
 
 // DeviceAssertion is what the device agent signs for the sign-in page, sent base64 JSON in the header
-// X-Turalyon-Device-Assertion. The signature covers "casdoor-device|<id>|<origin>|<nonce>|<timestamp>|<sha256 of
+// X-Turalyon-Device-Assertion. The signature covers "turalyon-device|<id>|<origin>|<nonce>|<timestamp>|<sha256 of
 // the posture JSON>"
 type DeviceAssertion struct {
 	Device    string `json:"device"`

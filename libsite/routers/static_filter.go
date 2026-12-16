@@ -61,12 +61,12 @@ func getWebBuildFolder() string {
 		return path
 	}
 
-	casdoorDir := filepath.Join(filepath.Dir(frontendBaseDir()), "casdoor")
-	if util.FileExist(filepath.Join(casdoorDir, "index.html")) {
-		return casdoorDir
+	turalyonDir := filepath.Join(filepath.Dir(frontendBaseDir()), "turalyon")
+	if util.FileExist(filepath.Join(turalyonDir, "index.html")) {
+		return turalyonDir
 	}
-	if util.FileExist(filepath.Join(casdoorDir, "web/build", "index.html")) {
-		return filepath.Join(casdoorDir, "web/build")
+	if util.FileExist(filepath.Join(turalyonDir, "web/build", "index.html")) {
+		return filepath.Join(turalyonDir, "web/build")
 	}
 
 	return path
@@ -82,7 +82,7 @@ func GetSwaggerFolder() string {
 
 	candidates := []string{
 		filepath.Join(frontendBaseDir(), "swagger"),
-		filepath.Join(filepath.Dir(frontendBaseDir()), "casdoor", "swagger"),
+		filepath.Join(filepath.Dir(frontendBaseDir()), "turalyon", "swagger"),
 	}
 	for _, candidate := range candidates {
 		if util.FileExist(filepath.Join(candidate, "swagger.json")) {
@@ -432,7 +432,7 @@ func StaticFilter(ctx *context.Context) {
 		}
 		dir = strings.ReplaceAll(dir, "\\", "/")
 		ctx.ResponseWriter.WriteHeader(http.StatusNotFound)
-		errorText := fmt.Sprintf("The Turalyon frontend HTML file: \"index.html\" was not found, it should be placed at: \"%s/web/build/index.html\". For more information, see: https://casdoor.ai/docs/basic/server-installation/#frontend-1", dir)
+		errorText := fmt.Sprintf("The Turalyon frontend HTML file: \"index.html\" was not found, it should be placed at: \"%s/web/build/index.html\". For more information, see: https://turalyon.ai/docs/basic/server-installation/#frontend-1", dir)
 		http.ServeContent(ctx.ResponseWriter, ctx.Request, "Turalyon frontend has encountered error...", time.Now(), strings.NewReader(errorText))
 		return
 	}
@@ -504,7 +504,7 @@ func addWebConfigToHtml(content string) string {
 		return content
 	}
 
-	meta := fmt.Sprintf(`<meta name="casdoor-web-config" content="%s">`, html.EscapeString(string(webConfig)))
+	meta := fmt.Sprintf(`<meta name="turalyon-web-config" content="%s">`, html.EscapeString(string(webConfig)))
 	return strings.Replace(content, "</head>", meta+"</head>", 1)
 }
 
@@ -546,7 +546,7 @@ func addIssuerToHtml(content string, r *http.Request) string {
 		}
 	}
 
-	meta := fmt.Sprintf(`<meta name="casdoor-issuer" content="%s">`, html.EscapeString(issuer))
+	meta := fmt.Sprintf(`<meta name="turalyon-issuer" content="%s">`, html.EscapeString(issuer))
 	return strings.Replace(content, "</head>", meta+"</head>", 1)
 }
 

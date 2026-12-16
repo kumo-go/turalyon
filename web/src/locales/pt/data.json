@@ -126,7 +126,7 @@
     "Confirm it is you": "Confirme que é você",
     "Confirm the sign-in request": "Confirm the sign-in request",
     "Connected account providers": "Provedores de contas conectadas",
-    "Connected account providers - Tooltip": "Os provedores cujas contas os usuários podem deixar este aplicativo (agente) usar. Ele obtém os tokens por troca de tokens, requested_token_type urn:casdoor:params:oauth:token-type:federated-access-token",
+    "Connected account providers - Tooltip": "Os provedores cujas contas os usuários podem deixar este aplicativo (agente) usar. Ele obtém os tokens por troca de tokens, requested_token_type urn:turalyon:params:oauth:token-type:federated-access-token",
     "Connected to the system": "Conectado ao sistema",
     "Cookie expire": "Expiração do cookie",
     "Cookie expire - Tooltip": "Tempo de expiração do cookie - Dica",
@@ -1609,7 +1609,7 @@
     "Marketplace description": "Integrações de aplicativos, provedores de login e temas do Turalyon Marketplace, instalados com um clique.",
     "Name format error": "Comece com uma letra ou um dígito e use apenas letras, dígitos, - e _.",
     "Name help": "Também é o nome do aplicativo ou provedor que ele cria. Letras, dígitos, - e _.",
-    "Not a bundle file": "Escolha o bundle.json de uma integração, gerado pelo build do casdoor-integrations (dist/integrations/<id>/<version>/bundle.json).",
+    "Not a bundle file": "Escolha o bundle.json de uma integração, gerado pelo build do turalyon-integrations (dist/integrations/<id>/<version>/bundle.json).",
     "Password check action install summary": "Instala {name} como uma verificação de senha que pode ser ativada na segurança da organização. O código roda em uma sandbox do Turalyon e só acessa os hosts permitidos.",
     "Password check action installed description": "Adicione-a aos plugins de verificação de senha na aba Segurança da organização.",
     "Password migration action install summary": "Instala {name} como uma migração de senhas que pode ser escolhida na segurança da organização. O código roda em uma sandbox do Turalyon e só acessa os hosts permitidos.",
@@ -1990,7 +1990,7 @@
     "Groups they administer, with subgroups": "Grupos que administra, com subgrupos",
     "Has privilege consent": "Tem consentimento de privilégio",
     "Has privilege consent - Tooltip": "Impede adição de usuários para organização interna se HasPrivilegeConsent for falso",
-    "Has privilege consent warning": "A adição de um novo usuário à organização 'built-in' (embutida) está atualmente desativada. Observe que todos os usuários na organização 'built-in' são administradores globais no Turalyon. Consulte a documentação: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. Se ainda desejar criar um usuário para a organização 'built-in', acesse a página de configurações da organização e habilite a opção 'Possui consentimento de privilégios'.",
+    "Has privilege consent warning": "A adição de um novo usuário à organização 'built-in' (embutida) está atualmente desativada. Observe que todos os usuários na organização 'built-in' são administradores globais no Turalyon. Consulte a documentação: https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself. Se ainda desejar criar um usuário para a organização 'built-in', acesse a página de configurações da organização e habilite a opção 'Possui consentimento de privilégios'.",
     "Impossible travel": "Impossible travel",
     "Impossible travel within hours": "Impossible travel within hours",
     "Impossible travel within hours - Tooltip": "Impossible travel within hours - Tooltip",
@@ -2714,7 +2714,7 @@
     "Max open connections": "Máx. de conexões abertas",
     "Max open connections - Tooltip": "Número máximo de conexões abertas com o banco de dados, 0 significa ilimitado",
     "Show Turalyon Cloud links and upgrade offers": "Mostrar links do Turalyon Cloud e ofertas de upgrade",
-    "Show Turalyon Cloud links and upgrade offers - Tooltip": "Mostra aos administradores do console os links para o Turalyon Cloud (www.casdoor.com) e as ofertas de edições superiores. Desativado por padrão em instalações próprias"
+    "Show Turalyon Cloud links and upgrade offers - Tooltip": "Mostra aos administradores do console os links para o Turalyon Cloud (www.turalyon.com) e as ofertas de edições superiores. Desativado por padrão em instalações próprias"
   },
   "signup": {
     "Accept": "Aceitar",

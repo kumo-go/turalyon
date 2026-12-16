@@ -116,9 +116,9 @@ func getCasdoorClientFromSite(site *model.Site) (*tlysdk.Client, error) {
 		return nil, fmt.Errorf("site.ApplicationObj is empty")
 	}
 
-	casdoorEndpoint := conf.GetSystemConfig().Origin
-	if casdoorEndpoint == "" {
-		casdoorEndpoint = "http://localhost:8000"
+	turalyonEndpoint := conf.GetSystemConfig().Origin
+	if turalyonEndpoint == "" {
+		turalyonEndpoint = "http://localhost:8000"
 	}
 
 	clientId := site.ApplicationObj.ClientId
@@ -129,7 +129,7 @@ func getCasdoorClientFromSite(site *model.Site) (*tlysdk.Client, error) {
 		certificate = site.ApplicationObj.CertObj.Certificate
 	}
 
-	res := tlysdk.NewClient(casdoorEndpoint, clientId, clientSecret, certificate, site.ApplicationObj.Organization, site.CasdoorApplication)
+	res := tlysdk.NewClient(turalyonEndpoint, clientId, clientSecret, certificate, site.ApplicationObj.Organization, site.CasdoorApplication)
 	return res, nil
 }
 

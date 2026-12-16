@@ -26,7 +26,7 @@ import * as Provider from "@/auth/Provider";
 import * as Setting from "@/lib/setting";
 
 // the connection the user started before going to the provider, finished when the user comes back
-const PendingKey = "casdoor_vault_connect";
+const PendingKey = "turalyon_vault_connect";
 
 /**
  * An agent needs the user's account at another service, e.g. GitHub or Google, and sent the user here: the user

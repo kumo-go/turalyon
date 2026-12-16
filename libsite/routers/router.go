@@ -20,7 +20,7 @@
 // @SecurityDefinition AccessToken apiKey Authorization header
 // @Schemes https,http
 // @ExternalDocs Find out more about Casdoor
-// @ExternalDocsUrl https://casdoor.org/
+// @ExternalDocsUrl https://turalyon.org/
 package routers
 
 import (

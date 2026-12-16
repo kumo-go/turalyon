@@ -34,7 +34,7 @@ type samlAssertionStore interface {
 	Consume(id string) (bool, error)
 }
 
-const samlAssertionRedisPrefix = "casdoor:saml_assertion:"
+const samlAssertionRedisPrefix = "turalyon:saml_assertion:"
 
 var SamlAssertionStore samlAssertionStore = &memorySamlAssertionStore{expiries: map[string]time.Time{}}
 

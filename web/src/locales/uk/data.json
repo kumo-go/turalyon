@@ -126,7 +126,7 @@
     "Confirm it is you": "Підтвердьте, що це ви",
     "Confirm the sign-in request": "Confirm the sign-in request",
     "Connected account providers": "Провайдери підключених облікових записів",
-    "Connected account providers - Tooltip": "Провайдери, облікові записи яких користувачі можуть дозволити використовувати цьому застосунку (агенту). Він отримує їхні токени через обмін токенів, requested_token_type urn:casdoor:params:oauth:token-type:federated-access-token",
+    "Connected account providers - Tooltip": "Провайдери, облікові записи яких користувачі можуть дозволити використовувати цьому застосунку (агенту). Він отримує їхні токени через обмін токенів, requested_token_type urn:turalyon:params:oauth:token-type:federated-access-token",
     "Connected to the system": "Підключено до системи",
     "Cookie expire": "Термін дії Cookie",
     "Cookie expire - Tooltip": "Термін дії Cookie - Підказка",
@@ -1609,7 +1609,7 @@
     "Marketplace description": "Інтеграції застосунків, провайдери входу й теми з Turalyon Marketplace, що встановлюються в один клік.",
     "Name format error": "Починайте з літери або цифри й використовуйте лише літери, цифри, - та _.",
     "Name help": "Це також назва застосунку чи провайдера, які буде створено. Літери, цифри, - і _.",
-    "Not a bundle file": "Виберіть bundle.json інтеграції, створений збіркою casdoor-integrations (dist/integrations/<id>/<version>/bundle.json).",
+    "Not a bundle file": "Виберіть bundle.json інтеграції, створений збіркою turalyon-integrations (dist/integrations/<id>/<version>/bundle.json).",
     "Password check action install summary": "Встановлює {name} як перевірку паролів, яку можна ввімкнути в налаштуваннях безпеки організації. Код працює в пісочниці Turalyon і звертається лише до дозволених хостів.",
     "Password check action installed description": "Додайте її до плагінів перевірки паролів на вкладці «Безпека» організації.",
     "Password migration action install summary": "Встановлює {name} як міграцію паролів, яку можна вибрати в налаштуваннях безпеки організації. Код працює в пісочниці Turalyon і звертається лише до дозволених хостів.",
@@ -1990,7 +1990,7 @@
     "Groups they administer, with subgroups": "Групи, якими керує, з підгрупами",
     "Has privilege consent": "Має привілейовану згоду",
     "Has privilege consent - Tooltip": "Запобігти додаванню користувачів до вбудованої організації, якщо HasPrivilegeConsent є false",
-    "Has privilege consent warning": "Додавання нового користувача до організації 'built-in' наразі вимкнено. Зверніть увагу: всі користувачі в організації 'built-in' є глобальними адміністраторами в Turalyon. Зверніться до документації: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. Якщо ви все одно хочете створити користувача для організації 'built-in', перейдіть на сторінку налаштувань організації та увімкніть параметр 'Has privilege consent'.",
+    "Has privilege consent warning": "Додавання нового користувача до організації 'built-in' наразі вимкнено. Зверніть увагу: всі користувачі в організації 'built-in' є глобальними адміністраторами в Turalyon. Зверніться до документації: https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself. Якщо ви все одно хочете створити користувача для організації 'built-in', перейдіть на сторінку налаштувань організації та увімкніть параметр 'Has privilege consent'.",
     "Impossible travel": "Impossible travel",
     "Impossible travel within hours": "Impossible travel within hours",
     "Impossible travel within hours - Tooltip": "Impossible travel within hours - Tooltip",
@@ -2714,7 +2714,7 @@
     "Max open connections": "Макс. відкритих з'єднань",
     "Max open connections - Tooltip": "Максимальна кількість відкритих з'єднань з базою даних, 0 означає без обмежень",
     "Show Turalyon Cloud links and upgrade offers": "Показувати посилання на Turalyon Cloud і пропозиції оновлення",
-    "Show Turalyon Cloud links and upgrade offers - Tooltip": "Показує адміністраторам консолі посилання на Turalyon Cloud (www.casdoor.com) і пропозиції вищих редакцій. Для власних розгортань типово вимкнено"
+    "Show Turalyon Cloud links and upgrade offers - Tooltip": "Показує адміністраторам консолі посилання на Turalyon Cloud (www.turalyon.com) і пропозиції вищих редакцій. Для власних розгортань типово вимкнено"
   },
   "signup": {
     "Accept": "Прийняти",

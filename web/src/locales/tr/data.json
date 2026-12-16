@@ -126,7 +126,7 @@
     "Confirm it is you": "Siz olduğunuzu doğrulayın",
     "Confirm the sign-in request": "Confirm the sign-in request",
     "Connected account providers": "Bağlı hesap sağlayıcıları",
-    "Connected account providers - Tooltip": "Kullanıcıların bu uygulamanın (ajanın) kullanmasına izin verebileceği hesapların sağlayıcıları. Belirteçleri belirteç değişimiyle alır, requested_token_type urn:casdoor:params:oauth:token-type:federated-access-token",
+    "Connected account providers - Tooltip": "Kullanıcıların bu uygulamanın (ajanın) kullanmasına izin verebileceği hesapların sağlayıcıları. Belirteçleri belirteç değişimiyle alır, requested_token_type urn:turalyon:params:oauth:token-type:federated-access-token",
     "Connected to the system": "Sisteme bağlanıldı",
     "Cookie expire": "Çerez süresi",
     "Cookie expire - Tooltip": "Çerezin sona erme süresi - İpucu",
@@ -1609,7 +1609,7 @@
     "Marketplace description": "Turalyon Marketplace'ten uygulama entegrasyonları, giriş sağlayıcıları ve temalar, tek tıkla kurulur.",
     "Name format error": "Bir harf veya rakamla başlayın ve yalnızca harf, rakam, - ve _ kullanın.",
     "Name help": "Oluşturulan uygulamanın veya sağlayıcının adı da olur. Harf, rakam, - ve _.",
-    "Not a bundle file": "Bir entegrasyonun casdoor-integrations derlemesiyle oluşturulan bundle.json dosyasını seçin (dist/integrations/<id>/<version>/bundle.json).",
+    "Not a bundle file": "Bir entegrasyonun turalyon-integrations derlemesiyle oluşturulan bundle.json dosyasını seçin (dist/integrations/<id>/<version>/bundle.json).",
     "Password check action install summary": "{name} eklentisini, kuruluşun güvenlik ayarlarında açılabilen bir parola denetimi olarak kurar. Kodu Turalyon içinde korumalı alanda çalışır ve yalnızca izin verilen ana bilgisayarlara erişir.",
     "Password check action installed description": "Kuruluşun Güvenlik sekmesinde parola denetimi eklentilerine ekleyin.",
     "Password migration action install summary": "{name} eklentisini, kuruluşun güvenlik ayarlarında seçilebilen bir parola taşıma yöntemi olarak kurar. Kodu Turalyon içinde korumalı alanda çalışır ve yalnızca izin verilen ana bilgisayarlara erişir.",
@@ -1990,7 +1990,7 @@
     "Groups they administer, with subgroups": "Yönettiği gruplar (alt gruplarla)",
     "Has privilege consent": "Ayrıcalık onayı var",
     "Has privilege consent - Tooltip": "HasPrivilegeConsent yanlış ise yerleşik organizasyona kullanıcı eklemeyi engelle",
-    "Has privilege consent warning": "'built-in' (yerleşik) organizasyona yeni bir kullanıcı ekleme şu anda devre dışı bırakılmıştır. Not: 'built-in' organizasyonundaki tüm kullanıcılar Turalyon'da genel yöneticilerdir. Belgelere bakın: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. Hala 'built-in' organizasyonu için bir kullanıcı oluşturmak isterseniz, organizasyonun ayarları sayfasına gidin ve 'Yetki onayı var' seçeneğini etkinleştirin.",
+    "Has privilege consent warning": "'built-in' (yerleşik) organizasyona yeni bir kullanıcı ekleme şu anda devre dışı bırakılmıştır. Not: 'built-in' organizasyonundaki tüm kullanıcılar Turalyon'da genel yöneticilerdir. Belgelere bakın: https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself. Hala 'built-in' organizasyonu için bir kullanıcı oluşturmak isterseniz, organizasyonun ayarları sayfasına gidin ve 'Yetki onayı var' seçeneğini etkinleştirin.",
     "Impossible travel": "Impossible travel",
     "Impossible travel within hours": "Impossible travel within hours",
     "Impossible travel within hours - Tooltip": "Impossible travel within hours - Tooltip",
@@ -2714,7 +2714,7 @@
     "Max open connections": "Maks. açık bağlantı",
     "Max open connections - Tooltip": "Veritabanına açık olabilecek en fazla bağlantı sayısı, 0 sınırsız demektir",
     "Show Turalyon Cloud links and upgrade offers": "Turalyon Cloud bağlantılarını ve yükseltme önerilerini göster",
-    "Show Turalyon Cloud links and upgrade offers - Tooltip": "Konsol yöneticilerine Turalyon Cloud (www.casdoor.com) bağlantılarını ve üst sürüm önerilerini gösterir. Kendi sunucunuzda kurulumlarda varsayılan olarak kapalıdır"
+    "Show Turalyon Cloud links and upgrade offers - Tooltip": "Konsol yöneticilerine Turalyon Cloud (www.turalyon.com) bağlantılarını ve üst sürüm önerilerini gösterir. Kendi sunucunuzda kurulumlarda varsayılan olarak kapalıdır"
   },
   "signup": {
     "Accept": "Kabul Et",

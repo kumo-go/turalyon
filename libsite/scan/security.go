@@ -28,7 +28,7 @@ import (
 	"github.com/kumo-go/turalyon/libutil/netutil"
 )
 
-const dataSourceUrl = "https://casdoor.ai/casdoor-data/data.json"
+const dataSourceUrl = "https://turalyon.ai/turalyon-data/data.json"
 
 type CVE struct {
 	Name        string   `json:"name"`

@@ -34,8 +34,8 @@ import (
 
 const (
 	a2aProtocolVersion            = "1.0"
-	a2aOidcSchemeName             = "casdoor"
-	a2aClientCredentialSchemeName = "casdoor-client-credentials"
+	a2aOidcSchemeName             = "turalyon"
+	a2aClientCredentialSchemeName = "turalyon-client-credentials"
 )
 
 var a2aProtocolBindings = []string{"JSONRPC", "HTTP+JSON", "GRPC"}

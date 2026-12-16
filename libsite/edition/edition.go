@@ -35,7 +35,7 @@ const (
 	Enterprise = "Enterprise"
 )
 
-const PricingUrl = "https://www.casdoor.com/pricing/self-hosted"
+const PricingUrl = "https://www.kumose.cc/pricing/self-hosted"
 
 // The features that need a license, as passed to Require. The API translates them by these names
 const (
@@ -81,7 +81,7 @@ const (
 )
 
 // the console of Turalyon Cloud, which runs the hosted instances
-const cloudConsoleUrl = "https://admin.casdoor.com"
+const cloudConsoleUrl = "https://admin.kumose.com"
 
 func getKind() string {
 	license, _, _ := getState()

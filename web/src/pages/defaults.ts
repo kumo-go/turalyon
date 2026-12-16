@@ -514,7 +514,7 @@ export function newSite(account: Account) {
     name: `site_${randomName}`,
     createdTime: now(),
     displayName: `New Site - ${randomName}`,
-    domain: "door.casdoor.com",
+    domain: "door.turalyon.com",
     otherDomains: [],
     needRedirect: false,
     disableVerbose: false,
@@ -534,7 +534,7 @@ export function newSite(account: Account) {
     node: "",
     isSelf: false,
     nodes: [],
-    casdoorApplication: "",
+    turalyonApplication: "",
     organizations: [],
   };
 }

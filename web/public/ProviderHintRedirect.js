@@ -15,9 +15,9 @@
 (function() {
   "use strict";
 
-  // the path Turalyon is served under, like "/casdoor", which the server writes into the page (routers/base_path.go)
+  // the path Turalyon is served under, like "/turalyon", which the server writes into the page (routers/base_path.go)
   var basePath = (function() {
-    var meta = document.querySelector("meta[name=\"casdoor-base-path\"]");
+    var meta = document.querySelector("meta[name=\"turalyon-base-path\"]");
     var value = meta ? (meta.getAttribute("content") || "").replace(/^\/+|\/+$/g, "") : "";
     return value ? "/" + value : "";
   })();
@@ -349,7 +349,7 @@
 
       return endpoint + "?app_id=" + provider.clientId + "&redirect_uri=" + redirectUri + "&state=" + state;
     } else if (provider.type === "ADFS") {
-      return provider.domain + "/adfs/oauth2/authorize?client_id=" + provider.clientId + "&redirect_uri=" + redirectUri + "&state=" + state + "&response_type=code&nonce=casdoor&scope=openid";
+      return provider.domain + "/adfs/oauth2/authorize?client_id=" + provider.clientId + "&redirect_uri=" + redirectUri + "&state=" + state + "&response_type=code&nonce=turalyon&scope=openid";
     } else if (provider.type === "Baidu") {
       return endpoint + "?client_id=" + provider.clientId + "&redirect_uri=" + redirectUri + "&state=" + state + "&response_type=code&scope=" + scope + "&display=popup";
     } else if (provider.type === "Alipay") {

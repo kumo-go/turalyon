@@ -106,7 +106,7 @@ func getOriginFromHostInternal(host string) (string, string) {
 	}
 
 	isDev := conf.GetSystemConfig().RunMode == "dev"
-	// "door.casdoor.com"
+	// "door.turalyon.com"
 	protocol := "https://"
 	if !strings.Contains(host, ".") {
 		// "localhost:8000" or "computer-name:80"
@@ -140,7 +140,7 @@ func GetOidcIssuer(host string) string {
 	return originBackend
 }
 
-// GetOrganizationIssuer returns the issuer of an organization that works as its own tenant, e.g. "https://door.casdoor.com/orgs/casbin"
+// GetOrganizationIssuer returns the issuer of an organization that works as its own tenant, e.g. "https://door.turalyon.com/orgs/casbin"
 func GetOrganizationIssuer(host string, organizationName string) string {
 	return fmt.Sprintf("%s/orgs/%s", GetOidcIssuer(host), url.PathEscape(organizationName))
 }

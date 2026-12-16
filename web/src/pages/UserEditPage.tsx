@@ -1343,7 +1343,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
                 {i18next.t("user:Allow adding users to built-in")}
               </ConfirmButton>
               <Button size="sm" variant="ghost" asChild>
-                <a href="https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself" target="_blank" rel="noreferrer">
+                <a href="https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself" target="_blank" rel="noreferrer">
                   {i18next.t("general:Learn more")}
                 </a>
               </Button>

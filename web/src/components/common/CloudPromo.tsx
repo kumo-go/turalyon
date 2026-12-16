@@ -12,7 +12,7 @@ import {cn} from "@/lib/utils";
  * The entries that point a deployment's admins at the hosted offering, when a
  * global admin turned them on in the global settings of a community edition
  * (off by default), and on the demo sites in every edition.
- * Each one tags its link with the place it sits in, so www.casdoor.com's
+ * Each one tags its link with the place it sits in, so www.turalyon.com's
  * analytics can tell them apart.
  */
 function cloudPromotionOn(): boolean {
@@ -26,7 +26,7 @@ export function showCloudPromo(account: any): boolean {
 
 /**
  * The sign-in page belongs to the deployment's own users rather than its admins,
- * so only the demo deployment (door and demo.casdoor.com) advertises there.
+ * so only the demo deployment (door and demo.turalyon.com) advertises there.
  */
 export function showCloudLoginLink(): boolean {
   return cloudPromotionOn() && Conf.ShowGithubCorner;
@@ -43,7 +43,7 @@ export function getCloudUrl(placement: string, path = "/"): string {
     utm_medium: "referral",
     utm_campaign: placement,
   });
-  return `https://www.casdoor.com${path}?${params}`;
+  return `https://www.turalyon.com${path}?${params}`;
 }
 
 function CloudIcon({className}: {className?: string}) {

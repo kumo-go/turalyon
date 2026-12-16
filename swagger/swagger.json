@@ -9390,7 +9390,7 @@
             "title": "TableColumn",
             "type": "object",
             "properties": {
-                "casdoorName": {
+                "turalyonName": {
                     "type": "string"
                 },
                 "isHashed": {
@@ -9745,7 +9745,7 @@
                         "$ref": "#/definitions/object.ProductInfo"
                     }
                 },
-                "casdoor": {
+                "turalyon": {
                     "type": "string"
                 },
                 "cloudfoundry": {

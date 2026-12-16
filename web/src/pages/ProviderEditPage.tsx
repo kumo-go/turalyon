@@ -806,10 +806,10 @@ export default function ProviderEditPage() {
     } else if (value === "OIDC") {
       patch.scopes = "openid profile email";
     } else if (value.startsWith("Custom") && provider.category === "OAuth") {
-      patch.customAuthUrl = "https://door.casdoor.com/login/oauth/authorize";
+      patch.customAuthUrl = "https://door.turalyon.com/login/oauth/authorize";
       patch.scopes = "openid profile email";
-      patch.customTokenUrl = "https://door.casdoor.com/api/login/oauth/access_token";
-      patch.customUserInfoUrl = "https://door.casdoor.com/api/userinfo";
+      patch.customTokenUrl = "https://door.turalyon.com/api/login/oauth/access_token";
+      patch.customUserInfoUrl = "https://door.turalyon.com/api/userinfo";
     } else if (value === "Custom HTTP SMS") {
       patch.endpoint = "https://example.com/send-custom-http-sms";
       patch.method = "GET";

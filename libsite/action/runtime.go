@@ -249,7 +249,7 @@ func getRuntime(ctx context.Context) (wazero.Runtime, error) {
 		return nil, err
 	}
 
-	_, err = r.NewHostModuleBuilder("casdoor").
+	_, err = r.NewHostModuleBuilder("turalyon").
 		NewFunctionBuilder().WithFunc(func(ctx context.Context, m api.Module, ptr uint32, size uint32) uint32 {
 		state := getCallState(ctx)
 		output, err := json.Marshal(fetch(ctx, state, readMemory(m, ptr, size)))
@@ -297,7 +297,7 @@ func compile(ctx context.Context, module []byte) (wazero.Runtime, wazero.Compile
 	if err != nil {
 		return nil, nil, err
 	}
-	for _, name := range []string{"casdoor_alloc", "casdoor_free", "casdoor_call", "_initialize"} {
+	for _, name := range []string{"turalyon_alloc", "turalyon_free", "turalyon_call", "_initialize"} {
 		if _, ok := compiled.ExportedFunctions()[name]; !ok {
 			compiled.Close(ctx)
 			return nil, nil, fmt.Errorf("the module does not export %s, build it with the Turalyon action SDK and -buildmode=c-shared", name)
@@ -368,7 +368,7 @@ func Call(name string, module []byte, hosts []string, method string, config *Con
 		return err
 	}
 
-	res, err := m.ExportedFunction("casdoor_alloc").Call(ctx, uint64(len(input)))
+	res, err := m.ExportedFunction("turalyon_alloc").Call(ctx, uint64(len(input)))
 	if err != nil {
 		return fmt.Errorf("the action %s failed: %w", name, err)
 	}
@@ -377,7 +377,7 @@ func Call(name string, module []byte, hosts []string, method string, config *Con
 		return fmt.Errorf("the action %s returned memory out of range", name)
 	}
 
-	res, err = m.ExportedFunction("casdoor_call").Call(ctx, uint64(inputPtr), uint64(len(input)))
+	res, err = m.ExportedFunction("turalyon_call").Call(ctx, uint64(inputPtr), uint64(len(input)))
 	if err != nil {
 		return fmt.Errorf("the action %s failed: %w", name, err)
 	}

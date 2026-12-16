@@ -173,7 +173,7 @@ func serveAuthCallbackPage(ctx *context.Context) bool {
 		return false
 	}
 
-	if ctx.Input.Query("__casdoor_callback_react") == "1" {
+	if ctx.Input.Query("__turalyon_callback_react") == "1" {
 		return false
 	}
 

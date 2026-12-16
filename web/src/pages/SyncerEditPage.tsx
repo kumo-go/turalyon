@@ -323,13 +323,13 @@ export default function SyncerEditPage() {
               ),
             },
             {
-              key: "casdoorName",
+              key: "turalyonName",
               title: i18next.t("syncer:Turalyon column"),
               width: 200,
               render: (row: any, _i, patch) => (
                 <SelectField
-                  value={row.casdoorName}
-                  onChange={(v) => patch({casdoorName: v})}
+                  value={row.turalyonName}
+                  onChange={(v) => patch({turalyonName: v})}
                   options={Setting.getUserCommonFields().map((item: string) => ({id: item, name: item}))}
                 />
               ),

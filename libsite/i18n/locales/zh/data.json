@@ -259,7 +259,7 @@
     "The %s password obfuscator key should be %d hexadecimal characters": "%s 密码混淆的密钥应为 %d 位十六进制字符",
     "Unknown modify rule %s.": "未知的修改规则: %s",
     "Unsupported password obfuscator: %s": "不支持的密码混淆方式：%s",
-    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Turalyon. Refer to the docs: https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "目前，向'built-in'组织添加新用户的功能已禁用。请注意：'built-in'组织中的所有用户均为Casdoor的全局管理员。请参阅文档：https://casdoor.ai/docs/basic/core-concepts#how-does-casdoor-manage-itself。如果您仍希望为built-in组织创建用户，请转到该组织的设置页面并启用“特权同意”选项。"
+    "adding a new user to the 'built-in' organization is currently disabled. Please note: all users in the 'built-in' organization are global administrators in Turalyon. Refer to the docs: https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself. If you still wish to create a user for the 'built-in' organization, go to the organization's settings page and enable the 'Has privilege consent' option.": "目前，向'built-in'组织添加新用户的功能已禁用。请注意：'built-in'组织中的所有用户均为Casdoor的全局管理员。请参阅文档：https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself。如果您仍希望为built-in组织创建用户，请转到该组织的设置页面并启用“特权同意”选项。"
   },
   "permission": {
     "The permission: \"%s\" doesn't exist": "权限: \"%s\" 不存在"

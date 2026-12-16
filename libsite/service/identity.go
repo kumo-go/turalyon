@@ -125,17 +125,17 @@ const (
 
 // authenticateSiteRequest checks the access token cookie of a request to the site, msg describes a forbidden or failed result.
 func authenticateSiteRequest(site *model.Site, r *http.Request) (*siteIdentity, siteAuthResult, string) {
-	casdoorClient, err := getCasdoorClientFromSite(site)
+	turalyonClient, err := getCasdoorClientFromSite(site)
 	if err != nil {
 		return nil, siteAuthError, fmt.Sprintf("getCasdoorClientFromSite() error: %s", err.Error())
 	}
 
-	cookie, err := r.Cookie("casdoor_access_token")
+	cookie, err := r.Cookie("turalyon_access_token")
 	if err != nil || cookie.Value == "" {
 		return nil, siteAuthNeedLogin, ""
 	}
 
-	err = checkSiteAccessToken(casdoorClient, cookie.Value)
+	err = checkSiteAccessToken(turalyonClient, cookie.Value)
 	if err != nil {
 		return nil, siteAuthNeedLogin, ""
 	}
@@ -180,7 +180,7 @@ func setUserHeaders(r *http.Request, identity *siteIdentity) {
 
 func clearAccessTokenCookie(w http.ResponseWriter) {
 	http.SetCookie(w, &http.Cookie{
-		Name:   "casdoor_access_token",
+		Name:   "turalyon_access_token",
 		Value:  "",
 		Path:   "/",
 		MaxAge: -1,

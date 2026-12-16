@@ -22,7 +22,7 @@ func TestSms(t *testing.T) {
 	// InitConfig(TestCasdoorEndpoint, TestClientId, TestClientSecret, TestJwtPublicKey, TestCasdoorOrganization, TestCasdoorApplication)
 	//
 	// sms := &smsForm{
-	//	Content:   "casdoor",
+	//	Content:   "turalyon",
 	//	Receivers: []string{"+8613854673829", "+441932567890"},
 	// }
 	// err := SendSms(sms.Content, sms.Receivers...)

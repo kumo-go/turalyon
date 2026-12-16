@@ -6186,7 +6186,7 @@ definitions:
     title: TableColumn
     type: object
     properties:
-      casdoorName:
+      turalyonName:
         type: string
       isHashed:
         type: boolean
@@ -6426,7 +6426,7 @@ definitions:
         type: array
         items:
           $ref: '#/definitions/object.ProductInfo'
-      casdoor:
+      turalyon:
         type: string
       cloudfoundry:
         type: string

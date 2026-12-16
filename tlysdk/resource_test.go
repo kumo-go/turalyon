@@ -44,7 +44,7 @@ func TestResource(t *testing.T) {
 		t.Fatalf("Failed to read data from the file: %v\n", err)
 	}
 
-	name := fmt.Sprintf("/casdoor/%s", filename)
+	name := fmt.Sprintf("/turalyon/%s", filename)
 	// Add a new object
 	resource := &Resource{
 		Owner:       "casbin",

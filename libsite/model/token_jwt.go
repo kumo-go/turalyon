@@ -75,9 +75,9 @@ type Claims struct {
 	jwt.RegisteredClaims
 }
 
-// casdoorClaimNames are the claims Turalyon puts into tokens itself, a custom claim of another type under one of these names
+// turalyonClaimNames are the claims Turalyon puts into tokens itself, a custom claim of another type under one of these names
 // still makes the token invalid
-var casdoorClaimNames = map[string]bool{
+var turalyonClaimNames = map[string]bool{
 	"iss": true, "sub": true, "aud": true, "exp": true, "nbf": true, "iat": true, "jti": true,
 	"tokenType": true, "nonce": true, "tag": true, "scope": true, "azp": true, "provider": true, "act": true, "cnf": true, "authorization_details": true,
 	"signinMethod": true, "auth_time": true, "at_hash": true, "c_hash": true, "sid": true,
@@ -125,7 +125,7 @@ func (c *Claims) UnmarshalJSON(data []byte) error {
 		}
 
 		name, _, _ := strings.Cut(typeErr.Field, ".")
-		if casdoorClaimNames[name] || raw[name] == nil {
+		if turalyonClaimNames[name] || raw[name] == nil {
 			return err
 		}
 		delete(raw, name)

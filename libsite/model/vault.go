@@ -31,7 +31,7 @@ import (
 
 // VaultTokenType is the requested_token_type with which an agent exchanges the user's Turalyon token for the user's
 // access token at a connected third-party provider, such as GitHub or Google
-const VaultTokenType = "urn:casdoor:params:oauth:token-type:federated-access-token"
+const VaultTokenType = "urn:turalyon:params:oauth:token-type:federated-access-token"
 
 // VaultCredential is a user's token at a third-party provider, kept by Turalyon so that the applications and agents
 // the user allows can call the provider's API for the user without ever seeing the refresh token

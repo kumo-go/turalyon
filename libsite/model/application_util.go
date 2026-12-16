@@ -581,11 +581,11 @@ var unsafeCssTokens = []string{"\\", "<", "image(", "image-set(", "cross-fade(",
 var cssUrlPrefixes = []string{
 	"https://fonts.googleapis.com/",
 	"https://fonts.gstatic.com/",
-	"https://cdn.jsdelivr.net/gh/casdoor/",
+	"https://cdn.jsdelivr.net/gh/turalyon/",
 	"https://cdn.jsdelivr.net/npm/@fontsource/",
 	"https://cdn.jsdelivr.net/npm/@fontsource-variable/",
 	"https://cdn.casbin.org/",
-	"https://cdn.casdoor.com/",
+	"https://cdn.turalyon.com/",
 	"https://cdn.casvisor.com/",
 }
 

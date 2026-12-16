@@ -106,7 +106,7 @@ func denyMcpRequest(ctx *context.Context, message string, isUnauthenticated bool
 	status := http.StatusForbidden
 	if isUnauthenticated {
 		status = http.StatusUnauthorized
-		challenge := fmt.Sprintf("Bearer realm=\"casdoor\", resource_metadata=\"%s\"", mcpself.GetResourceMetadataUrl(ctx.Request))
+		challenge := fmt.Sprintf("Bearer realm=\"turalyon\", resource_metadata=\"%s\"", mcpself.GetResourceMetadataUrl(ctx.Request))
 		if model.IsBuiltinMcpPath(ctx.Request.URL.Path) {
 			challenge += fmt.Sprintf(", scope=\"%s\"", strings.Join(model.McpScopesSupported, " "))
 		}

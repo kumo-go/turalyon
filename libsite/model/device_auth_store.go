@@ -38,7 +38,7 @@ type deviceAuthStore interface {
 	Range(f func(key, value any) bool)
 }
 
-const deviceAuthRedisPrefix = "casdoor:device_auth:"
+const deviceAuthRedisPrefix = "turalyon:device_auth:"
 
 // InitDeviceAuthStore switches DeviceAuthMap to a Redis-backed store when Redis is
 // configured. It must be called after configuration is loaded and before serving requests.
