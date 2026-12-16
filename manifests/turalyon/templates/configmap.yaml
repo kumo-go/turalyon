@@ -7,6 +7,6 @@ metadata:
   labels:
     {{- include "turalyon.labels" . | nindent 4 }}
 data:
-  app.conf: |
+  app.toml: |
     {{- tpl .Values.config . | nindent 4 }}
 {{- end }}

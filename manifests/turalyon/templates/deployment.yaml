@@ -127,14 +127,14 @@ spec:
               - secret:
                   name: {{ .Values.configFromSecret }}
                   items:
-                    - key: app.conf
-                      path: app.conf
+                    - key: app.toml
+                      path: app.toml
             {{- else }}
               - configMap:
                   name: {{ printf "%s-config" (include "turalyon.fullname" .) }}
                   items:
-                    - key: app.conf
-                      path: app.conf
+                    - key: app.toml
+                      path: app.toml
             {{- end }}
         {{- end }}
         {{- if .Values.initData.enabled }}

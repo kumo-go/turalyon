@@ -35,7 +35,7 @@ jobs:
           path: ./web/build
 
   # every master commit's frontend build is published as turalyon-web@0.0.0-c<commit>, servers running that commit
-  # install it instead of building it and let browsers load it from a public npm CDN (frontendCdnUrl in app.conf)
+  # install it instead of building it and let browsers load it from a public npm CDN (frontendCdnUrl in app.toml)
   frontend-npm:
     name: Front-end npm package
     runs-on: ubuntu-latest

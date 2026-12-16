@@ -46,7 +46,7 @@ USER 1000
 WORKDIR /
 COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/server_${BUILDX_ARCH} ./server
 COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/swagger ./swagger
-COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/conf/app.conf ./conf/app.conf
+COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/conf/app.toml ./conf/app.toml
 COPY --from=FRONT --chown=$USER:$USER /web/build ./web/build
 COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/LICENSE ./LICENSE
 
@@ -69,7 +69,7 @@ WORKDIR /
 COPY --from=BACK /go/src/turalyon/server_${BUILDX_ARCH} ./server
 COPY --from=BACK /go/src/turalyon/swagger ./swagger
 COPY --from=BACK /go/src/turalyon/docker-entrypoint.sh /docker-entrypoint.sh
-COPY --from=BACK /go/src/turalyon/conf/app.conf ./conf/app.conf
+COPY --from=BACK /go/src/turalyon/conf/app.toml ./conf/app.toml
 COPY --from=FRONT /web/build ./web/build
 COPY --from=BACK /go/src/turalyon/LICENSE ./LICENSE
 

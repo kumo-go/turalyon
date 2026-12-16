@@ -97,7 +97,7 @@ type UpgradeInfo struct {
 	IsUpgradeDisabled bool           `json:"isUpgradeDisabled"`
 	CanUpgrade        bool           `json:"canUpgrade"`
 	Status            *UpgradeStatus `json:"status"`
-	// the upgrade the license server asks for, which starts by itself when allowVendorUpgrade is set in app.conf
+	// the upgrade the license server asks for, which starts by itself when allowVendorUpgrade is set in app.toml
 	VendorOrder        *VendorOrder   `json:"vendorOrder"`
 	AllowVendorUpgrade bool           `json:"allowVendorUpgrade"`
 	AssetName          string         `json:"assetName"`
@@ -370,9 +370,9 @@ func StartUpgrade(version string, operator string) error {
 		case info.DeploymentType != DeploymentRelease:
 			return fmt.Errorf("only an official release binary can upgrade itself, this Turalyon is deployed as: %s", info.DeploymentType)
 		case info.IsUpgradeDisabled:
-			return fmt.Errorf("upgrading is disabled by disableUpgrade in app.conf")
+			return fmt.Errorf("upgrading is disabled by disableUpgrade in app.toml")
 		case info.IsCheckDisabled:
-			return fmt.Errorf("checking the latest version is disabled by disableVersionCheck in app.conf")
+			return fmt.Errorf("checking the latest version is disabled by disableVersionCheck in app.toml")
 		case info.CheckError != "":
 			return fmt.Errorf("failed to check the latest version: %s", info.CheckError)
 		default:
@@ -397,7 +397,7 @@ func startOrderedUpgrade(order *edition.UpgradeOrder, archivePath string, operat
 	case GetDeploymentType() != DeploymentRelease:
 		return fmt.Errorf("only an official release binary can upgrade itself, this Turalyon is deployed as: %s", GetDeploymentType())
 	case isUpgradeDisabled():
-		return fmt.Errorf("upgrading is disabled by disableUpgrade in app.conf")
+		return fmt.Errorf("upgrading is disabled by disableUpgrade in app.toml")
 	case getAssetName() == "":
 		return fmt.Errorf("there is no release package for %s/%s", runtime.GOOS, runtime.GOARCH)
 	case !releaseTagRegex.MatchString(order.Version):

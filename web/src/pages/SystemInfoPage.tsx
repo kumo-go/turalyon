@@ -246,7 +246,7 @@ function UpgradeCard() {
     if (info.isUpgradeDisabled) {
       return (
         <p className="text-muted-foreground">
-          {i18next.t("system:Upgrading from this page is disabled by disableUpgrade in app.conf")}
+          {i18next.t("system:Upgrading from this page is disabled by disableUpgrade in app.toml")}
         </p>
       );
     }
@@ -318,7 +318,7 @@ function UpgradeCard() {
         </div>
         {info.isCheckDisabled ? (
           <p className="text-muted-foreground">
-            {i18next.t("system:Checking for new versions is disabled by disableVersionCheck in app.conf")}
+            {i18next.t("system:Checking for new versions is disabled by disableVersionCheck in app.toml")}
           </p>
         ) : null}
         {info.checkError ? (
@@ -346,7 +346,7 @@ function UpgradeCard() {
         {renderLastResult()}
         {renderUpgrade()}
         {info.allowVendorUpgrade ? (
-          <p className="text-muted-foreground">{i18next.t("system:Turalyon support may upgrade this Turalyon by itself, set by allowVendorUpgrade in app.conf")}</p>
+          <p className="text-muted-foreground">{i18next.t("system:Turalyon support may upgrade this Turalyon by itself, set by allowVendorUpgrade in app.toml")}</p>
         ) : null}
         {info.deploymentType === "release" && !info.isUpgradeDisabled && !inProgress ? (
           <OfflineUpgrade assetName={info.assetName} onStarted={(version: string) => {

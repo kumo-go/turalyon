@@ -102,7 +102,7 @@ function FeatureRow({feature, covered, highlighted, onTour}: {
           </p>
         ) : feature.config ? (
           <p className="mt-1.5 text-xs text-muted-foreground">
-            {i18next.t("edition:Set in conf/app.conf")}: <code className="rounded bg-muted px-1 py-0.5">{feature.config}</code>
+            {i18next.t("edition:Set in conf/app.toml")}: <code className="rounded bg-muted px-1 py-0.5">{feature.config}</code>
           </p>
         ) : null}
       </div>

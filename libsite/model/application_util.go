@@ -604,7 +604,7 @@ var (
 )
 
 // getCssUrlPrefixes adds the operator's own places to the built-in ones: this Turalyon's origin, the
-// global storage providers, the allowed URLs of the global settings and formCssAllowedUrls in app.conf.
+// global storage providers, the allowed URLs of the global settings and formCssAllowedUrls in app.toml.
 func getCssUrlPrefixes() []string {
 	prefixes := append([]string{}, cssUrlPrefixes...)
 	addPrefix := func(prefix string) {

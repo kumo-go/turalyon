@@ -49,7 +49,7 @@ type Cert struct {
 	Certificate string `xorm:"mediumtext" json:"certificate"`
 	PrivateKey  string `xorm:"mediumtext" json:"privateKey"`
 
-	// "HSM" when the private key stays in the hardware security module set in app.conf, found by KeyReference: a
+	// "HSM" when the private key stays in the hardware security module set in app.toml, found by KeyReference: a
 	// PKCS #11 CKA_LABEL (or "id:<hex CKA_ID>")
 	KeyStorage   string `xorm:"varchar(100)" json:"keyStorage"`
 	KeyReference string `xorm:"varchar(200)" json:"keyReference"`

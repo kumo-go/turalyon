@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // the path Turalyon is served under, like "/turalyon", or "" at the root; the server writes it into index.html
-// (basePath in app.conf, see routers/base_path.go)
+// (basePath in app.toml, see routers/base_path.go)
 function readBasePath(): string {
   if (typeof document === "undefined") {
     return "";

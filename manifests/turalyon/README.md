@@ -54,8 +54,8 @@ Override any value from [values.yaml](https://github.com/kumo-go/turalyon/blob/m
 | `image.name` | Docker image name | `turalyon` |
 | `image.pullPolicy` | Image pull policy | `IfNotPresent` |
 | `image.tag` | Image tag (defaults to chart appVersion) | `""` |
-| `config` | Turalyon `app.conf` content (Go template) | See values.yaml |
-| `configFromSecret` | Name of an existing Secret holding `app.conf` | `""` |
+| `config` | Turalyon `app.toml` content (Go template) | See values.yaml |
+| `configFromSecret` | Name of an existing Secret holding `app.toml` | `""` |
 | `initAdminPassword.value` | Password of `built-in/admin` for a new database; use `existingSecret` in production | `""` |
 | `initAdminPassword.existingSecret` | Name of an existing Secret that holds the initial password | `""` |
 | `initAdminPassword.existingSecretKey` | Key of the initial password in `existingSecret` | `initAdminPassword` |
