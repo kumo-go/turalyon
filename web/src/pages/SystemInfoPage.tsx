@@ -124,7 +124,7 @@ function UpgradeCard() {
     const startedAt = Date.now();
     const id = window.setInterval(() => {
       if (Date.now() - startedAt > UPGRADE_TIMEOUT_MS) {
-        setLostMessage(i18next.t("system:Casdoor did not come back with the new version, please check the server logs"));
+        setLostMessage(i18next.t("system:Turalyon did not come back with the new version, please check the server logs"));
         setTarget("");
         return;
       }
@@ -141,7 +141,7 @@ function UpgradeCard() {
               stopped = true;
               window.location.reload();
             } else {
-              setLostMessage(i18next.t("system:Casdoor did not come back with the new version, please check the server logs"));
+              setLostMessage(i18next.t("system:Turalyon did not come back with the new version, please check the server logs"));
               setTarget("");
             }
             return;
@@ -191,7 +191,7 @@ function UpgradeCard() {
 
   const renderProgress = () => {
     if (reconnecting || status.state === "restarting") {
-      return <p className="text-muted-foreground">{i18next.t("system:Restarting, this page reloads when Casdoor is back")}</p>;
+      return <p className="text-muted-foreground">{i18next.t("system:Restarting, this page reloads when Turalyon is back")}</p>;
     }
     if (status.state === "installing") {
       return <p className="text-muted-foreground">{i18next.t("integration:Installing")}...</p>;
@@ -220,7 +220,7 @@ function UpgradeCard() {
       return (
         <div className="space-y-2">
           <p className="text-muted-foreground">
-            {i18next.t("system:Casdoor runs in a container, pull the new image and recreate the container")}:
+            {i18next.t("system:Turalyon runs in a container, pull the new image and recreate the container")}:
           </p>
           <CommandBlock command={`docker pull casbin/casdoor:${targetVersion.replace(/^v/, "")}`} />
         </div>
@@ -230,7 +230,7 @@ function UpgradeCard() {
       return (
         <div className="space-y-2">
           <p className="text-muted-foreground">
-            {i18next.t("system:Casdoor runs from source code, pull the new code, rebuild it and restart")}:
+            {i18next.t("system:Turalyon runs from source code, pull the new code, rebuild it and restart")}:
           </p>
           <CommandBlock command={"git pull\ncd web && yarn install && yarn build && cd ..\ngo build"} />
         </div>
@@ -239,7 +239,7 @@ function UpgradeCard() {
     if (info.deploymentType !== "release") {
       return (
         <p className="text-muted-foreground">
-          {i18next.t("system:This Casdoor was not installed from an official release package, download the new version from GitHub Releases")}
+          {i18next.t("system:This Turalyon was not installed from an official release package, download the new version from GitHub Releases")}
         </p>
       );
     }
@@ -261,7 +261,7 @@ function UpgradeCard() {
         size="sm"
         destructive={false}
         title={`${i18next.t("system:Upgrade to")} ${targetVersion}?`}
-        description={i18next.t("system:Casdoor will download the release from GitHub, verify its SHA-256 checksum, replace its binary and frontend and restart. The current version is kept in the backup folder next to the binary.")}
+        description={i18next.t("system:Turalyon will download the release from GitHub, verify its SHA-256 checksum, replace its binary and frontend and restart. The current version is kept in the backup folder next to the binary.")}
         onConfirm={upgrade}
       >
         {i18next.t("system:Upgrade to")} {targetVersion}
@@ -339,14 +339,14 @@ function UpgradeCard() {
         ) : null}
         {order ? (
           <Alert>
-            <AlertTitle>{i18next.t("system:Casdoor support suggests upgrading to")} {order.version}</AlertTitle>
+            <AlertTitle>{i18next.t("system:Turalyon support suggests upgrading to")} {order.version}</AlertTitle>
             {order.note ? <AlertDescription>{order.note}</AlertDescription> : null}
           </Alert>
         ) : null}
         {renderLastResult()}
         {renderUpgrade()}
         {info.allowVendorUpgrade ? (
-          <p className="text-muted-foreground">{i18next.t("system:Casdoor support may upgrade this Casdoor by itself, set by allowVendorUpgrade in app.conf")}</p>
+          <p className="text-muted-foreground">{i18next.t("system:Turalyon support may upgrade this Turalyon by itself, set by allowVendorUpgrade in app.conf")}</p>
         ) : null}
         {info.deploymentType === "release" && !info.isUpgradeDisabled && !inProgress ? (
           <OfflineUpgrade assetName={info.assetName} onStarted={(version: string) => {
@@ -359,7 +359,7 @@ function UpgradeCard() {
   );
 }
 
-/** Upgrades a Casdoor without Internet access from a release package and the offline upgrade order from Casdoor support. */
+/** Upgrades a Turalyon without Internet access from a release package and the offline upgrade order from Turalyon support. */
 function OfflineUpgrade({assetName, onStarted}: {assetName: string; onStarted: (version: string) => void}) {
   const [order, setOrder] = React.useState("");
   const [file, setFile] = React.useState<File | null>(null);
@@ -452,7 +452,7 @@ function LicenseCard() {
         ) : null}
         {license.id && license.expireTime ? (
           <p className="text-muted-foreground">
-            {i18next.t("system:The license is for its term: when it expires, the paid features stop and Casdoor runs as the community edition, renew it before then")}
+            {i18next.t("system:The license is for its term: when it expires, the paid features stop and Turalyon runs as the community edition, renew it before then")}
           </p>
         ) : null}
         {license.instanceId ? (
@@ -478,7 +478,7 @@ function LicenseCard() {
                     {i18next.t("general:Copy")}
                   </Button>
                   <p className="text-xs text-muted-foreground">
-                    {i18next.t("system:When this Casdoor cannot reach the license server, send this report to Casdoor support")}
+                    {i18next.t("system:When this Turalyon cannot reach the license server, send this report to Turalyon support")}
                   </p>
                 </dd>
               </>
@@ -712,7 +712,7 @@ export default function SystemInfoPage() {
 
       <Card id="about-card">
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">{i18next.t("system:About Casdoor")}</CardTitle>
+          <CardTitle className="text-base">{i18next.t("system:About Turalyon")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-1 text-sm">
           <p className="text-muted-foreground">
@@ -721,7 +721,7 @@ export default function SystemInfoPage() {
           <div>
             GitHub:{" "}
             <a href="https://github.com/kumo-go/turalyon" target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
-              Casdoor
+              Turalyon
             </a>
           </div>
           <div>
@@ -741,14 +741,14 @@ export default function SystemInfoPage() {
           </div>
           <div>
             {i18next.t("system:Official website")}:{" "}
-            <a href="https://casdoor.org" target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
-              https://casdoor.org
+            <a href="https://auth.kumose.cc" target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
+              https://auth.kumose.cc
             </a>
           </div>
           <div>
             {i18next.t("system:Community")}:{" "}
             <a
-              href="https://casdoor.org/#:~:text=Casdoor%20API-,Community,-GitHub"
+              href="https://auth.kumose.cc/#:~:text=Turalyon%20API-,Community,-GitHub"
               target="_blank"
               rel="noreferrer"
               className="underline-offset-4 hover:underline"

@@ -401,7 +401,7 @@ func getGroupMember(groupId string, userId string) (*model.User, error) {
 	return user, nil
 }
 
-// addGroupMembers adds users (identified by SCIM/Casdoor user ID) to the group.
+// addGroupMembers adds users (identified by SCIM/Turalyon user ID) to the group.
 func addGroupMembers(groupId string, userIds []string) error {
 	for _, userId := range userIds {
 		user, err := getGroupMember(groupId, userId)

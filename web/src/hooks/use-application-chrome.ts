@@ -66,7 +66,7 @@ function foregroundFor(lightness: number): string {
 
 /**
  * A brand colour picked against a white page is usually far too dark to sit on a
- * dark one — Casdoor's own default, #262626, disappears into the panel it is
+ * dark one — Turalyon's own default, #262626, disappears into the panel it is
  * painted on. antd handled this in its `darkAlgorithm`, which derived a lighter
  * primary from the same hue; this keeps to the one step that matters: a colourful
  * brand is lifted to a usable lightness, and a neutral one (a black or a grey)
@@ -200,24 +200,18 @@ export function useApplicationHelmet(application: any) {
       document.title = title;
     }
 
-    let link = document.querySelector<HTMLLinkElement>("link[rel='icon']");
-    const previousHref = link?.getAttribute("href") ?? null;
+    const previousHref = document.querySelector<HTMLLinkElement>("link[rel='icon']")?.getAttribute("href") ?? null;
     if (favicon) {
-      if (!link) {
-        link = document.createElement("link");
-        link.rel = "icon";
-        document.head.appendChild(link);
-      }
-      link.href = favicon;
+      setDocumentFavicon(favicon);
     }
 
     return () => {
       document.title = previousTitle;
-      if (favicon && link) {
+      if (favicon) {
         if (previousHref === null) {
-          link.remove();
+          document.querySelector("link[rel='icon']")?.remove();
         } else {
-          link.href = previousHref;
+          setDocumentFavicon(previousHref);
         }
       }
     };
@@ -225,12 +219,11 @@ export function useApplicationHelmet(application: any) {
 }
 
 /** what the tab shows before an organization has been loaded */
-const DEFAULT_FAVICON = "https://cdn.casdoor.com/static/favicon.png";
+const DEFAULT_FAVICON = "/brand/favicon.png";
 
 /**
  * The console's tab title and favicon, which follow the signed-in user's
- * organization. Signed out, the favicon falls back to Casdoor's own — the same
- * two <Helmet> blocks web/src/App.js renders.
+ * organization. Signed out, the favicon falls back to the local brand icon.
  */
 export function useAccountHelmet(account: any) {
   const organization = account?.organization;
@@ -242,14 +235,18 @@ export function useAccountHelmet(account: any) {
       document.title = title;
     }
 
-    let link = document.querySelector<HTMLLinkElement>("link[rel='icon']");
-    if (!link) {
-      link = document.createElement("link");
-      link.rel = "icon";
-      document.head.appendChild(link);
-    }
-    link.href = favicon;
+    setDocumentFavicon(favicon);
   }, [title, favicon]);
+}
+
+// Chrome keeps the tab icon when an existing <link rel="icon"> only has its href
+// changed. Removing the node and inserting a new one is what makes it refetch.
+function setDocumentFavicon(href: string) {
+  document.querySelectorAll("link[rel='icon']").forEach((node) => node.remove());
+  const link = document.createElement("link");
+  link.rel = "icon";
+  link.href = href;
+  document.head.appendChild(link);
 }
 
 const customHeadLoadedIds = new Set<string>();

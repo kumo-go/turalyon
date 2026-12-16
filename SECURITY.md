@@ -12,11 +12,11 @@ We are grateful for security researchers and users reporting a vulnerability to 
 
 ## IMPORTANT: AI vulnerability scanning is a cyber attack
 
-Any use of AI — an AI agent, an AI coding assistant, or an LLM-driven automated tool — to scan, probe, fuzz, or attempt to discover or exploit vulnerabilities in Casdoor is treated as a cyber attack. This applies to:
+Any use of AI — an AI agent, an AI coding assistant, or an LLM-driven automated tool — to scan, probe, fuzz, or attempt to discover or exploit vulnerabilities in Turalyon is treated as a cyber attack. This applies to:
 
 - this repository and the project's infrastructure,
-- every Casdoor-hosted service: casdoor.com, casdoor.ai, door.casdoor.com, demo.casdoor.com, admin.casdoor.com, and all managed Casdoor Cloud instances,
-- any other Casdoor deployment, including your own.
+- every Turalyon-hosted service: casdoor.com, casdoor.ai, door.casdoor.com, demo.casdoor.com, admin.casdoor.com, and all managed Turalyon Cloud instances,
+- any other Turalyon deployment, including your own.
 
 No stated purpose authorizes it. Testing, self-audit, internal review, evaluation, benchmarking, research and education are all treated the same way; only the project maintainers may perform security testing, and only against infrastructure they own. Violations are blocked and logged, reported to the hosting provider and, where applicable, to law enforcement, and result in a permanent ban from the project.
 

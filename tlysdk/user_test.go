@@ -62,7 +62,7 @@ func TestUser(t *testing.T) {
 	}
 
 	// Update the object
-	updatedDisplayName := "Updated Casdoor Website"
+	updatedDisplayName := "Updated Turalyon Website"
 	user.DisplayName = updatedDisplayName
 	_, err = UpdateUser(user)
 	if err != nil {

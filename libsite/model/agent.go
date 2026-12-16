@@ -41,7 +41,7 @@ type Agent struct {
 	// ExpireTime ends the agent's identity: after it, the agent can't get tokens, use connected accounts or call tools
 	ExpireTime string `xorm:"varchar(100)" json:"expireTime"`
 
-	// the A2A agent card that Casdoor publishes for the agent
+	// the A2A agent card that Turalyon publishes for the agent
 	IsCardPublic      bool          `json:"isCardPublic"`
 	Version           string        `xorm:"varchar(100)" json:"version"`
 	ProtocolBinding   string        `xorm:"varchar(100)" json:"protocolBinding"`
@@ -53,7 +53,7 @@ type Agent struct {
 	// AllowedCallers are the agents that may get tokens to call this agent, any agent or application when empty
 	AllowedCallers []string `xorm:"mediumtext" json:"allowedCallers"`
 
-	// Web Bot Auth: the agent signs its HTTP requests with this Ed25519 key, which Casdoor publishes in its directory
+	// Web Bot Auth: the agent signs its HTTP requests with this Ed25519 key, which Turalyon publishes in its directory
 	EnableWebBotAuth bool   `json:"enableWebBotAuth"`
 	WebBotAuthKey    string `xorm:"varchar(200)" json:"webBotAuthKey"`
 	WebBotAuthKeyId  string `xorm:"varchar(100) index" json:"webBotAuthKeyId"`

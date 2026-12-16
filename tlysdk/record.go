@@ -91,7 +91,7 @@ func (c *Client) GetPaginationRecords(p int, pageSize int, queryMap map[string]s
 	return records, int(response.Data2.(float64)), nil
 }
 
-// GetRecord gets a record by its name, it returns nil if the record doesn't exist. Casdoor has no
+// GetRecord gets a record by its name, it returns nil if the record doesn't exist. Turalyon has no
 // API to get a single record, so it searches the records by name. Like the other APIs that read
 // records, it needs the access token of an admin user, see WithAccessToken().
 func (c *Client) GetRecord(name string) (*Record, error) {

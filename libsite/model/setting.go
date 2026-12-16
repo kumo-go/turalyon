@@ -49,7 +49,7 @@ type Setting struct {
 	// applies to the organizations that do not set their own record retention days, 0 keeps the records forever
 	RecordRetentionDays int `json:"recordRetentionDays"`
 
-	// shows the console's admins the links to Casdoor Cloud and the offers of the higher editions, off by default
+	// shows the console's admins the links to Turalyon Cloud and the offers of the higher editions, off by default
 	// for a self-hosted community edition; the demo sites always show them
 	ShowCloudPromotion bool `json:"showCloudPromotion"`
 
@@ -67,7 +67,7 @@ type Setting struct {
 	// trusted HTML (scripts, styles, meta tags) put into the <head> of every page of every organization
 	HeadHtml string `xorm:"mediumtext" json:"headHtml"`
 
-	// identifies this Casdoor (its database) to the license server, generated once and never edited
+	// identifies this Turalyon (its database) to the license server, generated once and never edited
 	InstanceId string `xorm:"varchar(100)" json:"instanceId"`
 
 	// the license the hosting provider keeps in the database of a hosted instance, used when the "license" config
@@ -274,7 +274,7 @@ func initBuiltInSetting() *Setting {
 }
 
 // InitSetting applies the setting at startup, then rereads it every minute so that a change saved on
-// another Casdoor instance sharing the same database also takes effect here
+// another Turalyon instance sharing the same database also takes effect here
 func InitSetting() {
 	initBuiltInSetting().apply()
 	initLicenseReporter()

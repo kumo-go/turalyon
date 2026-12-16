@@ -68,7 +68,7 @@ func getSafeRedirectPath(state string) string {
 func handleAuthCallback(w http.ResponseWriter, r *http.Request) {
 	site := getSiteByDomainWithWww(r.Host)
 	if site == nil {
-		responseError(w, "Casdoor site error: site not found for host: %s", r.Host)
+		responseError(w, "Turalyon site error: site not found for host: %s", r.Host)
 		return
 	}
 
@@ -79,38 +79,38 @@ func handleSiteCallback(w http.ResponseWriter, r *http.Request, site *model.Site
 	code := query.Get("code")
 	state := query.Get("state")
 	if code == "" {
-		responseError(w, "Casdoor site error: the code should not be empty")
+		responseError(w, "Turalyon site error: the code should not be empty")
 		return
 	} else if state == "" {
-		responseError(w, "Casdoor site error: the state should not be empty")
+		responseError(w, "Turalyon site error: the state should not be empty")
 		return
 	}
 
 	// a site's owner is the organization that owns it, while applications are stored under the "admin" owner
 	application, err := model.GetApplicationByOrganizationAndName(site.Owner, site.CasdoorApplication)
 	if err != nil {
-		responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
+		responseError(w, "Turalyon site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
 		return
 	}
 	if application == nil {
 		application, err = model.GetApplication(stringutil.GetId("admin", site.CasdoorApplication))
 		if err != nil {
-			responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
+			responseError(w, "Turalyon site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
 			return
 		}
 	}
 	if application == nil {
-		responseError(w, "Casdoor site error: the application: %s does not exist", site.CasdoorApplication)
+		responseError(w, "Turalyon site error: the application: %s does not exist", site.CasdoorApplication)
 		return
 	}
 
 	token, tokenError, err := model.GetAuthorizationCodeToken(application, application.ClientSecret, code, "", "", conf.GetAcceptLanguage(r.Header.Get("Accept-Language")))
 	if tokenError != nil {
-		responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", tokenError.Error)
+		responseError(w, "Turalyon site error: casdoorClient.GetOAuthToken() error: %s", tokenError.Error)
 		return
 	}
 	if err != nil {
-		responseError(w, "Casdoor site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
+		responseError(w, "Turalyon site error: casdoorClient.GetOAuthToken() error: %s", err.Error())
 		return
 	}
 
@@ -124,6 +124,6 @@ func handleSiteCallback(w http.ResponseWriter, r *http.Request, site *model.Site
 		SameSite: http.SameSiteLaxMode,
 	})
 
-	// absolute, since Traefik resolves a relative Location of forward auth against the Casdoor address
+	// absolute, since Traefik resolves a relative Location of forward auth against the Turalyon address
 	http.Redirect(w, r, fmt.Sprintf("%s://%s%s", scheme, host, getSafeRedirectPath(state)), http.StatusFound)
 }

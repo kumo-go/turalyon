@@ -192,7 +192,7 @@ func (p *OktaSyncerProvider) getOktaUsers(nextLink string) ([]*OktaUser, string,
 	return users, nextPageLink, nil
 }
 
-// oktaUserToOriginalUser converts Okta user to Casdoor OriginalUser
+// oktaUserToOriginalUser converts Okta user to Turalyon OriginalUser
 func (p *OktaSyncerProvider) oktaUserToOriginalUser(oktaUser *OktaUser) *OriginalUser {
 	user := &OriginalUser{
 		Id:          oktaUser.Id,
@@ -287,7 +287,7 @@ func (p *OktaSyncerProvider) getOktaOriginalUsers() ([]*OriginalUser, error) {
 		nextLink = next
 	}
 
-	// Convert Okta users to Casdoor OriginalUser
+	// Convert Okta users to Turalyon OriginalUser
 	originalUsers := []*OriginalUser{}
 	for _, oktaUser := range allUsers {
 		originalUser := p.oktaUserToOriginalUser(oktaUser)

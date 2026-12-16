@@ -29,7 +29,7 @@ func TestSubscription(t *testing.T) {
 		Name:        name,
 		CreatedTime: GetCurrentTime(),
 		DisplayName: name,
-		Description: "Casdoor Website",
+		Description: "Turalyon Website",
 	}
 	_, err := AddSubscription(subscription)
 	if err != nil {
@@ -62,7 +62,7 @@ func TestSubscription(t *testing.T) {
 	}
 
 	// Update the object
-	updatedDescription := "Updated Casdoor Website"
+	updatedDescription := "Updated Turalyon Website"
 	subscription.Description = updatedDescription
 	_, err = UpdateSubscription(subscription)
 	if err != nil {

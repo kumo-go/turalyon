@@ -14,7 +14,7 @@ import * as IntegrationBackend from "@/backend/IntegrationBackend";
 import {IntegrationLogo, getMarketplaceSiteUrl, fillVariables, getIntegrationTypeLabel, getLocalized, getActionKind, parseBundle, renderInlineText, getActionText} from "@/lib/integration";
 import * as Setting from "@/lib/setting";
 
-/** An installed integration: what it created, and the rest of the setup with this Casdoor's own values filled in. */
+/** An installed integration: what it created, and the rest of the setup with this Turalyon's own values filled in. */
 export default function IntegrationEditPage() {
   const navigate = useNavigate();
   const {organizationName = "", integrationName = ""} = useParams();
@@ -190,7 +190,7 @@ export default function IntegrationEditPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">{i18next.t("integration:Installed in Casdoor")}</CardTitle>
+          <CardTitle className="text-base">{i18next.t("integration:Installed in Turalyon")}</CardTitle>
           <CardDescription>{getInstalledDescription(integration, getActionKind(bundle))}</CardDescription>
         </CardHeader>
         <CardContent>

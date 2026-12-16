@@ -232,7 +232,7 @@ func checkFlowActionParams(step *FlowStep) string {
 			return message
 		}
 		if isReservedClaim(step.Params["name"]) {
-			return fmt.Sprintf("the claim: %s is set by Casdoor and can't be changed", step.Params["name"])
+			return fmt.Sprintf("the claim: %s is set by Turalyon and can't be changed", step.Params["name"])
 		}
 	case FlowActionSetUserField:
 		if message := need("field"); message != "" {

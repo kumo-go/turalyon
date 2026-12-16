@@ -39,7 +39,7 @@ const samlAssertionRedisPrefix = "casdoor:saml_assertion:"
 var SamlAssertionStore samlAssertionStore = &memorySamlAssertionStore{expiries: map[string]time.Time{}}
 
 // InitSamlAssertionStore switches SamlAssertionStore to Redis when it is configured, so
-// that replay detection also holds across multiple Casdoor replicas.
+// that replay detection also holds across multiple Turalyon replicas.
 func InitSamlAssertionStore() {
 	config := conf.GetRedisConfig()
 	if config == nil {

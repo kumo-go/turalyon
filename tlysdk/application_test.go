@@ -29,9 +29,9 @@ func TestApplication(t *testing.T) {
 		Name:         name,
 		CreatedTime:  GetCurrentTime(),
 		DisplayName:  name,
-		Logo:         "https://cdn.casbin.org/img/casdoor-logo_1185x256.png",
-		HomepageUrl:  "https://casdoor.org",
-		Description:  "Casdoor Website",
+		Logo:         "/brand/kumo_logo_1185x256.png",
+		HomepageUrl:  "https://auth.kumose.cc",
+		Description:  "Turalyon Website",
 		Organization: "casbin",
 	}
 	_, err := AddApplication(application)
@@ -65,7 +65,7 @@ func TestApplication(t *testing.T) {
 	}
 
 	// Update the object
-	updatedDescription := "Updated Casdoor Website"
+	updatedDescription := "Updated Turalyon Website"
 	application.Description = updatedDescription
 	_, err = UpdateApplication(application)
 	if err != nil {

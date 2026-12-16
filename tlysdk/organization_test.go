@@ -70,7 +70,7 @@ func TestOrganization(t *testing.T) {
 	}
 
 	// Update the object
-	updatedDisplayName := "Updated Casdoor Website"
+	updatedDisplayName := "Updated Turalyon Website"
 	organization.DisplayName = updatedDisplayName
 	_, err = UpdateOrganization(organization)
 	if err != nil {

@@ -385,7 +385,7 @@ export function EditionHero({edition, license, data, checks, score}: {
           </div>
           <div className="text-xl font-semibold tracking-tight">{i18next.t("home:Protect your users with the commercial edition")}</div>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            {i18next.t("home:Idle timeouts, exclusive sign-in, leaked password checks, credential stuffing defense, new device alerts, key rotation and business-hours support, on the same Casdoor you run now.")}
+            {i18next.t("home:Idle timeouts, exclusive sign-in, leaked password checks, credential stuffing defense, new device alerts, key rotation and business-hours support, on the same Turalyon you run now.")}
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">

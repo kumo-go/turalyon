@@ -29,7 +29,7 @@ import (
 
 // deviceAuthStore mirrors the sync.Map methods used by the device authorization flow.
 // The default implementation is in-memory; when Redis is configured, a Redis-backed
-// implementation is used so the flow works correctly across multiple Casdoor replicas.
+// implementation is used so the flow works correctly across multiple Turalyon replicas.
 type deviceAuthStore interface {
 	Load(key any) (any, bool)
 	Store(key, value any)

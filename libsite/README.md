@@ -38,7 +38,7 @@
 
 本次改造的目标是：
 
-1. `libsite/model` 继续负责 Casdoor 系统级用户身份。
+1. `libsite/model` 继续负责 Turalyon 系统级用户身份。
 2. `libtly` 负责用户相关的自定义业务数据和业务能力。
 3. 业务模块通过稳定的用户身份接口识别用户，不直接依赖 `*model.User`。
 4. 用户账户、购物车等独立业务领域拥有自己的数据结构和服务接口。
@@ -48,7 +48,7 @@
 
 **系统用户回答“用户是谁”，业务模块负责“用户在业务系统中有什么数据、能做什么业务操作”。**
 
-本设计不创建第二套用户身份系统，也不复制 Casdoor 的完整 User 模型。
+本设计不创建第二套用户身份系统，也不复制 Turalyon 的完整 User 模型。
 
 ## 2. 总体职责划分
 
@@ -68,7 +68,7 @@
 - OAuth、SAML 等身份关联信息。
 - 登录时间、登录 IP 等系统审计信息。
 
-系统身份模型继续由 Casdoor 负责维护。
+系统身份模型继续由 Turalyon 负责维护。
 
 ### 2.2 libtly：用户业务扩展
 
@@ -127,7 +127,7 @@
 
 `Currency` 需要单独检查使用场景，不能直接与账户记账币种混为一谈。
 
-`Custom`、`Custom2` 至 `Custom10`、`Properties` 暂时保留在系统用户资料层。这些字段属于现有 Casdoor 的可扩展用户资料能力，不能直接等同于 libtly 业务数据。
+`Custom`、`Custom2` 至 `Custom10`、`Properties` 暂时保留在系统用户资料层。这些字段属于现有 Turalyon 的可扩展用户资料能力，不能直接等同于 libtly 业务数据。
 
 ## 4. 用户身份接口
 
@@ -144,7 +144,7 @@ type UserRef struct {
 }
 ```
 
-当前 Casdoor User 的数据库主键是 `Owner + Name`，第一阶段沿用这一标识。
+当前 Turalyon User 的数据库主键是 `Owner + Name`，第一阶段沿用这一标识。
 
 如果后续确认 `Id` 具有不可变且唯一的身份标识语义，再考虑切换。此次拆分不擅自改变用户标识规则。
 
@@ -165,7 +165,7 @@ type UserInfo struct {
 }
 ```
 
-`UserInfo` 是业务侧的用户上下文，不是完整的 Casdoor User。
+`UserInfo` 是业务侧的用户上下文，不是完整的 Turalyon User。
 
 ### 4.3 UserReader
 
@@ -227,7 +227,7 @@ type Authorizer interface {
 }
 ```
 
-具体实现继续使用 Casdoor 现有的 Casbin 授权体系。
+具体实现继续使用 Turalyon 现有的 Casbin 授权体系。
 
 不在 libtly 中重新实现授权引擎，也不让身份读取接口承担授权职责。
 
@@ -567,7 +567,7 @@ libtly 不创建第二套身份用户表。
 
 第一阶段继续使用 Owner + Name 作为用户关联标识。若要改为 Id，需要单独设计数据迁移和兼容方案。
 
-### 12.5 不破坏现有 Casdoor 身份能力
+### 12.5 不破坏现有 Turalyon 身份能力
 
 密码、MFA、OAuth、SAML、组织、角色和权限等系统能力继续由 `libsite/model` 管理。
 

@@ -46,7 +46,7 @@ type McpIdentityClaims struct {
 	jwt.RegisteredClaims
 }
 
-// ParseMcpIdentityToken verifies the identity token that the Casdoor MCP gateway attaches to the requests it forwards
+// ParseMcpIdentityToken verifies the identity token that the Turalyon MCP gateway attaches to the requests it forwards
 // to an MCP server. If audience is not empty, it must be one of the token's audiences (the MCP server's URL).
 func (c *Client) ParseMcpIdentityToken(token string, audience string) (*McpIdentityClaims, error) {
 	token = strings.TrimSpace(token)

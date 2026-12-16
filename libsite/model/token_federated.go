@@ -484,7 +484,7 @@ func addFederatedUser(application *Application, username string, claims jwt.MapC
 	return user, nil, nil
 }
 
-// FederatedTokenTest is what Casdoor would do with an external token, for an administrator checking the federated
+// FederatedTokenTest is what Turalyon would do with an external token, for an administrator checking the federated
 // credentials of an application without signing anyone in
 type FederatedTokenTest struct {
 	Issuer   string                 `json:"issuer"`

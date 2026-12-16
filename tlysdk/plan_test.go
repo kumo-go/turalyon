@@ -29,7 +29,7 @@ func TestPlan(t *testing.T) {
 		Name:        name,
 		CreatedTime: GetCurrentTime(),
 		DisplayName: name,
-		Description: "Casdoor Website",
+		Description: "Turalyon Website",
 		Currency:    "USD",
 	}
 	_, err := AddPlan(plan)
@@ -71,7 +71,7 @@ func TestPlan(t *testing.T) {
 	}
 
 	// Update the object
-	updatedDescription := "Updated Casdoor Website"
+	updatedDescription := "Updated Turalyon Website"
 	plan.Description = updatedDescription
 	_, err = UpdatePlan(plan)
 	if err != nil {

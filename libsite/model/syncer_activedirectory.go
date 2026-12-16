@@ -299,7 +299,7 @@ func (p *ActiveDirectorySyncerProvider) getActiveDirectoryUsers() ([]*OriginalUs
 	return originalUsers, nil
 }
 
-// adEntryToOriginalUser converts an Active Directory LDAP entry to Casdoor OriginalUser
+// adEntryToOriginalUser converts an Active Directory LDAP entry to Turalyon OriginalUser
 func (p *ActiveDirectorySyncerProvider) adEntryToOriginalUser(entry *goldap.Entry) *OriginalUser {
 	user := &OriginalUser{
 		Address:    []string{},

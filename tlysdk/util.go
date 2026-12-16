@@ -37,10 +37,10 @@ func (c *Client) GetUrl(action string, queryMap map[string]string) string {
 	return fmt.Sprintf("%s/api/%s?%s", c.Endpoint, action, query)
 }
 
-// GetId returns the Casdoor object ID ("owner/name") of an object owned by an
+// GetId returns the Turalyon object ID ("owner/name") of an object owned by an
 // organization. If name is already a qualified "owner/name" ID, it is returned
 // as-is, so that a client can also address objects that live outside of its own
-// organization. Object names never contain a slash in Casdoor.
+// organization. Object names never contain a slash in Turalyon.
 func (c *Client) GetId(name string) string {
 	return getId(name, c.OrganizationName)
 }

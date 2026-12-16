@@ -43,9 +43,9 @@ const (
 	DeviceStatusTrusted   = "Trusted"
 	DeviceStatusBlocked   = "Blocked"
 
-	DeviceAssertionHeader = "X-Casdoor-Device-Assertion"
+	DeviceAssertionHeader = "X-Turalyon-Device-Assertion"
 
-	// SigninMethodDevice signs in with a device enrolled with the Casdoor device agent, without a password
+	// SigninMethodDevice signs in with a device enrolled with the Turalyon device agent, without a password
 	SigninMethodDevice = "Trusted device"
 
 	deviceEnrollTimeout   = 15 * time.Minute
@@ -64,7 +64,7 @@ type DevicePosture struct {
 	ReportedTime      string `json:"reportedTime"`
 }
 
-// Device is a computer enrolled with the Casdoor device agent, bound to the user who approved its enrollment
+// Device is a computer enrolled with the Turalyon device agent, bound to the user who approved its enrollment
 type Device struct {
 	Owner       string `xorm:"varchar(100) notnull pk" json:"owner"`
 	Name        string `xorm:"varchar(100) notnull pk" json:"name"`
@@ -102,7 +102,7 @@ type DeviceCheck struct {
 	Device       *Device
 }
 
-// DeviceTrustPolicy is how an organization trusts the computers enrolled with the Casdoor device agent
+// DeviceTrustPolicy is how an organization trusts the computers enrolled with the Turalyon device agent
 type DeviceTrustPolicy struct {
 	// "" for off, "Signal" for untrusted devices to count as a risk of adaptive risk, "Required" for only the trusted
 	// devices to sign in
@@ -384,11 +384,11 @@ func checkDeviceTimestamp(timestamp string) error {
 }
 
 // AuthenticateDeviceRequest checks a request that the device agent signed with its key: the headers
-// X-Casdoor-Device-Id ("owner/name"), X-Casdoor-Device-Timestamp and X-Casdoor-Device-Signature, which signs
+// X-Turalyon-Device-Id ("owner/name"), X-Turalyon-Device-Timestamp and X-Turalyon-Device-Signature, which signs
 // "casdoor-device|<id>|<timestamp>|<sha256 of the body>"
 func AuthenticateDeviceRequest(request *http.Request, body []byte) (*Device, error) {
-	id := request.Header.Get("X-Casdoor-Device-Id")
-	timestamp := request.Header.Get("X-Casdoor-Device-Timestamp")
+	id := request.Header.Get("X-Turalyon-Device-Id")
+	timestamp := request.Header.Get("X-Turalyon-Device-Timestamp")
 	if err := checkDeviceTimestamp(timestamp); err != nil {
 		return nil, err
 	}
@@ -400,7 +400,7 @@ func AuthenticateDeviceRequest(request *http.Request, body []byte) (*Device, err
 		return nil, errors.New("the device is not enrolled")
 	}
 	message := getDeviceSignedMessage(id, timestamp, sha256Hex(body))
-	if err = verifyDeviceSignature(device, message, request.Header.Get("X-Casdoor-Device-Signature")); err != nil {
+	if err = verifyDeviceSignature(device, message, request.Header.Get("X-Turalyon-Device-Signature")); err != nil {
 		return nil, err
 	}
 	return device, nil
@@ -453,7 +453,7 @@ func consumeDeviceChallenge(nonce string) bool {
 }
 
 // DeviceAssertion is what the device agent signs for the sign-in page, sent base64 JSON in the header
-// X-Casdoor-Device-Assertion. The signature covers "casdoor-device|<id>|<origin>|<nonce>|<timestamp>|<sha256 of
+// X-Turalyon-Device-Assertion. The signature covers "casdoor-device|<id>|<origin>|<nonce>|<timestamp>|<sha256 of
 // the posture JSON>"
 type DeviceAssertion struct {
 	Device    string `json:"device"`
@@ -513,7 +513,7 @@ func doVerifyDeviceAssertion(request *http.Request) (*Device, error) {
 	if err = checkDeviceTimestamp(assertion.Timestamp); err != nil {
 		return nil, err
 	}
-	// the agent answers only the origins of the Casdoor it enrolled with, the browser tells which page asked it
+	// the agent answers only the origins of the Turalyon it enrolled with, the browser tells which page asked it
 	if origin := request.Header.Get("Origin"); origin != "" && !strings.EqualFold(strings.TrimRight(origin, "/"), strings.TrimRight(assertion.Origin, "/")) {
 		return nil, errors.New("the device assertion is for another site")
 	}
@@ -568,7 +568,7 @@ func CheckSigninDevice(user *User, application string, request *http.Request) *D
 	}
 	check.Untrusted = true
 	if policy.Mode == DeviceTrustRequired && !user.IsAdmin && !user.IsGlobalAdmin() {
-		check.Denied = "auth:This application can only be signed in to from a trusted device, install the Casdoor device agent and enroll this device"
+		check.Denied = "auth:This application can only be signed in to from a trusted device, install the Turalyon device agent and enroll this device"
 	}
 	return check
 }

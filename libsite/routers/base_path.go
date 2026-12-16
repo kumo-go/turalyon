@@ -30,7 +30,7 @@ var (
 	reRootRelativeUrl = regexp.MustCompile(`\b(src|href|data-casdoor-local)="/([^/"])`)
 )
 
-// RequestPathMiddleware cleans the request path, so the filters see the same path as the router. It also lets Casdoor
+// RequestPathMiddleware cleans the request path, so the filters see the same path as the router. It also lets Turalyon
 // run under a path like "https://example.com/casdoor": the prefix is removed before routing, so it works both when the
 // reverse proxy keeps the prefix and when it strips it
 func RequestPathMiddleware(next http.Handler) http.Handler {

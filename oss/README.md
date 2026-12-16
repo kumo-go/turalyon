@@ -5,7 +5,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/kumo-go/turalyon/oss.svg)](https://pkg.go.dev/github.com/kumo-go/turalyon/oss)
 ![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/casdoor/oss)
 
-Casdoor OSS aims to provide a common interface to operate files with any kinds of storages, like cloud storages, FTP, file system etc
+Turalyon OSS aims to provide a common interface to operate files with any kinds of storages, like cloud storages, FTP, file system etc
 
 - [Local File System](https://github.com/kumo-go/turalyon/oss/tree/master/filesystem)
 - [MinIO (Open Source)](https://min.io)

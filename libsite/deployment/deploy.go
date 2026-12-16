@@ -29,7 +29,7 @@ import (
 
 func deployStaticFiles(provider *model.Provider) {
 	certificate := ""
-	if provider.Category == "Storage" && provider.Type == "Casdoor" {
+	if provider.Category == "Storage" && provider.Type == "Turalyon" {
 		cert, err := model.GetCertEx(stringutil.GetId(provider.Owner, provider.Cert))
 		if err != nil {
 			panic(err)

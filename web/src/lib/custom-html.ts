@@ -4,7 +4,7 @@ import * as Conf from "@/Conf";
 /**
  * Only global admins edit the custom HTML of the built-in organization's applications
  * and of applications with custom scripts enabled; any other organization's admin
- * must not get script running on the Casdoor origin.
+ * must not get script running on the Turalyon origin.
  */
 export function isTrustedApplication(application?: any): boolean {
   return application?.organization === "built-in" || application?.enableCustomScript === true;

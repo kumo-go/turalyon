@@ -24,7 +24,7 @@ COPY . .
 RUN ./build.sh
 
 FROM alpine:latest AS STANDARD
-LABEL MAINTAINER="https://casdoor.org/"
+LABEL MAINTAINER="https://auth.kumose.cc/"
 ARG USER=casdoor
 ARG TARGETOS
 ARG TARGETARCH
@@ -58,7 +58,7 @@ ENTRYPOINT ["/server"]
 
 
 FROM debian:latest AS ALLINONE
-LABEL MAINTAINER="https://casdoor.org/"
+LABEL MAINTAINER="https://auth.kumose.cc/"
 ARG TARGETOS
 ARG TARGETARCH
 ENV BUILDX_ARCH="${TARGETOS:-linux}_${TARGETARCH:-amd64}"

@@ -31,8 +31,8 @@ func TestProduct(t *testing.T) {
 		CreatedTime: GetCurrentTime(),
 		DisplayName: name,
 
-		Image:       "https://cdn.casbin.org/img/casdoor-logo_1185x256.png",
-		Description: "Casdoor Website",
+		Image:       "/brand/kumo_logo_1185x256.png",
+		Description: "Turalyon Website",
 		Tag:         "auto_created_product_for_plan",
 
 		Quantity:  999,
@@ -72,7 +72,7 @@ func TestProduct(t *testing.T) {
 	}
 
 	// Update the object
-	updatedDescription := "Updated Casdoor Website"
+	updatedDescription := "Updated Turalyon Website"
 	product.Description = updatedDescription
 	_, err = UpdateProduct(product)
 	if err != nil {

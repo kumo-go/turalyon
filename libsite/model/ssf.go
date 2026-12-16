@@ -32,7 +32,7 @@ import (
 	"github.com/xorm-io/core"
 )
 
-// The events of the OpenID Shared Signals Framework (SSF 1.0) that Casdoor transmits: CAEP tells the receivers that
+// The events of the OpenID Shared Signals Framework (SSF 1.0) that Turalyon transmits: CAEP tells the receivers that
 // sessions and tokens were revoked or credentials changed, RISC that accounts were disabled, enabled or deleted
 const (
 	SsfEventSessionRevoked   = "https://schemas.openid.net/secevent/caep/event-type/session-revoked"
@@ -52,8 +52,8 @@ const (
 
 var SsfEventsSupported = []string{SsfEventSessionRevoked, SsfEventCredentialChange, SsfEventAccountDisabled, SsfEventAccountEnabled, SsfEventAccountPurged}
 
-// SsfStream is an SSF event stream to a receiver, such as an application or MCP server that trusts Casdoor's tokens:
-// Casdoor pushes signed security event tokens (RFC 8417) to its endpoint (RFC 8935) when access ends early
+// SsfStream is an SSF event stream to a receiver, such as an application or MCP server that trusts Turalyon's tokens:
+// Turalyon pushes signed security event tokens (RFC 8417) to its endpoint (RFC 8935) when access ends early
 type SsfStream struct {
 	Owner       string `xorm:"varchar(100) notnull pk" json:"owner"`
 	Name        string `xorm:"varchar(100) notnull pk" json:"name"`
@@ -83,7 +83,7 @@ func (stream *SsfStream) GetId() string {
 	return fmt.Sprintf("%s/%s", stream.Owner, stream.Name)
 }
 
-// GetEventsDelivered are the requested events that Casdoor transmits, all of them when none is requested
+// GetEventsDelivered are the requested events that Turalyon transmits, all of them when none is requested
 func (stream *SsfStream) GetEventsDelivered() []string {
 	if len(stream.EventsRequested) == 0 {
 		return SsfEventsSupported

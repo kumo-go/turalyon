@@ -20,7 +20,7 @@ import {IntegrationLogo, IntegrationTypes, ThemePreviewMessage, applyTheme, getA
 import * as Setting from "@/lib/setting";
 import {getEditionText} from "@/components/common/EditionNotice";
 
-/** The Casdoor Marketplace: browse the catalog and install app integrations, provider templates and themes. */
+/** The Turalyon Marketplace: browse the catalog and install app integrations, provider templates and themes. */
 export default function MarketplacePage() {
   const {account} = useAccount();
   const organizationName = useRequestOrganization();

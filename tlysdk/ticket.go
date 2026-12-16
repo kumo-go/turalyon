@@ -30,7 +30,7 @@ type TicketMessage struct {
 
 // Ticket has the same definition as https://github.com/kumo-go/turalyon/blob/master/object/ticket.go
 //
-// The ticket APIs act on behalf of a signed-in user, Casdoor rejects the application's own
+// The ticket APIs act on behalf of a signed-in user, Turalyon rejects the application's own
 // credentials with "Please sign in first". Call them on a client from WithAccessToken(), with
 // the access token of the user who owns the tickets, or of an admin.
 type Ticket struct {
@@ -119,7 +119,7 @@ func (c *Client) GetTicket(name string) (*Ticket, error) {
 	return ticket, nil
 }
 
-// AddTicket adds a ticket, Casdoor sets its user to the signed-in user.
+// AddTicket adds a ticket, Turalyon sets its user to the signed-in user.
 func (c *Client) AddTicket(ticket *Ticket) (bool, error) {
 	_, affected, err := c.modifyTicket("add-ticket", ticket)
 	return affected, err
@@ -137,7 +137,7 @@ func (c *Client) DeleteTicket(ticket *Ticket) (bool, error) {
 	return affected, err
 }
 
-// AddTicketMessage appends a message to the ticket in the organization of the client. Casdoor
+// AddTicketMessage appends a message to the ticket in the organization of the client. Turalyon
 // sets the author and the isAdmin of the message according to the signed-in user.
 func (c *Client) AddTicketMessage(name string, message *TicketMessage) (bool, error) {
 	queryMap := map[string]string{

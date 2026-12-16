@@ -29,8 +29,8 @@ func TestOrder(t *testing.T) {
 		CreatedTime: GetCurrentTime(),
 		DisplayName: productName,
 
-		Image:       "https://cdn.casbin.org/img/casdoor-logo_1185x256.png",
-		Description: "Casdoor Website",
+		Image:       "/brand/kumo_logo_1185x256.png",
+		Description: "Turalyon Website",
 		Tag:         "auto_created_product_for_plan",
 
 		Quantity:  999,

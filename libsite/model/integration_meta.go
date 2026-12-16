@@ -30,7 +30,7 @@ import (
 	"github.com/kumo-go/turalyon/libsite/edition"
 )
 
-// the steps after the check before installing at which Casdoor reads the meta of the version again
+// the steps after the check before installing at which Turalyon reads the meta of the version again
 const (
 	MarketplaceStepInstalled   = "installed"
 	MarketplaceStepFailed      = "failed"
@@ -40,7 +40,7 @@ const (
 )
 
 // The Marketplace page reads the server's status of the catalog and of the integration opened with a short timeout,
-// and after the server could not be reached, not again for a while, so a Casdoor without Internet access does not
+// and after the server could not be reached, not again for a while, so a Turalyon without Internet access does not
 // wait for it on every page.
 const (
 	marketplacePageTimeout       = 5 * time.Second
@@ -85,7 +85,7 @@ type marketplaceStatus struct {
 
 // refreshMarketplaceStatus reads status.json from the Marketplace server each time an admin opens the Marketplace
 // page: the versions withdrawn right now, which the catalog from the CDN may not have yet. Like meta.json, the
-// address carries nothing about this Casdoor.
+// address carries nothing about this Turalyon.
 func refreshMarketplaceStatus() {
 	if conf.GetSystemConfig().MarketplaceUrl != "" || isMarketplaceServerDown() {
 		return
@@ -144,7 +144,7 @@ func ReadMarketplaceVersionMetaStep(id string, version string, withLicense bool,
 }
 
 // MarketplaceVersionMeta is what the Marketplace server says about a version right now. The catalog and bundles come
-// from the CDN, whose copy may be days old, so before installing, Casdoor checks with the server that the version
+// from the CDN, whose copy may be days old, so before installing, Turalyon checks with the server that the version
 // has not been withdrawn and that the bundle has the checksum the server has for it.
 type MarketplaceVersionMeta struct {
 	Id      string `json:"id"`
@@ -161,7 +161,7 @@ func isOfficialMarketplace(item *MarketplaceIntegration) bool {
 }
 
 // getMarketplaceVersionMeta returns the meta of a version and the Marketplace server it came from, or nil when no
-// server could be reached (e.g. an intranet Casdoor), in which case the CDN catalog is all there is to check against.
+// server could be reached (e.g. an intranet Turalyon), in which case the CDN catalog is all there is to check against.
 // For an admin who opens the integration in the Marketplace page, step is "view".
 func getMarketplaceVersionMeta(item *MarketplaceIntegration, version *MarketplaceVersion, step string) (*MarketplaceVersionMeta, string) {
 	path := metaPath(version.Url)
@@ -212,10 +212,10 @@ func metaPath(bundlePath string) string {
 }
 
 // The paid integrations aren't on the CDN: the Marketplace server lists them in paid-index.json and gives their
-// files only to a Casdoor that sends a commercial or enterprise license, written into the files it gives.
+// files only to a Turalyon that sends a commercial or enterprise license, written into the files it gives.
 var defaultMarketplaceServerUrls = []string{"https://marketplace.casdoor.com/data", "https://marketplace.casdoor.cn/data"}
 
-const licenseHeader = "X-Casdoor-License"
+const licenseHeader = "X-Turalyon-License"
 
 func GetMarketplaceServerUrls() []string {
 	serverUrl := conf.GetSystemConfig().MarketplaceServerUrl

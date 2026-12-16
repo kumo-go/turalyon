@@ -29,7 +29,7 @@ import (
 )
 
 // The A2A (Agent2Agent) protocol: an agent describes itself with an agent card, and other agents call it with tokens
-// of the authorization server that the card names. Casdoor builds and signs the card of an agent, decides which agents
+// of the authorization server that the card names. Turalyon builds and signs the card of an agent, decides which agents
 // may get tokens for it, and lists who called it.
 
 const (
@@ -126,7 +126,7 @@ func GetAgentCard(agent *Agent, host string) (map[string]interface{}, error) {
 		skills = append(skills, item)
 	}
 
-	scopes := map[string]interface{}{"openid": "Sign in with Casdoor"}
+	scopes := map[string]interface{}{"openid": "Sign in with Turalyon"}
 	card := map[string]interface{}{
 		"name":        name,
 		"description": description,
@@ -141,13 +141,13 @@ func GetAgentCard(agent *Agent, host string) (map[string]interface{}, error) {
 		"securitySchemes": map[string]interface{}{
 			a2aOidcSchemeName: map[string]interface{}{
 				"openIdConnectSecurityScheme": map[string]interface{}{
-					"description":      "Tokens of the user, from Casdoor",
+					"description":      "Tokens of the user, from Turalyon",
 					"openIdConnectUrl": fmt.Sprintf("%s/.well-known/openid-configuration", originBackend),
 				},
 			},
 			a2aClientCredentialSchemeName: map[string]interface{}{
 				"oauth2SecurityScheme": map[string]interface{}{
-					"description": fmt.Sprintf("Tokens of the calling agent, from Casdoor, with resource=%s", agent.Url),
+					"description": fmt.Sprintf("Tokens of the calling agent, from Turalyon, with resource=%s", agent.Url),
 					"flows": map[string]interface{}{
 						"clientCredentials": map[string]interface{}{
 							"tokenUrl": fmt.Sprintf("%s/api/login/oauth/access_token", originBackend),

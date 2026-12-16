@@ -18,7 +18,7 @@ import (
 	"github.com/kumo-go/turalyon/libsite/model"
 )
 
-// BuiltinScopes defines the default scope-to-tool mappings for Casdoor's MCP server
+// BuiltinScopes defines the default scope-to-tool mappings for Turalyon's MCP server
 var BuiltinScopes = []*model.ScopeItem{
 	{
 		Name:        "application:read",

@@ -66,7 +66,7 @@ func TestCert(t *testing.T) {
 	}
 
 	// Update the object
-	updatedDisplayName := "Updated Casdoor Website"
+	updatedDisplayName := "Updated Turalyon Website"
 	cert.DisplayName = updatedDisplayName
 	_, err = UpdateCert(cert)
 	if err != nil {

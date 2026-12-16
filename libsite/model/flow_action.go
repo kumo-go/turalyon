@@ -570,11 +570,11 @@ func callFlowHttp(step *FlowStep, env *FlowEnv, result *FlowResult) (string, err
 		return "", err
 	}
 	request.Header.Set("Content-Type", "application/json")
-	request.Header.Set("User-Agent", "Casdoor-Flow")
+	request.Header.Set("User-Agent", "Turalyon-Flow")
 	if secret := step.Params["secret"]; secret != "" {
 		mac := hmac.New(sha256.New, []byte(secret))
 		mac.Write(body)
-		request.Header.Set("X-Casdoor-Signature", "sha256="+hex.EncodeToString(mac.Sum(nil)))
+		request.Header.Set("X-Turalyon-Signature", "sha256="+hex.EncodeToString(mac.Sum(nil)))
 	}
 	for _, line := range strings.Split(step.Params["headers"], "\n") {
 		if key, value, ok := strings.Cut(line, ":"); ok && strings.TrimSpace(key) != "" {

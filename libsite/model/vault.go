@@ -29,11 +29,11 @@ import (
 	"golang.org/x/oauth2"
 )
 
-// VaultTokenType is the requested_token_type with which an agent exchanges the user's Casdoor token for the user's
+// VaultTokenType is the requested_token_type with which an agent exchanges the user's Turalyon token for the user's
 // access token at a connected third-party provider, such as GitHub or Google
 const VaultTokenType = "urn:casdoor:params:oauth:token-type:federated-access-token"
 
-// VaultCredential is a user's token at a third-party provider, kept by Casdoor so that the applications and agents
+// VaultCredential is a user's token at a third-party provider, kept by Turalyon so that the applications and agents
 // the user allows can call the provider's API for the user without ever seeing the refresh token
 type VaultCredential struct {
 	Owner       string `xorm:"varchar(100) notnull pk" json:"owner"`
@@ -341,7 +341,7 @@ type VaultTokenResponse struct {
 	Scope           string `json:"scope,omitempty"`
 }
 
-// GetVaultExchangeToken exchanges a user's Casdoor access token, held by an application or agent, for the user's access
+// GetVaultExchangeToken exchanges a user's Turalyon access token, held by an application or agent, for the user's access
 // token at a connected provider (RFC 8693 with requested_token_type VaultTokenType and the provider in "connection")
 func GetVaultExchangeToken(application *Application, clientSecret string, subjectToken string, subjectTokenType string, connection string, host string) (interface{}, error) {
 	if !application.IsClientSecretValid(clientSecret) {

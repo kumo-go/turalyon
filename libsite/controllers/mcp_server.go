@@ -177,8 +177,8 @@ func (c *ApiController) ProxyServer() {
 
 		// don't forward the caller's own credentials to the upstream MCP server
 		request.Header.Del("Cookie")
-		request.Header.Del("X-Casdoor-Access-Key")
-		request.Header.Del("X-Casdoor-Access-Secret")
+		request.Header.Del("X-Turalyon-Access-Key")
+		request.Header.Del("X-Turalyon-Access-Secret")
 		request.Header.Del("Authorization")
 		if server.Token != "" {
 			// some platforms take the key in their own header, e.g. "X-Api-Key"
@@ -223,7 +223,7 @@ func (c *ApiController) ProxyServer() {
 	c.recordMcpToolCall(call, recorder, time.Since(startTime))
 }
 
-const mcpTraceIdHeader = "X-Casdoor-Trace-Id"
+const mcpTraceIdHeader = "X-Turalyon-Trace-Id"
 
 // mcpCall is what the gateway knows about a request: the server, who calls and the trace, for the records
 type mcpCaller struct {
@@ -260,7 +260,7 @@ func newMcpTrace(traceparent string, header string) (string, string) {
 func (c *ApiController) getMcpCaller() (*mcpCaller, error) {
 	userId := c.GetSessionUsername()
 
-	accessKey := c.Ctx.Request.Header.Get("X-Casdoor-Access-Key")
+	accessKey := c.Ctx.Request.Header.Get("X-Turalyon-Access-Key")
 	accessToken := c.Ctx.Input.Query("accessToken")
 	if accessToken == "" {
 		accessToken = c.Ctx.Input.Query("access_token")

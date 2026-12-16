@@ -21,11 +21,11 @@ import (
 )
 
 var (
-	TestCasdoorEndpoint     = getEnv("CASDOOR_TEST_ENDPOINT", "http://localhost:8000")
-	TestClientId            = getEnv("CASDOOR_TEST_CLIENT_ID", "casdoor-go-sdk-ci-client")
-	TestClientSecret        = getEnv("CASDOOR_TEST_CLIENT_SECRET", "casdoor-go-sdk-ci-secret")
-	TestCasdoorOrganization = getEnv("CASDOOR_TEST_ORGANIZATION", "casbin")
-	TestCasdoorApplication  = getEnv("CASDOOR_TEST_APPLICATION", "app-casibase")
+	TestCasdoorEndpoint     = getEnv("TURALYON_TEST_ENDPOINT", "http://localhost:8000")
+	TestClientId            = getEnv("TURALYON_TEST_CLIENT_ID", "casdoor-go-sdk-ci-client")
+	TestClientSecret        = getEnv("TURALYON_TEST_CLIENT_SECRET", "casdoor-go-sdk-ci-secret")
+	TestCasdoorOrganization = getEnv("TURALYON_TEST_ORGANIZATION", "casbin")
+	TestCasdoorApplication  = getEnv("TURALYON_TEST_APPLICATION", "app-casibase")
 )
 
 var TestJwtPublicKey = `-----BEGIN CERTIFICATE-----

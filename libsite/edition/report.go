@@ -35,7 +35,7 @@ import (
 
 const defaultLicenseServer = "https://admin.casdoor.com"
 
-// Reporter gives what a licensed Casdoor tells the license server about itself
+// Reporter gives what a licensed Turalyon tells the license server about itself
 type Reporter struct {
 	InstanceId   func() string
 	Version      func() string

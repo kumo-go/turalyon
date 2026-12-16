@@ -134,7 +134,7 @@ func getStorageProvider(provider *Provider, lang string) (oss.StorageInterface, 
 	}
 
 	certificate := ""
-	if provider.Category == "Storage" && provider.Type == "Casdoor" {
+	if provider.Category == "Storage" && provider.Type == "Turalyon" {
 		cert, err := GetCertEx(stringutil.GetId(provider.Owner, provider.Cert))
 		if err != nil {
 			return nil, err
@@ -171,8 +171,8 @@ func uploadFile(provider *Provider, fullFilePath string, fileBuffer *bytes.Buffe
 
 	fileUrl, objectKey := GetUploadFileUrl(provider, fullFilePath, true)
 	objectKeyRefined := refineObjectKey(provider, objectKey)
-	if provider.Type == "Casdoor" {
-		// the Casdoor SDK puts the path into the query string as it is
+	if provider.Type == "Turalyon" {
+		// the Turalyon SDK puts the path into the query string as it is
 		objectKeyRefined = url.QueryEscape(objectKeyRefined)
 	}
 
@@ -182,7 +182,7 @@ func uploadFile(provider *Provider, fullFilePath string, fileBuffer *bytes.Buffe
 		return "", "", err
 	}
 
-	if provider.Type == "Casdoor" {
+	if provider.Type == "Turalyon" {
 		fileUrl = object.Path
 	}
 

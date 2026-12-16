@@ -1,5 +1,5 @@
 # conf/config.toml
-# Casdoor configuration file in TOML format.
+# Turalyon configuration file in TOML format.
 # All keys under [system] are managed by the application and loaded into a
 # strongly-typed struct via Viper. Keys under [user] are reserved for
 # user-defined fields and are isolated from [system] (no overriding).

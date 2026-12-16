@@ -61,7 +61,7 @@ func TestGroup(t *testing.T) {
 	}
 
 	// Update the object
-	updatedDisplayName := "Updated Casdoor Website"
+	updatedDisplayName := "Updated Turalyon Website"
 	group.DisplayName = updatedDisplayName
 	_, err = UpdateGroup(group)
 	if err != nil {

@@ -30,7 +30,7 @@ import (
 	"github.com/shirou/gopsutil/v4/mem"
 )
 
-// Environment is the machine and the setup a licensed Casdoor runs on, reported with the license so that the vendor
+// Environment is the machine and the setup a licensed Turalyon runs on, reported with the license so that the vendor
 // knows what it supports
 type Environment struct {
 	Os             string   `json:"os"`

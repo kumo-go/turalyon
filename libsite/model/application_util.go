@@ -568,7 +568,7 @@ func CheckApplicationCustomHtml(application *Application, oldApplication *Applic
 		return fmt.Errorf("the %s of the application runs as it is because custom scripts are enabled, so only a global admin can change it", strings.Join(scriptFields, ", "))
 	}
 	if len(unsafeFields) > 0 {
-		return fmt.Errorf("the %s of the application uses HTML or loads files that this Casdoor only lets a global admin set: scripts, forms and event handlers are not allowed, other elements have to be allowed in the global settings, and images, fonts and frames must come from this Casdoor, its storage providers or a URL allowed in the global settings", strings.Join(unsafeFields, ", "))
+		return fmt.Errorf("the %s of the application uses HTML or loads files that this Turalyon only lets a global admin set: scripts, forms and event handlers are not allowed, other elements have to be allowed in the global settings, and images, fonts and frames must come from this Turalyon, its storage providers or a URL allowed in the global settings", strings.Join(unsafeFields, ", "))
 	}
 	return nil
 }
@@ -603,7 +603,7 @@ var (
 	reCssImport = regexp.MustCompile(`@import\s*(?:url\(\s*)?(?:"([^"]*)"|'([^']*)'|([^"'()\s;]+))`)
 )
 
-// getCssUrlPrefixes adds the operator's own places to the built-in ones: this Casdoor's origin, the
+// getCssUrlPrefixes adds the operator's own places to the built-in ones: this Turalyon's origin, the
 // global storage providers, the allowed URLs of the global settings and formCssAllowedUrls in app.conf.
 func getCssUrlPrefixes() []string {
 	prefixes := append([]string{}, cssUrlPrefixes...)

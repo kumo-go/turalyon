@@ -28,7 +28,7 @@ import (
 )
 
 // After an agent reads content that others wrote (a web page, an email, an issue), that content may tell it what to
-// do: an indirect prompt injection. Casdoor remembers for a while that the agent read untrusted content for the user,
+// do: an indirect prompt injection. Turalyon remembers for a while that the agent read untrusted content for the user,
 // and until then refuses the high-risk tools, or has the user approve them, depending on the MCP server's policy.
 
 const (
@@ -179,7 +179,7 @@ func getAuthzenClientId(evaluation *AuthzenEvaluation, defaultClientId string) s
 	return defaultClientId
 }
 
-// getMcpToolDecision decides whether the user's agent may call a tool of an MCP server that isn't behind Casdoor's
+// getMcpToolDecision decides whether the user's agent may call a tool of an MCP server that isn't behind Turalyon's
 // gateway: the tool must be allowed on the server, and a high-risk tool must pass the untrusted content policy. A
 // permitted tool that reads untrusted content is taken as called.
 func (evaluator *AuthzenEvaluator) getMcpToolDecision(evaluation *AuthzenEvaluation) (*AuthzenDecision, error) {

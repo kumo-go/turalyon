@@ -207,11 +207,11 @@ async function getLoginHeaders(values): Promise<Record<string, string>> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     "Accept-Language": Setting.getAcceptLanguage(),
-    "X-Casdoor-Device": getDeviceId(),
+    "X-Turalyon-Device": getDeviceId(),
   };
   const assertion = await getDeviceAssertion(values?.organization);
   if (assertion) {
-    headers["X-Casdoor-Device-Assertion"] = assertion;
+    headers["X-Turalyon-Device-Assertion"] = assertion;
   }
   return headers;
 }

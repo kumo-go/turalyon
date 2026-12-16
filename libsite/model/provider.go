@@ -771,7 +771,7 @@ func FromProviderToIdpInfo(ctx *context.Context, provider *Provider) (*idp.Provi
 			providerInfo.ClientId = provider.ClientId2
 			providerInfo.ClientSecret = provider.ClientSecret2
 		}
-	} else if provider.Type == "ADFS" || provider.Type == "AzureAD" || provider.Type == "AzureADB2C" || provider.Type == "Casdoor" || provider.Type == "Okta" || provider.Type == "OIDC" {
+	} else if provider.Type == "ADFS" || provider.Type == "AzureAD" || provider.Type == "AzureADB2C" || provider.Type == "Turalyon" || provider.Type == "Okta" || provider.Type == "OIDC" {
 		providerInfo.HostUrl = provider.Domain
 	} else if provider.Type == "Alipay" && provider.Cert != "" {
 		cert, err := GetCertEx(stringutil.GetId(provider.Owner, provider.Cert))
@@ -810,7 +810,7 @@ func GetLogProviderFromProvider(provider *Provider) (log.LogProvider, error) {
 		return nil, fmt.Errorf("provider %s category is not Log", provider.Name)
 	}
 
-	if provider.Type == "Casdoor Permission Log" {
+	if provider.Type == "Turalyon Permission Log" {
 		return log.NewPermissionLogProvider(provider.Name, func(owner, createdTime, providerName, message string) error {
 			name := log.GenerateEntryName()
 			entry := &Entry{

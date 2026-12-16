@@ -48,7 +48,7 @@ type IdJagTokenWrapper struct {
 }
 
 // GetIdJagToken exchanges an ID token of the user for an ID-JAG, which the client then redeems at the
-// authorization server of an MCP server. The MCP server is a Casdoor server (or application), and only
+// authorization server of an MCP server. The MCP server is a Turalyon server (or application), and only
 // the users granted by an "Allow" permission on its application get one.
 func GetIdJagToken(application *Application, clientSecret string, subjectToken string, subjectTokenType string, audience string, resource string, scope string, host string) (*IdJagTokenWrapper, *TokenError, error) {
 	if !application.IsClientSecretValid(clientSecret) {

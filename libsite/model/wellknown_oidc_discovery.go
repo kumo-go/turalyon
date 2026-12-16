@@ -370,7 +370,7 @@ func getJsonWebKeySetCerts(applicationName string) ([]*Cert, error) {
 	return certs, nil
 }
 
-// getSigningCerts leaves out the certs that can't sign the tokens of Casdoor: a certificate without its private key, and
+// getSigningCerts leaves out the certs that can't sign the tokens of Turalyon: a certificate without its private key, and
 // the client certificate of private_key_jwt, whose key is the client's. A token signed by such a key would otherwise
 // pass a resource server that trusts the JWKS.
 func getSigningCerts(certs []*Cert) ([]*Cert, error) {

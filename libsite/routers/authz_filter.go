@@ -828,7 +828,7 @@ func checkDynamicClientSession(ctx *context.Context, urlPath string) bool {
 	}
 
 	// otherwise it is the browser, sending only the cookie that the token-authenticated response left behind:
-	// sign that session out and go on as anonymous, so the login page and the rest of Casdoor keep working there
+	// sign that session out and go on as anonymous, so the login page and the rest of Turalyon keep working there
 	err = clearSessionOfToken(ctx)
 	if err != nil {
 		responseError(ctx, err.Error())

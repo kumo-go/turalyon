@@ -20,7 +20,7 @@ import (
 )
 
 // ForwardAuthFilter runs before the other filters: the request is the auth subrequest of a reverse proxy,
-// it carries the cookies and Origin of the protected app, not of Casdoor itself.
+// it carries the cookies and Origin of the protected app, not of Turalyon itself.
 func ForwardAuthFilter(ctx *context.Context) {
 	service.HandleForwardAuth(ctx.ResponseWriter, ctx.Request)
 }

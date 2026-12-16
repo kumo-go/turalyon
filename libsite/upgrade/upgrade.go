@@ -136,7 +136,7 @@ func isSource() bool {
 	return util.FileExist(filepath.Join(rootPath, ".git")) || util.FileExist(".git")
 }
 
-// GetDeploymentType tells how this Casdoor was installed, only the binaries built by the release workflow
+// GetDeploymentType tells how this Turalyon was installed, only the binaries built by the release workflow
 // (util.BuildType set by .goreleaser.yaml) can replace themselves
 func GetDeploymentType() string {
 	if isDocker() {
@@ -255,7 +255,7 @@ func getLatestRelease() (*Release, error) {
 	cachedRelease, cachedReleaseErr = fetchLatestRelease()
 	cachedReleaseAt = time.Now()
 	if cachedReleaseErr != nil {
-		logs.Warning("failed to check the latest Casdoor release: %s", cachedReleaseErr.Error())
+		logs.Warning("failed to check the latest Turalyon release: %s", cachedReleaseErr.Error())
 	}
 	return cachedRelease, cachedReleaseErr
 }
@@ -368,7 +368,7 @@ func StartUpgrade(version string, operator string) error {
 	if !info.CanUpgrade {
 		switch {
 		case info.DeploymentType != DeploymentRelease:
-			return fmt.Errorf("only an official release binary can upgrade itself, this Casdoor is deployed as: %s", info.DeploymentType)
+			return fmt.Errorf("only an official release binary can upgrade itself, this Turalyon is deployed as: %s", info.DeploymentType)
 		case info.IsUpgradeDisabled:
 			return fmt.Errorf("upgrading is disabled by disableUpgrade in app.conf")
 		case info.IsCheckDisabled:
@@ -395,7 +395,7 @@ func StartUpgrade(version string, operator string) error {
 func startOrderedUpgrade(order *edition.UpgradeOrder, archivePath string, operator string) error {
 	switch {
 	case GetDeploymentType() != DeploymentRelease:
-		return fmt.Errorf("only an official release binary can upgrade itself, this Casdoor is deployed as: %s", GetDeploymentType())
+		return fmt.Errorf("only an official release binary can upgrade itself, this Turalyon is deployed as: %s", GetDeploymentType())
 	case isUpgradeDisabled():
 		return fmt.Errorf("upgrading is disabled by disableUpgrade in app.conf")
 	case getAssetName() == "":
@@ -504,7 +504,7 @@ func runUpgrade(release *Release, checksum string, archivePath string, orderId s
 		logs.Error("restart after the upgrade to %s failed: %s", release.TagName, err.Error())
 		setStatus(func(status *UpgradeStatus) {
 			status.State = StateFailed
-			status.Error = fmt.Sprintf("%s is installed but Casdoor failed to restart, please restart it manually: %s", release.TagName, err.Error())
+			status.Error = fmt.Sprintf("%s is installed but Turalyon failed to restart, please restart it manually: %s", release.TagName, err.Error())
 		})
 	}
 }

@@ -70,7 +70,7 @@ const (
 	FeatureMcpRollback      = "Rollback of agent changes"
 	FeatureTrustedOrg       = "Trusted organizations"
 	FeatureAdaptiveRisk     = "Adaptive risk policy"
-	FeatureCloudSignin      = "Casdoor Cloud console sign-in"
+	FeatureCloudSignin      = "Turalyon Cloud console sign-in"
 	FeaturePqcMigration     = "Post-quantum key migration"
 	FeatureCryptoPolicy     = "CNSA 2.0 crypto policy"
 )
@@ -80,7 +80,7 @@ const (
 	KindSaaS      = "SaaS"
 )
 
-// the console of Casdoor Cloud, which runs the hosted instances
+// the console of Turalyon Cloud, which runs the hosted instances
 const cloudConsoleUrl = "https://admin.casdoor.com"
 
 func getKind() string {
@@ -114,7 +114,7 @@ type License struct {
 	IssuedTime string   `json:"issuedTime"`
 	ExpireTime string   `json:"expireTime"`
 	Features   []string `json:"features,omitempty"`
-	// set when the license was activated offline for one Casdoor instance (its database)
+	// set when the license was activated offline for one Turalyon instance (its database)
 	InstanceId string `json:"instanceId,omitempty"`
 	// the license server that issued the license, where this instance reports to
 	Server string `json:"server,omitempty"`
@@ -326,7 +326,7 @@ func getState() (*License, string, error) {
 	if current.InstanceId != "" {
 		instanceId := getInstanceId()
 		if instanceId != "" && instanceId != current.InstanceId {
-			return nil, "", fmt.Errorf("the license is activated for another Casdoor instance")
+			return nil, "", fmt.Errorf("the license is activated for another Turalyon instance")
 		}
 	}
 	return current, currentText, nil
@@ -366,10 +366,10 @@ type RequiredError struct {
 }
 
 func (e *RequiredError) Error() string {
-	return fmt.Sprintf("%s requires a Casdoor %s edition license or higher, see %s", e.Feature, strings.ToLower(e.Edition), PricingUrl)
+	return fmt.Sprintf("%s requires a Turalyon %s edition license or higher, see %s", e.Feature, strings.ToLower(e.Edition), PricingUrl)
 }
 
-var requiredRegex = regexp.MustCompile(`([A-Za-z0-9][A-Za-z0-9 ()\-]*?) requires a Casdoor (commercial|enterprise) edition license or higher, see ` + regexp.QuoteMeta(PricingUrl))
+var requiredRegex = regexp.MustCompile(`([A-Za-z0-9][A-Za-z0-9 ()\-]*?) requires a Turalyon (commercial|enterprise) edition license or higher, see ` + regexp.QuoteMeta(PricingUrl))
 
 // FindRequired finds the error of Require in a message, which may have been wrapped or turned into a string,
 // and returns it with where it is in the message
@@ -392,7 +392,7 @@ func HidesUpgrades() bool {
 	return license != nil && license.Kind == KindOnPremise
 }
 
-// UpgradeUrl tells where the upgrade offers of a hosted instance lead: the page of the Casdoor Cloud console that
+// UpgradeUrl tells where the upgrade offers of a hosted instance lead: the page of the Turalyon Cloud console that
 // finds the instance by the host the console runs at and changes its plan, instead of the prices of the self-hosted
 // editions. It is empty elsewhere.
 func UpgradeUrl() string {

@@ -29,7 +29,7 @@ func TestAdapter(t *testing.T) {
 		Name:        name,
 		CreatedTime: GetCurrentTime(),
 		User:        name,
-		Host:        "https://casdoor.org",
+		Host:        "https://auth.kumose.cc",
 	}
 	_, err := AddAdapter(adapter)
 	if err != nil {
@@ -62,7 +62,7 @@ func TestAdapter(t *testing.T) {
 	}
 
 	// Update the object
-	updatedUser := "Updated Casdoor Website"
+	updatedUser := "Updated Turalyon Website"
 	adapter.User = updatedUser
 	_, err = UpdateAdapter(adapter)
 	if err != nil {

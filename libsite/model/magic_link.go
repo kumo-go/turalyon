@@ -124,7 +124,7 @@ func getMagicLinkOrigin(host string, lang string) (string, error) {
 	return originFrontend, nil
 }
 
-// isValidSigninPath keeps the link on Casdoor's own sign-in pages, the path is the one
+// isValidSigninPath keeps the link on Turalyon's own sign-in pages, the path is the one
 // the browser that asked for the link was on.
 func isValidSigninPath(signinPath string) bool {
 	if signinPath == "" || len(signinPath) > 1000 || strings.ContainsAny(signinPath, "#\\") {
@@ -220,7 +220,7 @@ func getMagicLinkEmailContent(provider *Provider, magicLinkUrl string, code stri
 // getDefaultMagicLinkEmailContent is the mail an Email provider without a "%link" in
 // its own content falls back to.
 func getDefaultMagicLinkEmailContent() string {
-	return `<p>You have requested a sign-in link at Casdoor.</p>
+	return `<p>You have requested a sign-in link at Turalyon.</p>
 <p><a href="%link">Click here to sign in</a></p>
 <p>Or open this link: %link</p>
 <p>Reading this email on another device? Enter this code in the browser you asked for the link instead: <b>%code</b></p>

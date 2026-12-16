@@ -36,17 +36,17 @@ var (
 )
 
 // addBrandingToHtml puts the application's name, description, icon and manifest into index.html, so link previews
-// and the home-screen / PWA surface, which read the raw HTML without running the app, show them instead of Casdoor's
+// and the home-screen / PWA surface, which read the raw HTML without running the app, show them instead of Turalyon's
 func addBrandingToHtml(content string, organizationThemeCookie *OrganizationThemeCookie) string {
 	title := html.EscapeString(organizationThemeCookie.DisplayName)
 	description := html.EscapeString(organizationThemeCookie.Description)
 	favicon := html.EscapeString(organizationThemeCookie.Favicon)
 
 	if favicon != "" {
-		content = strings.ReplaceAll(content, "https://cdn.casbin.org/img/favicon.png", favicon)
+		content = strings.ReplaceAll(content, "/brand/favicon.png", favicon)
 	}
 	if title != "" {
-		content = strings.ReplaceAll(content, "<title>Casdoor</title>", fmt.Sprintf("<title>%s</title>", title))
+		content = strings.ReplaceAll(content, "<title>Turalyon</title>", fmt.Sprintf("<title>%s</title>", title))
 	}
 	if description != "" {
 		content = reDescriptionMeta.ReplaceAllLiteralString(content, fmt.Sprintf(`<meta name="description" content="%s" />`, description))

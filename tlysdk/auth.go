@@ -91,7 +91,7 @@ func NewClientWithConf(config *AuthConfig) *Client {
 	}
 }
 
-// WithAccessToken returns a copy of the client that calls all the Casdoor APIs as the user
+// WithAccessToken returns a copy of the client that calls all the Turalyon APIs as the user
 // who owns the given access token, rather than as the application. The access token is the
 // user's OAuth access token returned by GetOAuthToken(), RefreshOAuthToken(),
 // GetOAuthTokenByPassword() or ImpersonateUser().
@@ -102,7 +102,7 @@ func NewClientWithConf(config *AuthConfig) *Client {
 //	token, err := client.GetOAuthToken(code, state)
 //	user, err := client.WithAccessToken(token.AccessToken).GetUserByAccessToken()
 //
-// Note that the APIs are still subject to Casdoor's permission check, so a non-admin user
+// Note that the APIs are still subject to Turalyon's permission check, so a non-admin user
 // can only access their own data.
 func (c *Client) WithAccessToken(accessToken string) *Client {
 	newClient := c.clone()
@@ -110,7 +110,7 @@ func (c *Client) WithAccessToken(accessToken string) *Client {
 	return newClient
 }
 
-// WithContext returns a copy of the client that sends all the Casdoor API requests with the
+// WithContext returns a copy of the client that sends all the Turalyon API requests with the
 // given context, so they can be cancelled or bounded by a deadline:
 //
 //	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
@@ -196,7 +196,7 @@ func (c *Client) getOAuthContext(opts ...OAuthOption) context.Context {
 	return ctx
 }
 
-// checkOAuthToken converts the "error: xxx" access token returned by the Casdoor server into a real error
+// checkOAuthToken converts the "error: xxx" access token returned by the Turalyon server into a real error
 func checkOAuthToken(token *oauth2.Token, err error) (*oauth2.Token, error) {
 	if err != nil {
 		return token, err
@@ -209,7 +209,7 @@ func checkOAuthToken(token *oauth2.Token, err error) (*oauth2.Token, error) {
 	return token, nil
 }
 
-// GetOAuthToken gets the pivotal and necessary secret to interact with the Casdoor server
+// GetOAuthToken gets the pivotal and necessary secret to interact with the Turalyon server
 func (c *Client) GetOAuthToken(code string, state string, opts ...OAuthOption) (*oauth2.Token, error) {
 	config := c.getOAuthConfig("access_token")
 
@@ -227,7 +227,7 @@ func (c *Client) RefreshOAuthToken(refreshToken string, opts ...OAuthOption) (*o
 
 // GetOAuthTokenByPassword gets the OAuth token via the "password" grant type, i.e., the
 // "Resource Owner Password Credentials Grant" of OAuth 2.0. The "password" grant type
-// must be enabled in the application's "Grant types" in Casdoor.
+// must be enabled in the application's "Grant types" in Turalyon.
 // The username is the user's name inside the application's organization, like "alice"
 // instead of "my-org/alice".
 func (c *Client) GetOAuthTokenByPassword(username string, password string, opts ...OAuthOption) (*oauth2.Token, error) {
@@ -239,10 +239,10 @@ func (c *Client) GetOAuthTokenByPassword(username string, password string, opts 
 
 // ImpersonateUser gets an OAuth token which acts as the given user, so that an admin can
 // call the APIs on behalf of the user, without knowing the user's own password. It's the
-// SDK equivalent of the "Impersonation" button in Casdoor's Web UI.
+// SDK equivalent of the "Impersonation" button in Turalyon's Web UI.
 // The masterPassword is the "Master password" of the user's organization, it needs to be
-// set in Casdoor first: "Organizations" -> Edit the organization -> "Master password".
-// See: https://casdoor.org/docs/user/impersonation
+// set in Turalyon first: "Organizations" -> Edit the organization -> "Master password".
+// See: https://auth.kumose.cc/docs/user/impersonation
 func (c *Client) ImpersonateUser(username string, masterPassword string, opts ...OAuthOption) (*oauth2.Token, error) {
 	return c.GetOAuthTokenByPassword(username, masterPassword, opts...)
 }

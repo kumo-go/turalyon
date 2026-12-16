@@ -42,7 +42,7 @@ type OidcIdTokenClaims struct {
 	AuthTime *jwt.NumericDate `json:"auth_time,omitempty"`
 	AtHash   string           `json:"at_hash,omitempty"`
 	CHash    string           `json:"c_hash,omitempty"`
-	// the hashed Casdoor session id, the same "sid" as in the Back-Channel Logout token
+	// the hashed Turalyon session id, the same "sid" as in the Back-Channel Logout token
 	Sid string `json:"sid,omitempty"`
 }
 
@@ -75,7 +75,7 @@ type Claims struct {
 	jwt.RegisteredClaims
 }
 
-// casdoorClaimNames are the claims Casdoor puts into tokens itself, a custom claim of another type under one of these names
+// casdoorClaimNames are the claims Turalyon puts into tokens itself, a custom claim of another type under one of these names
 // still makes the token invalid
 var casdoorClaimNames = map[string]bool{
 	"iss": true, "sub": true, "aud": true, "exp": true, "nbf": true, "iat": true, "jti": true,
@@ -1086,7 +1086,7 @@ func parseEdPublicKeyFromPem(certificate string) (interface{}, error) {
 	return publicKey, nil
 }
 
-// mergeFlowClaims adds the claims of the pre-token flows to the claims of a token, the claims Casdoor sets win
+// mergeFlowClaims adds the claims of the pre-token flows to the claims of a token, the claims Turalyon sets win
 func mergeFlowClaims(claims jwt.Claims, extra map[string]interface{}) jwt.Claims {
 	data, err := json.Marshal(claims)
 	if err != nil {

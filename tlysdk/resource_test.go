@@ -50,7 +50,7 @@ func TestResource(t *testing.T) {
 		Owner:       "casbin",
 		Name:        name,
 		CreatedTime: GetCurrentTime(),
-		Description: "Casdoor Website",
+		Description: "Turalyon Website",
 		User:        "casbin",
 		FileName:    filename,
 		FileSize:    len(data),

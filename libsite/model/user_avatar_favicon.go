@@ -248,7 +248,7 @@ func getFaviconFileBuffer(client *http.Client, email string) (*bytes.Buffer, str
 	}
 
 	if faviconUrl == "" {
-		faviconUrl = fmt.Sprintf("https://%s/favicon.ico", domain)
+		faviconUrl = "/brand/favicon.ico"
 	}
 	return downloadImage(client, faviconUrl)
 }

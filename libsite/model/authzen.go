@@ -25,7 +25,7 @@ import (
 )
 
 // The OpenID AuthZEN Authorization API 1.0: a policy enforcement point (an API, an MCP server, a RAG retriever) asks
-// Casdoor whether a subject may do an action on a resource, and Casdoor decides with the permissions of the
+// Turalyon whether a subject may do an action on a resource, and Turalyon decides with the permissions of the
 // organization of the calling application.
 
 type AuthzenEntity struct {

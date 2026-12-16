@@ -187,7 +187,7 @@ func TestSyncer(m *Module, config *Config) error {
 }
 
 // CertVerifyRequest asks an action of kind "cert" to check a certificate sign-in, for the certificate algorithms that
-// Casdoor itself doesn't verify. The binary values are in base64
+// Turalyon itself doesn't verify. The binary values are in base64
 type CertVerifyRequest struct {
 	// the DER certificates the user presented, the user's own one first
 	Certificates []string `json:"certificates"`
@@ -232,7 +232,7 @@ type ImportListRequest struct {
 	Files        []*ImportFile `json:"files"`
 }
 
-// ImportListResult holds the objects in Casdoor's own JSON, and the cursor of the next page, empty after the last one
+// ImportListResult holds the objects in Turalyon's own JSON, and the cursor of the next page, empty after the last one
 type ImportListResult struct {
 	Items    []json.RawMessage `json:"items"`
 	Cursor   string            `json:"cursor"`
@@ -252,7 +252,7 @@ func TestImport(m *Module, config *Config, files []*ImportFile) error {
 }
 
 // VerifyImportedPassword runs "import.verifyPassword" of an action of kind "import" on the sign-in of a user whose
-// password hash came from the other system in a format Casdoor doesn't know, with the configuration of the migration,
+// password hash came from the other system in a format Turalyon doesn't know, with the configuration of the migration,
 // for an action that checks the password with the other system
 func VerifyImportedPassword(m *Module, config *Config, password string, hash string, salt string) (bool, error) {
 	resp := struct {

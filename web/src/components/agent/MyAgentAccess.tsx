@@ -124,7 +124,7 @@ export function MyVaultCredentials() {
                     variant="outline"
                     size="sm"
                     title={i18next.t("agent:Disconnect the account") + "?"}
-                    description={i18next.t("agent:Casdoor forgets its tokens, and no agent can use it any more")}
+                    description={i18next.t("agent:Turalyon forgets its tokens, and no agent can use it any more")}
                     onConfirm={() => forget(credential)}
                   >
                     {i18next.t("agent:Disconnect")}

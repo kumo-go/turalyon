@@ -31,7 +31,7 @@ import (
 )
 
 // IsValidSamlRedirectURL checks that the redirect URL in the SAML RelayState
-// points to the same origin as this Casdoor instance, preventing open redirect attacks.
+// points to the same origin as this Turalyon instance, preventing open redirect attacks.
 func IsValidSamlRedirectURL(redirectURL, host string) bool {
 	if redirectURL == "" {
 		return false

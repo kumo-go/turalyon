@@ -73,7 +73,7 @@ func getWebBuildFolder() string {
 }
 
 // GetSwaggerFolder finds the swagger folder like getWebBuildFolder(), so an instance whose folder only has its own
-// conf, logs and files can serve the swagger of the shared Casdoor code on the same machine
+// conf, logs and files can serve the swagger of the shared Turalyon code on the same machine
 func GetSwaggerFolder() string {
 	path := "swagger"
 	if util.FileExist(filepath.Join(path, "swagger.json")) || frontendBaseDir() == "" {
@@ -220,7 +220,7 @@ func isFastAutoSigninAllowed(ctx *context.Context, user *model.User, application
 		return false, err
 	}
 
-	// signed in to Casdoor with an account of another organization: show the sign-in page of this application
+	// signed in to Turalyon with an account of another organization: show the sign-in page of this application
 	isUserOfApplication, err := model.IsUserOfApplication(user, application)
 	if err != nil || !isUserOfApplication {
 		return false, err
@@ -432,8 +432,8 @@ func StaticFilter(ctx *context.Context) {
 		}
 		dir = strings.ReplaceAll(dir, "\\", "/")
 		ctx.ResponseWriter.WriteHeader(http.StatusNotFound)
-		errorText := fmt.Sprintf("The Casdoor frontend HTML file: \"index.html\" was not found, it should be placed at: \"%s/web/build/index.html\". For more information, see: https://casdoor.ai/docs/basic/server-installation/#frontend-1", dir)
-		http.ServeContent(ctx.ResponseWriter, ctx.Request, "Casdoor frontend has encountered error...", time.Now(), strings.NewReader(errorText))
+		errorText := fmt.Sprintf("The Turalyon frontend HTML file: \"index.html\" was not found, it should be placed at: \"%s/web/build/index.html\". For more information, see: https://casdoor.ai/docs/basic/server-installation/#frontend-1", dir)
+		http.ServeContent(ctx.ResponseWriter, ctx.Request, "Turalyon frontend has encountered error...", time.Now(), strings.NewReader(errorText))
 		return
 	}
 

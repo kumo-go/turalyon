@@ -36,7 +36,7 @@ import (
 	"github.com/tetratelabs/wazero/imports/wasi_snapshot_preview1"
 )
 
-// Abi is the calling convention between Casdoor and an action module, the "abi" of its action.json
+// Abi is the calling convention between Turalyon and an action module, the "abi" of its action.json
 const Abi = 1
 
 const (
@@ -300,7 +300,7 @@ func compile(ctx context.Context, module []byte) (wazero.Runtime, wazero.Compile
 	for _, name := range []string{"casdoor_alloc", "casdoor_free", "casdoor_call", "_initialize"} {
 		if _, ok := compiled.ExportedFunctions()[name]; !ok {
 			compiled.Close(ctx)
-			return nil, nil, fmt.Errorf("the module does not export %s, build it with the Casdoor action SDK and -buildmode=c-shared", name)
+			return nil, nil, fmt.Errorf("the module does not export %s, build it with the Turalyon action SDK and -buildmode=c-shared", name)
 		}
 	}
 

@@ -176,7 +176,7 @@ func (c *ApiController) VerifySsfStream() {
 	c.ResponseOk()
 }
 
-// setSsfStreamIssuer keeps the issuer that the receivers know Casdoor by, as the events are sent in the background
+// setSsfStreamIssuer keeps the issuer that the receivers know Turalyon by, as the events are sent in the background
 func (c *ApiController) setSsfStreamIssuer(stream *model.SsfStream) {
 	if stream.Issuer != "" || stream.Application == "" {
 		return
@@ -458,7 +458,7 @@ func (c *ApiController) SsfStreamStatus() {
 // SsfStreamVerification
 // @Title SsfStreamVerification
 // @Tag SSF API
-// @Description the SSF verification endpoint: asks Casdoor to send a verification event that echoes the state
+// @Description the SSF verification endpoint: asks Turalyon to send a verification event that echoes the state
 // @Success 204 {object} controllers.Response The Response object
 // @router /ssf/verify [post]
 func (c *ApiController) SsfStreamVerification() {

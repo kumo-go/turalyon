@@ -87,7 +87,7 @@ func loadSiteIdentity(site *model.Site, accessToken string) (*siteIdentity, erro
 	return identity, nil
 }
 
-// getSiteIdentity returns nil if the access token is no longer known to Casdoor.
+// getSiteIdentity returns nil if the access token is no longer known to Turalyon.
 func getSiteIdentity(site *model.Site, accessToken string) (*siteIdentity, error) {
 	key := getSiteIdentityKey(site, accessToken)
 	now := time.Now()

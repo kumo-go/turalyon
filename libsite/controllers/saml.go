@@ -100,7 +100,7 @@ func (c *ApiController) HandleSamlLogout() {
 	rawQuery := c.Ctx.Request.URL.RawQuery
 	samlRequest := c.Ctx.Input.Query("SAMLRequest")
 	if samlRequest == "" {
-		// The SP answers a LogoutRequest of Casdoor
+		// The SP answers a LogoutRequest of Turalyon
 		err = model.CheckSamlLogoutResponse(application, c.Ctx.Input.Query("SAMLResponse"), rawQuery, usePost)
 		if err != nil {
 			c.ResponseError(err.Error())

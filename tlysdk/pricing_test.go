@@ -30,7 +30,7 @@ func TestPricing(t *testing.T) {
 		CreatedTime: GetCurrentTime(),
 		DisplayName: name,
 		Application: "app-admin",
-		Description: "Casdoor Website",
+		Description: "Turalyon Website",
 	}
 	_, err := AddPricing(pricing)
 	if err != nil {
@@ -71,7 +71,7 @@ func TestPricing(t *testing.T) {
 	}
 
 	// Update the object
-	updatedDescription := "Updated Casdoor Website"
+	updatedDescription := "Updated Turalyon Website"
 	pricing.Description = updatedDescription
 	_, err = UpdatePricing(pricing)
 	if err != nil {

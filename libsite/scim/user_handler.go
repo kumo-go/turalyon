@@ -194,7 +194,7 @@ func UpdateScimUserByPatchOperation(req *http.Request, id string, ops []scim.Pat
 		if op.Op == scim.PatchOperationRemove {
 			value = nil
 		}
-		// PatchOperationAdd and PatchOperationReplace is same in Casdoor, just replace the value
+		// PatchOperationAdd and PatchOperationReplace is same in Turalyon, just replace the value
 		switch op.Path.String() {
 		case "userName":
 			user.Name = ToString(value, "")

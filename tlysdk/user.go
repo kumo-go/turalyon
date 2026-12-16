@@ -164,7 +164,7 @@ type User struct {
 	Adfs            string `xorm:"adfs varchar(100)" json:"adfs"`
 	Baidu           string `xorm:"baidu varchar(100)" json:"baidu"`
 	Alipay          string `xorm:"alipay varchar(100)" json:"alipay"`
-	Casdoor         string `xorm:"casdoor varchar(100)" json:"casdoor"`
+	Turalyon        string `xorm:"casdoor varchar(100)" json:"casdoor"`
 	Infoflow        string `xorm:"infoflow varchar(100)" json:"infoflow"`
 	Apple           string `xorm:"apple varchar(100)" json:"apple"`
 	AzureAD         string `xorm:"azuread varchar(100)" json:"azuread"`
@@ -239,7 +239,7 @@ type User struct {
 	Custom9         string `xorm:"custom9 text" json:"custom9"`
 	Custom10        string `xorm:"custom10 text" json:"custom10"`
 
-	// WebauthnCredentials is []webauthn.Credential in Casdoor. It is kept as raw JSON here so
+	// WebauthnCredentials is []webauthn.Credential in Turalyon. It is kept as raw JSON here so
 	// that the SDK does not depend on github.com/go-webauthn/webauthn, while still round-tripping
 	// the value untouched on GetUser/UpdateUser.
 	WebauthnCredentials json.RawMessage `xorm:"webauthnCredentials blob" json:"webauthnCredentials"`

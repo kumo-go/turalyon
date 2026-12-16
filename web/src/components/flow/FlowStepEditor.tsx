@@ -306,7 +306,7 @@ function ActionParams({step, onChange, options, disabled}: {step: any; onChange:
             <Input disabled={disabled} className="flex-1" placeholder="https://api.example.com/casdoor-hook" value={params.url ?? ""} onChange={(e) => set("url", e.target.value)} />
           </div>
         </ParamRow>
-        <ParamRow label={i18next.t("flow:Signing secret")} hint={i18next.t("flow:The body is signed with HMAC-SHA256 in the header X-Casdoor-Signature")}>
+        <ParamRow label={i18next.t("flow:Signing secret")} hint={i18next.t("flow:The body is signed with HMAC-SHA256 in the header X-Turalyon-Signature")}>
           <Input disabled={disabled} type="password" value={params.secret ?? ""} onChange={(e) => set("secret", e.target.value)} />
         </ParamRow>
         <ParamRow label={i18next.t("webhook:Headers")} hint={i18next.t("flow:One header per line, as Name: value")}>

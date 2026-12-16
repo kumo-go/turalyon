@@ -171,7 +171,7 @@ func TestUploadRequest(t *testing.T) {
 			response = `{"status":"error","msg":"Failed to import"}`
 			ok, err = tt.call(tt.client, fileBytes)
 			if err == nil || err.Error() != "Failed to import" || ok {
-				t.Fatalf("Expected the error from Casdoor, got %v and %v", ok, err)
+				t.Fatalf("Expected the error from Turalyon, got %v and %v", ok, err)
 			}
 		})
 	}

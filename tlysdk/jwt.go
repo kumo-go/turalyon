@@ -35,7 +35,7 @@ type Claims struct {
 }
 
 // IsRefreshToken returns true if the token is a refresh token.
-// Casdoor emits the claim as "tokenType" for the JWT, JWT-Empty and JWT-Standard
+// Turalyon emits the claim as "tokenType" for the JWT, JWT-Empty and JWT-Standard
 // formats, and as "TokenType" for JWT-Custom. Both land in TokenType, because
 // encoding/json falls back to a case-insensitive match when no tag matches exactly.
 func (c Claims) IsRefreshToken() bool {

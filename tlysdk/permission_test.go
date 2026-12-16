@@ -29,7 +29,7 @@ func TestPermission(t *testing.T) {
 		Name:         name,
 		CreatedTime:  GetCurrentTime(),
 		DisplayName:  name,
-		Description:  "Casdoor Website",
+		Description:  "Turalyon Website",
 		Users:        []string{"casbin/*"},
 		Groups:       []string{},
 		Roles:        []string{},
@@ -72,7 +72,7 @@ func TestPermission(t *testing.T) {
 	}
 
 	// Update the object
-	updatedDescription := "Updated Casdoor Website"
+	updatedDescription := "Updated Turalyon Website"
 	permission.Description = updatedDescription
 	_, err = UpdatePermission(permission)
 	if err != nil {

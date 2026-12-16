@@ -57,7 +57,7 @@ func TestTicket(t *testing.T) {
 		_, _ = userClient.DeleteTicket(&Ticket{Owner: TestCasdoorOrganization, Name: name})
 	}()
 
-	// Test GetTicket, Casdoor sets the user to the signed-in user
+	// Test GetTicket, Turalyon sets the user to the signed-in user
 	got, err := userClient.GetTicket(name)
 	if err != nil {
 		t.Fatalf("Failed to get ticket: %v", err)
@@ -87,7 +87,7 @@ func TestTicket(t *testing.T) {
 		t.Fatalf("Unexpected pagination result: total=%d tickets=%d", total, len(pageTickets))
 	}
 
-	// Test AddTicketMessage, Casdoor sets the author and the isAdmin
+	// Test AddTicketMessage, Turalyon sets the author and the isAdmin
 	affected, err = userClient.AddTicketMessage(name, &TicketMessage{Author: "somebody/else", Text: "first message", Timestamp: time.Now().Format(time.RFC3339)})
 	if err != nil {
 		t.Fatalf("Failed to add ticket message: %v", err)
@@ -106,7 +106,7 @@ func TestTicket(t *testing.T) {
 		t.Fatalf("Unexpected messages: %+v", got.Messages)
 	}
 	if got.Messages[0].Author != "built-in/admin" || !got.Messages[0].IsAdmin {
-		t.Fatalf("Expected the author and isAdmin of the message to be set by Casdoor: %+v", got.Messages[0])
+		t.Fatalf("Expected the author and isAdmin of the message to be set by Turalyon: %+v", got.Messages[0])
 	}
 
 	if _, err = userClient.AddTicketMessage(getRandomName("not_exist"), &TicketMessage{Text: "lost"}); err == nil {
