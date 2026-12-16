@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/kumo-go/turalyon/libutil/log"
+	"github.com/kumo-go/tlyutil/log"
 )
 
 var (

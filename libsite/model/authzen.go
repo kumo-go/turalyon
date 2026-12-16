@@ -21,7 +21,7 @@ import (
 	"strings"
 
 	"github.com/casbin/casbin/v2"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 )
 
 // The OpenID AuthZEN Authorization API 1.0: a policy enforcement point (an API, an MCP server, a RAG retriever) asks

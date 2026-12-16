@@ -21,10 +21,10 @@ import (
 
 	"github.com/elimity-com/scim"
 	"github.com/elimity-com/scim/errors"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/model"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/builder"
 )
 

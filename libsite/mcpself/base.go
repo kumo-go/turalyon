@@ -21,9 +21,9 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/server/web"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/model"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // SupportedProtocolVersions are the MCP revisions the server speaks, newest first

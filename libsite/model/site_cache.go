@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/kumo-go/turalyon/libutil/netutil"
+	"github.com/kumo-go/tlyutil/netutil"
 )
 
 var (

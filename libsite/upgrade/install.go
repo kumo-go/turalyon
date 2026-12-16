@@ -47,7 +47,7 @@ func (progressWriter) Write(p []byte) (int, error) {
 	return len(p), nil
 }
 
-// getReleaseFileUrl takes releaseDownloadUrl from app.conf for a mirror of GitHub Releases, e.g. one inside the
+// getReleaseFileUrl takes releaseDownloadUrl from app.toml for a mirror of GitHub Releases, e.g. one inside the
 // customer's network, laid out as <url>/<tag>/<file>
 func getReleaseFileUrl(tag string, name string) string {
 	baseUrl := strings.TrimRight(conf.GetSystemConfig().ReleaseDownloadUrl, "/")
@@ -142,7 +142,7 @@ func getBinaryName() string {
 }
 
 // getArchiveTarget maps an archive entry to the file it is extracted to, only the binary and web/build are wanted,
-// conf/app.conf is never overwritten
+// conf/app.toml is never overwritten
 func getArchiveTarget(destDir string, name string) (string, bool) {
 	if strings.Contains(name, "\\") {
 		return "", false

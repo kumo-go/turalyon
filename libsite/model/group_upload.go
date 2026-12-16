@@ -18,8 +18,8 @@ import (
 	"errors"
 	"strings"
 
+	"github.com/kumo-go/tlyutil/xlsx"
 	"github.com/kumo-go/turalyon/libsite/i18n"
-	"github.com/kumo-go/turalyon/libutil/xlsx"
 )
 
 func getGroupMap(groups []*Group) (map[string]*Group, error) {

@@ -21,10 +21,10 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/kumo-go/tlyutil/stringutil"
+	"github.com/kumo-go/turalyon-go-sdk/tlysdk"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
-	"github.com/kumo-go/turalyon/tlysdk"
 )
 
 func getSigninUrl(turalyonClient *tlysdk.Client, callbackUrl string, originalPath string) string {

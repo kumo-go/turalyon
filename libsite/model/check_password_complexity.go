@@ -18,8 +18,8 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/i18n"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 type ValidatorFunc func(password string, lang string) string

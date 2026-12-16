@@ -17,7 +17,7 @@ package pp
 import (
 	"fmt"
 
-	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 )
 
 type BalancePaymentProvider struct{}

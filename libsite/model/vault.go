@@ -23,9 +23,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kumo-go/tlyutil/idp"
 	"github.com/kumo-go/turalyon/libsite/proxy"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/idp"
 	"golang.org/x/oauth2"
 )
 

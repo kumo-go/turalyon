@@ -356,7 +356,7 @@
     "You should verify your code in %d min!": "あなたは%d分であなたのコードを確認する必要があります！",
     "please add a SMS provider to the \"Providers\" list for the application: %s": "アプリケーション「%s」の「Providers」リストに SMS プロバイダを追加してください",
     "please add an Email provider to the \"Providers\" list for the application: %s": "アプリケーション「%s」の「Providers」リストにメールプロバイダを追加してください",
-    "please set \"origin\" in conf/app.conf to send magic links": "マジックリンクを送信するには、conf/app.conf に \"origin\" を設定してください",
+    "please set \"origin\" in conf/app.toml to send magic links": "マジックリンクを送信するには、conf/app.toml に \"origin\" を設定してください",
     "the user does not exist, please sign up first": "ユーザーは存在しません。まず登録してください",
     "you can only send one code in %ds": "%d秒に1回しかコードを送信できません"
   },

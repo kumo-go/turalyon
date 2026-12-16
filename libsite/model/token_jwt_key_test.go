@@ -19,7 +19,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 )
 
 func TestGenerateRsaKeys(t *testing.T) {

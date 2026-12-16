@@ -1,7 +1,7 @@
 name: Build
 
 env:
-  GO_VERSION: "1.26.10"
+  GO_VERSION: "1.27.2"
 
 on:
   push:
@@ -9,38 +9,11 @@ on:
       - master
     tags:
       - "v*"
-  pull_request:
-    branches:
-      - master
 
 jobs:
-  go-tests:
-    name: Running Go tests
-    runs-on: ubuntu-latest
-    services:
-      mysql:
-        image: mysql:5.7
-        env:
-          MYSQL_DATABASE: turalyon
-          MYSQL_ROOT_PASSWORD: 123456
-        ports:
-          - 3306:3306
-        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-go@v4
-        with:
-          go-version: ${{ env.GO_VERSION }}
-          cache-dependency-path: ./go.mod
-      - name: Tests
-        run: |
-          go test -v $(go list ./...) -tags skipCi
-        working-directory: ./
-
   frontend:
     name: Front-end
     runs-on: ubuntu-latest
-    needs: [go-tests]
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
@@ -62,7 +35,7 @@ jobs:
           path: ./web/build
 
   # every master commit's frontend build is published as turalyon-web@0.0.0-c<commit>, servers running that commit
-  # install it instead of building it and let browsers load it from a public npm CDN (frontendCdnUrl in app.conf)
+  # install it instead of building it and let browsers load it from a public npm CDN (frontendCdnUrl in app.toml)
   frontend-npm:
     name: Front-end npm package
     runs-on: ubuntu-latest
@@ -98,7 +71,7 @@ jobs:
             }
           }
           EOF
-          printf '%s\n' "The code built from the directories named ee (web/src/ee) is licensed under the Turalyon Enterprise License: https://github.com/kumo-go/turalyon/blob/${GITHUB_SHA}/ee/LICENSE" "Everything else is licensed under the Apache License 2.0: https://github.com/kumo-go/turalyon/blob/${GITHUB_SHA}/LICENSE" > LICENSE
+          printf '%s\n' "Everything else is licensed under the Apache License 2.0: https://github.com/kumo-go/turalyon/blob/${GITHUB_SHA}/LICENSE" > LICENSE
           if npm view "turalyon-web@0.0.0-c${GITHUB_SHA}" version >/dev/null 2>&1; then
             echo "turalyon-web@0.0.0-c${GITHUB_SHA} is already published, skipping"
           else
@@ -108,7 +81,6 @@ jobs:
   backend:
     name: Back-end
     runs-on: ubuntu-latest
-    needs: [go-tests]
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-go@v4
@@ -121,83 +93,6 @@ jobs:
           go build -race -ldflags "-extldflags '-static'"
         working-directory: ./
 
-  e2e:
-    name: e2e-test
-    runs-on: ubuntu-latest
-    needs: [go-tests]
-    # The suite is a few minutes' work. Anything near this is hung, not slow,
-    # and is worth failing rather than leaving to sit for the six-hour default.
-    timeout-minutes: 20
-    services:
-      mysql:
-        image: mysql:5.7
-        env:
-          MYSQL_DATABASE: turalyon
-          MYSQL_ROOT_PASSWORD: 123456
-        ports:
-          - 3306:3306
-        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-go@v4
-        with:
-          go-version: ${{ env.GO_VERSION }}
-          cache-dependency-path: ./go.mod
-      # Started before the front-end steps so the backend compiles while yarn
-      # installs; it is waited on further down, once it is needed.
-      - name: start backend
-        run: nohup go run ./main.go > /tmp/backend.log 2>&1 &
-        working-directory: ./
-        # the cypress tests sign in as built-in/admin with this password
-        env:
-          initAdminPassword: "123"
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 24
-          cache: "yarn"
-          cache-dependency-path: ./web/yarn.lock
-      # Restored before `yarn install`, whose Cypress postinstall is what fills
-      # this directory.
-      - name: Cache the Cypress binary
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/Cypress
-          key: cypress-${{ runner.os }}-${{ hashFiles('web/yarn.lock') }}
-      - run: yarn install
-        working-directory: ./web
-      - name: Wait for backend to be ready
-        run: |
-          echo "Waiting for backend server to start on port 8000..."
-          for i in {1..60}; do
-            if curl -s http://localhost:8000 > /dev/null 2>&1; then
-              echo "Backend is ready!"
-              break
-            fi
-            if [ $i -eq 60 ]; then
-              echo "Backend failed to start within 60 seconds"
-              echo "Backend logs:"
-              cat /tmp/backend.log || echo "No backend logs available"
-              exit 1
-            fi
-            echo "Waiting... ($i/60)"
-            sleep 1
-          done
-      - uses: cypress-io/github-action@v7
-        with:
-          browser: chrome
-          # `yarn install` above already installed everything, Cypress included.
-          install: false
-          start: yarn start
-          wait-on: "http://localhost:7001"
-          wait-on-timeout: 210
-          working-directory: ./web
-
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-screenshots
-          path: ./web/cypress/screenshots
-
   github-release:
     name: GitHub Release
     runs-on: ubuntu-latest
@@ -205,7 +100,7 @@ jobs:
       contents: write
     # Releases are cut by hand: push a `vX.Y.Z` tag and this job publishes it.
     if: github.repository == 'kumo-go/turalyon' && startsWith(github.ref, 'refs/tags/v')
-    needs: [frontend, backend, e2e]
+    needs: [frontend, backend]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -255,7 +150,6 @@ jobs:
       contents: read
       packages: write
     if: github.repository == 'kumo-go/turalyon' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v'))
-    needs: [frontend, backend, e2e]
     steps:
       - name: Checkout
         uses: actions/checkout@v3

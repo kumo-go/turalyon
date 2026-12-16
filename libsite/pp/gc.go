@@ -25,7 +25,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 )
 
 type GcPaymentProvider struct {

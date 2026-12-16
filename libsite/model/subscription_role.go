@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/robfig/cron/v3"
 	"github.com/xorm-io/core"
 )

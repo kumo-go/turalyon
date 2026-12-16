@@ -22,8 +22,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kumo-go/tlyutil/netutil"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/libutil/netutil"
 )
 
 const (

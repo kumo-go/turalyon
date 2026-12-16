@@ -27,10 +27,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/i18n"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // MagicLink is a one-time sign-in link that was mailed to an email address. Only the
@@ -118,7 +118,7 @@ func getTrustedOriginFrontend(host string) (string, bool) {
 func getMagicLinkOrigin(host string, lang string) (string, error) {
 	originFrontend, ok := getTrustedOriginFrontend(host)
 	if !ok {
-		return "", errors.New(i18n.Translate(lang, "verification:please set \"origin\" in conf/app.conf to send magic links"))
+		return "", errors.New(i18n.Translate(lang, "verification:please set \"origin\" in conf/app.toml to send magic links"))
 	}
 
 	return originFrontend, nil

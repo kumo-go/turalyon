@@ -27,11 +27,11 @@ import (
 
 	"github.com/go-jose/go-jose/v4"
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/kumo-go/tlyutil/netutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/proxy"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/netutil"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // FederatedCredential trusts the tokens of an external OIDC issuer (GitHub Actions, Kubernetes,

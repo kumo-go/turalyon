@@ -24,8 +24,8 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
+	"github.com/kumo-go/tlyutil/netutil"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/libutil/netutil"
 )
 
 const dataSourceUrl = "https://turalyon.ai/turalyon-data/data.json"

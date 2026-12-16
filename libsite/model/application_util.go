@@ -22,9 +22,9 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/i18n"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 func getProviderMap(owner string) (m map[string]*Provider, err error) {
@@ -604,7 +604,7 @@ var (
 )
 
 // getCssUrlPrefixes adds the operator's own places to the built-in ones: this Turalyon's origin, the
-// global storage providers, the allowed URLs of the global settings and formCssAllowedUrls in app.conf.
+// global storage providers, the allowed URLs of the global settings and formCssAllowedUrls in app.toml.
 func getCssUrlPrefixes() []string {
 	prefixes := append([]string{}, cssUrlPrefixes...)
 	addPrefix := func(prefix string) {

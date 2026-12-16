@@ -18,10 +18,10 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/kumo-go/tlyutil/idp"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/libutil/idp"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // GetProviders

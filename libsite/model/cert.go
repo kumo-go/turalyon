@@ -18,11 +18,11 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/kumo-go/tlyutil/certificate"
+	"github.com/kumo-go/tlyutil/crypto"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/i18n"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/certificate"
-	"github.com/kumo-go/turalyon/libutil/crypto"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/core"
 	"golang.org/x/net/publicsuffix"
 )
@@ -49,7 +49,7 @@ type Cert struct {
 	Certificate string `xorm:"mediumtext" json:"certificate"`
 	PrivateKey  string `xorm:"mediumtext" json:"privateKey"`
 
-	// "HSM" when the private key stays in the hardware security module set in app.conf, found by KeyReference: a
+	// "HSM" when the private key stays in the hardware security module set in app.toml, found by KeyReference: a
 	// PKCS #11 CKA_LABEL (or "id:<hex CKA_ID>")
 	KeyStorage   string `xorm:"varchar(100)" json:"keyStorage"`
 	KeyReference string `xorm:"varchar(200)" json:"keyReference"`

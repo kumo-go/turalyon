@@ -21,8 +21,8 @@ import (
 	"net/http"
 	"net/url"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 func (c *ApiController) GetSamlMeta() {

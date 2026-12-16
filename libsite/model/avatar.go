@@ -23,9 +23,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kumo-go/tlyutil/netutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/proxy"
-	"github.com/kumo-go/turalyon/libutil/netutil"
 )
 
 var defaultStorageProvider *Provider = nil

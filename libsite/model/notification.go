@@ -22,9 +22,9 @@ import (
 	"time"
 
 	notify "github.com/kumo-go/notify"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/notification"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 func getNotificationClient(provider *Provider) (notify.Notifier, error) {

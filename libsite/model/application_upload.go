@@ -20,8 +20,8 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/kumo-go/tlyutil/xlsx"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/xlsx"
 )
 
 // ApplicationUploadResult tells what an import of applications did, row by row for the failed ones

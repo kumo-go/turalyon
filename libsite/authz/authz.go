@@ -18,9 +18,9 @@ import (
 	"strings"
 
 	"github.com/casbin/casbin/v2"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 	stringadapter "github.com/qiangmzsx/string-adapter/v2"
 )
 

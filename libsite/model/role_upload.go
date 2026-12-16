@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/kumo-go/turalyon/libutil/xlsx"
+	"github.com/kumo-go/tlyutil/xlsx"
 )
 
 func getRoleMap(roles []*Role) (map[string]*Role, error) {

@@ -1,0 +1,12 @@
+{{- if .Values.configFromSecret }}
+{{- else}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ printf "%s-config" (include "turalyon.fullname" .) }}
+  labels:
+    {{- include "turalyon.labels" . | nindent 4 }}
+data:
+  app.toml: |
+    {{- tpl .Values.config . | nindent 4 }}
+{{- end }}

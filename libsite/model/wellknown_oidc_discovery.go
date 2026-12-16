@@ -24,10 +24,10 @@ import (
 	"strings"
 
 	"github.com/go-jose/go-jose/v4"
+	"github.com/kumo-go/tlyutil/crypto"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/edition"
-	"github.com/kumo-go/turalyon/libutil/crypto"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 type OidcDiscovery struct {

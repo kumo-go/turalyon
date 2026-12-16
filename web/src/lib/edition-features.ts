@@ -33,7 +33,7 @@ export interface EditionFeature {
   name: string;
   description: string;
   stop?: FeatureStop;
-  /** set for a feature that is turned on in conf/app.conf instead of the console */
+  /** set for a feature that is turned on in conf/app.toml instead of the console */
   config?: string;
 }
 

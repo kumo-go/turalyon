@@ -17,9 +17,9 @@ package mcpself
 import (
 	"fmt"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // handleGetUsersTool handles the get_users MCP tool

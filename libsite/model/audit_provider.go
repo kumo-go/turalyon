@@ -21,8 +21,8 @@ import (
 	"sync"
 	"time"
 
+	"github.com/kumo-go/tlyutil/audit"
 	"github.com/kumo-go/turalyon/libsite/edition"
-	"github.com/kumo-go/turalyon/libutil/audit"
 )
 
 var (

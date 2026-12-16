@@ -2300,6 +2300,7 @@ export function getUserCommonFields() {
 export function getDefaultFooterContent() {
   // the height is inline rather than an attribute: this HTML is injected into the
   // page, where Tailwind's preflight would otherwise reset it to `height: auto`
+  // eslint-disable-next-line quotes
   return `Powered by <a target="_blank" href="https://auth.kumose.cc" rel="noreferrer"><img style="display: inline-block; height: 20px; width: auto; padding-bottom: 3px" alt="Turalyon" src="/brand/kumo_logo_1185x256.png"/></a>`;
 }
 

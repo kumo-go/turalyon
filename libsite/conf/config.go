@@ -443,7 +443,7 @@ func overlayEnvLocked() {
 
 // defaultSystemConfig holds the defaults applied when a key is missing from
 // the TOML, so the zero value of a field is never mistaken for a real one.
-// They mirror the fallbacks the old app.conf getters had.
+// They mirror the fallbacks the old app.toml getters had.
 func defaultSystemConfig() *SystemConfig {
 	return &SystemConfig{
 		StaticBaseURL: "https://cdn.casbin.org",

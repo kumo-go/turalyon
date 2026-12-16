@@ -9,7 +9,7 @@ RUN yarn install --frozen-lockfile --network-timeout 1000000
 COPY ./web .
 RUN NODE_OPTIONS="--max-old-space-size=4096" yarn run build
 
-FROM --platform=$BUILDPLATFORM golang:1.26.10 AS BACK
+FROM --platform=$BUILDPLATFORM golang:1.27.2 AS BACK
 WORKDIR /go/src/turalyon
 # The release tag, read by build.sh; without it build.sh takes the nearest tag
 ARG VERSION
@@ -46,10 +46,9 @@ USER 1000
 WORKDIR /
 COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/server_${BUILDX_ARCH} ./server
 COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/swagger ./swagger
-COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/conf/app.conf ./conf/app.conf
+COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/conf/app.toml ./conf/app.toml
 COPY --from=FRONT --chown=$USER:$USER /web/build ./web/build
 COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/LICENSE ./LICENSE
-COPY --from=BACK --chown=$USER:$USER /go/src/turalyon/ee/LICENSE ./ee/LICENSE
 
 HEALTHCHECK --interval=10s --timeout=5s --start-period=60s --retries=3 \
     CMD curl -fsS "http://127.0.0.1:${httpport:-8000}/api/health" > /dev/null || exit 1
@@ -70,10 +69,9 @@ WORKDIR /
 COPY --from=BACK /go/src/turalyon/server_${BUILDX_ARCH} ./server
 COPY --from=BACK /go/src/turalyon/swagger ./swagger
 COPY --from=BACK /go/src/turalyon/docker-entrypoint.sh /docker-entrypoint.sh
-COPY --from=BACK /go/src/turalyon/conf/app.conf ./conf/app.conf
+COPY --from=BACK /go/src/turalyon/conf/app.toml ./conf/app.toml
 COPY --from=FRONT /web/build ./web/build
 COPY --from=BACK /go/src/turalyon/LICENSE ./LICENSE
-COPY --from=BACK /go/src/turalyon/ee/LICENSE ./ee/LICENSE
 
 HEALTHCHECK --interval=10s --timeout=5s --start-period=60s --retries=3 \
     CMD curl -fsS "http://127.0.0.1:${httpport:-8000}/api/health" > /dev/null || exit 1

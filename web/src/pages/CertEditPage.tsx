@@ -45,7 +45,7 @@ const JWT_ALGORITHMS = [
 /** the key size is fixed by the algorithm */
 const isFixedKeySize = (algorithm: string) => algorithm.startsWith("ES") || algorithm === "SM2" || algorithm.startsWith("ML-DSA");
 
-/** the key storage of a token signing cert: the database, or the hardware security module set in app.conf */
+/** the key storage of a token signing cert: the database, or the hardware security module set in app.toml */
 const KEY_STORAGE_HSM = "HSM";
 
 /** the DNS providers Turalyon can solve the ACME challenge with */
@@ -350,7 +350,7 @@ interface HsmActionsProps {
   update: (field: string, value: any) => void;
 }
 
-/** The HSM set in app.conf, the certificate made from the HSM key and a test signature with it */
+/** The HSM set in app.toml, the certificate made from the HSM key and a test signature with it */
 function HsmActions({cert, canGenerate, update}: HsmActionsProps) {
   const [status, setStatus] = React.useState<any>(null);
   const [generating, setGenerating] = React.useState(false);
@@ -405,7 +405,7 @@ function HsmActions({cert, canGenerate, update}: HsmActionsProps) {
         <p className="text-sm text-muted-foreground">
           {status.configured
             ? `PKCS #11: ${status.library}${status.token ? `, ${status.token}` : ""}`
-            : i18next.t("cert:No HSM is set, set hsmType and hsmLibrary in conf/app.conf")}
+            : i18next.t("cert:No HSM is set, set hsmType and hsmLibrary in conf/app.toml")}
         </p>
       ) : null}
       <div className="flex flex-wrap gap-2">
