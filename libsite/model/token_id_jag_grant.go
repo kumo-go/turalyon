@@ -22,7 +22,7 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 )
 
 var (

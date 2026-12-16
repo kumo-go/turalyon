@@ -25,9 +25,9 @@ import (
 
 	"github.com/go-webauthn/webauthn/protocol"
 	"github.com/go-webauthn/webauthn/webauthn"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/model"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 func (c *ApiController) getOAuthClientCredentials() (string, string, string, string) {

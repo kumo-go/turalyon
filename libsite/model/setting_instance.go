@@ -18,10 +18,10 @@ import (
 	"strconv"
 	"sync"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/edition"
 	"github.com/kumo-go/turalyon/libsite/upgrade"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/core"
 )
 

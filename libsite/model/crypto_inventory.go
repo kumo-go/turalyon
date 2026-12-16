@@ -24,8 +24,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kumo-go/tlyutil/crypto"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/crypto"
 )
 
 // CryptoAsset is one use of a cryptographic algorithm in an organization: a signing key, how an application signs its

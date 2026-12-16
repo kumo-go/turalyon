@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/kumo-go/turalyon/libutil/xlsx"
+	"github.com/kumo-go/tlyutil/xlsx"
 )
 
 func getPermissionMap(permissions []*Permission) (map[string]*Permission, error) {

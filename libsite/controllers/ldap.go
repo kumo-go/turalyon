@@ -18,8 +18,8 @@ import (
 	"encoding/json"
 	"fmt"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 type LdapResp struct {

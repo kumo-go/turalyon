@@ -20,8 +20,8 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 var enableErrorMask = sync.OnceValue(func() bool {

@@ -19,9 +19,9 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/i18n"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/builder"
 	"github.com/xorm-io/core"
 )

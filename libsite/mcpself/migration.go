@@ -20,8 +20,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // how long a tool waits for a migration run before it tells the agent to look again with get_migration

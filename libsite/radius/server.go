@@ -23,10 +23,10 @@ import (
 	"sync"
 	"time"
 
+	"github.com/kumo-go/tlyutil/authenticator"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/libutil/authenticator"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"layeh.com/radius"
 	"layeh.com/radius/rfc2865"
 	"layeh.com/radius/rfc2866"

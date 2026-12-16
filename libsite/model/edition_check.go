@@ -17,9 +17,9 @@ package model
 import (
 	"encoding/json"
 
+	"github.com/kumo-go/tlyutil/crypto"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/edition"
-	"github.com/kumo-go/turalyon/libutil/crypto"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // The settings of paid features are refused when saved without a license, so that they are never kept

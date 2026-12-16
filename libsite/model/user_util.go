@@ -25,11 +25,11 @@ import (
 
 	"github.com/go-webauthn/webauthn/webauthn"
 	jsoniter "github.com/json-iterator/go"
+	"github.com/kumo-go/tlyutil/idp"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/i18n"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/idp"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/xorm-io/core"
 	"golang.org/x/oauth2"
 )

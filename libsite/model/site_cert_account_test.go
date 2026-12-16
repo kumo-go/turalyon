@@ -19,10 +19,10 @@ package model
 import (
 	"testing"
 
+	"github.com/kumo-go/tlyutil/certificate"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/proxy"
-	"github.com/kumo-go/turalyon/libutil/certificate"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/stretchr/testify/assert"
 )
 

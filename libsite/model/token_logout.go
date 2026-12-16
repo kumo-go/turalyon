@@ -22,8 +22,8 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/kumo-go/turalyon/libutil/netutil"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/tlyutil/netutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 )
 
 // LogoutTokenClaims represents the claims in an OIDC Back-Channel Logout token.

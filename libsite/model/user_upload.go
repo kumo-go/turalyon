@@ -20,10 +20,10 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/kumo-go/tlyutil/stringutil"
+	"github.com/kumo-go/tlyutil/xlsx"
 	"github.com/kumo-go/turalyon/libsite/i18n"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
-	"github.com/kumo-go/turalyon/libutil/xlsx"
 )
 
 func getUserMap(owner string) (map[string]*User, error) {

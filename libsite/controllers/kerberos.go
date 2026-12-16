@@ -18,9 +18,9 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/form"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // KerberosLogin

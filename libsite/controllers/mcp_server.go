@@ -27,13 +27,13 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/server/web/pagination"
+	"github.com/kumo-go/tlyutil/netutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/edition"
 	"github.com/kumo-go/turalyon/libsite/mcpself"
 	"github.com/kumo-go/turalyon/libsite/model"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/netutil"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // ProxyServer

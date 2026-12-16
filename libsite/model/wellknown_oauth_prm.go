@@ -19,7 +19,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 )
 
 // OauthProtectedResourceMetadata represents RFC 9728 OAuth 2.0 Protected Resource Metadata

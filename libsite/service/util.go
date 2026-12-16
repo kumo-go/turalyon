@@ -21,9 +21,9 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/kumo-go/turalyon-go-sdk/tlysdk"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/tlysdk"
 )
 
 func joinPath(a string, b string) string {

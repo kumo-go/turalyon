@@ -15,7 +15,7 @@
 package model
 
 import (
-	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 )
 
 const PermissionResourceTypeMcpTool = "MCP tool"

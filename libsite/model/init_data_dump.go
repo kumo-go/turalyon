@@ -15,7 +15,7 @@
 package model
 
 import (
-	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 )
 
 func DumpToFile(filePath string) error {

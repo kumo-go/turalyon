@@ -18,9 +18,9 @@ import (
 	"encoding/json"
 
 	"github.com/beego/beego/v2/server/web/context"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/mcpself"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // applicationStub is a lightweight struct for extracting owner/name from application data

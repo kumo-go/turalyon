@@ -15,8 +15,8 @@
 package model
 
 import (
-	"github.com/kumo-go/turalyon/libutil/cred"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/tlyutil/cred"
+	"github.com/kumo-go/tlyutil/stringutil"
 )
 
 func calculateHash(user *User) (string, error) {

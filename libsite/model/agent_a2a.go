@@ -24,8 +24,8 @@ import (
 	"strings"
 	"unicode/utf16"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // The A2A (Agent2Agent) protocol: an agent describes itself with an agent card, and other agents call it with tokens

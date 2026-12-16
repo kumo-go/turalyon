@@ -29,6 +29,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kumo-go/tlyutil/idp"
+	"github.com/kumo-go/tlyutil/netutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/edition"
 	"github.com/kumo-go/turalyon/libsite/form"
@@ -36,9 +39,6 @@ import (
 	"github.com/kumo-go/turalyon/libsite/model"
 	"github.com/kumo-go/turalyon/libsite/proxy"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/idp"
-	"github.com/kumo-go/turalyon/libutil/netutil"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"golang.org/x/oauth2"
 )
 

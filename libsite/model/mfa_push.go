@@ -20,9 +20,9 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/kumo-go/tlyutil/netutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/notification"
-	"github.com/kumo-go/turalyon/libutil/netutil"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 type PushMfa struct {

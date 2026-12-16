@@ -17,7 +17,7 @@ package model
 import (
 	"fmt"
 
-	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 )
 
 // MobileOneClickGrantType lets a native app sign a user in with the token that the carrier

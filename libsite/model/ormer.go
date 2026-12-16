@@ -25,9 +25,9 @@ import (
 
 	"github.com/beego/beego/v2/server/web"
 	_ "github.com/go-sql-driver/mysql" // db = mysql
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 	xormadapter "github.com/kumo-go/xorm-adapter"
 	_ "github.com/lib/pq"               // db = postgres
 	_ "github.com/microsoft/go-mssqldb" // db = mssql

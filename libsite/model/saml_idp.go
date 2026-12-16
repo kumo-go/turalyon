@@ -33,7 +33,7 @@ import (
 
 	"github.com/beevik/etree"
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
+	"github.com/kumo-go/tlyutil/stringutil"
 	saml "github.com/russellhaering/gosaml2"
 	dsig "github.com/russellhaering/goxmldsig"
 )

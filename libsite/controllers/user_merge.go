@@ -21,9 +21,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/model"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 const pendingUserMergeSession = "pendingUserMerge"

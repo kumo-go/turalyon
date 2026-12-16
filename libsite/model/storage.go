@@ -23,12 +23,12 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/kumo-go/oss"
+	"github.com/kumo-go/tlyutil/storage"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/i18n"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/storage"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
-	"github.com/kumo-go/turalyon/oss"
 )
 
 var isCloudIntranet = sync.OnceValue(func() bool {

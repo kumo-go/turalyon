@@ -27,10 +27,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/i18n"
 	"github.com/kumo-go/turalyon/libsite/util"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 )
 
 // MagicLink is a one-time sign-in link that was mailed to an email address. Only the

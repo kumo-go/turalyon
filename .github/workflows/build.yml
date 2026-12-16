@@ -71,7 +71,7 @@ jobs:
             }
           }
           EOF
-          printf '%s\n' "The code built from the directories named ee (web/src/ee) is licensed under the Turalyon Enterprise License: https://github.com/kumo-go/turalyon/blob/${GITHUB_SHA}/ee/LICENSE" "Everything else is licensed under the Apache License 2.0: https://github.com/kumo-go/turalyon/blob/${GITHUB_SHA}/LICENSE" > LICENSE
+          printf '%s\n' "Everything else is licensed under the Apache License 2.0: https://github.com/kumo-go/turalyon/blob/${GITHUB_SHA}/LICENSE" > LICENSE
           if npm view "turalyon-web@0.0.0-c${GITHUB_SHA}" version >/dev/null 2>&1; then
             echo "turalyon-web@0.0.0-c${GITHUB_SHA} is already published, skipping"
           else

@@ -23,8 +23,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kumo-go/tlyutil/netutil"
 	"github.com/kumo-go/turalyon/libsite/proxy"
-	"github.com/kumo-go/turalyon/libutil/netutil"
 )
 
 func downloadImage(client *http.Client, url string) (*bytes.Buffer, string, error) {

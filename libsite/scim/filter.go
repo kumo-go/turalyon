@@ -19,8 +19,8 @@ import (
 	"strings"
 
 	"github.com/elimity-com/scim/errors"
+	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/model"
-	"github.com/kumo-go/turalyon/libutil/stringutil"
 	"github.com/scim2/filter-parser/v2"
 	"github.com/xorm-io/builder"
 )
