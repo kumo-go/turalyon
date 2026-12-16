@@ -1,0 +1,324 @@
+// Copyright 2021 The Casdoor Authors. All Rights Reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package controllers
+
+import (
+	"encoding/json"
+
+	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/casdoor/casdoor/libsite/conf"
+	"github.com/casdoor/casdoor/libsite/model"
+	"github.com/casdoor/casdoor/libutil/idp"
+	"github.com/casdoor/casdoor/libutil/stringutil"
+)
+
+// GetProviders
+// @Title GetProviders
+// @Tag Provider API
+// @Description get providers
+// @Param   owner     query    string  true        "The owner of providers"
+// @Success 200 {array} model.Provider The Response object
+// @router /get-providers [get]
+func (c *ApiController) GetProviders() {
+	owner := c.Ctx.Input.Query("owner")
+	limit := c.Ctx.Input.Query("pageSize")
+	page := c.Ctx.Input.Query("p")
+	field := c.Ctx.Input.Query("field")
+	value := c.Ctx.Input.Query("value")
+	sortField := c.Ctx.Input.Query("sortField")
+	sortOrder := c.Ctx.Input.Query("sortOrder")
+
+	ok, isMaskEnabled := c.IsMaskedEnabled()
+	if !ok {
+		return
+	}
+
+	if limit == "" || page == "" {
+		providers, err := model.GetProviders(owner)
+		if err != nil {
+			c.ResponseError(err.Error())
+			return
+		}
+
+		c.ResponseOk(c.getMaskedProviders(providers, isMaskEnabled))
+	} else {
+		limit := stringutil.ParseInt(limit)
+		count, err := model.GetProviderCount(owner, field, value)
+		if err != nil {
+			c.ResponseError(err.Error())
+			return
+		}
+
+		paginator := pagination.NewPaginator(c.Ctx.Request, limit, count)
+		paginationProviders, err := model.GetPaginationProviders(owner, paginator.Offset(), limit, field, value, sortField, sortOrder)
+		if err != nil {
+			c.ResponseError(err.Error())
+			return
+		}
+
+		providers := c.getMaskedProviders(paginationProviders, isMaskEnabled)
+		c.ResponseOk(providers, paginator.Nums())
+	}
+}
+
+// GetGlobalProviders
+// @Title GetGlobalProviders
+// @Tag Provider API
+// @Description get Global providers
+// @Success 200 {array} model.Provider The Response object
+// @router /get-global-providers [get]
+func (c *ApiController) GetGlobalProviders() {
+	if !c.RequireGlobalAdmin() {
+		return
+	}
+
+	limit := c.Ctx.Input.Query("pageSize")
+	page := c.Ctx.Input.Query("p")
+	field := c.Ctx.Input.Query("field")
+	value := c.Ctx.Input.Query("value")
+	sortField := c.Ctx.Input.Query("sortField")
+	sortOrder := c.Ctx.Input.Query("sortOrder")
+
+	ok, isMaskEnabled := c.IsMaskedEnabled()
+	if !ok {
+		return
+	}
+
+	if limit == "" || page == "" {
+		globalProviders, err := model.GetGlobalProviders()
+		if err != nil {
+			c.ResponseError(err.Error())
+			return
+		}
+
+		c.ResponseOk(c.getMaskedProviders(globalProviders, isMaskEnabled))
+	} else {
+		limit := stringutil.ParseInt(limit)
+		count, err := model.GetGlobalProviderCount(field, value)
+		if err != nil {
+			c.ResponseError(err.Error())
+			return
+		}
+
+		paginator := pagination.NewPaginator(c.Ctx.Request, limit, count)
+		paginationGlobalProviders, err := model.GetPaginationGlobalProviders(paginator.Offset(), limit, field, value, sortField, sortOrder)
+		if err != nil {
+			c.ResponseError(err.Error())
+			return
+		}
+
+		providers := c.getMaskedProviders(paginationGlobalProviders, isMaskEnabled)
+		c.ResponseOk(providers, paginator.Nums())
+	}
+}
+
+// GetProvider
+// @Title GetProvider
+// @Tag Provider API
+// @Description get provider
+// @Param   id     query    string  true        "The id ( owner/name ) of the provider"
+// @Success 200 {object} model.Provider The Response object
+// @router /get-provider [get]
+func (c *ApiController) GetProvider() {
+	id := c.Ctx.Input.Query("id")
+
+	ok, isMaskEnabled := c.IsMaskedEnabled()
+	if !ok {
+		return
+	}
+	provider, err := model.GetProvider(id)
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+	c.ResponseOk(c.getMaskedProvider(provider, isMaskEnabled))
+}
+
+// GetIdpDiscovery
+// @Title GetIdpDiscovery
+// @Tag Provider API
+// @Description get the OIDC discovery document of an upstream identity provider
+// @Param   issuer     query    string  true        "The issuer URL of the upstream OIDC identity provider"
+// @Success 200 {object} idp.OidcDiscovery The Response object
+// @router /get-idp-discovery [get]
+func (c *ApiController) GetIdpDiscovery() {
+	if _, ok := c.RequireAdmin(); !ok {
+		return
+	}
+
+	issuer := c.Ctx.Input.Query("issuer")
+
+	isGlobalAdmin, user := c.isGlobalAdmin()
+	isTrusted := isGlobalAdmin || (user != nil && !model.IsTenantOwner(user.Owner))
+	discovery, err := idp.GetOidcDiscoveryByAdmin(issuer, isTrusted)
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+	c.ResponseOk(discovery)
+}
+
+func (c *ApiController) requireProviderPermission(provider *model.Provider) bool {
+	isGlobalAdmin, user := c.isGlobalAdmin()
+	if isGlobalAdmin {
+		return true
+	}
+
+	if provider.Owner == "admin" || user.Owner != provider.Owner {
+		c.ResponseError(c.T("auth:Unauthorized operation"))
+		return false
+	}
+
+	return true
+}
+
+func (c *ApiController) requireProviderSavePermission(provider *model.Provider) bool {
+	if !c.requireProviderPermission(provider) {
+		return false
+	}
+
+	isServerLocalLog := provider.Category == "Log" && (provider.Type == "System Log" || provider.Type == "SELinux Log" || provider.Type == "Agent")
+	if isServerLocalLog && !c.IsGlobalAdmin() {
+		c.ResponseError(c.T("auth:Unauthorized operation"))
+		return false
+	}
+
+	return true
+}
+
+func isProviderVisibleToUser(provider *model.Provider, user *model.User) bool {
+	return provider.Owner == "admin" || provider.Owner == user.Owner
+}
+
+func (c *ApiController) getMaskedProviders(providers []*model.Provider, isMaskEnabled bool) []*model.Provider {
+	if isMaskEnabled {
+		return model.GetMaskedProviders(providers, true)
+	}
+
+	isGlobalAdmin, user := c.isGlobalAdmin()
+	for _, provider := range providers {
+		isOwnProvider := isGlobalAdmin || (user != nil && user.IsAdmin && user.Owner == provider.Owner)
+		model.GetMaskedProvider(provider, !isOwnProvider)
+	}
+	return providers
+}
+
+func (c *ApiController) getMaskedProvider(provider *model.Provider, isMaskEnabled bool) *model.Provider {
+	if provider == nil {
+		return nil
+	}
+	return c.getMaskedProviders([]*model.Provider{provider}, isMaskEnabled)[0]
+}
+
+// UpdateProvider
+// @Title UpdateProvider
+// @Tag Provider API
+// @Description update provider
+// @Param   id     query    string  true        "The id ( owner/name ) of the provider"
+// @Param   body    body   model.Provider  true        "The details of the provider"
+// @Success 200 {object} controllers.Response The Response object
+// @router /update-provider [post]
+func (c *ApiController) UpdateProvider() {
+	id := c.Ctx.Input.Query("id")
+
+	var provider model.Provider
+	err := json.Unmarshal(c.Ctx.Input.RequestBody, &provider)
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+	ok := c.requireProviderSavePermission(&provider)
+	if !ok {
+		return
+	}
+
+	if conf.IsDemoDatabase() {
+		oldProvider, err := model.GetProvider(id)
+		if err != nil {
+			c.ResponseError(err.Error())
+			return
+		}
+		if oldProvider != nil && (provider.Host != oldProvider.Host || provider.Endpoint != oldProvider.Endpoint || provider.Type != oldProvider.Type) {
+			c.ResponseError(c.T("general:this operation is not allowed in demo mode"))
+			return
+		}
+	}
+
+	c.Data["json"] = WrapActionResponse(model.UpdateProvider(id, &provider))
+	c.ServeJSON()
+}
+
+// AddProvider
+// @Title AddProvider
+// @Tag Provider API
+// @Description add provider
+// @Param   body    body   model.Provider  true        "The details of the provider"
+// @Success 200 {object} controllers.Response The Response object
+// @router /add-provider [post]
+func (c *ApiController) AddProvider() {
+	var provider model.Provider
+	err := json.Unmarshal(c.Ctx.Input.RequestBody, &provider)
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+	count, err := model.GetProviderCount("", "", "")
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+	err = checkQuotaForProvider(int(count))
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+	ok := c.requireProviderSavePermission(&provider)
+	if !ok {
+		return
+	}
+
+	c.Data["json"] = WrapActionResponse(model.AddProvider(&provider))
+	c.ServeJSON()
+}
+
+// DeleteProvider
+// @Title DeleteProvider
+// @Tag Provider API
+// @Description delete provider
+// @Param   body    body   model.Provider  true        "The details of the provider"
+// @Success 200 {object} controllers.Response The Response object
+// @router /delete-provider [post]
+func (c *ApiController) DeleteProvider() {
+	var provider model.Provider
+	err := json.Unmarshal(c.Ctx.Input.RequestBody, &provider)
+	if err != nil {
+		c.ResponseError(err.Error())
+		return
+	}
+
+	ok := c.requireProviderPermission(&provider)
+	if !ok {
+		return
+	}
+
+	c.Data["json"] = WrapActionResponse(model.DeleteProvider(&provider))
+	c.ServeJSON()
+}

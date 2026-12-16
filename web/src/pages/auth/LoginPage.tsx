@@ -14,7 +14,6 @@ import {SigninMethodTabs} from "@/components/auth/SigninMethodTabs";
 import {MfaVerify, NextMfa, RequiredMfa} from "@/components/auth/MfaVerify";
 import {AgreementCheckbox, getAgreementDefaultValue, isSigninAgreementShown} from "@/components/auth/AgreementModal";
 import {DeviceLoginPanel} from "@/components/auth/DeviceLoginPanel";
-import {CertLoginPanel, CertLoginParams} from "@/ee/components/auth/CertLoginPanel";
 import {TrustedDeviceSignin} from "@/components/auth/TrustedDeviceSignin";
 import {enableDeviceAgent} from "@/lib/device-agent";
 import {GoogleOneTap} from "@/components/auth/GoogleOneTap";
@@ -1102,43 +1101,6 @@ export default function LoginPage({type = "login", application: applicationProp,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [application, location.search, preview]);
 
-  /**
-   * The visitor came back from the certificate sign-in port: its one-time ticket is posted as the credential,
-   * like a magic link, so MFA and every response type behave as for a password sign-in.
-   */
-  const certLoginHandled = React.useRef(false);
-  React.useEffect(() => {
-    if (preview || !application || certLoginHandled.current) {
-      return;
-    }
-    const searchParams = new URLSearchParams(location.search);
-    const token = searchParams.get("certLoginToken");
-    const error = searchParams.get("certLoginError");
-    if (!token && !error) {
-      return;
-    }
-
-    certLoginHandled.current = true;
-    CertLoginParams.forEach((param) => searchParams.delete(param));
-    const query = searchParams.toString();
-    window.history.replaceState(null, "", Setting.withBasePath(`${location.pathname}${query ? `?${query}` : ""}`));
-    setLoginMethod("certificate");
-
-    if (error) {
-      Setting.showMessage("error", error);
-      return;
-    }
-    doLogin(applyRequestType({
-      application: application.name,
-      organization: application.organization,
-      signinMethod: "Certificate",
-      code: token,
-      autoSignin: true,
-      language: Setting.getLanguage(),
-    }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [application, location.search, preview]);
-
   // the device agent is asked to sign each sign-in only for an organization that uses device trust
   React.useEffect(() => {
     enableDeviceAgent(!preview && !!application?.organizationObj?.deviceTrust?.mode);
@@ -1478,9 +1440,7 @@ export default function LoginPage({type = "login", application: applicationProp,
     ? getVisibleProviders(application, "signin").find((item: any) => item.provider?.type === "WeChat" && !needsWeChatQrDialog(item.provider))
     : undefined;
   const showWechatQr = wechatQrShown && !!wechatCornerItem;
-  // without any credential method there is no form, only the providers
-  const certLoginEnabled = Setting.isCertLoginEnabled(application);
-  const showForm = passwordEnabled || codeEnabled || webAuthnEnabled || ldapEnabled || faceIdEnabled || magicLinkEnabled || certLoginEnabled;
+  const showForm = passwordEnabled || codeEnabled || webAuthnEnabled || ldapEnabled || faceIdEnabled || magicLinkEnabled;
 
   if (singleProviderAuthUrl !== null) {
     return <AuthLoading application={application} preview={!!preview} />;
@@ -1614,9 +1574,6 @@ export default function LoginPage({type = "login", application: applicationProp,
       }
       if (loginMethod === "device") {
         return <DeviceLoginPanel key={key} application={application} onSuccess={completeDeviceLogin} />;
-      }
-      if (loginMethod === "certificate") {
-        return <CertLoginPanel key={key} application={application} />;
       }
       if (isCodeMethod && codeSentTo !== "") {
         return (

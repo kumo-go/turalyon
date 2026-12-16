@@ -19,7 +19,7 @@ import * as ServerBackend from "@/backend/ServerBackend";
 import {submitEdit} from "@/lib/crud";
 import * as Setting from "@/lib/setting";
 import {EditionNotice} from "@/components/common/EditionNotice";
-import {McpRecordTable} from "@/ee/components/server/McpRecordTable";
+import {McpRecordTable} from "@/components/server/McpRecordTable";
 
 /** Accepts the definition the MCP server now gives for a held tool, so the gateway lists and calls it again */
 function acceptToolChange(tool: any) {

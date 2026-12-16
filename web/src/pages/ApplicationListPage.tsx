@@ -10,7 +10,6 @@ import {useAccount} from "@/hooks/use-account";
 import {useRequestOrganization} from "@/hooks/use-organization";
 import * as ApplicationBackend from "@/backend/ApplicationBackend";
 import * as Setting from "@/lib/setting";
-import {isDelegatedAdmin} from "@/ee/lib/delegated-admin";
 import {newApplication} from "@/pages/defaults";
 
 /** the columns of the import template, "<label>#<field>" like the other imports; client ID, secret and redirect URIs are
@@ -38,9 +37,6 @@ export default function ApplicationListPage({formItems}: {formItems?: any[]} = {
   const organizationName = useRequestOrganization();
   const isGlobal = account ? Setting.isDefaultOrganizationSelected(account) : false;
   const [copying, setCopying] = React.useState("");
-  // a delegated admin only changes the settings of their applications
-  const delegated = isDelegatedAdmin(account);
-
   /**
    * "Duplicate" saves a copy right away and opens it, as the antd page does.
    * The client credentials are dropped so the copy gets its own pair.
@@ -134,7 +130,7 @@ export default function ApplicationListPage({formItems}: {formItems?: any[]} = {
       formType="applications"
       formItems={formItems}
       deps={[organizationName, isGlobal]}
-      toolbar={delegated ? undefined : ({refresh}) => (
+      toolbar={({refresh}) => (
         <XlsxImport
           columns={getApplicationImportColumns()}
           templateName="import-application.xlsx"
@@ -166,18 +162,18 @@ export default function ApplicationListPage({formItems}: {formItems?: any[]} = {
           )
       }
       rowActions={(record) => [
-        delegated ? null : {
+        {
           key: "duplicate",
           label: i18next.t("general:Duplicate"),
           loading: copying === record.name,
           onSelect: () => duplicate(record),
         },
       ]}
-      newRecord={account && !delegated ? () => newApplication(account) : undefined}
+      newRecord={account ? () => newApplication(account) : undefined}
       // antd refuses to delete the built-in application
       deleteDisabled={(record) => record.name === "app-built-in"}
       editUrl={(r) => `/applications/${r.organization}/${r.name}`}
-      remove={delegated ? undefined : (r) => ApplicationBackend.deleteApplication(r)}
+      remove={(r) => ApplicationBackend.deleteApplication(r)}
     />
   );
 }

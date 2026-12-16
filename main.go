@@ -20,19 +20,16 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/beego/beego/v2/server/web"
-	"github.com/casdoor/casdoor/authz"
-	"github.com/casdoor/casdoor/conf"
-	"github.com/casdoor/casdoor/ee"
-	"github.com/casdoor/casdoor/ee/tlsserver"
-	"github.com/casdoor/casdoor/ee/tracing"
-	"github.com/casdoor/casdoor/ldap"
-	"github.com/casdoor/casdoor/object"
-	"github.com/casdoor/casdoor/proxy"
-	"github.com/casdoor/casdoor/radius"
-	"github.com/casdoor/casdoor/routers"
-	"github.com/casdoor/casdoor/service"
-	"github.com/casdoor/casdoor/upgrade"
-	"github.com/casdoor/casdoor/util"
+	"github.com/casdoor/casdoor/libsite/authz"
+	"github.com/casdoor/casdoor/libsite/conf"
+	"github.com/casdoor/casdoor/libsite/ldap"
+	"github.com/casdoor/casdoor/libsite/model"
+	"github.com/casdoor/casdoor/libsite/proxy"
+	"github.com/casdoor/casdoor/libsite/radius"
+	"github.com/casdoor/casdoor/libsite/routers"
+	"github.com/casdoor/casdoor/libsite/service"
+	"github.com/casdoor/casdoor/libsite/upgrade"
+	"github.com/casdoor/casdoor/libsite/util"
 )
 
 func main() {
@@ -44,6 +41,19 @@ func main() {
 }
 
 func runServer() {
+	if err := conf.LoadConfig("conf/app.toml"); err != nil {
+		panic(err)
+	}
+	cfg := conf.GetSystemConfig()
+	web.BConfig.AppName = cfg.AppName
+	if cfg.RunMode != "" {
+		web.BConfig.RunMode = cfg.RunMode
+	}
+	web.BConfig.CopyRequestBody = cfg.CopyRequestBody
+	if cfg.HttpPort > 0 {
+		web.BConfig.Listen.HTTPPort = cfg.HttpPort
+	}
+
 	upgrade.CheckPendingUpgrade()
 
 	web.BConfig.WebConfig.Session.SessionOn = true
@@ -56,26 +66,23 @@ func runServer() {
 		web.BConfig.WebConfig.Session.SessionProvider = routers.GetLazySessionProvider(provider)
 		web.BConfig.WebConfig.Session.SessionProviderConfig = providerConfig
 	}
-	sessionCookieLifeTime := 3600 * 24 * 30
-	if val, err := conf.GetConfigInt64("sessionCookieLifeTime"); err == nil && val > 0 {
-		sessionCookieLifeTime = int(val)
-	}
+	sessionCookieLifeTime := conf.GetSystemConfig().GetSessionCookieLifeTime()
 	web.BConfig.WebConfig.Session.SessionCookieLifeTime = sessionCookieLifeTime
 	web.BConfig.WebConfig.Session.SessionGCMaxLifetime = int64(sessionCookieLifeTime)
 	// web.BConfig.WebConfig.Session.SessionCookieSameSite = http.SameSiteNoneMode
 
 	routers.InitAPI()
-	object.InitFlag()
-	object.InitAdapter()
-	object.CreateTables()
+	model.InitFlag()
+	model.InitAdapter()
+	model.CreateTables()
 
-	object.InitDb()
-	object.InitSetting()
+	model.InitDb()
+	model.InitSetting()
 
 	// Handle export command
-	if object.ShouldExportData() {
-		exportPath := object.GetExportFilePath()
-		err := object.DumpToFile(exportPath)
+	if model.ShouldExportData() {
+		exportPath := model.GetExportFilePath()
+		err := model.DumpToFile(exportPath)
 		if err != nil {
 			panic(fmt.Sprintf("Error exporting data to %s: %v", exportPath, err))
 		}
@@ -83,32 +90,28 @@ func runServer() {
 		return
 	}
 
-	object.InitDefaultStorageProvider()
-	object.InitLogProviders()
-	object.InitLdapAutoSynchronizer()
+	model.InitDefaultStorageProvider()
+	model.InitLogProviders()
+	model.InitLdapAutoSynchronizer()
 	proxy.InitHttpClient()
 	authz.InitApi()
-	object.InitUserManager()
-	object.InitFromFile()
-	object.InitCleanupTokens()
-	object.InitCleanupRecords()
-	object.InitCleanupDeviceAuthMap()
-	object.InitCleanupCasTickets()
-	object.InitSamlAssertionStore()
-	object.InitExpirePermissions()
-	object.InitUpdateSubscriptionStates()
-	ee.InitSecurityPolicyJobs()
-	ee.InitPrivilegedAccessJobs()
-	ee.InitAccessReviewJobs()
-	tracing.Init()
+	model.InitUserManager()
+	model.InitFromFile()
+	model.InitCleanupTokens()
+	model.InitCleanupRecords()
+	model.InitCleanupDeviceAuthMap()
+	model.InitCleanupCasTickets()
+	model.InitSamlAssertionStore()
+	model.InitExpirePermissions()
+	model.InitUpdateSubscriptionStates()
 
-	object.InitSiteMap()
-	if len(object.SiteMap) != 0 {
-		object.InitRuleMap()
-		object.StartMonitorSitesLoop()
+	model.InitSiteMap()
+	if len(model.SiteMap) != 0 {
+		model.InitRuleMap()
+		model.StartMonitorSitesLoop()
 	}
 
-	util.SafeGoroutine(func() { object.RunSyncUsersJob() })
+	util.SafeGoroutine(func() { model.RunSyncUsersJob() })
 
 	// web.DelStaticPath("/static")
 	// web.SetStaticPath("/assets", "web/build/assets")
@@ -119,7 +122,6 @@ func runServer() {
 	}
 	web.SetStaticPath("/files", "files")
 	// https://studygolang.com/articles/2303
-	web.InsertFilter("*", web.BeforeStatic, routers.TracingFilter)
 	web.InsertFilter(service.ForwardAuthPath, web.BeforeStatic, routers.ForwardAuthFilter)
 	web.InsertFilter(service.ForwardAuthPath+"/*", web.BeforeStatic, routers.ForwardAuthFilter)
 	web.InsertFilter("*", web.BeforeStatic, routers.RequestBodyFilter)
@@ -136,29 +138,38 @@ func runServer() {
 	web.InsertFilter("*", web.BeforeRouter, routers.RecordMessage)
 	web.InsertFilter("*", web.BeforeRouter, routers.FieldValidationFilter)
 	web.InsertFilter("*", web.AfterExec, routers.AfterRecordMessage, web.WithReturnOnOutput(false))
-	web.InsertFilter("*", web.FinishRouter, routers.TracingEndFilter, web.WithReturnOnOutput(false))
 
-	var logAdapter string
-	logConfigMap := make(map[string]interface{})
-	err := json.Unmarshal([]byte(conf.GetConfigString("logConfig")), &logConfigMap)
-	if err != nil {
-		panic(err)
-	}
-	_, ok := logConfigMap["adapter"]
-	if !ok {
+	logConfig := conf.GetSystemConfig().LogConfig
+	logAdapter := logConfig.Adapter
+	if logAdapter == "" {
 		logAdapter = "file"
-	} else {
-		logAdapter = logConfigMap["adapter"].(string)
 	}
-	if logAdapter == "console" {
-		logs.Reset()
-	}
-	err = logs.SetLogger(logAdapter, conf.GetConfigString("logConfig"))
+	// The first SetLogger drops the default console adapter. Put the colored console back, then add the file adapter.
+	logs.Reset()
+	err := logs.SetLogger("console", "")
 	if err != nil {
 		panic(err)
 	}
+	if logAdapter != "console" {
+		// beego's file adapter reads "maxdays", not the TOML key max_days.
+		logConfigJSON, err := json.Marshal(map[string]interface{}{
+			"filename": logConfig.Filename,
+			"maxdays":  logConfig.MaxDays,
+			"perm":     logConfig.Perm,
+		})
+		if err != nil {
+			panic(err)
+		}
+		err = logs.SetLogger(logAdapter, string(logConfigJSON))
+		if err != nil {
+			panic(err)
+		}
+	}
 
-	port := web.AppConfig.DefaultInt("httpport", 8000)
+	port := conf.GetSystemConfig().HttpPort
+	if port <= 0 {
+		port = 8000
+	}
 	// logs.SetLevel(logs.LevelInformational)
 	logs.SetLogFuncCall(false)
 
@@ -169,17 +180,14 @@ func runServer() {
 
 	go ldap.StartLdapServer()
 	go radius.StartRadiusServer()
-	go object.ClearThroughputPerSecond()
+	go model.ClearThroughputPerSecond()
 
 	// Start webhook delivery worker
-	object.StartWebhookDeliveryWorker()
-	ee.StartProvisioningWorker()
+	model.StartWebhookDeliveryWorker()
 
-	if len(object.SiteMap) != 0 {
+	if len(model.SiteMap) != 0 {
 		service.Start()
 	}
-
-	tlsserver.Start(port, routers.RequestPathMiddleware)
 
 	web.RunWithMiddleWares(fmt.Sprintf(":%v", port), routers.RequestPathMiddleware)
 }

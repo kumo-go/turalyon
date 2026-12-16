@@ -49,7 +49,6 @@ import {MfaItemsTable} from "@/components/auth/mfa/MfaItemsTable";
 import {isAccountItemVisible} from "@/lib/account-items";
 import {PasswordModal} from "@/components/user/PasswordModal";
 import {ResetModal} from "@/components/user/ResetModal";
-import {PersonalDataActions, RevealButton} from "@/ee/components/user/PersonalInfo";
 import {TransactionTable} from "@/components/user/TransactionTable";
 import {WebauthnCredentialTable} from "@/components/user/WebauthnCredentialTable";
 import {useAccount} from "@/hooks/use-account";
@@ -62,8 +61,6 @@ import * as MfaBackend from "@/backend/MfaBackend";
 import * as TransactionBackend from "@/backend/TransactionBackend";
 import * as UserBackend from "@/backend/UserBackend";
 import * as Setting from "@/lib/setting";
-import {canDelegated, isDelegatedAdmin, isDelegatedAdminOf} from "@/ee/lib/delegated-admin";
-
 /** the value a Radix tab needs for the account item whose `tab` is the empty string */
 const DEFAULT_TAB = "__default__";
 
@@ -246,9 +243,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
 
   const isSelf = Setting.isSelfUser(account, user);
   const isLocalAdmin = Setting.isLocalAdminUser(account);
-  // a delegated admin edits the users of their groups like an admin, except making admins and renaming
-  const isDelegated = !isLocalAdmin && !isSelf && isDelegatedAdmin(account) && (mode === "add" || isDelegatedAdminOf(account, user));
-  const isAdmin = isLocalAdmin || isDelegated;
+  const isAdmin = isLocalAdmin;
   // The form layout and MFA items are a per-organization policy, and `get-user-application`
   // is the only way a non-admin can read their own organization, so prefer it over the
   // admin-only `get-organization` this page also fetches.
@@ -353,7 +348,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
     ),
     "Name": (
       <AccountItemRow name="Name" labelKey="general:Name">
-        <Input value={user.name ?? ""} disabled={!isLocalAdmin && !(isDelegated && mode === "add")} onChange={(e) => updateField("name", e.target.value)} />
+        <Input value={user.name ?? ""} disabled={!isLocalAdmin} onChange={(e) => updateField("name", e.target.value)} />
       </AccountItemRow>
     ),
     "Display name": (
@@ -400,7 +395,6 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
       <AccountItemRow name="Email" labelKey="general:Email">
         <div className="flex items-center gap-2">
           <Input type="email" value={user.email ?? ""} disabled={!isAdmin} onChange={(e) => updateField("email", e.target.value)} />
-          {!isSelf ? <RevealButton userId={`${user.owner}/${user.name}`} field="email" value={user.email} onReveal={(v) => updateField("email", v)} /> : null}
           {isAdmin ? (
             <label className="flex shrink-0 items-center gap-2 text-sm">
               <Switch checked={!!user.emailVerified} onCheckedChange={(v) => updateField("emailVerified", v)} />
@@ -427,7 +421,6 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
             />
           </div>
           <Input value={user.phone ?? ""} disabled={!isAdmin} onChange={(e) => updateField("phone", e.target.value)} />
-          {!isSelf ? <RevealButton userId={`${user.owner}/${user.name}`} field="phone" value={user.phone} onReveal={(v) => updateField("phone", v)} /> : null}
           {isSelf ? (
             <ResetModal
               application={application}
@@ -669,7 +662,6 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
       <AccountItemRow name="ID card" labelKey="user:ID card">
         <div className="flex items-center gap-2">
           <Input value={user.idCard ?? ""} onChange={(e) => updateField("idCard", e.target.value)} />
-          {!isSelf ? <RevealButton userId={`${user.owner}/${user.name}`} field="idCard" value={user.idCard} onReveal={(v) => updateField("idCard", v)} /> : null}
         </div>
       </AccountItemRow>
     ),
@@ -870,7 +862,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
             userName={userName}
             organization={userOrganization}
             account={account}
-            disabled={(!isAdmin && !isSelf) || (isDelegated && !canDelegated(account, "passwords"))}
+            disabled={!isAdmin && !isSelf}
             onPasswordUpdated={() => updateField("needUpdatePassword", false)}
           />
         )}
@@ -1404,11 +1396,6 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
           </Tabs>
         )}
       </AccountItemsProvider>
-      {isSelf ? (
-        <div className={formGridClass}>
-          <PersonalDataActions user={user} organization={userOrganization} />
-        </div>
-      ) : null}
     </EditPageShell>
   );
 }

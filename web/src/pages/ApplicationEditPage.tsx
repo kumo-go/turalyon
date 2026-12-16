@@ -11,8 +11,6 @@ import {ApplicationBasicTab} from "@/components/application/ApplicationBasicTab"
 import {ApplicationOidcOauthTab} from "@/components/application/ApplicationOidcOauthTab";
 import {ApplicationProvidersTab} from "@/components/application/ApplicationProvidersTab";
 import {ApplicationReverseProxyTab} from "@/components/application/ApplicationReverseProxyTab";
-import {ApplicationFormFillTab} from "@/ee/components/application/ApplicationFormFillTab";
-import {ApplicationProvisioningTab} from "@/ee/components/application/ApplicationProvisioningTab";
 import {ApplicationSamlTab} from "@/components/application/ApplicationSamlTab";
 import {ApplicationSecurityTab} from "@/components/application/ApplicationSecurityTab";
 import {ApplicationStepUpMfaTab} from "@/components/application/ApplicationStepUpMfaTab";
@@ -39,7 +37,6 @@ const TAB_KEYS = [
   "security",
   "step-up-mfa",
   "reverse-proxy",
-  "provisioning",
 ];
 
 export default function ApplicationEditPage() {
@@ -198,8 +195,6 @@ export default function ApplicationEditPage() {
           <TabsTrigger value="security">{i18next.t("application:Security")}</TabsTrigger>
           <TabsTrigger value="step-up-mfa">{i18next.t("application:Step-up MFA")}</TabsTrigger>
           <TabsTrigger value="reverse-proxy">{i18next.t("application:Reverse Proxy")}</TabsTrigger>
-          <TabsTrigger value="form-fill">{i18next.t("application:Form autofill")}</TabsTrigger>
-          <TabsTrigger value="provisioning">{i18next.t("application:Provisioning")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="basic" className={tabClassName}>
@@ -262,14 +257,6 @@ export default function ApplicationEditPage() {
 
         <TabsContent value="reverse-proxy" className={tabClassName}>
           <ApplicationReverseProxyTab application={application} updateField={updateField} certs={certs} />
-        </TabsContent>
-
-        <TabsContent value="form-fill" className={tabClassName}>
-          <ApplicationFormFillTab application={application} updateField={updateField} />
-        </TabsContent>
-
-        <TabsContent value="provisioning" className={tabClassName}>
-          <ApplicationProvisioningTab application={application} updateField={updateField} mode={mode} />
         </TabsContent>
       </Tabs>
     </EditPageShell>

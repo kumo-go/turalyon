@@ -1,0 +1,231 @@
+// Copyright 2026 The Casdoor Authors. All Rights Reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package object
+
+import (
+	"github.com/casdoor/casdoor/libutil/stringutil"
+)
+
+const PermissionResourceTypeMcpTool = "MCP tool"
+
+// PermissionCondition limits an "MCP tool" permission to the calls whose argument passes it, e.g. the "factory" argument
+// must be one of the user's groups. The value is a comma-separated list that may refer to the calling user, such as
+// ${user.name}, ${user.owner}, ${user.groups}, ${user.groupNames}, ${user.affiliation} and ${user.properties.<key>}.
+type PermissionCondition struct {
+	Argument string `json:"argument"`
+	Operator string `json:"operator"`
+	Value    string `json:"value"`
+}
+
+// GetKeyId is the "kid" of the tokens the cert signs: the cert name until the key is rotated
+func (p *Cert) GetKeyId() string {
+	if p.KeyId != "" {
+		return p.KeyId
+	}
+	return p.Name
+}
+
+// getCertificateByKeyId picks the public key that verifies a token: the key before the last rotation for the
+// tokens it signed, otherwise the current one
+func (p *Cert) getCertificateByKeyId(kid string) string {
+	if kid != "" && p.PreviousCertificate != "" && kid == p.PreviousKeyId && kid != p.GetKeyId() {
+		return p.PreviousCertificate
+	}
+	return p.Certificate
+}
+
+func (user *User) HasManagedAccountOf(applicationName string) bool {
+	for _, account := range user.ManagedAccounts {
+		if account.Application == applicationName && account.Username != "" {
+			return true
+		}
+	}
+	return false
+}
+
+// DelegatedAdmin is a user who is not an organization admin but administers some groups (with their subgroups)
+// and applications of the organization, 分级管理
+type DelegatedAdmin struct {
+	User         string   `json:"user"`
+	Groups       []string `json:"groups"`
+	Applications []string `json:"applications"`
+	Actions      []string `json:"actions"`
+}
+
+func (policy *EnterprisePolicy) GetDelegatedAdmin(username string) *DelegatedAdmin {
+	if policy == nil {
+		return nil
+	}
+	for _, delegatedAdmin := range policy.DelegatedAdmins {
+		if delegatedAdmin != nil && delegatedAdmin.User == username {
+			return delegatedAdmin
+		}
+	}
+	return nil
+}
+
+// IsDelegatedAdmin tells whether the policy lists the user as a delegated admin
+func (policy *EnterprisePolicy) IsDelegatedAdmin(username string) bool {
+	return policy.GetDelegatedAdmin(username) != nil
+}
+
+// getProtectedUsers are the users of the organization a delegated admin never administers: the other delegated
+// admins and the system, security and audit admins
+func (policy *EnterprisePolicy) GetProtectedUsers() map[string]bool {
+	protected := map[string]bool{}
+	if policy == nil {
+		return protected
+	}
+	for _, delegatedAdmin := range policy.DelegatedAdmins {
+		if delegatedAdmin != nil {
+			protected[delegatedAdmin.User] = true
+		}
+	}
+	for _, users := range [][]string{policy.SystemAdmins, policy.SecurityAdmins, policy.AuditAdmins} {
+		for _, user := range users {
+			protected[user] = true
+		}
+	}
+	return protected
+}
+
+// EnterprisePolicy holds the organization's compliance and governance settings, which need an enterprise edition
+// license: the separation of the system, security and audit admins (三员分立), tamper-proof audit records, encrypted
+// personal fields, separation-of-duty rules between roles and the consent log
+type EnterprisePolicy struct {
+	SeparationOfDuties bool     `json:"separationOfDuties"`
+	SystemAdmins       []string `json:"systemAdmins"`
+	SecurityAdmins     []string `json:"securityAdmins"`
+	AuditAdmins        []string `json:"auditAdmins"`
+
+	TamperProofRecords bool `json:"tamperProofRecords"`
+
+	EncryptedFields []string `json:"encryptedFields"`
+
+	SodRules []*SodRule `json:"sodRules"`
+
+	RecordConsents bool `json:"recordConsents"`
+
+	DelegatedAdmins []*DelegatedAdmin `json:"delegatedAdmins"`
+
+	// which changes that agents make through Casdoor's own MCP server wait for an admin's approval: "" none,
+	// "Delete" the deletions, "Write" all of them
+	McpApproval string `json:"mcpApproval"`
+
+	// CryptoPolicy limits the signing algorithms of the certs and applications: "" none, "CNSA 2.0 transition" the
+	// algorithms of CNSA 2.0 and the CNSA 1.0 ones it still allows until 2030, "CNSA 2.0" only ML-DSA-87
+	CryptoPolicy string `json:"cryptoPolicy"`
+}
+
+// SodRule says that no user may hold two or more of the roles at once, such as the requester and the approver, and
+// that no agent may be allowed two or more of the MCP tools ("<server>/<tool>") at once, such as paying and approving
+type SodRule struct {
+	Name  string   `json:"name"`
+	Roles []string `json:"roles"`
+	Tools []string `json:"tools"`
+}
+
+// MinTamperProofRecordDays is how long the records of an organization with tamper-proof records are kept at least,
+// the 6 months of the MLPS 2.0 (等保 2.0) level 3
+const MinTamperProofRecordDays = 180
+
+func (policy *EnterprisePolicy) isEmpty() bool {
+	if policy == nil {
+		return true
+	}
+	return !policy.SeparationOfDuties && len(policy.SystemAdmins) == 0 && len(policy.SecurityAdmins) == 0 && len(policy.AuditAdmins) == 0 &&
+		!policy.TamperProofRecords && len(policy.EncryptedFields) == 0 && len(policy.SodRules) == 0 && !policy.RecordConsents &&
+		len(policy.DelegatedAdmins) == 0 && policy.McpApproval == "" &&
+		policy.CryptoPolicy == ""
+}
+
+// getAdminDuty tells which of the three admins the user is when the organization separates them: a listed security
+// or audit admin, otherwise the system admin
+func (policy *EnterprisePolicy) GetAdminDuty(username string) string {
+	if stringutil.InSlice(policy.AuditAdmins, username) {
+		return AdminDutyAudit
+	}
+	if stringutil.InSlice(policy.SecurityAdmins, username) {
+		return AdminDutySecurity
+	}
+	return AdminDutySystem
+}
+
+// SecurityPolicy holds the organization's security and risk control settings, which need a commercial edition license
+type SecurityPolicy struct {
+	InactiveTimeoutMinutes  int `json:"inactiveTimeoutMinutes"`
+	DisableInactiveUserDays int `json:"disableInactiveUserDays"`
+
+	// the installed actions of kind "password-check", such as the checks against leaked or common passwords
+	PasswordCheckPlugins     []string `json:"passwordCheckPlugins"`
+	StuffingFailureThreshold int      `json:"stuffingFailureThreshold"`
+	StuffingBlockMinutes     int      `json:"stuffingBlockMinutes"`
+
+	AlertOnNewLocation bool `json:"alertOnNewLocation"`
+	AlertOnNewDevice   bool `json:"alertOnNewDevice"`
+
+	// adaptive risk: the signals of a sign-in add up to a score, which asks for MFA or refuses the sign-in
+	AdaptiveRisk          bool           `json:"adaptiveRisk"`
+	RiskMfaScore          int            `json:"riskMfaScore"`
+	RiskDenyScore         int            `json:"riskDenyScore"`
+	RiskScores            map[string]int `json:"riskScores"`
+	RiskTrustedNetworks   []string       `json:"riskTrustedNetworks"`
+	RiskBlockedCountries  []string       `json:"riskBlockedCountries"`
+	RiskCountryHeader     string         `json:"riskCountryHeader"`
+	ImpossibleTravelHours int            `json:"impossibleTravelHours"`
+
+	MaskSensitiveData    bool `json:"maskSensitiveData"`
+	AllowAccountDeletion bool `json:"allowAccountDeletion"`
+	AllowDataExport      bool `json:"allowDataExport"`
+
+	MergeByWechatUnionId bool `json:"mergeByWechatUnionId"`
+
+	SmsPerPhoneHourly  int  `json:"smsPerPhoneHourly"`
+	SmsPerPhoneDaily   int  `json:"smsPerPhoneDaily"`
+	SmsPerPrefixHourly int  `json:"smsPerPrefixHourly"`
+	SmsDomesticOnly    bool `json:"smsDomesticOnly"`
+	SmsDailyAlertCount int  `json:"smsDailyAlertCount"`
+	SmsDailyLimit      int  `json:"smsDailyLimit"`
+
+	// the installed action of kind "password-migration", with the address and secret of the old system it asks
+	PasswordMigrationPlugin string `json:"passwordMigrationPlugin"`
+	PasswordMigrationUrl    string `json:"passwordMigrationUrl"`
+	PasswordMigrationSecret string `json:"passwordMigrationSecret"`
+
+	CertExpireAlertDays int  `json:"certExpireAlertDays"`
+	AutoRotateCerts     bool `json:"autoRotateCerts"`
+
+	RecordMcpToolCalls bool `json:"recordMcpToolCalls"`
+
+	AlertEmails []string `json:"alertEmails"`
+}
+
+// getPublic keeps only what the pages of a signed-in user need
+func (policy *SecurityPolicy) getPublic() *SecurityPolicy {
+	if policy == nil {
+		return nil
+	}
+	return &SecurityPolicy{
+		AllowAccountDeletion: policy.AllowAccountDeletion,
+		AllowDataExport:      policy.AllowDataExport,
+		MaskSensitiveData:    policy.MaskSensitiveData,
+	}
+}
+
+const (
+	AdminDutySystem   = "system"
+	AdminDutySecurity = "security"
+	AdminDutyAudit    = "audit"
+)

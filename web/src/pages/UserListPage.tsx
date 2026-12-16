@@ -24,7 +24,6 @@ import {useRequestOrganization} from "@/hooks/use-organization";
 import * as OrganizationBackend from "@/backend/OrganizationBackend";
 import * as UserBackend from "@/backend/UserBackend";
 import * as Setting from "@/lib/setting";
-import {canDelegated, isDelegatedAdmin} from "@/ee/lib/delegated-admin";
 import {newUser} from "@/pages/defaults";
 import {cn} from "@/lib/utils";
 
@@ -70,10 +69,8 @@ export default function UserListPage({
   }, [organizationName]);
 
   const isGlobal = account ? Setting.isDefaultOrganizationSelected(account) && !scopedOrganizationName : false;
-  // a delegated admin sees the users of their groups, and adds or deletes them only when allowed to manage users
-  const delegated = isDelegatedAdmin(account);
-  const canManageUsers = !delegated || canDelegated(account, "users");
-  const canForbid = (record: any) => canManageUsers && (delegated || Setting.isLocalAdminUser(account)) && !isProtected(record);
+  const canManageUsers = true;
+  const canForbid = (record: any) => canManageUsers && Setting.isLocalAdminUser(account) && !isProtected(record);
 
   const saveForbidden = async() => {
     setSaving(true);
@@ -265,15 +262,13 @@ export default function UserListPage({
                 <SelectItem value="disabled">{i18next.t("general:Disabled")}</SelectItem>
               </SelectContent>
             </Select>
-            {delegated ? null : (
-              <XlsxImport
-                columns={Setting.getUserColumns()}
-                templateName="import-user.xlsx"
-                uploadApi="upload-users"
-                successMessage="Users uploaded successfully, refreshing the page"
-                onUploaded={refresh}
-              />
-            )}
+            <XlsxImport
+              columns={Setting.getUserColumns()}
+              templateName="import-user.xlsx"
+              uploadApi="upload-users"
+              successMessage="Users uploaded successfully, refreshing the page"
+              onUploaded={refresh}
+            />
             <AlertDialog open={forbidding !== null} onOpenChange={(open) => !open && !saving && setForbidding(null)}>
               <AlertDialogContent>
                 <AlertDialogHeader>

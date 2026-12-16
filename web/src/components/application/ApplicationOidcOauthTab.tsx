@@ -17,7 +17,7 @@ import {Button} from "@/components/ui/button";
 import {ConfirmButton} from "@/components/common/ConfirmButton";
 import {FederatedCredentialsField} from "@/components/application/ApplicationFederatedCredentials";
 
-/** 20 random bytes in hex, the format util.GenerateClientSecret gives new applications */
+/** 20 random bytes in hex, the format stringutil.GenerateClientSecret gives new applications */
 function generateClientSecret(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(20));
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");

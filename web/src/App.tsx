@@ -23,8 +23,6 @@ import * as Auth from "@/auth/Auth";
 import * as Util from "@/auth/Util";
 import * as Conf from "@/Conf";
 import * as Setting from "@/lib/setting";
-import {isDelegatedAdmin} from "@/ee/lib/delegated-admin";
-
 // ---- console pages -----------------------------------------------------------
 const Dashboard = React.lazy(() => import("@/pages/Dashboard"));
 const NotFoundPage = React.lazy(() => import("@/pages/NotFoundPage"));
@@ -33,16 +31,10 @@ const ShortcutsPage = React.lazy(() => import("@/pages/ShortcutsPage"));
 const AccountPage = React.lazy(() => import("@/pages/AccountPage"));
 const MfaSetupPage = React.lazy(() => import("@/pages/auth/MfaSetupPage"));
 const SystemInfoPage = React.lazy(() => import("@/pages/SystemInfoPage"));
-const CompliancePage = React.lazy(() => import("@/ee/pages/CompliancePage"));
-const SecurityScreenPage = React.lazy(() => import("@/ee/pages/SecurityScreenPage"));
-const AccessReviewListPage = React.lazy(() => import("@/ee/pages/AccessReviewListPage"));
-const SigninRiskListPage = React.lazy(() => import("@/ee/pages/SigninRiskListPage"));
 const FlowListPage = React.lazy(() => import("@/pages/FlowListPage"));
 const FlowEditPage = React.lazy(() => import("@/pages/FlowEditPage"));
 const DeviceListPage = React.lazy(() => import("@/pages/DeviceListPage"));
 const DeviceEnrollPage = React.lazy(() => import("@/pages/DeviceEnrollPage"));
-const AccessReviewEditPage = React.lazy(() => import("@/ee/pages/AccessReviewEditPage"));
-const MyAccessReviewsPage = React.lazy(() => import("@/ee/pages/MyAccessReviewsPage"));
 const EditionsPage = React.lazy(() => import("@/pages/EditionsPage"));
 const SettingEditPage = React.lazy(() => import("@/pages/SettingEditPage"));
 
@@ -89,8 +81,6 @@ const SsfStreamEditPage = React.lazy(() => import("@/pages/SsfStreamEditPage"));
 const SsfReceiverListPage = React.lazy(() => import("@/pages/SsfReceiverListPage"));
 const SsfReceiverEditPage = React.lazy(() => import("@/pages/SsfReceiverEditPage"));
 const ServerListPage = React.lazy(() => import("@/pages/ServerListPage"));
-const McpApprovalListPage = React.lazy(() => import("@/ee/pages/McpApprovalListPage"));
-const McpChangeListPage = React.lazy(() => import("@/ee/pages/McpChangeListPage"));
 const ServerEditPage = React.lazy(() => import("@/pages/ServerEditPage"));
 const ServerStorePage = React.lazy(() => import("@/pages/ServerStorePage"));
 const EntryListPage = React.lazy(() => import("@/pages/EntryListPage"));
@@ -141,9 +131,6 @@ const WebhookEventListPage = React.lazy(() => import("@/pages/WebhookEventListPa
 const TicketListPage = React.lazy(() => import("@/pages/TicketListPage"));
 const RadiusClientListPage = React.lazy(() => import("@/pages/RadiusClientListPage"));
 const RadiusClientEditPage = React.lazy(() => import("@/pages/RadiusClientEditPage"));
-const PrivilegedAccountListPage = React.lazy(() => import("@/ee/pages/PrivilegedAccountListPage"));
-const PrivilegedAccountEditPage = React.lazy(() => import("@/ee/pages/PrivilegedAccountEditPage"));
-const PrivilegedAccessPage = React.lazy(() => import("@/ee/pages/PrivilegedAccessPage"));
 const TicketEditPage = React.lazy(() => import("@/pages/TicketEditPage"));
 const LdapEditPage = React.lazy(() => import("@/pages/LdapEditPage"));
 const LdapSyncPage = React.lazy(() => import("@/pages/LdapSyncPage"));
@@ -165,7 +152,6 @@ const PromptPage = React.lazy(() => import("@/pages/auth/PromptPage"));
 const TelegramLogin = React.lazy(() => import("@/pages/auth/TelegramLogin"));
 const CasLogout = React.lazy(() => import("@/pages/auth/CasLogout"));
 const CaptchaPage = React.lazy(() => import("@/pages/auth/CaptchaPage"));
-const PushConfirmPage = React.lazy(() => import("@/ee/pages/auth/PushConfirmPage"));
 const CibaConfirmPage = React.lazy(() => import("@/pages/auth/CibaConfirmPage"));
 const VaultConnectPage = React.lazy(() => import("@/pages/auth/VaultConnectPage"));
 const OidcDiscoveryPage = React.lazy(() => import("@/pages/auth/OidcDiscoveryPage"));
@@ -240,7 +226,6 @@ function RequireConsoleAccess({children}: {children: React.ReactNode}) {
   if (
     account?.organization?.disableConsole &&
     !Setting.isLocalAdminUser(account) &&
-    !isDelegatedAdmin(account) &&
     !location.pathname.startsWith("/mfa/setup")
   ) {
     return <ConsoleDisabledPage />;
@@ -276,7 +261,6 @@ export default function App() {
         <Route path="/callback/saml" element={<SamlCallback />} />
         <Route path="/telegram-login" element={<TelegramLogin />} />
         <Route path="/captcha" element={<CaptchaPage />} />
-        <Route path="/mfa/push-confirm/:id" element={<PushConfirmPage />} />
         <Route path="/ciba/:owner/:id" element={<CibaConfirmPage />} />
         <Route path="/vault-connect/:owner/:applicationName/:providerName" element={<VaultConnectPage />} />
         <Route path="/.well-known/openid-configuration" element={<OidcDiscoveryPage />} />
@@ -292,9 +276,6 @@ export default function App() {
         <Route path="/buy-plan/:owner/:pricingName/result" element={<PaymentResultPage />} />
         <Route path="/qrcode/:owner/:paymentName" element={<QrCodePage />} />
         <Route path="/marketplace/theme-preview" element={<ThemePreviewPage />} />
-
-        {/* A wall display, full screen without the console chrome */}
-        <Route path="/compliance/screen" element={<RequireAuth><RequireConsoleAccess><SecurityScreenPage /></RequireConsoleAccess></RequireAuth>} />
 
         {/* Console */}
         <Route
@@ -350,10 +331,6 @@ export default function App() {
           <Route path="/adapters/:organizationName/:adapterName" element={<AdapterEditPage />} />
           <Route path="/enforcers" element={<EnforcerListPage />} />
           <Route path="/enforcers/:organizationName/:enforcerName" element={<EnforcerEditPage />} />
-          <Route path="/privileged-accounts" element={<PrivilegedAccountListPage />} />
-          <Route path="/privileged-accounts/:organizationName/:accountName" element={<PrivilegedAccountEditPage />} />
-          <Route path="/privileged-access" element={<PrivilegedAccessPage />} />
-
           <Route path="/agents" element={<AgentListPage />} />
           <Route path="/agents/:organizationName/:agentName" element={<AgentEditPage />} />
           <Route path="/agent-connections" element={<AgentConnectionListPage />} />
@@ -362,9 +339,6 @@ export default function App() {
           <Route path="/ssf-receivers" element={<SsfReceiverListPage />} />
           <Route path="/ssf-receivers/:organizationName/:receiverName" element={<SsfReceiverEditPage />} />
           <Route path="/servers" element={<ServerListPage />} />
-          <Route path="/mcp-approvals" element={<McpApprovalListPage />} />
-          <Route path="/mcp-approvals/:organizationName/:approvalName" element={<McpApprovalListPage />} />
-          <Route path="/agent-changes" element={<McpChangeListPage />} />
           <Route path="/servers/:organizationName/:serverName" element={<ServerEditPage />} />
           <Route path="/server-store" element={<ServerStorePage />} />
           <Route path="/entries" element={<EntryListPage />} />
@@ -377,11 +351,6 @@ export default function App() {
 
           <Route path="/sessions" element={<SessionListPage />} />
           <Route path="/records" element={<RecordListPage />} />
-          <Route path="/compliance" element={<CompliancePage />} />
-          <Route path="/access-reviews" element={<AccessReviewListPage />} />
-          <Route path="/access-reviews/:organizationName/:reviewName" element={<AccessReviewEditPage />} />
-          <Route path="/my-access-reviews" element={<MyAccessReviewsPage />} />
-          <Route path="/signin-risks" element={<SigninRiskListPage />} />
           <Route path="/flows" element={<FlowListPage />} />
           <Route path="/flows/:organizationName/:flowName" element={<FlowEditPage />} />
           <Route path="/devices" element={<DeviceListPage />} />
