@@ -34,50 +34,6 @@ jobs:
           name: frontend-build-${{ github.run_id }}
           path: ./web/build
 
-  # every master commit's frontend build is published as turalyon-web@0.0.0-c<commit>, servers running that commit
-  # install it instead of building it and let browsers load it from a public npm CDN (frontendCdnUrl in app.toml)
-  frontend-npm:
-    name: Front-end npm package
-    runs-on: ubuntu-latest
-    needs: [frontend]
-    if: github.repository == 'kumo-go/turalyon' && github.event_name == 'push' && github.ref == 'refs/heads/master'
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - name: Download frontend build artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: frontend-build-${{ github.run_id }}
-          path: ./build
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          registry-url: "https://registry.npmjs.org"
-      - run: npm install -g npm@latest
-      - name: Publish
-        working-directory: ./build
-        run: |
-          cat > package.json <<EOF
-          {
-            "name": "turalyon-web",
-            "version": "0.0.0-c${GITHUB_SHA}",
-            "description": "The built frontend of Turalyon commit ${GITHUB_SHA}, for serving it from a CDN",
-            "license": "SEE LICENSE IN LICENSE",
-            "homepage": "https://auth.kumose.cc",
-            "repository": {
-              "type": "git",
-              "url": "git+https://github.com/kumo-go/turalyon.git"
-            }
-          }
-          EOF
-          printf '%s\n' "Everything else is licensed under the Apache License 2.0: https://github.com/kumo-go/turalyon/blob/${GITHUB_SHA}/LICENSE" > LICENSE
-          if npm view "turalyon-web@0.0.0-c${GITHUB_SHA}" version >/dev/null 2>&1; then
-            echo "turalyon-web@0.0.0-c${GITHUB_SHA} is already published, skipping"
-          else
-            npm publish --tag master --access public
-          fi
-
   backend:
     name: Back-end
     runs-on: ubuntu-latest
