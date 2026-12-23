@@ -19,7 +19,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/beego/beego/v2/server/web/pagination"
+	"github.com/kumo-go/melon/web/pagination"
 	"github.com/kumo-go/turalyon/libsite/model"
 	"github.com/kumo-go/turalyon/libsite/util"
 )

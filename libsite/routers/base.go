@@ -24,7 +24,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/beego/beego/v2/server/web/context"
+	"github.com/kumo-go/melon/web/context"
 	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/i18n"
@@ -246,7 +246,6 @@ func setSessionUser(ctx *context.Context, user string) {
 		panic(err)
 	}
 
-	// https://github.com/beego/beego/issues/3445#issuecomment-455411915
 	ctx.Input.CruSession.SessionRelease(stdcontext.Background(), ctx.ResponseWriter)
 }
 

@@ -17,8 +17,8 @@ package util
 import (
 	"fmt"
 
-	"github.com/beego/beego/v2/core/logs"
-	"github.com/beego/beego/v2/server/web/context"
+	"github.com/kumo-go/melon/core/logs"
+	"github.com/kumo-go/melon/web/context"
 )
 
 func LogInfo(ctx *context.Context, f string, v ...interface{}) {

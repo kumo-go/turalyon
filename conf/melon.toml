@@ -1,0 +1,88 @@
+# Embedded melon background configuration for Turalyon.
+# This file is compiled into the binary with go:embed and assigned to
+# melon config.GlobalBBackGroupConf before InitMelonModule.
+# melon replaces the background layer as a whole, so every default key
+# from meego.toml must be present. Missing keys decode to zero values;
+# a nil static_dir panics SetStaticPath.
+#
+# Runtime values from conf/app.toml (app_name, run_mode, copy_request_body,
+# listen.http_port, and session provider / lifetime) are overlaid in code
+# before InitMelonModule.
+
+app_name = "turalyon"
+run_mode = "dev"
+router_case_sensitive = true
+server_name = "melonServer:"
+recover_panic = true
+
+copy_request_body = true
+enable_gzip = false
+max_memory = 67108864
+max_upload_size = 1073741824
+enable_errors_show = true
+enable_errors_render = true
+
+[listen]
+graceful = false
+server_timeout = 0
+listen_tcp4 = false
+enable_http = true
+auto_tls = false
+domains = []
+tls_cache_dir = "."
+http_addr = ""
+http_port = 8000
+enable_https = false
+enable_mutual_https = false
+https_addr = ""
+https_port = 10443
+https_cert_file = ""
+https_key_file = ""
+trust_ca_file = ""
+enable_admin = false
+admin_addr = ""
+admin_port = 8088
+enable_fcgi = false
+enable_std_io = false
+client_auth = 4
+
+[web]
+auto_render = true
+enable_docs = false
+flash_name = "MELON_FLASH"
+flash_separator = "MELONFLASH"
+directory_index = true
+static_dir = { "/static" = "static" }
+static_extensions_to_gzip = [".css", ".js"]
+static_cache_file_size = 102400
+static_cache_file_num = 1000
+template_left = "{{"
+template_right = "}}"
+views_path = "views"
+comment_router_path = "controllers"
+enable_xsrf = false
+xsrf_key = "melonxsrf"
+xsrf_expire = 0
+
+[web.session]
+session_on = true
+session_provider = "turalyon_file"
+session_name = "turalyon_session_id"
+session_gc_max_lifetime = 2592000
+session_provider_config = "./tmp"
+session_disable_http_only = false
+session_cookie_life_time = 2592000
+session_auto_set_cookie = true
+session_domain = ""
+session_enable_sid_in_http_header = false
+session_name_in_http_header = "Melonsessionid"
+session_enable_sid_in_url_query = false
+session_cookie_same_site = 1
+session_id_prefix = ""
+
+[log]
+access_logs = false
+enable_static_logs = false
+access_logs_format = "APACHE_FORMAT"
+file_line_num = true
+outputs = { console = "" }

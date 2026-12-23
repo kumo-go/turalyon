@@ -23,8 +23,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/beego/beego/v2/core/logs"
 	goldap "github.com/go-ldap/ldap/v3"
+	"github.com/kumo-go/melon/core/logs"
 	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/i18n"

@@ -19,7 +19,7 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/beego/beego/v2/core/utils/pagination"
+	"github.com/kumo-go/melon/core/utils/pagination"
 	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/model"
 )

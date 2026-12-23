@@ -19,7 +19,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/beego/beego/v2/core/logs"
+	"github.com/kumo-go/melon/core/logs"
 	"github.com/kumo-go/tlyutil/idp"
 	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/pp"

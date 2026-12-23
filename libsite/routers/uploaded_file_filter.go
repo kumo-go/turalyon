@@ -20,8 +20,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/beego/beego/v2/server/web"
-	"github.com/beego/beego/v2/server/web/context"
+	"github.com/kumo-go/melon/web"
+	"github.com/kumo-go/melon/web/context"
 )
 
 // uploadedFilesPrefix is the URL prefix registered by
@@ -50,7 +50,7 @@ var activeContentExts = map[string]bool{
 }
 
 // lookupUploadedFile resolves urlPath to the file that serverStaticRouter()
-// would serve for it, mirroring beego's searchFile(): the request path is
+// would serve for it, mirroring melon's searchFile(): the request path is
 // cleaned before it is matched against the "/files" prefix, so a path like
 // "/files/../index.html" is not treated as an uploaded file here either.
 func lookupUploadedFile(urlPath string) (string, bool) {
@@ -91,7 +91,7 @@ func UploadedFileFilter(ctx *context.Context) {
 	}
 
 	// Only harden the responses that serverStaticRouter() actually serves.
-	// When the file does not exist, beego skips the static router and the
+	// When the file does not exist, melon skips the static router and the
 	// request falls through to StaticFilter(), which serves the frontend
 	// "index.html". That response has to keep its original headers, otherwise
 	// requesting a missing "/files/xxx.html" would download the Turalyon

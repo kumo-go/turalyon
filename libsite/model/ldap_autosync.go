@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/beego/beego/v2/core/logs"
+	"github.com/kumo-go/melon/core/logs"
 	"github.com/kumo-go/turalyon/libsite/util"
 )
 

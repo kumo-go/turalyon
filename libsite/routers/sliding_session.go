@@ -20,9 +20,9 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/beego/beego/v2/core/logs"
-	"github.com/beego/beego/v2/server/web"
-	"github.com/beego/beego/v2/server/web/context"
+	"github.com/kumo-go/melon/core/logs"
+	"github.com/kumo-go/melon/web"
+	"github.com/kumo-go/melon/web/context"
 	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/controllers"
 )

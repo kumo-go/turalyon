@@ -24,8 +24,7 @@ import (
 // first load and on every reload.
 //
 // Callers own a validator instance and invoke ValidateLoading / ValidateChanged
-// from their Module.OnConfigLoaded / Module.OnConfigChanged callbacks, passing
-// the already-decoded SystemConfig from GetSystemConfig().
+// after the decoded SystemConfig is available from GetSystemConfig().
 //
 // Database rules:
 //   - Exactly one of mysql / postgres / sqlite must be valid.

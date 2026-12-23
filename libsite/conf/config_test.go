@@ -19,9 +19,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
-
-	"github.com/spf13/viper"
 )
 
 // config_test.toml is a checked-in file used ONLY to verify that the TOML
@@ -32,12 +31,15 @@ const shippedConfigPath = "config_test.toml"
 
 // resetConfForTest restores package-level state between tests.
 func resetConfForTest() {
+	if manager != nil {
+		_ = manager.StopObserve()
+	}
 	reloadMu.Lock()
-	defer reloadMu.Unlock()
-	configViper = viper.New()
-	sysViper = nil
-	userViper = nil
+	manager = nil
 	sysConfig = &SystemConfig{}
+	reloadMu.Unlock()
+	loadOnce = sync.Once{}
+	registry.sys.pending = nil
 }
 
 func writeTempTOML(t *testing.T, content string) string {
@@ -165,23 +167,27 @@ func TestLoadConfigSubtrees(t *testing.T) {
 	if err := LoadConfig(shippedConfigPath); err != nil {
 		t.Fatalf("LoadConfig(%s): %v", shippedConfigPath, err)
 	}
-	if GetSysViper() == nil {
-		t.Fatal("sysViper is nil")
+	if GetSystemView() == nil {
+		t.Fatal("system view is nil")
 	}
-	if GetUserViper() == nil {
-		t.Fatal("userViper is nil")
+	if GetUserView() == nil {
+		t.Fatal("user view is nil")
 	}
 	// [user] has the examples commented out, so lookups return empty.
-	assertString(t, "user.theme", GetUserViper().GetString("theme"), "")
-	assertString(t, "sys.app_name", GetSysViper().GetString("app_name"), "turalyon")
+	assertString(t, "user.theme", GetUserView().GetStringOrDefault("theme", ""), "")
+	assertString(t, "sys.app_name", GetSystemView().GetStringOrDefault("app_name", ""), "turalyon")
 }
 
-// TestLoadConfigMissingSystem verifies a file without [system] is rejected.
+// TestLoadConfigMissingSystem verifies a file without [system] is rejected
+// on the first load, and the decoded config stays at its previous value.
 func TestLoadConfigMissingSystem(t *testing.T) {
 	resetConfForTest()
 	p := writeTempTOML(t, "[user]\ntheme = \"dark\"\n")
 	if err := LoadConfig(p); err == nil {
 		t.Fatal("expected error for missing [system] section, got nil")
+	}
+	if GetSystemConfig().AppName != "" {
+		t.Fatalf("GetSystemConfig changed after failed load: %+v", GetSystemConfig())
 	}
 }
 
@@ -192,8 +198,8 @@ func TestLoadConfigMissingUser(t *testing.T) {
 	if err := LoadConfig(p); err != nil {
 		t.Fatalf("LoadConfig: %v", err)
 	}
-	if GetUserViper() == nil {
-		t.Fatal("userViper is nil when [user] section is absent")
+	if GetUserView() == nil {
+		t.Fatal("user view is nil when [user] section is absent")
 	}
 	assertString(t, "AppName", GetSystemConfig().AppName, "x")
 }
@@ -213,16 +219,45 @@ show_github_corner = true
 	}
 	assertBool(t, "initial ShowGithubCorner", GetSystemConfig().ShowGithubCorner, true)
 
+	if manager != nil {
+		_ = manager.StopObserve()
+	}
 	if err := os.WriteFile(p, []byte(`
 [system]
 app_name = "turalyon"
 `), 0o644); err != nil {
 		t.Fatalf("overwrite toml: %v", err)
 	}
-	if err := reload(); err != nil {
-		t.Fatalf("reload: %v", err)
+	if st := GetManager().LoadLocalFile(p); !st.Ok() {
+		t.Fatalf("reload: %v", st)
 	}
 	assertBool(t, "ShowGithubCorner after removal", GetSystemConfig().ShowGithubCorner, false)
+}
+
+// TestBindEnvOverridesFile verifies a legacy camelCase environment variable
+// overrides the TOML value on the first load.
+func TestBindEnvOverridesFile(t *testing.T) {
+	resetConfForTest()
+	t.Setenv("driverName", "sqlite")
+	if err := LoadConfig(shippedConfigPath); err != nil {
+		t.Fatalf("LoadConfig(%s): %v", shippedConfigPath, err)
+	}
+	assertString(t, "DriverName", GetSystemConfig().DriverName, "sqlite")
+}
+
+// TestFileEnvOverridesFile verifies a NAME_FILE environment variable reads
+// the file content and overrides the TOML value.
+func TestFileEnvOverridesFile(t *testing.T) {
+	resetConfForTest()
+	secret := filepath.Join(t.TempDir(), "driver")
+	if err := os.WriteFile(secret, []byte("sqlite\n"), 0o644); err != nil {
+		t.Fatalf("write secret: %v", err)
+	}
+	t.Setenv("driverName_FILE", secret)
+	if err := LoadConfig(shippedConfigPath); err != nil {
+		t.Fatalf("LoadConfig(%s): %v", shippedConfigPath, err)
+	}
+	assertString(t, "DriverName", GetSystemConfig().DriverName, "sqlite")
 }
 
 // ============================================================================

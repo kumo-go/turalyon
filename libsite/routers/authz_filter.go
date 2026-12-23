@@ -25,7 +25,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/beego/beego/v2/core/logs"
+	"github.com/kumo-go/melon/core/logs"
 	"github.com/kumo-go/tlyutil/netutil"
 	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
@@ -33,7 +33,7 @@ import (
 	"github.com/kumo-go/turalyon/libsite/mcpself"
 	"github.com/kumo-go/turalyon/libsite/model"
 
-	"github.com/beego/beego/v2/server/web/context"
+	"github.com/kumo-go/melon/web/context"
 	"github.com/kumo-go/turalyon/libsite/authz"
 	"github.com/kumo-go/turalyon/libsite/util"
 )
@@ -545,7 +545,7 @@ func willLog(subOwner string, subName string, method string, urlPath string, obj
 	return true
 }
 
-// getRequestPath returns the request path normalized the same way beego normalizes it
+// getRequestPath returns the request path normalized the same way melon normalizes it
 // before routing, so the authorized path is always the path that gets dispatched
 func getRequestPath(ctx *context.Context) string {
 	return path.Clean(ctx.Request.URL.Path)
@@ -666,9 +666,9 @@ func ApiFilter(ctx *context.Context) {
 	// the Session row belongs to the signed-in user, not to the impersonated one
 	if sessionUser := getSessionUser(ctx); sessionUser != "" {
 		sessionOwner, sessionName := stringutil.GetOwnerAndNameFromIdNoCheck(sessionUser)
-		beegoSessionId := ctx.Input.CruSession.SessionID(stdcontext.Background())
+		melonSessionId := ctx.Input.CruSession.SessionID(stdcontext.Background())
 		util.SafeGoroutine(func() {
-			err := model.UpdateSessionLastActiveTime(sessionOwner, sessionName, beegoSessionId)
+			err := model.UpdateSessionLastActiveTime(sessionOwner, sessionName, melonSessionId)
 			if err != nil {
 				logs.Error("UpdateSessionLastActiveTime failed, error: %s", err)
 			}

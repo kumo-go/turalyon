@@ -19,8 +19,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/beego/beego/v2/server/web"
-	"github.com/beego/beego/v2/server/web/context"
+	"github.com/kumo-go/melon/web"
+	"github.com/kumo-go/melon/web/context"
 	"github.com/kumo-go/turalyon/libsite/model"
 	"github.com/kumo-go/turalyon/libsite/util"
 )
@@ -65,7 +65,7 @@ func getSimilarApi(urlPath string) string {
 	}
 
 	best, bestDistance := "", len(urlPath)/4+1
-	for _, info := range web.BeeApp.Handlers.GetAllControllerInfo() {
+	for _, info := range web.MelonApp().Handlers.GetAllControllerInfo() {
 		pattern := info.GetPattern()
 		if !strings.HasPrefix(pattern, "/api/") || strings.Contains(pattern, ":") || strings.Contains(pattern, "*") {
 			continue
@@ -88,7 +88,7 @@ func NotFoundApiFilter(ctx *context.Context) {
 		return
 	}
 
-	if _, ok := web.BeeApp.Handlers.FindRouter(ctx); ok {
+	if _, ok := web.MelonApp().Handlers.FindRouter(ctx); ok {
 		return
 	}
 
