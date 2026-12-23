@@ -10,8 +10,8 @@
 # override the values here; a "NAME_FILE" variable holds the path of a file whose
 # whole content is the value.
 #
-# app_name, http_port, run_mode and copy_request_body are copied onto beego's
-# BConfig in code. Beego does not read a config file.
+# app_name, http_port, run_mode, copy_request_body and the session settings
+# are overlaid onto the embedded conf/melon.toml before InitMelonModule.
 
 [system]
 app_name = "turalyon"

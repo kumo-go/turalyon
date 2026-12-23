@@ -24,7 +24,7 @@
 package routers
 
 import (
-	"github.com/beego/beego/v2/server/web"
+	"github.com/kumo-go/melon/web"
 	"github.com/kumo-go/turalyon/libsite/controllers"
 	"github.com/kumo-go/turalyon/libsite/mcpself"
 )

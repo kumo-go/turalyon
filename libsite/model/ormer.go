@@ -23,8 +23,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/beego/beego/v2/server/web"
 	_ "github.com/go-sql-driver/mysql" // db = mysql
+	"github.com/kumo-go/melon/web"
 	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/util"
@@ -74,6 +74,7 @@ func InitConfig() {
 		panic(err)
 	}
 
+	web.InitMelonModule()
 	web.BConfig.WebConfig.Session.SessionOn = true
 
 	InitAdapter()

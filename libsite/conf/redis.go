@@ -34,7 +34,7 @@ type RedisConfig struct {
 }
 
 // GetRedisConfig parses "redisEndpoint" and returns nil when Redis is not configured. The
-// format is beego's "host:port[,poolSize[,password[,db]]]". Listing several addresses in the
+// format is melon's "host:port[,poolSize[,password[,db]]]". Listing several addresses in the
 // first field, separated by ";", turns on Redis Cluster mode, e.g.
 // "10.0.0.1:6379;10.0.0.2:6379,100,password".
 func GetRedisConfig() *RedisConfig {
@@ -74,7 +74,7 @@ func GetRedisConfig() *RedisConfig {
 	return config
 }
 
-// GetSessionProvider returns the beego session provider name and its config string. Both
+// GetSessionProvider returns the melon session provider name and its config string. Both
 // providers accept the same "redisEndpoint" format, so it is passed through unchanged.
 func (config *RedisConfig) GetSessionProvider() (string, string) {
 	if config.IsCluster {

@@ -23,7 +23,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/beego/beego/v2/server/web"
+	"github.com/kumo-go/melon/web"
 	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/util"
 	"github.com/xorm-io/core"
@@ -344,17 +344,17 @@ var (
 
 // UpdateSessionLastActiveTime records the activity of a signed-in Beego session, at most once
 // a minute per session id so that the Session rows are not written on every request
-func UpdateSessionLastActiveTime(owner string, name string, beegoSessionId string) error {
+func UpdateSessionLastActiveTime(owner string, name string, melonSessionId string) error {
 	now := time.Now().Unix()
 	sessionActiveTimesMutex.Lock()
-	if now-sessionActiveTimes[beegoSessionId] < 60 {
+	if now-sessionActiveTimes[melonSessionId] < 60 {
 		sessionActiveTimesMutex.Unlock()
 		return nil
 	}
 	if len(sessionActiveTimes) > 10000 {
 		sessionActiveTimes = map[string]int64{}
 	}
-	sessionActiveTimes[beegoSessionId] = now
+	sessionActiveTimes[melonSessionId] = now
 	sessionActiveTimesMutex.Unlock()
 
 	sessions, err := GetUserSessions(owner, name)
@@ -363,7 +363,7 @@ func UpdateSessionLastActiveTime(owner string, name string, beegoSessionId strin
 	}
 
 	for _, session := range sessions {
-		index := slices.IndexFunc(session.SessionInfos, func(i *SessionInfo) bool { return i != nil && i.SessionId == beegoSessionId })
+		index := slices.IndexFunc(session.SessionInfos, func(i *SessionInfo) bool { return i != nil && i.SessionId == melonSessionId })
 		if index < 0 {
 			continue
 		}
@@ -383,10 +383,10 @@ func UpdateSessionLastActiveTime(owner string, name string, beegoSessionId strin
 // Login stores the id under the application used to sign in (HandleLoggedIn -> AddSession),
 // which is usually not "app-built-in", and a quick sign-in reuses the same Beego session id
 // for another application, so the id has to be removed from all the rows holding it.
-func DeleteUserSessionId(owner string, name string, beegoSessionId string) error {
+func DeleteUserSessionId(owner string, name string, melonSessionId string) error {
 	// The tokens are expired here too, because no Session row holds the id when the login
 	// happened without one (e.g. "app-built-in" sign-in), and DeleteSessionId is skipped then
-	_, err := ExpireTokensBySessionIds(owner, name, []string{beegoSessionId})
+	_, err := ExpireTokensBySessionIds(owner, name, []string{melonSessionId})
 	if err != nil {
 		return err
 	}
@@ -397,11 +397,11 @@ func DeleteUserSessionId(owner string, name string, beegoSessionId string) error
 	}
 
 	for _, session := range sessions {
-		if !slices.Contains(session.SessionId, beegoSessionId) {
+		if !slices.Contains(session.SessionId, melonSessionId) {
 			continue
 		}
 
-		_, err = DeleteSessionId(session.GetId(), beegoSessionId)
+		_, err = DeleteSessionId(session.GetId(), melonSessionId)
 		if err != nil {
 			return err
 		}

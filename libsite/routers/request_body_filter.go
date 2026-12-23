@@ -21,8 +21,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/beego/beego/v2/server/web"
-	"github.com/beego/beego/v2/server/web/context"
+	"github.com/kumo-go/melon/web"
+	"github.com/kumo-go/melon/web/context"
 )
 
 // RequestBodyFilter reads the raw request body early (before Beego's CopyBody

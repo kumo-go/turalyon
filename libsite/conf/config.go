@@ -21,30 +21,30 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/fsnotify/fsnotify"
-	"github.com/spf13/viper"
-
-	"github.com/kumo-go/turalyon/libsite/module"
+	"github.com/kumo-go/kconfig"
+	"github.com/kumo-go/kconfig/identity"
+	"github.com/kumo-go/status"
+	"github.com/mitchellh/mapstructure"
 )
 
 var (
 	// Decoded [system] section. Replaced on reload; read via GetSystemConfig.
 	sysConfig = &SystemConfig{}
 
-	// Top-level viper holding the whole TOML file.
-	configViper = viper.New()
+	// manager is the kconfig Manager for conf/app.toml. Set after a successful load.
+	manager *kconfig.Manager
 
-	// Subtree views of [system] and [user]. Sub() returns a snapshot, so
-	// they are refreshed on every reload.
-	sysViper  *viper.Viper
-	userViper *viper.Viper
+	// loadOnce makes LoadConfig idempotent for tests that call InitConfig repeatedly.
+	loadOnce sync.Once
 
-	// reloadMu guards config reads and writes.
+	// reloadMu guards sysConfig reads and writes.
 	reloadMu sync.RWMutex
 
-	// moduleMu serialises module callbacks so OnConfigLoaded / OnConfigChanged
-	// never overlap and every module sees a consistent config.
-	moduleMu sync.Mutex
+	// registry holds the sysConfig trigger.
+	registry = &triggerRegistry{sys: &sysConfigTrigger{}}
+
+	// emptyUserView is returned when the [user] section is absent.
+	emptyUserView = kconfig.NewEngineConfig("user").View()
 )
 
 // Quota holds per-entity resource limits. -1 means unlimited.
@@ -222,118 +222,146 @@ func (c *SystemConfig) GetBatchSize() int {
 	return c.BatchSize
 }
 
-// LoadConfig reads path, decodes [system] into sysConfig, splits the
-// [system] and [user] subtrees, dispatches OnConfigLoaded to every module
-// in dependency order, and starts watching for file changes.
-//
-// Module callbacks run without reloadMu held so modules may safely call
-// GetSystemConfig / GetSysViper / GetUserViper from their handlers.
+// LoadConfig reads path, decodes [system] into sysConfig, and starts watching
+// for file changes. The first call wins; later calls return the first result.
 func LoadConfig(path string) error {
-	reloadMu.Lock()
-	configViper.SetConfigFile(path)
-	configViper.SetConfigType("toml")
-	if err := configViper.ReadInConfig(); err != nil {
-		reloadMu.Unlock()
-		return fmt.Errorf("read config %q: %w", path, err)
-	}
-	overlayEnvLocked()
-	if err := applyConfigLocked(); err != nil {
-		reloadMu.Unlock()
-		return err
-	}
-	reloadMu.Unlock()
+	var err error
+	loadOnce.Do(func() { err = loadConfig(path) })
+	return err
+}
 
-	if err := onConfig(); err != nil {
-		return err
-	}
+func loadConfig(path string) error {
+	m := kconfig.NewManager("turalyon", "turalyon-online")
+	// Register triggers before LoadLocalFile so the first load also runs
+	// ChangeValidate then Apply.
+	m.ConfigRegistry = registry
 
-	configViper.OnConfigChange(func(e fsnotify.Event) {
-		if err := reload(); err != nil {
-			fmt.Printf("config reload failed: %v\n", err)
+	if st := m.LoadStringBackground("\n", identity.TomlType); !st.Ok() {
+		return fmt.Errorf("init background: %v", st)
+	}
+	bg, st := m.BackgroundWriter()
+	if !st.Ok() {
+		return fmt.Errorf("background writer: %v", st)
+	}
+	for legacy, key := range envKeyMap {
+		if st := bg.BindEnv("system."+key, legacy); !st.Ok() {
+			return fmt.Errorf("bind env %s: %v", legacy, st)
 		}
-	})
-	configViper.WatchConfig()
+	}
+
+	if st := m.LoadLocalFile(path); !st.Ok() {
+		return fmt.Errorf("read config %q: %v", path, st)
+	}
+	manager = m
+
+	if st := m.StartObserve(); !st.Ok() {
+		fmt.Printf("config hot-reload disabled: %v\n", st)
+	}
 	return nil
 }
 
-// onConfig dispatches OnConfigLoaded to every registered module in
-// dependency order. Serialised by moduleMu.
-func onConfig() error {
-	moduleMu.Lock()
-	defer moduleMu.Unlock()
+type triggerRegistry struct {
+	sys *sysConfigTrigger
+}
 
-	mods, err := module.RegisteredModules()
+func (r *triggerRegistry) ConfigTriggers() []kconfig.ConfigTrigger {
+	return []kconfig.ConfigTrigger{r.sys}
+}
+
+// sysConfigTrigger decodes [system] into SystemConfig.
+type sysConfigTrigger struct {
+	pending *SystemConfig
+}
+
+func (t *sysConfigTrigger) Prefix() string { return "system" }
+
+// ChangeValidate decodes and stashes pending. It does not replace sysConfig.
+func (t *sysConfigTrigger) ChangeValidate(online, load *kconfig.ConfigView) status.Status {
+	fresh, err := decodeSystemConfig(load)
 	if err != nil {
-		return fmt.Errorf("resolve module order: %w", err)
+		return status.InvalidArgumentErrorf("decode [system]: %v", err)
 	}
-	for _, m := range mods {
-		if err := m.OnConfigLoaded(configViper); err != nil {
-			return fmt.Errorf("module %q OnConfigLoaded: %w", m.Name(), err)
-		}
-	}
-	return nil
+	t.pending = fresh
+	return status.OkStatus()
 }
 
-// reload re-reads the file, rebuilds the decoded [system] config, and
-// dispatches OnConfigChanged to every registered module in dependency order.
-func reload() error {
-	reloadMu.Lock()
-	if err := configViper.ReadInConfig(); err != nil {
-		reloadMu.Unlock()
-		return fmt.Errorf("re-read config: %w", err)
+// Apply replaces sysConfig after every trigger has passed validation.
+func (t *sysConfigTrigger) Apply(online, load *kconfig.ConfigView) {
+	if t.pending != nil {
+		setSystemConfig(t.pending)
+		t.pending = nil
 	}
-	overlayEnvLocked()
-	if err := applyConfigLocked(); err != nil {
-		reloadMu.Unlock()
-		return err
-	}
-	reloadMu.Unlock()
-
-	moduleMu.Lock()
-	defer moduleMu.Unlock()
-
-	mods, err := module.RegisteredModules()
-	if err != nil {
-		return fmt.Errorf("resolve module order: %w", err)
-	}
-	for _, m := range mods {
-		if err := m.OnConfigChanged(configViper); err != nil {
-			return fmt.Errorf("module %q OnConfigChanged: %w", m.Name(), err)
-		}
-	}
-	return nil
 }
 
-// applyConfigLocked refreshes the subtree views and re-decodes sysConfig.
-// Caller must hold reloadMu. Decodes into a fresh struct and swaps it in,
-// so a field removed from the TOML does not keep its stale value.
-func applyConfigLocked() error {
-	sys := configViper.Sub("system")
-	if sys == nil {
-		return fmt.Errorf("missing [system] section")
+func decodeSystemConfig(view *kconfig.ConfigView) (*SystemConfig, error) {
+	if view == nil {
+		return nil, fmt.Errorf("missing [system] section")
 	}
-	user := configViper.Sub("user")
-	if user == nil {
-		// An empty [user] section is valid; a missing one does not fail the load.
-		user = viper.New()
+	// ResolveAll must run on the full load view. Sub("system") drops parent
+	// BindEnv settings, so environment overrides would not apply.
+	resolved, st := view.ResolveAll()
+	if !st.Ok() {
+		return nil, st
 	}
-
-	sysViper = sys
-	userViper = user
-
+	root, _ := resolved.(map[string]any)
+	raw, ok := root["system"]
+	if !ok || raw == nil {
+		return nil, fmt.Errorf("missing [system] section")
+	}
+	m, ok := raw.(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("invalid [system] section")
+	}
+	applyFileEnvOverrides(m)
 	fresh := defaultSystemConfig()
-	if err := sys.Unmarshal(fresh); err != nil {
-		return fmt.Errorf("unmarshal [system]: %w", err)
+	// Environment and NAME_FILE values arrive as strings. Weak typing keeps
+	// the previous Viper unmarshal behavior for int and bool fields.
+	decoder, err := mapstructure.NewDecoder(&mapstructure.DecoderConfig{
+		WeaklyTypedInput: true,
+		Result:           fresh,
+		TagName:          "mapstructure",
+	})
+	if err != nil {
+		return nil, err
 	}
-	sysConfig = fresh
-	return nil
+	if err := decoder.Decode(m); err != nil {
+		return nil, err
+	}
+	return fresh, nil
+}
+
+// applyFileEnvOverrides copies NAME_FILE environment values into m.
+// NAME is a legacy camelCase key from envKeyMap. The file content is the value.
+func applyFileEnvOverrides(m map[string]any) {
+	if m == nil {
+		return
+	}
+	for _, entry := range os.Environ() {
+		name, value, ok := strings.Cut(entry, "=")
+		if !ok || value == "" {
+			continue
+		}
+		fileKey, ok := strings.CutSuffix(name, "_FILE")
+		if !ok {
+			continue
+		}
+		key, mapped := envKeyMap[fileKey]
+		if !mapped {
+			continue
+		}
+		content, err := os.ReadFile(value)
+		if err != nil {
+			panic(fmt.Errorf("failed to read %s_FILE: %w", fileKey, err))
+		}
+		m[key] = strings.TrimRight(string(content), "\r\n")
+	}
 }
 
 // envKeyMap maps the legacy camelCase environment variable names (driverName,
 // redisEndpoint, ...) to their [system] TOML keys. Containers and the Helm
 // chart set these directly, so the names are a deployment contract and must
 // not change. Generated from the mapstructure tags of SystemConfig plus the
-// beego-owned keys below.
+// melon-owned keys below.
 var envKeyMap = map[string]string{
 	"appName":                      "app_name",
 	"appname":                      "app_name",
@@ -409,38 +437,6 @@ var envKeyMap = map[string]string{
 	"quota":                        "quota",
 }
 
-// overlayEnvLocked copies legacy camelCase environment variables into the
-// viper tree, keeping env > file priority. A "KEY_FILE" variable holds the
-// path of a file whose whole content is the value. Caller must hold reloadMu.
-func overlayEnvLocked() {
-	for _, entry := range os.Environ() {
-		name, value, ok := strings.Cut(entry, "=")
-		if !ok {
-			continue
-		}
-		if value == "" {
-			continue
-		}
-		key, mapped := envKeyMap[name]
-		if !mapped {
-			if fileKey, ok := strings.CutSuffix(name, "_FILE"); ok {
-				if k, mapped := envKeyMap[fileKey]; mapped {
-					content, err := os.ReadFile(value)
-					if err != nil {
-						panic(fmt.Errorf("failed to read %s_FILE: %w", fileKey, err))
-					}
-					key = k
-					value = strings.TrimRight(string(content), "\r\n")
-				}
-			}
-			if key == "" {
-				continue
-			}
-		}
-		configViper.Set("system."+key, value)
-	}
-}
-
 // defaultSystemConfig holds the defaults applied when a key is missing from
 // the TOML, so the zero value of a field is never mistaken for a real one.
 // They mirror the fallbacks the old app.toml getters had.
@@ -457,6 +453,12 @@ func defaultSystemConfig() *SystemConfig {
 	}
 }
 
+func setSystemConfig(cfg *SystemConfig) {
+	reloadMu.Lock()
+	sysConfig = cfg
+	reloadMu.Unlock()
+}
+
 // GetSystemConfig returns the current decoded [system] section.
 // The returned pointer is read-only.
 func GetSystemConfig() *SystemConfig {
@@ -465,23 +467,47 @@ func GetSystemConfig() *SystemConfig {
 	return sysConfig
 }
 
-// GetSysViper returns the current [system] subtree for dynamic lookups
+func subView(parent *kconfig.ConfigView, key string) *kconfig.ConfigView {
+	if parent == nil {
+		return nil
+	}
+	sub := parent.Sub(key)
+	if sub == nil {
+		return nil
+	}
+	return sub.View()
+}
+
+// GetSystemView returns the current [system] subtree for dynamic lookups
 // not covered by SystemConfig.
-func GetSysViper() *viper.Viper {
-	reloadMu.RLock()
-	defer reloadMu.RUnlock()
-	return sysViper
+func GetSystemView() *kconfig.ConfigView {
+	if manager == nil {
+		return nil
+	}
+	return subView(manager.Online(), "system")
 }
 
-// GetUserViper returns the current [user] subtree. Its schema is dynamic;
-// read fields with GetString / GetInt / AllSettings.
-func GetUserViper() *viper.Viper {
-	reloadMu.RLock()
-	defer reloadMu.RUnlock()
-	return userViper
+// GetUserView returns the current [user] subtree. Its schema is dynamic.
+// A missing [user] section returns an empty view.
+func GetUserView() *kconfig.ConfigView {
+	if manager == nil {
+		return emptyUserView
+	}
+	if view := subView(manager.Online(), "user"); view != nil {
+		return view
+	}
+	return emptyUserView
 }
 
-// GetConfigViper returns the top-level viper.
-func GetConfigViper() *viper.Viper {
-	return configViper
+// GetOnlineView returns the top-level online configuration view.
+func GetOnlineView() *kconfig.ConfigView {
+	if manager == nil {
+		return nil
+	}
+	return manager.Online()
+}
+
+// GetManager returns the kconfig Manager after a successful LoadConfig.
+func GetManager() *kconfig.Manager {
+	return manager
 }

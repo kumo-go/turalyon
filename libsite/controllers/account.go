@@ -23,7 +23,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/beego/beego/v2/core/logs"
+	"github.com/kumo-go/melon/core/logs"
 	"github.com/kumo-go/tlyutil/netutil"
 	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/captcha"
@@ -513,18 +513,18 @@ func (c *ApiController) Logout() {
 
 		// Capture the Beego session id before ClearUserSession(): SessionRegenerateID()
 		// replaces CruSession's id, so reading it afterwards would miss the id stored in the DB.
-		beegoSessionId := c.Ctx.Input.CruSession.SessionID(context.Background())
+		melonSessionId := c.Ctx.Input.CruSession.SessionID(context.Background())
 
 		// Sent before deleteUserSession(), which expires the tokens that SendBackchannelLogout() looks up.
 		// Only the applications signed in with this session are told, the user's other devices stay signed in.
 		bcOwner, bcUsername := stringutil.GetOwnerAndNameFromIdNoCheck(user)
-		model.SendBackchannelLogout(bcOwner, bcUsername, beegoSessionId, c.Ctx.Request.Host)
-		model.SendSamlLogout(bcOwner, bcUsername, []string{beegoSessionId}, c.Ctx.Request.Host)
+		model.SendBackchannelLogout(bcOwner, bcUsername, melonSessionId, c.Ctx.Request.Host)
+		model.SendSamlLogout(bcOwner, bcUsername, []string{melonSessionId}, c.Ctx.Request.Host)
 
 		c.ClearUserSession()
 		c.ClearTokenSession()
 
-		if err := c.deleteUserSession(user, beegoSessionId); err != nil {
+		if err := c.deleteUserSession(user, melonSessionId); err != nil {
 			c.ResponseError(err.Error())
 			return
 		}
@@ -587,20 +587,20 @@ func (c *ApiController) Logout() {
 
 		// Capture the Beego session id before ClearUserSession(): SessionRegenerateID()
 		// replaces CruSession's id, so reading it afterwards would miss the id stored in the DB.
-		beegoSessionId := c.Ctx.Input.CruSession.SessionID(context.Background())
+		melonSessionId := c.Ctx.Input.CruSession.SessionID(context.Background())
 
-		if beegoSessionId != token.SessionId {
+		if melonSessionId != token.SessionId {
 			// Sent before deleteUserSession(), which expires the tokens that SendBackchannelLogout() looks up
 			cookieOwner, cookieUsername := stringutil.GetOwnerAndNameFromIdNoCheck(user)
-			model.SendBackchannelLogout(cookieOwner, cookieUsername, beegoSessionId, c.Ctx.Request.Host)
-			model.SendSamlLogout(cookieOwner, cookieUsername, []string{beegoSessionId}, c.Ctx.Request.Host)
+			model.SendBackchannelLogout(cookieOwner, cookieUsername, melonSessionId, c.Ctx.Request.Host)
+			model.SendSamlLogout(cookieOwner, cookieUsername, []string{melonSessionId}, c.Ctx.Request.Host)
 		}
 
 		c.ClearUserSession()
 		c.ClearTokenSession()
 
 		// TODO https://github.com/kumo-go/turalyon/pull/1494#discussion_r1095675265
-		if err := c.deleteUserSession(user, beegoSessionId); err != nil {
+		if err := c.deleteUserSession(user, melonSessionId); err != nil {
 			c.ResponseError(err.Error())
 			return
 		}
@@ -1109,13 +1109,13 @@ func (c *ApiController) GetAltchaChallenge() {
 	c.ServeJSON()
 }
 
-func (c *ApiController) deleteUserSession(user string, beegoSessionId string) error {
+func (c *ApiController) deleteUserSession(user string, melonSessionId string) error {
 	owner, username, err := stringutil.GetOwnerAndNameFromIdWithError(user)
 	if err != nil {
 		return err
 	}
 
-	err = model.DeleteUserSessionId(owner, username, beegoSessionId)
+	err = model.DeleteUserSessionId(owner, username, melonSessionId)
 	if err != nil {
 		return err
 	}

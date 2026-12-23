@@ -23,18 +23,18 @@ import (
 	"sync"
 	"time"
 
-	"github.com/beego/beego/v2/core/logs"
-	"github.com/beego/beego/v2/server/web"
-	"github.com/beego/beego/v2/server/web/context"
-	"github.com/beego/beego/v2/server/web/session"
-	_ "github.com/beego/beego/v2/server/web/session/redis"
-	_ "github.com/beego/beego/v2/server/web/session/redis_cluster"
+	"github.com/kumo-go/melon/core/logs"
+	"github.com/kumo-go/melon/web"
+	"github.com/kumo-go/melon/web/context"
+	"github.com/kumo-go/melon/web/session"
+	_ "github.com/kumo-go/melon/web/session/redis"
+	_ "github.com/kumo-go/melon/web/session/redis_cluster"
 	"github.com/kumo-go/turalyon/libsite/util"
 )
 
 const fileSessionGcInterval = time.Hour
 
-// lazySessionProvider wraps a beego provider ("file", "redis", "redis_cluster") so that a new session is only
+// lazySessionProvider wraps a melon provider ("file", "redis", "redis_cluster") so that a new session is only
 // written to the store (and its cookie only sent) once it holds data, and a request only writes back the keys
 // it changed, so concurrent requests of the same browser don't overwrite each other's session data
 type lazySessionProvider struct {
@@ -72,7 +72,7 @@ func registerLazySessionProvider(name string, gcInterval time.Duration) {
 	session.Register(GetLazySessionProvider(name), &lazySessionProvider{Provider: provider, gcInterval: gcInterval})
 }
 
-// GetLazySessionProvider returns the name of the lazy wrapper registered for a beego session provider
+// GetLazySessionProvider returns the name of the lazy wrapper registered for a melon session provider
 func GetLazySessionProvider(name string) string {
 	return "turalyon_" + name
 }
@@ -247,7 +247,7 @@ func skipSessionPersistence(ctx *context.Context) {
 	}
 }
 
-// SessionCookieFilter holds back the cookie beego sends for a new, still empty session until the session gets
+// SessionCookieFilter holds back the cookie melon sends for a new, still empty session until the session gets
 // data. Otherwise a request that comes with an outdated session ID (e.g. one replaced at sign-in) answers with
 // the cookie of a new empty session, which overwrites the cookie of the signed-in session in the browser
 func SessionCookieFilter(ctx *context.Context) {

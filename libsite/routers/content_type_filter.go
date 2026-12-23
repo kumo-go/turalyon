@@ -18,7 +18,7 @@ import (
 	"mime"
 	"net/http"
 
-	"github.com/beego/beego/v2/server/web/context"
+	"github.com/kumo-go/melon/web/context"
 )
 
 // ContentTypeFilter rejects requests whose Content-Type header cannot be parsed

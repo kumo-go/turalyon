@@ -15,11 +15,16 @@
 package main
 
 import (
+	_ "embed"
 	"encoding/json"
 	"fmt"
 
-	"github.com/beego/beego/v2/core/logs"
-	"github.com/beego/beego/v2/server/web"
+	"github.com/kumo-go/kconfig"
+	"github.com/kumo-go/kconfig/identity"
+	mconf "github.com/kumo-go/melon/config"
+	"github.com/kumo-go/melon/core/logs"
+	"github.com/kumo-go/melon/web"
+	"github.com/kumo-go/status"
 	"github.com/kumo-go/turalyon/libsite/authz"
 	"github.com/kumo-go/turalyon/libsite/conf"
 	"github.com/kumo-go/turalyon/libsite/ldap"
@@ -31,6 +36,9 @@ import (
 	"github.com/kumo-go/turalyon/libsite/upgrade"
 	"github.com/kumo-go/turalyon/libsite/util"
 )
+
+//go:embed conf/melon.toml
+var melonBackgroundTOML string
 
 func main() {
 	if util.RunAsService(runServer) {
@@ -44,32 +52,11 @@ func runServer() {
 	if err := conf.LoadConfig("conf/app.toml"); err != nil {
 		panic(err)
 	}
-	cfg := conf.GetSystemConfig()
-	web.BConfig.AppName = cfg.AppName
-	if cfg.RunMode != "" {
-		web.BConfig.RunMode = cfg.RunMode
-	}
-	web.BConfig.CopyRequestBody = cfg.CopyRequestBody
-	if cfg.HttpPort > 0 {
-		web.BConfig.Listen.HTTPPort = cfg.HttpPort
-	}
 
 	upgrade.CheckPendingUpgrade()
 
-	web.BConfig.WebConfig.Session.SessionOn = true
-	web.BConfig.WebConfig.Session.SessionName = "turalyon_session_id"
-	if redisConfig := conf.GetRedisConfig(); redisConfig == nil {
-		web.BConfig.WebConfig.Session.SessionProvider = routers.GetLazySessionProvider("file")
-		web.BConfig.WebConfig.Session.SessionProviderConfig = "./tmp"
-	} else {
-		provider, providerConfig := redisConfig.GetSessionProvider()
-		web.BConfig.WebConfig.Session.SessionProvider = routers.GetLazySessionProvider(provider)
-		web.BConfig.WebConfig.Session.SessionProviderConfig = providerConfig
-	}
-	sessionCookieLifeTime := conf.GetSystemConfig().GetSessionCookieLifeTime()
-	web.BConfig.WebConfig.Session.SessionCookieLifeTime = sessionCookieLifeTime
-	web.BConfig.WebConfig.Session.SessionGCMaxLifetime = int64(sessionCookieLifeTime)
-	// web.BConfig.WebConfig.Session.SessionCookieSameSite = http.SameSiteNoneMode
+	applyMelonConfig()
+	web.InitMelonModule()
 
 	routers.InitAPI()
 	model.InitFlag()
@@ -116,7 +103,6 @@ func runServer() {
 	// web.DelStaticPath("/static")
 	// web.SetStaticPath("/assets", "web/build/assets")
 
-	web.BConfig.WebConfig.DirectoryIndex = true
 	if web.BConfig.RunMode == "dev" {
 		web.SetStaticPath("/swagger", routers.GetSwaggerFolder())
 	}
@@ -151,7 +137,7 @@ func runServer() {
 		panic(err)
 	}
 	if logAdapter != "console" {
-		// beego's file adapter reads "maxdays", not the TOML key max_days.
+		// melon's file adapter reads "maxdays", not the TOML key max_days.
 		logConfigJSON, err := json.Marshal(map[string]interface{}{
 			"filename": logConfig.Filename,
 			"maxdays":  logConfig.MaxDays,
@@ -189,5 +175,60 @@ func runServer() {
 		service.Start()
 	}
 
+	web.MelonApp().InitModule()
 	web.RunWithMiddleWares(fmt.Sprintf(":%v", port), routers.RequestPathMiddleware)
+}
+
+// applyMelonConfig loads the embedded melon background TOML and overlays
+// runtime values from conf.GetSystemConfig. melon replaces the background
+// layer as a whole, so the embedded file must contain every default key.
+func applyMelonConfig() {
+	cfg := conf.GetSystemConfig()
+
+	appName := cfg.AppName
+	runMode := cfg.RunMode
+	if runMode == "" {
+		runMode = "dev"
+	}
+	httpPort := cfg.HttpPort
+	if httpPort <= 0 {
+		httpPort = 8000
+	}
+
+	sessionProvider := routers.GetLazySessionProvider("file")
+	sessionProviderConfig := "./tmp"
+	if redisConfig := conf.GetRedisConfig(); redisConfig != nil {
+		provider, providerConfig := redisConfig.GetSessionProvider()
+		sessionProvider = routers.GetLazySessionProvider(provider)
+		sessionProviderConfig = providerConfig
+	}
+	sessionCookieLifeTime := cfg.GetSessionCookieLifeTime()
+
+	m := kconfig.NewManager("turalyon-melon", "turalyon-melon-online")
+	if st := m.LoadStringBackground(melonBackgroundTOML, identity.TomlType); !st.Ok() {
+		panic(fmt.Errorf("load embedded melon config: %v", st))
+	}
+	bg, st := m.BackgroundWriter()
+	if !st.Ok() {
+		panic(fmt.Errorf("melon background writer: %v", st))
+	}
+	mustSet := func(st status.Status, key string) {
+		if !st.Ok() {
+			panic(fmt.Errorf("set melon background %s: %v", key, st))
+		}
+	}
+	mustSet(bg.SetString("app_name", appName), "app_name")
+	mustSet(bg.SetString("run_mode", runMode), "run_mode")
+	mustSet(bg.SetBool("copy_request_body", cfg.CopyRequestBody), "copy_request_body")
+	mustSet(bg.SetInt("listen.http_port", httpPort), "listen.http_port")
+	mustSet(bg.SetString("web.session.session_provider", sessionProvider), "web.session.session_provider")
+	mustSet(bg.SetString("web.session.session_provider_config", sessionProviderConfig), "web.session.session_provider_config")
+	mustSet(bg.SetInt("web.session.session_gc_max_lifetime", sessionCookieLifeTime), "web.session.session_gc_max_lifetime")
+	mustSet(bg.SetInt("web.session.session_cookie_life_time", sessionCookieLifeTime), "web.session.session_cookie_life_time")
+
+	text, st := m.Background().Dump(identity.TomlType)
+	if !st.Ok() {
+		panic(fmt.Errorf("dump melon background config: %v", st))
+	}
+	mconf.GlobalBBackGroupConf = text
 }

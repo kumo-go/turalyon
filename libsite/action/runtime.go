@@ -30,7 +30,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/beego/beego/v2/core/logs"
+	"github.com/kumo-go/melon/core/logs"
 	"github.com/tetratelabs/wazero"
 	"github.com/tetratelabs/wazero/api"
 	"github.com/tetratelabs/wazero/imports/wasi_snapshot_preview1"

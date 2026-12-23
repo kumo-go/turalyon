@@ -17,7 +17,7 @@ package model
 import (
 	"fmt"
 
-	"github.com/beego/beego/v2/core/logs"
+	"github.com/kumo-go/melon/core/logs"
 	"github.com/kumo-go/tlyutil/stringutil"
 	"github.com/kumo-go/turalyon/libsite/pp"
 	"github.com/kumo-go/turalyon/libsite/util"
