@@ -1990,7 +1990,7 @@
     "Groups they administer, with subgroups": "管理的组（含子组）",
     "Has privilege consent": "特权同意",
     "Has privilege consent - Tooltip": "如果为假，则禁止为built-in组织新增用户",
-    "Has privilege consent warning": "目前，向'built-in'组织添加新用户的功能已禁用。请注意：'built-in'组织中的所有用户均为Casdoor的全局管理员。请参阅文档：https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself。如果您仍希望为'built-in'组织创建用户，请转到该组织的设置页面并启用“特权同意”选项。",
+    "Has privilege consent warning": "目前，向'built-in'组织添加新用户的功能已禁用。请注意：'built-in'组织中的所有用户均为Casdoor的全局管理员。请参阅文档：https://turalyon.docs.kumose.cc/docs/basic/core-concepts#how-does-turalyon-manage-itself。如果您仍希望为'built-in'组织创建用户，请转到该组织的设置页面并启用“特权同意”选项。",
     "Impossible travel": "Impossible travel",
     "Impossible travel within hours": "Impossible travel within hours",
     "Impossible travel within hours - Tooltip": "Impossible travel within hours - Tooltip",

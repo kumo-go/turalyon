@@ -1990,7 +1990,7 @@
     "Groups they administer, with subgroups": "Grupos que administra, com subgrupos",
     "Has privilege consent": "Tem consentimento de privilégio",
     "Has privilege consent - Tooltip": "Impede adição de usuários para organização interna se HasPrivilegeConsent for falso",
-    "Has privilege consent warning": "A adição de um novo usuário à organização 'built-in' (embutida) está atualmente desativada. Observe que todos os usuários na organização 'built-in' são administradores globais no Turalyon. Consulte a documentação: https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself. Se ainda desejar criar um usuário para a organização 'built-in', acesse a página de configurações da organização e habilite a opção 'Possui consentimento de privilégios'.",
+    "Has privilege consent warning": "A adição de um novo usuário à organização 'built-in' (embutida) está atualmente desativada. Observe que todos os usuários na organização 'built-in' são administradores globais no Turalyon. Consulte a documentação: https://turalyon.docs.kumose.cc/docs/basic/core-concepts#how-does-turalyon-manage-itself. Se ainda desejar criar um usuário para a organização 'built-in', acesse a página de configurações da organização e habilite a opção 'Possui consentimento de privilégios'.",
     "Impossible travel": "Impossible travel",
     "Impossible travel within hours": "Impossible travel within hours",
     "Impossible travel within hours - Tooltip": "Impossible travel within hours - Tooltip",

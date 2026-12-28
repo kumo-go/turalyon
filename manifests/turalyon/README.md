@@ -1,8 +1,8 @@
 # Turalyon
 
-[Turalyon](https://turalyon.ai) is an open-source Identity and Access Management (IAM) / single sign-on platform with a web UI, supporting OAuth 2.0, OIDC, SAML, CAS, LDAP, SCIM, WebAuthn, TOTP and MFA. This is the official Helm chart, published with every Turalyon release.
+[Turalyon](https://turalyon.docs.kumose.cc) is an open-source Identity and Access Management (IAM) / single sign-on platform with a web UI, supporting OAuth 2.0, OIDC, SAML, CAS, LDAP, SCIM, WebAuthn, TOTP and MFA. This is the official Helm chart, published with every Turalyon release.
 
-- Documentation: <https://turalyon.ai/docs/basic/try-with-helm>
+- Documentation: <https://turalyon.docs.kumose.cc/docs/basic/try-with-helm>
 - Source: <https://github.com/kumo-go/turalyon/tree/master/manifests/turalyon>
 - Demo: <https://door.turalyon.com>
 
@@ -92,7 +92,7 @@ kubectl create secret generic turalyon-admin --from-literal=initAdminPassword='<
 
 ### Declarative configuration (init data)
 
-Organizations, applications, users, providers, roles, permissions and the other Turalyon objects can be kept in the values file, in the [init data](https://turalyon.ai/docs/deployment/data-initialization) format. The chart stores them in a Secret, Turalyon applies them at startup and checks them for changes every `initData.watchInterval` seconds, so a `helm upgrade` that changes them takes effect without restarting the pods.
+Organizations, applications, users, providers, roles, permissions and the other Turalyon objects can be kept in the values file, in the [init data](https://turalyon.docs.kumose.cc/docs/deployment/data-initialization) format. The chart stores them in a Secret, Turalyon applies them at startup and checks them for changes every `initData.watchInterval` seconds, so a `helm upgrade` that changes them takes effect without restarting the pods.
 
 ```yaml
 initData:

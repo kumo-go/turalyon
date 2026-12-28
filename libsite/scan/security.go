@@ -28,7 +28,7 @@ import (
 	"github.com/kumo-go/turalyon/libsite/model"
 )
 
-const dataSourceUrl = "https://turalyon.ai/turalyon-data/data.json"
+const dataSourceUrl = "https://turalyon.docs.kumose.cc/turalyon-data/data.json"
 
 type CVE struct {
 	Name        string   `json:"name"`
