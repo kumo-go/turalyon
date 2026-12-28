@@ -5,7 +5,7 @@ type: application
 # version and appVersion are set from the release tag by the Docker Release job
 version: 0.0.0
 appVersion: 0.0.0
-home: https://turalyon.ai
+home: https://turalyon.docs.kumose.cc
 icon: https://cdn.turalyon.com/static/favicon.png
 keywords:
   - turalyon
@@ -21,12 +21,12 @@ sources:
 maintainers:
   - name: Turalyon
     email: admin@turalyon.org
-    url: https://turalyon.ai
+    url: https://turalyon.docs.kumose.cc
 annotations:
   artifacthub.io/category: security
   artifacthub.io/license: Apache-2.0
   artifacthub.io/links: |
     - name: Documentation
-      url: https://turalyon.ai/docs/basic/try-with-helm
+      url: https://turalyon.docs.kumose.cc/docs/basic/try-with-helm
     - name: Demo
       url: https://door.turalyon.com

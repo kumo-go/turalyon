@@ -1990,7 +1990,7 @@
     "Groups they administer, with subgroups": "Yönettiği gruplar (alt gruplarla)",
     "Has privilege consent": "Ayrıcalık onayı var",
     "Has privilege consent - Tooltip": "HasPrivilegeConsent yanlış ise yerleşik organizasyona kullanıcı eklemeyi engelle",
-    "Has privilege consent warning": "'built-in' (yerleşik) organizasyona yeni bir kullanıcı ekleme şu anda devre dışı bırakılmıştır. Not: 'built-in' organizasyonundaki tüm kullanıcılar Turalyon'da genel yöneticilerdir. Belgelere bakın: https://turalyon.ai/docs/basic/core-concepts#how-does-turalyon-manage-itself. Hala 'built-in' organizasyonu için bir kullanıcı oluşturmak isterseniz, organizasyonun ayarları sayfasına gidin ve 'Yetki onayı var' seçeneğini etkinleştirin.",
+    "Has privilege consent warning": "'built-in' (yerleşik) organizasyona yeni bir kullanıcı ekleme şu anda devre dışı bırakılmıştır. Not: 'built-in' organizasyonundaki tüm kullanıcılar Turalyon'da genel yöneticilerdir. Belgelere bakın: https://turalyon.docs.kumose.cc/docs/basic/core-concepts#how-does-turalyon-manage-itself. Hala 'built-in' organizasyonu için bir kullanıcı oluşturmak isterseniz, organizasyonun ayarları sayfasına gidin ve 'Yetki onayı var' seçeneğini etkinleştirin.",
     "Impossible travel": "Impossible travel",
     "Impossible travel within hours": "Impossible travel within hours",
     "Impossible travel within hours - Tooltip": "Impossible travel within hours - Tooltip",

@@ -59,7 +59,7 @@ initAdminPassword:
   existingSecretKey: initAdminPassword
 
 # -- Declarative configuration: organizations, applications, users, providers, roles, permissions, ... in the
-# init data format (https://turalyon.ai/docs/deployment/data-initialization). It is stored in a Secret and applied
+# init data format (https://turalyon.docs.kumose.cc/docs/deployment/data-initialization). It is stored in a Secret and applied
 # by Turalyon at startup, and with watchInterval set, a change rolled out by `helm upgrade` is applied again
 # without restarting the pods.
 initData:

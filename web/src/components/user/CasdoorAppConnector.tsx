@@ -5,12 +5,12 @@ import {Alert, AlertDescription} from "@/components/ui/alert";
 import {Button} from "@/components/ui/button";
 import * as Setting from "@/lib/setting";
 
-export const CasdoorAuthenticatorUrl = "https://app.turalyon.ai";
+export const turalyonAuthenticatorUrl = "https://app.turalyon.ai";
 
 export function CasdoorAuthenticatorLink({className}: {className?: string}) {
   return (
     <p className={className ?? "text-sm"}>
-      <a href={CasdoorAuthenticatorUrl} target="_blank" rel="noreferrer" className="font-medium text-primary underline underline-offset-4">
+      <a href={turalyonAuthenticatorUrl} target="_blank" rel="noreferrer" className="font-medium text-primary underline underline-offset-4">
         {i18next.t("mfa:Get the free Turalyon Authenticator app")}
       </a>
     </p>
